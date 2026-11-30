@@ -181,6 +181,11 @@ button.btn.primary:hover { filter: brightness(1.08); color: var(--sheet); }
 .pill.root { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 600; }
 .table-step { display: grid; gap: 10px; border-top: 1px dashed var(--rule); padding-top: 14px; }
 .table-step h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.2rem; margin: 0; }
+.deg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 0.95rem; }
+.deg-row input { width: 4.2em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.deg-mark { font-weight: 600; }
+.deg-mark.ok { color: var(--ok); }
+.deg-mark.no { color: var(--warn); }
 table.fill td { padding: 5px 8px; }
 table.fill td.num { color: var(--muted); font-size: 0.9rem; }
 table.fill input { width: 3.6em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; font-variant-numeric: tabular-nums; }
@@ -376,9 +381,14 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
         <p class="msg" id="result" hidden></p>
         <div class="summary" id="summary" hidden></div>
 
-        <div class="table-step" id="table-step" hidden>
+        <div class="table-step" id="table-step">
           <h3>Make the table of possibilities</h3>
           <p class="hint" id="table-target" style="font-size:0.95rem"></p>
+          <div class="deg-row">
+            <label for="deg-input">How many roots does the table need to account for in total?</label>
+            <input type="number" id="deg-input" min="0" step="1" inputmode="numeric" aria-describedby="table-target">
+            <span class="deg-mark" id="deg-mark" aria-live="polite"></span>
+          </div>
           <div class="table-scroll">
             <table class="fill">
               <thead><tr><th>Row</th><th>Positive</th><th>Negative</th><th>Non-real</th><th>Total</th><th><span class="sr" style="position:absolute;left:-9999px">Check</span></th><th></th></tr></thead>
@@ -552,15 +562,14 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
     if (solved.neg !== null) lines.push(`<p class="verdict" style="margin:0"><i>p</i>(−<i>x</i>): ${solved.neg} sign change${solved.neg === 1 ? "" : "s"}, so <b>${possible(solved.neg, "negative")}</b>.</p>`);
     $("summary").innerHTML = lines.join("");
     $("summary").hidden = !lines.length;
-    const ready = solved.pos !== null && solved.neg !== null;
-    if (ready && !tableOpen) { tableOpen = true; rows = [blankRow()]; renderTable(); }
-    $("table-step").hidden = !ready;
+    if (base && !tableOpen) { tableOpen = true; rows = [blankRow(), blankRow()]; $("deg-input").value = ""; $("deg-mark").textContent = ""; renderTable(); }
     if (typeof updateReminder === "function") updateReminder();
   }
 
   /* ---------- possibilities table: the student fills it in, the page checks it ---------- */
   let rows = [], tableOpen = false;
-  const blankRow = () => ({ p: "", q: "", r: "", mark: null });
+  const blankRow = () => ({ p: "", q: "", r: "", t: "", mark: null });
+  const signCounts = () => ({ pos: changes(terms(base)).filter(Boolean).length, neg: changes(terms(negate(base))).filter(Boolean).length });
   const countsList = V => { const a = []; for (let k = V; k >= 0; k -= 2) a.push(k); return a; };
   function rootTotal() {
     let z = 0; while (base[z] === 0) z++;
@@ -568,19 +577,17 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
   }
   function validCombos() {
     const { n } = rootTotal(), out = [];
-    for (const p of countsList(solved.pos)) for (const q of countsList(solved.neg)) { const r = n - p - q; if (r >= 0) out.push(`${p},${q},${r}`); }
+    const sc = signCounts();
+    for (const p of countsList(sc.pos)) for (const q of countsList(sc.neg)) { const r = n - p - q; if (r >= 0) out.push(`${p},${q},${r}`); }
     return out;
   }
-  const totalText = row => { const v = [row.p, row.q, row.r].filter(x => x !== ""); return v.length ? String(v.reduce((s, x) => s + Number(x), 0)) : "—"; };
   function renderTable() {
     const { n, zero } = rootTotal();
-    $("table-target").innerHTML = `<i>p</i> has ${zero ? `${n} roots that aren't 0` : `degree ${n}`}, so every row must add up to <b>${n}</b>.`
-      + (zero ? (zero > 1 ? ` (<i>x</i> = 0 is a root ${zero} times, and those don't go in the table.)` : ` (<i>x</i> = 0 is a root, and it doesn't go in the table.)`) : "")
-      + " Add one row for each combination that could happen.";
+    $("table-target").innerHTML = "Use your sign counts from above. Add one row for each combination of positive, negative and non-real roots that could happen, and fill in every box, totals included."
+      + (zero ? ` <span class="m"><i>x</i> = 0</span> is a root here${zero > 1 ? ` ${zero} times` : ""}. It's neither positive nor negative, so leave it out of the table and the total.` : "");
     $("fill-body").innerHTML = rows.map((row, i) => `<tr>
         <td class="num">${i + 1}</td>
-        ${["p", "q", "r"].map((k, j) => `<td><input type="number" min="0" step="1" inputmode="numeric" data-i="${i}" data-k="${k}" value="${row[k]}" aria-label="Row ${i + 1} ${["positive", "negative", "non-real"][j]} roots"></td>`).join("")}
-        <td class="total" data-total="${i}">${totalText(row)}</td>
+        ${["p", "q", "r", "t"].map((k, j) => `<td><input type="number" min="0" step="1" inputmode="numeric" data-i="${i}" data-k="${k}" value="${row[k]}" aria-label="Row ${i + 1} ${["positive roots", "negative roots", "non-real roots", "total"][j]}"></td>`).join("")}
         <td class="mk ${row.mark === true ? "ok" : row.mark === false ? "no" : ""}" data-mk="${i}">${row.mark === true ? "✓" : row.mark === false ? "✗" : ""}</td>
         <td><button class="x" data-del="${i}" aria-label="Delete row ${i + 1}">×</button></td>
       </tr>`).join("");
@@ -589,7 +596,6 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
     const t = e.target; if (!t.dataset.k) return;
     const i = +t.dataset.i, row = rows[i];
     row[t.dataset.k] = t.value.trim(); row.mark = null;
-    $("fill-body").querySelector(`[data-total="${i}"]`).textContent = totalText(row);
     const mk = $("fill-body").querySelector(`[data-mk="${i}"]`); mk.textContent = ""; mk.className = "mk";
     $("table-result").hidden = true;
   });
@@ -604,21 +610,28 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
     rows.push(blankRow()); renderTable();
     const last = $("fill-body").querySelector(`[data-i="${rows.length - 1}"][data-k="p"]`); last && last.focus();
   });
+  $("deg-input").addEventListener("input", () => { $("deg-mark").textContent = ""; $("deg-mark").className = "deg-mark"; $("table-result").hidden = true; });
   $("check-table").addEventListener("click", () => {
-    const { n } = rootTotal(), posL = countsList(solved.pos), negL = countsList(solved.neg);
+    const { n, zero } = rootTotal(), sc = signCounts(), posL = countsList(sc.pos), negL = countsList(sc.neg);
     const seen = new Map(), reasons = [];
     let good = 0;
+    const degRaw = $("deg-input").value.trim(), degOk = degRaw !== "" && Number(degRaw) === n;
+    const dm = $("deg-mark");
+    if (degRaw === "") { dm.className = "deg-mark no"; dm.textContent = "Fill this in first."; reasons.push(`<li>Total roots: fill in how many roots the table has to account for.</li>`); }
+    else if (degOk) { dm.className = "deg-mark ok"; dm.textContent = "✓"; }
+    else { dm.className = "deg-mark no"; dm.textContent = "✗"; reasons.push(`<li>Total roots: not quite. A polynomial has as many roots as its degree${zero ? ", and here the roots at x = 0 are left out" : ""}.</li>`); }
     rows.forEach((row, i) => {
-      const vals = [row.p, row.q, row.r];
+      const vals = [row.p, row.q, row.r, row.t];
       let why = "";
-      if (vals.some(v => v === "")) why = "Fill in all three numbers.";
+      if (vals.some(v => v === "")) why = "Fill in all four boxes.";
       else if (vals.some(v => !Number.isInteger(Number(v)) || Number(v) < 0)) why = "Use whole numbers, 0 or more.";
       else {
-        const [p, q, r] = vals.map(Number), key = `${p},${q},${r}`;
-        if (!posL.includes(p)) why = "Positive isn't one of the possible counts for p(x).";
-        else if (!negL.includes(q)) why = "Negative isn't one of the possible counts for p(−x).";
-        else if (p + q + r !== n) why = `This row adds up to ${p + q + r}, but it should add up to ${n}.`;
+        const [p, q, r, t] = vals.map(Number), key = `${p},${q},${r}`;
+        if (!posL.includes(p)) why = "Positive isn't one of the possible counts from the sign changes in p(x).";
+        else if (!negL.includes(q)) why = "Negative isn't one of the possible counts from the sign changes in p(−x).";
         else if (r % 2) why = "Non-real roots come in pairs, so this should be even.";
+        else if (t !== p + q + r) why = "The total should be positive + negative + non-real for this row.";
+        else if (t !== n) why = degOk ? "This row's total doesn't match the number of roots you entered above." : "This row's total doesn't match the number of roots the polynomial has.";
         else if (seen.has(key)) why = `This row is the same as row ${seen.get(key) + 1}.`;
         else { seen.set(key, i); good++; }
       }
@@ -628,7 +641,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
     renderTable();
     $("reasons").innerHTML = reasons.join(""); $("reasons").hidden = !reasons.length;
     const total = validCombos().length, r = $("table-result");
-    if (reasons.length) { r.className = "msg no"; r.textContent = "Fix the rows marked ✗, then check again."; }
+    if (reasons.length) { r.className = "msg no"; r.textContent = "Fix the items listed above, then check again."; }
     else if (good < total) { r.className = "msg info"; r.textContent = `Every row is right, but there are more combinations. You have ${good} of ${total}.`; }
     else { r.className = "msg ok"; r.textContent = `Your table is complete: ${total} possible combination${total === 1 ? "" : "s"}.`; }
     r.hidden = false;
@@ -660,7 +673,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
     renderWork();
   });
   $("neg-btn").addEventListener("click", () => { side = "neg"; marks = new Set(); $("result").hidden = true; renderWork(); });
-  $("pos-btn").addEventListener("click", () => { side = "pos"; marks = new Set(); tableOpen = false; $("result").hidden = true; renderWork(); });
+  $("pos-btn").addEventListener("click", () => { side = "pos"; marks = new Set(); $("result").hidden = true; renderWork(); });
 
   function load(raw, isExample) {
     let coefs;
