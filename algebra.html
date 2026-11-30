@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* subject colors and the subject bar */
+:root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
+:root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+.subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
+.subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
+.subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font: 500 0.85rem var(--f-ui); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--subj); text-decoration: underline; }
+.crumbs .subj-name { font: 600 1.05rem var(--f-math); color: var(--subj); text-transform: uppercase; letter-spacing: 0.08em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtabs a { font: 500 0.85rem var(--f-ui); color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.subtabs a:hover { border-color: var(--subj); color: var(--subj); }
+.subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
+.subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+
+.subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 760px) { .subjects { grid-template-columns: minmax(0, 1fr); } }
+.subject { background: var(--sheet); border: 1px solid var(--rule); border-top: 6px solid var(--subj); border-radius: 12px; padding: 20px 22px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.subject-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.subject h2 { margin: 0; color: var(--subj); font-size: 2rem; }
+.subject-open { font-size: 0.88rem; color: var(--subj); font-weight: 600; text-decoration: none; }
+.subject-open:hover { text-decoration: underline; }
+.subject-blurb { margin: 0; color: var(--muted); }
+.subject-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+.subject-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 14px; border-radius: 9px; border: 1px solid var(--rule); text-decoration: none; color: inherit; background: var(--paper); }
+.subject-list a:hover { border-color: var(--subj); background: var(--subj-soft); }
+.subject-list a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.it-title { font: 600 1.08rem var(--f-math); color: var(--ink); }
+.it-kind { font-size: 0.72rem; font-weight: 600; color: var(--subj); background: var(--subj-soft); border-radius: 999px; padding: 2px 9px; align-self: center; white-space: nowrap; }
+.it-desc { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); }
+
+.hub-head { display: grid; gap: 8px; }
+.hub-head h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2.4rem, 7vw, 3.4rem); color: var(--subj); margin: 0; letter-spacing: -0.01em; }
+.hub-head p { margin: 0; color: var(--muted); font-size: 1.1rem; max-width: 60ch; }
+.hub-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 700px) { .hub-list { grid-template-columns: minmax(0, 1fr); } }
+.hub-list a { display: grid; gap: 8px; height: 100%; align-content: start; padding: 18px 20px; border-radius: 12px; border: 1px solid var(--rule); border-left: 5px solid var(--subj); background: var(--sheet); text-decoration: none; color: inherit; }
+.hub-list a:hover { background: var(--subj-soft); }
+.hub-list a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.hub-list h2 { margin: 0; font-size: 1.35rem; }
+.hub-list p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.hub-list .go { color: var(--subj); font-weight: 600; font-size: 0.9rem; }
+.other-subj { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 18px; }
+.other-subj p { margin: 0; }
+</style>
+<title>Scratchwork Algebra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: same graph-paper world as the tools. Hero = headline beside a worked strip of matrices; then the tool list as rows; then house rules. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --ok: #2f7a4a;
+  --ok-soft: rgba(47, 122, 74, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2);
+    --ok: #5fd49a; --ok-soft: rgba(95, 212, 154, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2);
+  --ok: #5fd49a; --ok-soft: rgba(95, 212, 154, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 64px;
+}
+
+nav { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--f-math); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
+.brand em { font-weight: 400; color: var(--pen); }
+nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+nav a:hover { color: var(--pen); }
+
+a:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; border-radius: 4px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; }
+@media (max-width: 880px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2.1rem, 4.6vw, 3.1rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 16px; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0 0 24px; max-width: 46ch; }
+.cta { display: inline-flex; align-items: center; gap: 8px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; padding: 11px 18px; border-radius: 8px; }
+.cta:hover { filter: brightness(1.08); }
+
+/* worked strip */
+.strip { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 20px 16px; min-width: 0; }
+.strip-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 10px; }
+.pair { display: flex; align-items: center; gap: 10px; }
+.mat { position: relative; display: grid; grid-template-columns: repeat(3, auto); padding: 3px 10px; font-family: var(--f-math); font-size: 1.05rem; font-variant-numeric: tabular-nums lining-nums; }
+.mat::before, .mat::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; border: 1.6px solid var(--ink); }
+.mat::before { left: 0; border-right: 0; }
+.mat::after { right: 0; border-left: 0; }
+.cell { min-width: 2em; min-height: 2.1em; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
+.cell.aug { border-left: 1.4px solid var(--muted); margin-left: 4px; padding-left: 10px; }
+.hl { background: var(--mark); }
+.arrow { display: inline-flex; flex-direction: column; gap: 2px; min-width: 64px; text-align: center; }
+.op { font-family: var(--f-math); font-style: italic; color: var(--pen); white-space: nowrap; font-size: 1rem; }
+.op sub { font-style: normal; font-size: 0.7em; }
+.shaft { position: relative; border-top: 1.5px solid var(--pen); margin-right: 5px; }
+.shaft::after { content: ""; position: absolute; right: -6px; top: -5.5px; border: 5px solid transparent; border-left: 7px solid var(--pen); border-right: 0; }
+.typed { margin-top: 16px; display: flex; align-items: center; gap: 10px; border-top: 1px dashed var(--rule); padding-top: 12px; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; }
+.typed code { font-family: var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 3px 9px; }
+.caret { display: inline-block; width: 1px; height: 1em; background: var(--pen); vertical-align: -2px; margin-left: 1px; }
+@media (prefers-reduced-motion: no-preference) { .caret { animation: blink 1.1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } } }
+
+/* sections */
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.7rem; margin: 0 0 20px; letter-spacing: -0.01em; text-wrap: balance; }
+
+.tools { display: grid; gap: 12px; }
+.tool { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; text-decoration: none; color: inherit; transition: border-color 0.15s; }
+a.tool:hover { border-color: var(--pen); }
+a.tool:hover .go { color: var(--pen); }
+.tool h3 { font-family: var(--f-math); font-size: 1.3rem; font-weight: 600; margin: 0; }
+.tool p { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.tag { font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--pen-soft); color: var(--pen); }
+.tag.ready { background: var(--ok-soft); color: var(--ok); }
+.go { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.tool.soon { background: transparent; border-style: dashed; }
+.tool.soon h3 { color: var(--muted); font-weight: 400; font-style: italic; }
+@media (max-width: 560px) { .tool { grid-template-columns: minmax(0, 1fr); } }
+
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+@media (max-width: 680px) { .rules { grid-template-columns: minmax(0, 1fr); } }
+.rule h3 { font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
+.rule p { margin: 0; color: var(--muted); max-width: 52ch; }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.contact { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px; display: grid; gap: 12px; }
+.contact h2 { margin-bottom: 0; }
+.contact p { margin: 0; color: var(--muted); max-width: 60ch; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.addr { font-family: var(--f-mono); font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; user-select: all; overflow-wrap: anywhere; min-width: 0; }
+.copy-btn { font: 500 0.9rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.copy-btn:hover { border-color: var(--pen); color: var(--pen); }
+.copy-btn:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.contact .cta { padding: 9px 16px; font-size: 0.92rem; }
+.copy-msg { font-size: 0.85rem; color: var(--pen); min-height: 1.2em; }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+.theme-btn:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="index.html" style="text-decoration:none;color:inherit">Scratch<em>work</em></a>
+    <span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="algebra.html" aria-current="page">Algebra</a><a href="geometry.html">Geometry</a><a href="index.html#contact">Contact</a><button class="theme-btn" id="theme-toggle" type="button">Dark mode</button></span>
+  </nav>
+
+  <header class="hub-head subj-algebra">
+    <nav class="subnav subj-algebra" aria-label="Algebra topics">
+    <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra.html" aria-current="page">Algebra</a></div>
+    <div class="subtabs"><a href="polynomials.html">Polynomials</a><a href="rule-of-signs.html">Rule of Signs</a><a href="row-reduction-workbench.html">Row Reduction</a></div>
+  </nav>
+    <h1>Algebra</h1>
+    <p>Polynomials, their roots, and matrices. Pick a topic. The bar at the top of each page lets you jump between algebra topics.</p>
+  </header>
+
+  <ul class="hub-list subj-algebra">
+      <li><a href="polynomials.html"><span class="it-kind" style="justify-self:start">Explainer</span><h2>Polynomials and Division</h2><p>Vocabulary like degree, coefficient, and even and odd. Then long division step by step, synthetic division with practice, and the Remainder and Factor Theorems.</p><span class="go">Open →</span></a></li>
+      <li><a href="rule-of-signs.html"><span class="it-kind" style="justify-self:start">Explainer + practice</span><h2>Rule of Signs and Rational Roots</h2><p>Count sign changes to see how many positive and negative roots a polynomial can have, fill in the table of possibilities, then list and test rational root candidates.</p><span class="go">Open →</span></a></li>
+      <li><a href="row-reduction-workbench.html"><span class="it-kind" style="justify-self:start">Tool</span><h2>Row Reduction Workbench</h2><p>Enter a matrix and apply one row operation at a time on the way to RREF. Every step stays on the page.</p><span class="go">Open →</span></a></li>
+  </ul>
+
+  <section class="other-subj subj-geometry" aria-label="Other subject">
+    <p>Looking for geometry? Proofs, circles, polygons and transformations.</p>
+    <a class="subject-open" href="geometry.html">Go to Geometry →</a>
+  </section>
+
+  <footer><span>Scratchwork · Math tools for tutoring sessions and homework.</span><span><a href="index.html">Home</a> · <a href="index.html#contact">Contact</a></span></footer>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+</body>
+</html>

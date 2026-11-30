@@ -94,6 +94,23 @@ h3.sub { margin: 18px 0 8px; font-size: 1.15rem; }
 @media (max-width: 680px) { .tf-grid { grid-template-columns: minmax(0, 1fr); } }
 .tf-left { display: grid; gap: 12px; min-width: 0; }
 .tf-left .field input { font-family: var(--f-math); font-size: 1.05rem; }
+
+/* subject colors and the subject bar */
+:root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
+:root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+.subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
+.subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
+.subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font: 500 0.85rem var(--f-ui); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--subj); text-decoration: underline; }
+.crumbs .subj-name { font: 600 1.05rem var(--f-math); color: var(--subj); text-transform: uppercase; letter-spacing: 0.08em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtabs a { font: 500 0.85rem var(--f-ui); color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.subtabs a:hover { border-color: var(--subj); color: var(--subj); }
+.subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
+.subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
 </style>
 <title>Transformation Notation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,11 +336,11 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="row" style="justify-content:space-between">
-      <a class="back" href="index.html">← <span class="brand">Scratch<em>work</em></span></a>
-      <button class="theme-btn" id="theme-toggle" type="button">Dark mode</button>
-    </div>
+  <nav class="subnav subj-geometry" aria-label="Geometry topics">
+    <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="geometry.html">Geometry</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
+    <div class="subtabs"><a href="proof-builder.html">Proof Builder</a><a href="circle-theorems.html">Circles</a><a href="polygon-properties.html">Polygons</a><a href="transformations.html" aria-current="page">Transformations</a></div>
+  </nav>
+    <header>
     <h1>Transformation <em>Notation</em></h1>
     <p class="lede">What symbols like <span class="m">r<sub><i>x</i>=−1</sub> ∘ H<sub>O</sub></span> mean, what the ∘ ("following") tells you, the coordinate rule for each one, and how to read a composition in the right order.</p>
   </header>

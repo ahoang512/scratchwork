@@ -3,7 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* subject colors and the subject bar */
+:root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
+:root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+.subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
+.subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
+.subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font: 500 0.85rem var(--f-ui); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--subj); text-decoration: underline; }
+.crumbs .subj-name { font: 600 1.05rem var(--f-math); color: var(--subj); text-transform: uppercase; letter-spacing: 0.08em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtabs a { font: 500 0.85rem var(--f-ui); color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.subtabs a:hover { border-color: var(--subj); color: var(--subj); }
+.subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
+.subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+
+.subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 760px) { .subjects { grid-template-columns: minmax(0, 1fr); } }
+.subject { background: var(--sheet); border: 1px solid var(--rule); border-top: 6px solid var(--subj); border-radius: 12px; padding: 20px 22px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.subject-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.subject h2 { margin: 0; color: var(--subj); font-size: 2rem; }
+.subject-open { font-size: 0.88rem; color: var(--subj); font-weight: 600; text-decoration: none; }
+.subject-open:hover { text-decoration: underline; }
+.subject-blurb { margin: 0; color: var(--muted); }
+.subject-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+.subject-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 14px; border-radius: 9px; border: 1px solid var(--rule); text-decoration: none; color: inherit; background: var(--paper); }
+.subject-list a:hover { border-color: var(--subj); background: var(--subj-soft); }
+.subject-list a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.it-title { font: 600 1.08rem var(--f-math); color: var(--ink); }
+.it-kind { font-size: 0.72rem; font-weight: 600; color: var(--subj); background: var(--subj-soft); border-radius: 999px; padding: 2px 9px; align-self: center; white-space: nowrap; }
+.it-desc { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); }
+</style>
 <title>Scratchwork Math Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,7 +181,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
 <div class="wrap">
   <nav>
     <span class="brand">Scratch<em>work</em></span>
-    <span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="#tools">Tools</a><a href="#algebra">Algebra</a><a href="#geometry">Geometry</a><a href="#contact">Contact</a><button class="theme-btn" id="theme-toggle" type="button">Dark mode</button></span>
+    <span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="algebra.html">Algebra</a><a href="geometry.html">Geometry</a><a href="#contact">Contact</a><button class="theme-btn" id="theme-toggle" type="button">Dark mode</button></span>
   </nav>
 
   <section class="hero">
@@ -183,95 +216,33 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
     </figure>
   </section>
 
-  <section id="tools">
-    <p class="eyebrow">Tools</p>
-    <h2>Pick a tool</h2>
-    <div class="tools">
-      <!-- To add a tool: copy this <a class="tool"> block, then change the link, name, description and tags. -->
-      <a class="tool" href="row-reduction-workbench.html">
-        <div>
-          <h3>Row Reduction Workbench</h3>
-          <p>Enter a matrix and apply one row operation at a time, like <span style="font-family:var(--f-mono);font-size:0.9em">R3 - 2R1</span>. Every step stays on the page, so you can compare approaches or go back and try another route to RREF.</p>
-          <div class="tags"><span class="tag">Linear algebra</span><span class="tag ready">Ready to use</span></div>
-        </div>
-        <span class="go">Open →</span>
-      </a>
-      <div class="tool soon">
-        <div>
-          <h3>More tools on the way</h3>
-          <p>New tools will be listed here as they're built. The Two-Column Proof Builder is in the Geometry section below.</p>
-        </div>
+  <div class="subjects" aria-label="Subjects">
+    <section class="subject subj-algebra" id="algebra" aria-labelledby="algebra-h">
+      <div class="subject-head">
+        <h2 id="algebra-h">Algebra</h2>
+        <a class="subject-open" href="algebra.html">All algebra topics →</a>
       </div>
-    </div>
-  </section>
-
-  <section id="algebra">
-    <p class="eyebrow">Algebra</p>
-    <h2>Polynomials and their roots</h2>
-    <div class="tools">
-      <a class="tool" href="polynomials.html">
-        <div>
-          <h3>Polynomials and Division</h3>
-          <p>The vocabulary of polynomials: terms, coefficients, degree, even and odd degree, and even and odd functions. Then long division as a step-by-step walkthrough, synthetic division with practice where you fill in the table, and the Remainder and Factor Theorems.</p>
-          <div class="tags"><span class="tag">Algebra</span><span class="tag">Explainer</span></div>
-        </div>
-        <span class="go">Read →</span>
-      </a>
-      <a class="tool" href="rule-of-signs.html">
-        <div>
-          <h3>Descartes' Rule of Signs</h3>
-          <p>How counting sign changes tells you how many positive and negative real roots a polynomial can have, and how the Rational Root Theorem gives you a short list of candidates to test. Practice where you count the changes, build the table of possibilities, and list and test the candidates yourself.</p>
-          <div class="tags"><span class="tag">Algebra</span><span class="tag">Explainer</span></div>
-        </div>
-        <span class="go">Read →</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="geometry">
-    <p class="eyebrow">Geometry</p>
-    <h2>Proofs, circles, polygons and transformations</h2>
-    <div class="tools">
-      <a class="tool" href="proof-builder.html">
-        <div>
-          <h3>Two-Column Proof Builder</h3>
-          <p>Type the givens and the Prove statement and get a Statements and Reasons chart set up for you. Add a photo of the diagram, enlarge it, and color-code it with a pen and highlighter. Every step after the givens is yours.</p>
-          <div class="tags"><span class="tag">Geometry</span><span class="tag">Tool</span><span class="tag ready">Ready to use</span></div>
-        </div>
-        <span class="go">Open →</span>
-      </a>
-      <a class="tool" href="circle-theorems.html">
-        <div>
-          <h3>Circle Theorems</h3>
-          <p>The parts of a circle and the theorems that connect them, with a draggable demo of the Inscribed Angle Theorem and five proofs, including two-column proofs you can try in the Proof Builder first.</p>
-          <div class="tags"><span class="tag">Geometry</span><span class="tag">Explainer</span></div>
-        </div>
-        <span class="go">Read →</span>
-      </a>
-      <a class="tool" href="polygon-properties.html">
-        <div>
-          <h3>Polygon Properties</h3>
-          <p>Polygon names, where the angle and diagonal formulas come from, what makes each quadrilateral special, and midsegments of triangles and trapezoids. Includes a demo that splits any polygon into triangles, a triangle you can reshape, a properties table for the quadrilateral family, and seven proofs.</p>
-          <div class="tags"><span class="tag">Geometry</span><span class="tag">Explainer</span></div>
-        </div>
-        <span class="go">Read →</span>
-      </a>
-      <a class="tool" href="transformations.html">
-        <div>
-          <h3>Transformation Notation</h3>
-          <p>What r, R, H, T and D mean, the coordinate rule for each, and how to read the ∘ symbol ("following") so compositions go in the right order. Practice problems check each step.</p>
-          <div class="tags"><span class="tag">Geometry</span><span class="tag">Explainer</span></div>
-        </div>
-        <span class="go">Read →</span>
-      </a>
-      <div class="tool soon">
-        <div>
-          <h3>More geometry topics on the way</h3>
-          <p>New topics will be listed here as they're built.</p>
-        </div>
+      <p class="subject-blurb">Polynomials, their roots, and matrices.</p>
+      <ul class="subject-list">
+        <li><a href="polynomials.html"><span class="it-title">Polynomials and Division</span><span class="it-kind">Explainer</span><span class="it-desc">Vocabulary like degree, coefficient, and even and odd. Then long division step by step, synthetic division with practice, and the Remainder and Factor Theorems.</span></a></li>
+        <li><a href="rule-of-signs.html"><span class="it-title">Rule of Signs and Rational Roots</span><span class="it-kind">Explainer + practice</span><span class="it-desc">Count sign changes to see how many positive and negative roots a polynomial can have, fill in the table of possibilities, then list and test rational root candidates.</span></a></li>
+        <li><a href="row-reduction-workbench.html"><span class="it-title">Row Reduction Workbench</span><span class="it-kind">Tool</span><span class="it-desc">Enter a matrix and apply one row operation at a time on the way to RREF. Every step stays on the page.</span></a></li>
+      </ul>
+    </section>
+    <section class="subject subj-geometry" id="geometry" aria-labelledby="geometry-h">
+      <div class="subject-head">
+        <h2 id="geometry-h">Geometry</h2>
+        <a class="subject-open" href="geometry.html">All geometry topics →</a>
       </div>
-    </div>
-  </section>
+      <p class="subject-blurb">Proofs, circles, polygons and transformations.</p>
+      <ul class="subject-list">
+        <li><a href="proof-builder.html"><span class="it-title">Two-Column Proof Builder</span><span class="it-kind">Tool</span><span class="it-desc">Type the givens and Prove statement to set up a Statements and Reasons chart. Add a photo of the diagram and mark it up.</span></a></li>
+        <li><a href="circle-theorems.html"><span class="it-title">Circle Theorems</span><span class="it-kind">Explainer</span><span class="it-desc">Parts of a circle, the main theorems, a draggable inscribed angle demo and five proofs.</span></a></li>
+        <li><a href="polygon-properties.html"><span class="it-title">Polygon Properties</span><span class="it-kind">Explainer</span><span class="it-desc">Angle and diagonal formulas, the quadrilateral family, midsegments and seven proofs.</span></a></li>
+        <li><a href="transformations.html"><span class="it-title">Transformation Notation</span><span class="it-kind">Explainer + practice</span><span class="it-desc">What r, R, H, T and D mean, how to read ∘ as "following", and practice composing transformations.</span></a></li>
+      </ul>
+    </section>
+  </div>
 
   <section>
     <p class="eyebrow">How these tools work</p>
