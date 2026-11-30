@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Scratchwork Math Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: same graph-paper world as the tools. Hero = headline beside a worked strip of matrices; then the tool list as rows; then house rules. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --ok: #2f7a4a;
+  --ok-soft: rgba(47, 122, 74, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2);
+    --ok: #5fd49a; --ok-soft: rgba(95, 212, 154, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2);
+  --ok: #5fd49a; --ok-soft: rgba(95, 212, 154, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 64px;
+}
+
+nav { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--f-math); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
+.brand em { font-weight: 400; color: var(--pen); }
+nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+nav a:hover { color: var(--pen); }
+
+a:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; border-radius: 4px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; }
+@media (max-width: 880px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2.1rem, 4.6vw, 3.1rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 16px; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0 0 24px; max-width: 46ch; }
+.cta { display: inline-flex; align-items: center; gap: 8px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; padding: 11px 18px; border-radius: 8px; }
+.cta:hover { filter: brightness(1.08); }
+
+/* worked strip */
+.strip { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 20px 16px; min-width: 0; }
+.strip-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 10px; }
+.pair { display: flex; align-items: center; gap: 10px; }
+.mat { position: relative; display: grid; grid-template-columns: repeat(3, auto); padding: 3px 10px; font-family: var(--f-math); font-size: 1.05rem; font-variant-numeric: tabular-nums lining-nums; }
+.mat::before, .mat::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; border: 1.6px solid var(--ink); }
+.mat::before { left: 0; border-right: 0; }
+.mat::after { right: 0; border-left: 0; }
+.cell { min-width: 2em; min-height: 2.1em; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
+.cell.aug { border-left: 1.4px solid var(--muted); margin-left: 4px; padding-left: 10px; }
+.hl { background: var(--mark); }
+.arrow { display: inline-flex; flex-direction: column; gap: 2px; min-width: 64px; text-align: center; }
+.op { font-family: var(--f-math); font-style: italic; color: var(--pen); white-space: nowrap; font-size: 1rem; }
+.op sub { font-style: normal; font-size: 0.7em; }
+.shaft { position: relative; border-top: 1.5px solid var(--pen); margin-right: 5px; }
+.shaft::after { content: ""; position: absolute; right: -6px; top: -5.5px; border: 5px solid transparent; border-left: 7px solid var(--pen); border-right: 0; }
+.typed { margin-top: 16px; display: flex; align-items: center; gap: 10px; border-top: 1px dashed var(--rule); padding-top: 12px; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; }
+.typed code { font-family: var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 3px 9px; }
+.caret { display: inline-block; width: 1px; height: 1em; background: var(--pen); vertical-align: -2px; margin-left: 1px; }
+@media (prefers-reduced-motion: no-preference) { .caret { animation: blink 1.1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } } }
+
+/* sections */
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.7rem; margin: 0 0 20px; letter-spacing: -0.01em; text-wrap: balance; }
+
+.tools { display: grid; gap: 12px; }
+.tool { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; text-decoration: none; color: inherit; transition: border-color 0.15s; }
+a.tool:hover { border-color: var(--pen); }
+a.tool:hover .go { color: var(--pen); }
+.tool h3 { font-family: var(--f-math); font-size: 1.3rem; font-weight: 600; margin: 0; }
+.tool p { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.tag { font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--pen-soft); color: var(--pen); }
+.tag.ready { background: var(--ok-soft); color: var(--ok); }
+.go { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.tool.soon { background: transparent; border-style: dashed; }
+.tool.soon h3 { color: var(--muted); font-weight: 400; font-style: italic; }
+@media (max-width: 560px) { .tool { grid-template-columns: minmax(0, 1fr); } }
+
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+@media (max-width: 680px) { .rules { grid-template-columns: minmax(0, 1fr); } }
+.rule h3 { font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
+.rule p { margin: 0; color: var(--muted); max-width: 52ch; }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+.theme-btn:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">Scratch<em>work</em></span>
+    <span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="#tools">Tools</a><a href="#explainers">Explainers</a><a href="#geometry">Geometry</a><button class="theme-btn" id="theme-toggle" type="button">Dark mode</button></span>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>Try a new approach <em>without rewriting the whole problem.</em></h1>
+      <p class="lede">Small tools for long math problems. You decide every step. The tool does the arithmetic and keeps all of your work on one page.</p>
+      <a class="cta" href="row-reduction-workbench.html">Open the Row Reduction Workbench →</a>
+    </div>
+
+    <figure class="strip" aria-label="Example: two row operations applied to a 2 by 3 augmented matrix" style="margin:0">
+      <div class="strip-row">
+        <div class="mat">
+          <div class="cell">2</div><div class="cell">1</div><div class="cell aug">5</div>
+          <div class="cell">1</div><div class="cell">3</div><div class="cell aug">5</div>
+        </div>
+        <div class="pair">
+          <div class="arrow"><span class="op">R<sub>1</sub> ↔ R<sub>2</sub></span><span class="shaft"></span></div>
+          <div class="mat">
+            <div class="cell hl">1</div><div class="cell hl">3</div><div class="cell aug hl">5</div>
+            <div class="cell hl">2</div><div class="cell hl">1</div><div class="cell aug hl">5</div>
+          </div>
+        </div>
+        <div class="pair">
+          <div class="arrow"><span class="op">R<sub>2</sub> → R<sub>2</sub> − 2R<sub>1</sub></span><span class="shaft"></span></div>
+          <div class="mat">
+            <div class="cell">1</div><div class="cell">3</div><div class="cell aug">5</div>
+            <div class="cell hl">0</div><div class="cell hl">−5</div><div class="cell aug hl">−5</div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="typed">Next step, typed by the student: <code>(-1/5)R2<span class="caret"></span></code></figcaption>
+    </figure>
+  </section>
+
+  <section id="tools">
+    <p class="eyebrow">Tools</p>
+    <h2>Pick a tool</h2>
+    <div class="tools">
+      <!-- To add a tool: copy this <a class="tool"> block, then change the link, name, description and tags. -->
+      <a class="tool" href="row-reduction-workbench.html">
+        <div>
+          <h3>Row Reduction Workbench</h3>
+          <p>Enter a matrix and apply one row operation at a time, like <span style="font-family:var(--f-mono);font-size:0.9em">R3 - 2R1</span>. Every step stays on the page, so you can compare approaches or go back and try another route to RREF.</p>
+          <div class="tags"><span class="tag">Linear algebra</span><span class="tag ready">Ready to use</span></div>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <a class="tool" href="proof-builder.html">
+        <div>
+          <h3>Two-Column Proof Builder</h3>
+          <p>Type the givens and the Prove statement and get a Statements and Reasons chart set up for you. Add a photo of the diagram, enlarge it, and color-code it with a pen and highlighter. Every step after the givens is yours.</p>
+          <div class="tags"><span class="tag">Geometry</span><span class="tag ready">Ready to use</span></div>
+        </div>
+        <span class="go">Open →</span>
+      </a>
+      <div class="tool soon">
+        <div>
+          <h3>More tools on the way</h3>
+          <p>New tools will be listed here as they're built.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="explainers">
+    <p class="eyebrow">Explainers</p>
+    <h2>Read up on a topic</h2>
+    <div class="tools">
+      <a class="tool" href="rule-of-signs.html">
+        <div>
+          <h3>Descartes' Rule of Signs</h3>
+          <p>How counting sign changes tells you how many positive and negative real roots a polynomial can have, and how the Rational Root Theorem gives you a short list of candidates to test. Practice where you count the changes, build the table of possibilities, and list and test the candidates yourself.</p>
+          <div class="tags"><span class="tag">Algebra</span><span class="tag">Explainer</span></div>
+        </div>
+        <span class="go">Read →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="geometry">
+    <p class="eyebrow">Geometry</p>
+    <h2>Circles, angles and proofs</h2>
+    <div class="tools">
+      <a class="tool" href="circle-theorems.html">
+        <div>
+          <h3>Circle Theorems</h3>
+          <p>The parts of a circle and the theorems that connect them, with a draggable demo of the Inscribed Angle Theorem and five proofs, including two-column proofs you can try in the Proof Builder first.</p>
+          <div class="tags"><span class="tag">Geometry</span><span class="tag">Explainer</span></div>
+        </div>
+        <span class="go">Read →</span>
+      </a>
+      <a class="tool" href="polygon-properties.html">
+        <div>
+          <h3>Polygon Properties</h3>
+          <p>Polygon names, where the angle and diagonal formulas come from, what makes each quadrilateral special, and midsegments of triangles and trapezoids. Includes a demo that splits any polygon into triangles, a triangle you can reshape, a properties table for the quadrilateral family, and seven proofs.</p>
+          <div class="tags"><span class="tag">Geometry</span><span class="tag">Explainer</span></div>
+        </div>
+        <span class="go">Read →</span>
+      </a>
+      <div class="tool soon">
+        <div>
+          <h3>More geometry topics on the way</h3>
+          <p>For writing your own proofs, use the <a href="proof-builder.html">Two-Column Proof Builder</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">How these tools work</p>
+    <h2>Built for practice, not for answers</h2>
+    <div class="rules">
+      <div class="rule"><h3>You choose every step</h3><p>The tools never suggest a next move or show a final answer. Deciding what to do is the part you're practicing.</p></div>
+      <div class="rule"><h3>The arithmetic is exact</h3><p>Fractions stay as fractions, so a rounding slip never sends you down the wrong path.</p></div>
+      <div class="rule"><h3>Your work stays visible</h3><p>Each step is kept, so you can spot where an approach went sideways and back up to that point.</p></div>
+      <div class="rule"><h3>Show your work anywhere</h3><p>Copy your steps as plain text to paste into homework or send to your tutor.</p></div>
+    </div>
+  </section>
+
+  <footer>Scratchwork · Math tools for tutoring sessions and homework.</footer>
+</div>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+</body>
+</html>

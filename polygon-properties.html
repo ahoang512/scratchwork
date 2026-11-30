@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Polygon Properties</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one textbook column; ruler-drawn figures beside each statement, proofs as ruled two-column charts, the quadrilateral family as a property grid. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --fig-a: #2e5e7e;
+  --fig-b: #a8382a;
+  --fig-a-soft: rgba(46, 94, 126, 0.12);
+  --fig-b-soft: rgba(168, 56, 42, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --fig-a: #86b4ff; --fig-b: #ff8a7e;
+    --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --fig-a: #86b4ff; --fig-b: #ff8a7e;
+  --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 44px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.6rem; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.m { font-family: var(--f-math); font-size: 1.07em; white-space: nowrap; }
+.m i { font-style: italic; }
+.seg { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+section { min-width: 0; }
+
+/* figures */
+svg.fig { display: block; width: 100%; height: auto; max-width: 300px; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+.cc { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb2 { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.arc-hl { stroke: var(--mark-edge); stroke-width: 7; fill: none; stroke-linecap: round; opacity: 0.85; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+
+/* vocabulary */
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+@media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.terms { display: grid; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+
+/* theorem list */
+.thms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.thms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.thms li:last-child { border-bottom: 0; }
+.thms b { font-weight: 600; }
+.thms .what { grid-column: 1; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+.thms .go { grid-column: 2; grid-row: 1; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .thms li { grid-template-columns: minmax(0, 1fr); } .thms .go { grid-column: 1; grid-row: auto; } }
+
+/* demo */
+.demo { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 28px; align-items: center; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.demo svg { max-width: 320px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke-width: 2.5; }
+.handle.a .knob, .handle.b .knob { stroke: var(--ink); }
+.handle.p .knob { stroke: var(--fig-b); }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.big { font-family: var(--f-math); font-size: 1.35rem; display: grid; gap: 2px; }
+.big .r1 { color: var(--fig-b); }
+.big .r2 { color: var(--fig-a); }
+.big .eq { color: var(--muted); font-size: 1.05rem; }
+
+/* theorem + proof blocks */
+.thm { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (max-width: 680px) { .thm { grid-template-columns: minmax(0, 1fr); } .thm svg.fig { margin: 0 auto; } }
+.thm .body { display: grid; gap: 10px; min-width: 0; }
+.statement { font-size: 1.02rem; background: var(--mark); border-radius: 6px; padding: 8px 12px; margin: 0; max-width: none; }
+.given { font-family: var(--f-math); font-size: 1.05rem; margin: 0; }
+.given b { font-family: var(--f-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.proofs { display: grid; gap: 18px; }
+
+table.pf { width: 100%; border-collapse: collapse; }
+.pf-scroll { overflow-x: auto; }
+.pf th { font-family: var(--f-math); font-weight: 600; font-size: 1rem; text-align: left; padding: 4px 10px 6px; border-bottom: 2px solid var(--ink); }
+.pf th:nth-child(2) { border-right: 2px solid var(--ink); }
+.pf td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 0.95rem; }
+.pf td:first-child { color: var(--muted); font-family: var(--f-math); width: 1.8em; padding-right: 2px; text-align: right; }
+.pf td:nth-child(2) { font-family: var(--f-math); font-size: 1.04rem; border-right: 2px solid var(--ink); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.steps li { max-width: 64ch; padding-left: 2px; }
+.aside { font-size: 0.93rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; margin: 0; }
+
+.cta { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cta p { margin: 0; }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 14px; border-radius: 7px; }
+.btn-link:hover { filter: brightness(1.08); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* polygon page additions */
+.mid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 680px) { .mid-grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.15rem; }
+.card .statement { font-size: 0.97rem; }
+.card svg.fig { margin: 0 auto; max-width: 280px; }
+.work { margin: 0; padding-left: 1.2em; display: grid; gap: 3px; font-family: var(--f-math); font-size: 1.03rem; }
+.work li::marker { color: var(--muted); font-family: var(--f-ui); font-size: 0.85rem; }
+#mid-demo { max-width: 340px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; stroke: var(--pen); }
+.dash { stroke-dasharray: 5 4; }
+table.names { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 auto; }
+table.names th, table.names td { padding: 4px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.names th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.names td:first-child { font-family: var(--f-math); text-align: right; color: var(--muted); }
+.vocab .terms div { grid-template-columns: 7em minmax(0, 1fr); }
+.pair-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.pair-figs figure, .quads figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.pair-figs figcaption, .quads figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (max-width: 520px) { .pair-figs { grid-template-columns: minmax(0, 1fr); } }
+table.formulas { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; min-width: 460px; }
+table.formulas th, table.formulas td { padding: 9px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.formulas th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.formulas td.m { font-size: 1.08rem; }
+table.formulas td:last-child { font-family: var(--f-math); color: var(--pen); font-variant-numeric: tabular-nums; }
+.stepper { display: inline-flex; align-items: center; gap: 12px; }
+.step-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 1.2rem var(--f-ui); cursor: pointer; }
+.step-btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.step-btn:disabled { opacity: 0.4; cursor: default; }
+.n-show { font-size: 1.05rem; }
+.n-show b { font-family: var(--f-math); font-size: 1.3rem; color: var(--pen); }
+.calc { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.98rem; }
+.calc b { font-family: var(--f-math); font-size: 1.1rem; color: var(--fig-b); }
+.quads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+@media (max-width: 760px) { .quads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+svg.fig.mini { max-width: 120px; }
+table.qtable { border-collapse: collapse; width: 100%; min-width: 720px; background: var(--sheet); border: 1px solid var(--rule); }
+table.qtable th, table.qtable td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: center; font-size: 0.88rem; vertical-align: middle; }
+table.qtable thead th { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+table.qtable tbody th { text-align: left; font-weight: 500; position: sticky; left: 0; background: var(--sheet); min-width: 13em; }
+table.qtable td.yes { color: var(--fig-a); font-size: 1.05rem; font-weight: 600; }
+table.qtable td.no { color: var(--muted); }
+table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--pen-soft); }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="row" style="justify-content:space-between">
+      <a class="back" href="index.html">← <span class="brand">Scratch<em>work</em></span></a>
+      <button class="theme-btn" id="theme-toggle" type="button">Dark mode</button>
+    </div>
+    <h1>Polygon <em>Properties</em></h1>
+    <p class="lede">How polygons are named, where the angle formulas come from, what makes each kind of quadrilateral special, and how midsegments work. Almost every formula here comes from cutting a polygon into triangles.</p>
+  </header>
+
+  <section aria-labelledby="names-h">
+    <h2 id="names-h">Names and vocabulary</h2>
+    <div class="vocab">
+      <div class="pf-scroll">
+        <table class="names">
+          <thead><tr><th>Sides</th><th>Name</th></tr></thead>
+          <tbody>
+            <tr><td>3</td><td>Triangle</td></tr><tr><td>4</td><td>Quadrilateral</td></tr><tr><td>5</td><td>Pentagon</td></tr>
+            <tr><td>6</td><td>Hexagon</td></tr><tr><td>7</td><td>Heptagon</td></tr><tr><td>8</td><td>Octagon</td></tr>
+            <tr><td>9</td><td>Nonagon</td></tr><tr><td>10</td><td>Decagon</td></tr><tr><td>12</td><td>Dodecagon</td></tr>
+            <tr><td><i>n</i></td><td><i>n</i>-gon</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <dl class="terms">
+        <div><dt>Convex</dt><dd>Every interior angle is less than 180°, and every diagonal stays inside.</dd></div>
+        <div><dt>Concave</dt><dd>At least one interior angle is more than 180°, so the shape "caves in" and some diagonal goes outside.</dd></div>
+        <div><dt>Regular</dt><dd>All sides congruent and all angles congruent.</dd></div>
+        <div><dt>Diagonal</dt><dd>A segment joining two vertices that aren't next to each other.</dd></div>
+        <div><dt>Exterior angle</dt><dd>The angle between one side and the next side extended. It forms a linear pair with the interior angle.</dd></div>
+      </dl>
+    </div>
+    <div class="pair-figs">
+      <figure><div id="fig-convex"></div><figcaption>Convex: every diagonal stays inside.</figcaption></figure>
+      <figure><div id="fig-concave"></div><figcaption>Concave: the dashed diagonal goes outside.</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="formula-h">
+    <h2 id="formula-h">The formulas at a glance</h2>
+    <div class="pf-scroll">
+      <table class="formulas">
+        <thead><tr><th>For an <i>n</i>-gon</th><th>Formula</th><th>Hexagon (<i>n</i> = 6)</th></tr></thead>
+        <tbody>
+          <tr><td>Sum of the interior angles</td><td class="m">(<i>n</i> − 2) · 180°</td><td>720°</td></tr>
+          <tr><td>Each interior angle, if regular</td><td class="m">(<i>n</i> − 2) · 180° / <i>n</i></td><td>120°</td></tr>
+          <tr><td>Sum of the exterior angles (one at each vertex)</td><td class="m">360°</td><td>360°</td></tr>
+          <tr><td>Each exterior angle, if regular</td><td class="m">360° / <i>n</i></td><td>60°</td></tr>
+          <tr><td>Interior + exterior at one vertex</td><td class="m">180°</td><td>180°</td></tr>
+          <tr><td>Number of diagonals</td><td class="m"><i>n</i>(<i>n</i> − 3) / 2</td><td>9</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="demo-h">
+    <h2 id="demo-h">Split it into triangles</h2>
+    <div class="demo">
+      <svg class="fig" id="demo" viewBox="0 0 300 280" role="img" aria-label="A regular polygon split into triangles by diagonals from one vertex."></svg>
+      <div class="readout">
+        <div class="stepper" role="group" aria-label="Number of sides">
+          <button class="step-btn" id="n-down" aria-label="Fewer sides">−</button>
+          <span class="n-show"><b id="n-val">6</b> sides · <span id="n-name">hexagon</span></span>
+          <button class="step-btn" id="n-up" aria-label="More sides">+</button>
+        </div>
+        <ol class="calc" aria-live="polite">
+          <li id="c-tri"></li>
+          <li id="c-sum"></li>
+          <li id="c-each"></li>
+          <li id="c-ext"></li>
+          <li id="c-diag"></li>
+        </ol>
+        <p class="hint">Diagonals from one corner always make 2 fewer triangles than the polygon has sides. That's where <span class="m">(<i>n</i> − 2)</span> comes from.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="quad-h">
+    <h2 id="quad-h">The quadrilateral family</h2>
+    <p>Each shape below has every property of the shapes it's a special case of. A square is a rectangle and a rhombus, and both of those are parallelograms. Kites and trapezoids are separate branches.</p>
+    <div class="quads" id="quads"></div>
+    <div class="pf-scroll">
+      <table class="qtable">
+        <thead><tr><th>Property</th><th>Parallelogram</th><th>Rectangle</th><th>Rhombus</th><th>Square</th><th>Kite</th><th>Isosceles trapezoid</th></tr></thead>
+        <tbody id="qbody"></tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:8px">✓ always true · — not true in general · short notes say what's true instead.</p>
+  </section>
+
+  <section aria-labelledby="mid-h">
+    <h2 id="mid-h">Midsegments</h2>
+    <p>A <b>midsegment</b> joins the midpoints of two sides. In a triangle it joins two sides. In a trapezoid it joins the two legs. Both kinds run parallel to a side and have a length you can find without measuring.</p>
+
+    <div class="demo">
+      <svg class="fig" id="mid-demo" viewBox="0 0 320 250" role="img" aria-label="Triangle ABC you can reshape by dragging its corners. D and E are the midpoints of AB and AC, and midsegment DE is shown with side BC."></svg>
+      <div class="readout">
+        <p class="hint" style="margin:0">Drag <b>A</b>, <b>B</b> or <b>C</b>, or focus a corner and use the arrow keys. <span class="seg">DE</span> joins the midpoints of <span class="seg">AB</span> and <span class="seg">AC</span>.</p>
+        <ol class="calc" aria-live="polite">
+          <li id="m-bc"></li>
+          <li id="m-de"></li>
+          <li id="m-ratio"></li>
+          <li id="m-par"></li>
+        </ol>
+        <p class="hint" style="margin:0">However you reshape the triangle, <span class="seg">DE</span> stays parallel to <span class="seg">BC</span> and exactly half as long.</p>
+      </div>
+    </div>
+
+    <div class="mid-grid" style="margin-top:16px">
+      <article class="card">
+        <h3>Triangle Midsegment Theorem</h3>
+        <p class="statement">A midsegment of a triangle is parallel to the third side and half as long.</p>
+        <p class="eyebrow" style="margin:0">Example</p>
+        <p style="margin:0"><span class="seg">DE</span> is a midsegment of △ABC with <span class="m"><i>DE</i> = 3<i>x</i> − 1</span> and <span class="m"><i>BC</i> = 5<i>x</i> + 4</span>. Find <span class="m"><i>DE</i></span>.</p>
+        <ol class="work">
+          <li>2(3<i>x</i> − 1) = 5<i>x</i> + 4</li>
+          <li>6<i>x</i> − 2 = 5<i>x</i> + 4</li>
+          <li><i>x</i> = 6</li>
+          <li><i>DE</i> = 3(6) − 1 = 17, and <i>BC</i> = 34</li>
+        </ol>
+        <p class="hint">Set it up as "twice the midsegment equals the side" to avoid fractions.</p>
+      </article>
+
+      <article class="card">
+        <h3>The midsegment triangle</h3>
+        <div id="fig-midtri"></div>
+        <p style="margin:0">Draw all three midsegments and you get four congruent triangles, each similar to the original with half the side lengths.</p>
+        <ul class="work" style="font-family:var(--f-ui);font-size:0.95rem">
+          <li>Its perimeter is half the original's.</li>
+          <li>Its area is a quarter of the original's.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Trapezoid Midsegment Theorem</h3>
+        <div id="fig-midtrap"></div>
+        <p class="statement">The midsegment of a trapezoid is parallel to the bases, and its length is the average of the bases.</p>
+        <p class="m" style="white-space:normal;margin:0;text-align:center"><i>MN</i> = ½ (<i>b</i>₁ + <i>b</i>₂)</p>
+      </article>
+
+      <article class="card">
+        <h3>Trapezoid example</h3>
+        <p style="margin:0">A trapezoid has bases <span class="m"><i>x</i> + 3</span> and <span class="m">3<i>x</i> − 5</span>, and its midsegment is 15. Find the bases.</p>
+        <ol class="work">
+          <li>½[(<i>x</i> + 3) + (3<i>x</i> − 5)] = 15</li>
+          <li>½(4<i>x</i> − 2) = 15</li>
+          <li>2<i>x</i> − 1 = 15, so <i>x</i> = 8</li>
+          <li>Bases: 11 and 19. Check: (11 + 19) ÷ 2 = 15 ✓</li>
+        </ol>
+        <p class="hint">The midsegment is always between the two bases in length. If your answer isn't, recheck the setup.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="proofs-h">
+    <h2 id="proofs-h">Proofs</h2>
+    <div class="proofs">
+
+      <article class="thm" id="p-interior">
+        <div id="fig-interior"></div>
+        <div class="body">
+          <h3>Interior angle sum</h3>
+          <p class="statement">The interior angles of a convex <i>n</i>-gon add up to (<i>n</i> − 2) · 180°.</p>
+          <ol class="steps">
+            <li>Pick one vertex and draw every diagonal from it. It can't connect to itself or to its two neighbors, so there are <span class="m"><i>n</i> − 3</span> diagonals.</li>
+            <li>Those diagonals cut the polygon into <span class="m"><i>n</i> − 2</span> triangles. Each diagonal adds one triangle to the one you'd start with.</li>
+            <li>Each triangle's angles add up to 180°, and together the triangles' angles make up exactly the polygon's interior angles, with nothing left over.</li>
+            <li>So the interior angles add up to <span class="m">(<i>n</i> − 2) · 180°</span>.</li>
+          </ol>
+          <p class="aside">For the hexagon shown, 4 triangles × 180° = 720°.</p>
+        </div>
+      </article>
+
+      <article class="thm" id="p-exterior">
+        <div id="fig-exterior"></div>
+        <div class="body">
+          <h3>Exterior angle sum</h3>
+          <p class="statement">The exterior angles of a convex polygon, one at each vertex, always add up to 360°.</p>
+          <ol class="steps">
+            <li>At each vertex, the interior and exterior angles form a linear pair, so they add up to 180°.</li>
+            <li>With <span class="m"><i>n</i></span> vertices, all the interior and exterior angles together add up to <span class="m"><i>n</i> · 180°</span>.</li>
+            <li>The interior angles alone add up to <span class="m">(<i>n</i> − 2) · 180° = <i>n</i> · 180° − 360°</span>.</li>
+            <li>Subtract: the exterior angles add up to <span class="m"><i>n</i> · 180° − (<i>n</i> · 180° − 360°) = 360°</span>.</li>
+          </ol>
+          <p class="aside">Another way to see it: walk around the polygon. At each corner you turn by the exterior angle, and after one full lap you've turned all the way around, 360°.</p>
+        </div>
+      </article>
+
+      <article class="thm" id="p-diagonals">
+        <div id="fig-diagonals"></div>
+        <div class="body">
+          <h3>Number of diagonals</h3>
+          <p class="statement">A polygon with <i>n</i> sides has <i>n</i>(<i>n</i> − 3) / 2 diagonals.</p>
+          <ol class="steps">
+            <li>From any one vertex, a diagonal can go to every other vertex except itself and its two neighbors: <span class="m"><i>n</i> − 3</span> diagonals.</li>
+            <li>Doing that at all <span class="m"><i>n</i></span> vertices gives <span class="m"><i>n</i>(<i>n</i> − 3)</span>.</li>
+            <li>That counts every diagonal twice, once from each end, so divide by 2: <span class="m"><i>n</i>(<i>n</i> − 3) / 2</span>.</li>
+          </ol>
+          <p class="aside">For the pentagon shown, 5 · 2 / 2 = 5 diagonals, which make the star.</p>
+        </div>
+      </article>
+
+      <article class="thm" id="p-parallelogram">
+        <div id="fig-para"></div>
+        <div class="body">
+          <h3>Opposite sides of a parallelogram are congruent</h3>
+          <p class="given"><b>Given</b><i>ABCD</i> is a parallelogram</p>
+          <p class="given"><b>Prove</b><span class="seg"><i>AB</i></span> ≅ <span class="seg"><i>CD</i></span> and <span class="seg"><i>BC</i></span> ≅ <span class="seg"><i>DA</i></span></p>
+          <p class="hint">Draw diagonal <span class="seg">AC</span> to split it into two triangles.</p>
+          <div class="pf-scroll"><table class="pf">
+            <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+            <tbody>
+              <tr><td>1.</td><td>ABCD is a parallelogram</td><td>Given</td></tr>
+              <tr><td>2.</td><td><span class="seg">AB</span> ∥ <span class="seg">DC</span>, <span class="seg">BC</span> ∥ <span class="seg">AD</span></td><td>Definition of parallelogram</td></tr>
+              <tr><td>3.</td><td>∠BAC ≅ ∠DCA</td><td>Alternate Interior Angles Theorem (<span class="seg">AB</span> ∥ <span class="seg">DC</span>)</td></tr>
+              <tr><td>4.</td><td>∠BCA ≅ ∠DAC</td><td>Alternate Interior Angles Theorem (<span class="seg">BC</span> ∥ <span class="seg">AD</span>)</td></tr>
+              <tr><td>5.</td><td><span class="seg">AC</span> ≅ <span class="seg">AC</span></td><td>Reflexive Property</td></tr>
+              <tr><td>6.</td><td>△ABC ≅ △CDA</td><td>ASA</td></tr>
+              <tr><td>7.</td><td><span class="seg">AB</span> ≅ <span class="seg">CD</span>, <span class="seg">BC</span> ≅ <span class="seg">DA</span></td><td>CPCTC</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </article>
+
+      <article class="thm" id="p-rhombus">
+        <div id="fig-rhombus"></div>
+        <div class="body">
+          <h3>The diagonals of a rhombus are perpendicular</h3>
+          <p class="given"><b>Given</b><i>ABCD</i> is a rhombus with diagonals meeting at <i>E</i></p>
+          <p class="given"><b>Prove</b><span class="seg"><i>AC</i></span> ⊥ <span class="seg"><i>BD</i></span></p>
+          <div class="pf-scroll"><table class="pf">
+            <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+            <tbody>
+              <tr><td>1.</td><td>ABCD is a rhombus</td><td>Given</td></tr>
+              <tr><td>2.</td><td><span class="seg">AB</span> ≅ <span class="seg">AD</span></td><td>Definition of rhombus (all sides congruent)</td></tr>
+              <tr><td>3.</td><td>ABCD is a parallelogram</td><td>Every rhombus is a parallelogram</td></tr>
+              <tr><td>4.</td><td><span class="seg">BE</span> ≅ <span class="seg">DE</span></td><td>Diagonals of a parallelogram bisect each other</td></tr>
+              <tr><td>5.</td><td><span class="seg">AE</span> ≅ <span class="seg">AE</span></td><td>Reflexive Property</td></tr>
+              <tr><td>6.</td><td>△ABE ≅ △ADE</td><td>SSS</td></tr>
+              <tr><td>7.</td><td>∠AEB ≅ ∠AED</td><td>CPCTC</td></tr>
+              <tr><td>8.</td><td>∠AEB and ∠AED form a linear pair</td><td>Definition of linear pair</td></tr>
+              <tr><td>9.</td><td>∠AEB and ∠AED are right angles</td><td>Congruent angles that form a linear pair are right angles</td></tr>
+              <tr><td>10.</td><td><span class="seg">AC</span> ⊥ <span class="seg">BD</span></td><td>Definition of perpendicular lines</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </article>
+
+      <article class="thm" id="p-midsegment">
+        <div id="fig-midproof"></div>
+        <div class="body">
+          <h3>Triangle Midsegment Theorem</h3>
+          <p class="given"><b>Given</b><i>D</i> is the midpoint of <span class="seg"><i>AB</i></span>, <i>E</i> is the midpoint of <span class="seg"><i>AC</i></span></p>
+          <p class="given"><b>Prove</b><span class="seg"><i>DE</i></span> ∥ <span class="seg"><i>BC</i></span> and <i>DE</i> = ½ <i>BC</i></p>
+          <div class="pf-scroll"><table class="pf">
+            <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+            <tbody>
+              <tr><td>1.</td><td>D is the midpoint of <span class="seg">AB</span>, E is the midpoint of <span class="seg">AC</span></td><td>Given</td></tr>
+              <tr><td>2.</td><td><i>AD</i> = ½ <i>AB</i>, <i>AE</i> = ½ <i>AC</i></td><td>Definition of midpoint</td></tr>
+              <tr><td>3.</td><td><i>AD</i>/<i>AB</i> = <i>AE</i>/<i>AC</i> = ½</td><td>Division Property of Equality</td></tr>
+              <tr><td>4.</td><td>∠A ≅ ∠A</td><td>Reflexive Property</td></tr>
+              <tr><td>5.</td><td>△ADE ~ △ABC</td><td>SAS Similarity</td></tr>
+              <tr><td>6.</td><td>∠ADE ≅ ∠ABC</td><td>Corresponding angles of similar triangles are congruent</td></tr>
+              <tr><td>7.</td><td><span class="seg">DE</span> ∥ <span class="seg">BC</span></td><td>Converse of the Corresponding Angles Postulate</td></tr>
+              <tr><td>8.</td><td><i>DE</i>/<i>BC</i> = ½, so <i>DE</i> = ½ <i>BC</i></td><td>Corresponding sides of similar triangles are proportional</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </article>
+
+      <article class="thm" id="p-midtrap">
+        <div id="fig-trapproof"></div>
+        <div class="body">
+          <h3>Trapezoid Midsegment Theorem</h3>
+          <p class="statement">In trapezoid <i>ABCD</i> with bases <span class="seg"><i>AD</i></span> and <span class="seg"><i>BC</i></span>, the midsegment <span class="seg"><i>MN</i></span> is parallel to the bases and <i>MN</i> = ½(<i>AD</i> + <i>BC</i>).</p>
+          <p>The trick is to cut the trapezoid with a diagonal and use the triangle theorem twice.</p>
+          <ol class="steps">
+            <li>Draw diagonal <span class="seg"><i>AC</i></span>. It meets <span class="seg"><i>MN</i></span> at <i>P</i>. Since <span class="seg"><i>MP</i></span> starts at the midpoint of <span class="seg"><i>AB</i></span> and runs parallel to <span class="seg"><i>BC</i></span>, <i>P</i> is the midpoint of <span class="seg"><i>AC</i></span>.</li>
+            <li>In △<i>ABC</i>, <span class="seg"><i>MP</i></span> joins the midpoints of <span class="seg"><i>AB</i></span> and <span class="seg"><i>AC</i></span>, so <i>MP</i> = ½ <i>BC</i>.</li>
+            <li>In △<i>ACD</i>, <span class="seg"><i>PN</i></span> joins the midpoints of <span class="seg"><i>AC</i></span> and <span class="seg"><i>CD</i></span>, so <i>PN</i> = ½ <i>AD</i> and <span class="seg"><i>PN</i></span> ∥ <span class="seg"><i>AD</i></span>.</li>
+            <li>Add the pieces: <span class="m" style="white-space:normal"><i>MN</i> = <i>MP</i> + <i>PN</i> = ½ <i>BC</i> + ½ <i>AD</i> = ½(<i>AD</i> + <i>BC</i>)</span>.</li>
+          </ol>
+          <p class="aside">The blue and red pieces in the figure are the two triangle midsegments. Each is half of the base it runs alongside.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Practice">
+    <p>Try the parallelogram or rhombus proof yourself first. Copy its Given and Prove lines into the Proof Builder and write the steps before you look.</p>
+    <a class="btn-link" href="proof-builder.html">Open the Proof Builder →</a>
+  </section>
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <a href="index.html">All tools</a>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const f = n => +n.toFixed(1);
+  const at = (o, r, deg) => { const t = deg * Math.PI / 180; return [o[0] + r * Math.cos(t), o[1] - r * Math.sin(t)]; };
+  const mathAngle = (from, to) => Math.atan2(-(to[1] - from[1]), to[0] - from[0]) * 180 / Math.PI;
+  const norm = d => ((d % 360) + 360) % 360;
+  const L = (a, b, c = "ln") => `<line class="${c}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`;
+  const D = a => `<circle class="dot" cx="${f(a[0])}" cy="${f(a[1])}" r="3"/>`;
+  const T = (a, s, c = "") => `<text${c ? ` class="${c}"` : ""} x="${f(a[0])}" y="${f(a[1])}" text-anchor="middle" dominant-baseline="central">${s}</text>`;
+  const Arc = (o, r, d1, d2, c) => { const m = norm(d2 - d1), a = at(o, r, d1), b = at(o, r, d2);
+    return `<path class="${c}" d="M${f(a[0])} ${f(a[1])} A${r} ${r} 0 ${m > 180 ? 1 : 0} 0 ${f(b[0])} ${f(b[1])}"/>`; };
+  const angleSpan = (v, p, q) => { let a1 = mathAngle(v, p), a2 = mathAngle(v, q); if (norm(a2 - a1) > 180) [a1, a2] = [a2, a1]; return [a1, a1 + norm(a2 - a1)]; };
+  const AM = (v, p, q, r = 16, c = "am") => { const [a1, a2] = angleSpan(v, p, q); return Arc(v, r, a1, a2, c); };
+  const RM = (v, p, q, s = 9) => { const u = [p[0] - v[0], p[1] - v[1]], w = [q[0] - v[0], q[1] - v[1]], lu = Math.hypot(...u), lw = Math.hypot(...w);
+    const a = [v[0] + u[0] / lu * s, v[1] + u[1] / lu * s], b = [v[0] + w[0] / lw * s, v[1] + w[1] / lw * s];
+    return `<path class="rm" d="M${f(a[0])} ${f(a[1])} L${f(a[0] + b[0] - v[0])} ${f(a[1] + b[1] - v[1])} L${f(b[0])} ${f(b[1])}"/>`; };
+  const TK = (a, b, k = 1) => { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1] * 7, u[0] * 7];
+    let s = ""; for (let i = 0; i < k; i++) { const off = (i - (k - 1) / 2) * 5, c = [m[0] + u[0] * off, m[1] + u[1] * off]; s += L([c[0] - n[0], c[1] - n[1]], [c[0] + n[0], c[1] + n[1]], "tk"); } return s; };
+  const poly = (pts, c) => `<polygon class="${c}" points="${pts.map(p => f(p[0]) + "," + f(p[1])).join(" ")}"/>`;
+  const svg = (vb, inner, label, cls = "fig") => `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${label}">${inner}</svg>`;
+  const put = (id, html) => { document.getElementById(id).innerHTML = html; };
+  const reg = (o, r, n, start = 90) => Array.from({ length: n }, (_, i) => at(o, r, start + 360 * i / n));
+  const outward = (o, p, k = 14) => { const d = [p[0] - o[0], p[1] - o[1]], l = Math.hypot(...d); return [p[0] + d[0] / l * k, p[1] + d[1] / l * k]; };
+
+  /* convex and concave */
+  {
+    const cv = [[40, 120], [80, 40], [170, 30], [210, 110], [130, 160]];
+    put("fig-convex", svg("0 0 250 190", poly(cv, "tri-a") + poly(cv, "ln") + L(cv[0], cv[2], "soft") + L(cv[0], cv[3], "soft") + L(cv[1], cv[3], "soft") + L(cv[1], cv[4], "soft") + L(cv[2], cv[4], "soft") + cv.map(D).join(""), "A convex pentagon with all its diagonals inside."));
+    const cc = [[40, 150], [70, 40], [125, 100], [190, 35], [210, 150]];
+    put("fig-concave", svg("0 0 250 190", poly(cc, "tri-b") + poly(cc, "ln") + L(cc[1], cc[3], "lb2 dash") + cc.map(D).join(""), "A concave pentagon with a dent at the top; the diagonal joining the two top points passes outside the shape."));
+  }
+
+  /* hexagon triangulated */
+  {
+    const o = [130, 125], V = reg(o, 100, 6);
+    let s = "";
+    for (let i = 1; i < 5; i++) s += poly([V[0], V[i], V[i + 1]], i % 2 ? "tri-a" : "tri-b");
+    s += poly(V, "ln");
+    for (let i = 2; i <= 4; i++) s += L(V[0], V[i], "la");
+    for (let i = 1; i < 5; i++) { const c = [(V[0][0] + V[i][0] + V[i + 1][0]) / 3, (V[0][1] + V[i][1] + V[i + 1][1]) / 3]; s += T(c, String(i), "val"); }
+    s += V.map(D).join("");
+    put("fig-interior", svg("0 0 260 245", s, "A hexagon split into 4 triangles by the 3 diagonals from its top vertex."));
+  }
+
+  /* exterior angles of a pentagon */
+  {
+    const o = [135, 135], V = reg(o, 78, 5, 90);
+    let s = poly(V, "tri-a") + poly(V, "ln");
+    for (let i = 0; i < 5; i++) {
+      const prev = V[(i + 4) % 5], cur = V[i], next = V[(i + 1) % 5];
+      const d = [cur[0] - prev[0], cur[1] - prev[1]], l = Math.hypot(...d), ext = [cur[0] + d[0] / l * 42, cur[1] + d[1] / l * 42];
+      s += L(cur, ext, "soft") + AM(cur, ext, next, 15);
+    }
+    s += V.map(D).join("");
+    put("fig-exterior", svg("0 0 270 260", s, "A pentagon with each side extended past a vertex. The five exterior angles are marked."));
+  }
+
+  /* pentagon diagonals */
+  {
+    const o = [130, 125], V = reg(o, 100, 5);
+    let s = poly(V, "ln");
+    for (let i = 0; i < 5; i++) s += L(V[i], V[(i + 2) % 5], "la");
+    s += V.map(D).join("");
+    put("fig-diagonals", svg("0 0 260 240", s, "A pentagon with all 5 diagonals drawn, forming a star."));
+  }
+
+  /* parallelogram with diagonal */
+  {
+    const A = [35, 175], B = [95, 55], C = [255, 55], Dd = [195, 175];
+    const s = poly([A, B, C], "tri-a") + poly([A, C, Dd], "tri-b") + poly([A, B, C, Dd], "ln") + L(A, C, "soft")
+      + AM(A, B, C, 26) + AM(C, Dd, A, 26) + AM(C, B, A, 18, "am2") + AM(A, Dd, C, 18, "am2")
+      + [A, B, C, Dd].map(D).join("")
+      + T([A[0] - 12, A[1] + 8], "A") + T([B[0] - 12, B[1] - 8], "B") + T([C[0] + 12, C[1] - 8], "C") + T([Dd[0] + 12, Dd[1] + 8], "D");
+    put("fig-para", svg("0 0 290 210", s, "Parallelogram ABCD with diagonal AC. Matching marks show angle BAC equals angle DCA and angle BCA equals angle DAC."));
+  }
+
+  /* rhombus */
+  {
+    const A = [140, 35], B = [255, 120], C = [140, 205], Dd = [25, 120], E = [140, 120];
+    const s = poly([A, B, E], "tri-a") + poly([A, Dd, E], "tri-b") + poly([A, B, C, Dd], "ln") + L(A, C, "soft") + L(B, Dd, "soft")
+      + TK(A, B) + TK(B, C) + TK(C, Dd) + TK(Dd, A) + RM(E, A, B, 10)
+      + [A, B, C, Dd, E].map(D).join("")
+      + T([A[0], A[1] - 14], "A") + T([B[0] + 14, B[1]], "B") + T([C[0], C[1] + 15], "C") + T([Dd[0] - 14, Dd[1]], "D") + T([E[0] + 12, E[1] + 14], "E");
+    put("fig-rhombus", svg("0 0 280 230", s, "Rhombus ABCD with all four sides marked congruent and diagonals meeting at E at a right angle."));
+  }
+
+  /* quadrilateral family thumbnails + table */
+  {
+    const shapes = [
+      ["Parallelogram", [[12, 70], [32, 14], [108, 14], [88, 70]], s => TK(s[0], s[1]) + TK(s[2], s[3]) + TK(s[1], s[2], 2) + TK(s[3], s[0], 2)],
+      ["Rectangle", [[14, 70], [14, 14], [106, 14], [106, 70]], s => RM(s[0], s[1], s[3], 7) + RM(s[1], s[0], s[2], 7) + RM(s[2], s[1], s[3], 7) + RM(s[3], s[2], s[0], 7)],
+      ["Rhombus", [[60, 6], [108, 42], [60, 78], [12, 42]], s => TK(s[0], s[1]) + TK(s[1], s[2]) + TK(s[2], s[3]) + TK(s[3], s[0])],
+      ["Square", [[30, 72], [30, 12], [90, 12], [90, 72]], s => TK(s[0], s[1]) + TK(s[1], s[2]) + TK(s[2], s[3]) + TK(s[3], s[0]) + RM(s[1], s[0], s[2], 7)],
+      ["Kite", [[60, 6], [96, 30], [60, 78], [24, 30]], s => TK(s[0], s[1]) + TK(s[3], s[0]) + TK(s[1], s[2], 2) + TK(s[2], s[3], 2)],
+      ["Isosceles trapezoid", [[10, 70], [36, 14], [84, 14], [110, 70]], s => TK(s[0], s[1]) + TK(s[2], s[3])],
+    ];
+    put("quads", shapes.map(([name, pts, marks]) => `<figure>${svg("0 0 120 84", poly(pts, "tri-a") + poly(pts, "ln") + marks(pts), name, "fig mini")}<figcaption>${name}</figcaption></figure>`).join(""));
+    const Y = "✓", N = "—";
+    const rows = [
+      ["Both pairs of opposite sides parallel", Y, Y, Y, Y, N, "One pair (the bases)"],
+      ["Both pairs of opposite sides congruent", Y, Y, Y, Y, "Two pairs of next-door sides", "Legs only"],
+      ["All four sides congruent", N, N, Y, Y, N, N],
+      ["Opposite angles congruent", Y, Y, Y, Y, "One pair", "Base angles instead"],
+      ["All four angles are right angles", N, Y, N, Y, N, N],
+      ["Diagonals bisect each other", Y, Y, Y, Y, "One bisects the other", N],
+      ["Diagonals congruent", N, Y, N, Y, N, Y],
+      ["Diagonals perpendicular", N, N, Y, Y, Y, N],
+      ["Diagonals bisect the angles", N, N, Y, Y, "One diagonal", N],
+    ];
+    document.getElementById("qbody").innerHTML = rows.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td class="${c === Y ? "yes" : c === N ? "no" : "note"}">${c}</td>`).join("")}</tr>`).join("");
+  }
+
+  /* ---------- midsegments ---------- */
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  // little ">" marks showing parallel lines
+  const PAR = (a, b, k = 1) => {
+    const m = mid(a, b), d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1], u[0]];
+    let out = "";
+    for (let i = 0; i < k; i++) { const c = [m[0] + u[0] * (i * 6 - (k - 1) * 3), m[1] + u[1] * (i * 6 - (k - 1) * 3)];
+      out += `<path class="rm" d="M${f(c[0] - u[0] * 5 + n[0] * 5)} ${f(c[1] - u[1] * 5 + n[1] * 5)} L${f(c[0])} ${f(c[1])} L${f(c[0] - u[0] * 5 - n[0] * 5)} ${f(c[1] - u[1] * 5 - n[1] * 5)}"/>`; }
+    return out;
+  };
+  {
+    const A = [140, 25], B = [25, 205], C = [265, 205], Dm = mid(A, B), Em = mid(A, C), Fm = mid(B, C);
+    put("fig-midtri", svg("0 0 290 225",
+      poly([A, Dm, Em], "tri-a") + poly([Dm, B, Fm], "tri-a") + poly([Em, Fm, C], "tri-a") + poly([Dm, Em, Fm], "tri-b")
+      + poly([A, B, C], "ln") + L(Dm, Em, "la") + L(Em, Fm, "la") + L(Fm, Dm, "la") + [A, B, C, Dm, Em, Fm].map(D).join(""),
+      "A triangle with all three midsegments drawn, splitting it into four congruent smaller triangles."));
+  }
+  {
+    const A = [30, 190], B = [85, 45], C = [195, 45], Dd = [260, 190], M = mid(A, B), N = mid(Dd, C);
+    put("fig-midtrap", svg("0 0 290 215",
+      poly([A, B, C, Dd], "tri-a") + poly([A, B, C, Dd], "ln") + L(M, N, "la") + PAR(B, C) + PAR(A, Dd) + PAR(M, N)
+      + TK(A, M) + TK(M, B) + TK(C, N, 2) + TK(N, Dd, 2) + [A, B, C, Dd, M, N].map(D).join("")
+      + T([M[0] - 14, M[1]], "M") + T([N[0] + 14, N[1]], "N") + T([(B[0] + C[0]) / 2, B[1] - 14], "<tspan>b</tspan><tspan font-size='10' dy='4'>1</tspan>") + T([(A[0] + Dd[0]) / 2, A[1] + 16], "<tspan>b</tspan><tspan font-size='10' dy='4'>2</tspan>"),
+      "A trapezoid with bases b1 on top and b2 on the bottom, and midsegment MN joining the midpoints of the legs, parallel to both bases."));
+  }
+  {
+    const A = [140, 25], B = [30, 200], C = [262, 200], Dm = mid(A, B), Em = mid(A, C);
+    put("fig-midproof", svg("0 0 290 225",
+      poly([A, Dm, Em], "tri-a") + poly([A, B, C], "ln") + L(Dm, Em, "la") + L(B, C, "lb2")
+      + TK(A, Dm) + TK(Dm, B) + TK(A, Em, 2) + TK(Em, C, 2) + AM(Dm, A, Em, 14) + AM(B, A, C, 14)
+      + [A, B, C, Dm, Em].map(D).join("")
+      + T([A[0], A[1] - 13], "A") + T([B[0] - 12, B[1] + 8], "B") + T([C[0] + 12, C[1] + 8], "C") + T([Dm[0] - 13, Dm[1] - 2], "D") + T([Em[0] + 13, Em[1] - 2], "E"),
+      "Triangle ABC with D the midpoint of AB and E the midpoint of AC. Triangle ADE is shaded and angles ADE and ABC are marked congruent."));
+  }
+  {
+    const A = [25, 195], B = [80, 45], C = [200, 45], Dd = [268, 195], M = mid(A, B), N = mid(Dd, C), P = mid(A, C);
+    put("fig-trapproof", svg("0 0 290 220",
+      poly([A, B, C], "tri-a") + poly([A, C, Dd], "tri-b") + poly([A, B, C, Dd], "ln") + L(A, C, "soft")
+      + L(M, P, "la") + L(P, N, "lb2") + TK(A, M) + TK(M, B) + TK(C, N, 2) + TK(N, Dd, 2)
+      + [A, B, C, Dd, M, N, P].map(D).join("")
+      + T([A[0] - 12, A[1] + 6], "A") + T([B[0] - 12, B[1] - 6], "B") + T([C[0] + 12, C[1] - 6], "C") + T([Dd[0] + 12, Dd[1] + 6], "D")
+      + T([M[0] - 14, M[1]], "M") + T([N[0] + 14, N[1]], "N") + T([P[0] + 2, P[1] - 13], "P"),
+      "Trapezoid ABCD with bases BC and AD, midsegment MN, and diagonal AC crossing MN at P. MP is blue and PN is red."));
+  }
+  /* draggable triangle */
+  {
+    const svgEl = document.getElementById("mid-demo"), st = { A: [150, 30], B: [40, 210], C: [280, 195] };
+    const W = 320, H = 250, U = 20; // 20 px = 1 unit
+    const handle = (k, p) => `<g class="handle" data-k="${k}" tabindex="0" role="slider" aria-label="Corner ${k}. Use the arrow keys to move it." aria-valuetext="${f(p[0] / U)}, ${f((H - p[1]) / U)}"><circle class="hit" cx="${f(p[0])}" cy="${f(p[1])}" r="18"/><circle class="knob" cx="${f(p[0])}" cy="${f(p[1])}" r="7"/></g>`;
+    const off = (p, from, k = 14) => { const d = [p[0] - from[0], p[1] - from[1]], l = Math.hypot(...d) || 1; return [p[0] + d[0] / l * k, p[1] + d[1] / l * k]; };
+    function draw() {
+      const { A, B, C } = st, Dm = mid(A, B), Em = mid(A, C), G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+      svgEl.innerHTML = poly([A, Dm, Em], "tri-a") + poly([A, B, C], "ln") + L(B, C, "lb2") + L(Dm, Em, "la")
+        + PAR(Dm, Em) + PAR(B, C) + TK(A, Dm) + TK(Dm, B) + TK(A, Em, 2) + TK(Em, C, 2)
+        + D(Dm) + D(Em) + T(off(Dm, G, 14), "D") + T(off(Em, G, 14), "E")
+        + T(off(A, G, 18), "A") + T(off(B, G, 18), "B") + T(off(C, G, 18), "C")
+        + handle("A", A) + handle("B", B) + handle("C", C);
+      const bc = Math.hypot(C[0] - B[0], C[1] - B[1]) / U, de = Math.hypot(Em[0] - Dm[0], Em[1] - Dm[1]) / U;
+      const slope = (p, q) => { let a = Math.atan2(-(q[1] - p[1]), q[0] - p[0]) * 180 / Math.PI; a = ((a % 180) + 180) % 180; return Math.round(a); };
+      document.getElementById("m-bc").innerHTML = `<i>BC</i> = <b>${bc.toFixed(2)}</b> units`;
+      document.getElementById("m-de").innerHTML = `<i>DE</i> = <b>${de.toFixed(2)}</b> units`;
+      document.getElementById("m-ratio").innerHTML = `<i>DE</i> ÷ <i>BC</i> = <b>${(de / bc).toFixed(2)}</b>`;
+      document.getElementById("m-par").innerHTML = `Both tilt <b>${slope(Dm, Em)}°</b> from horizontal, so they're parallel`;
+    }
+    let drag = null;
+    const toSvg = e => { const pt = svgEl.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svgEl.getScreenCTM().inverse()); };
+    const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+    function move(k, x, y) {
+      const np = [clamp(x, 14, W - 14), clamp(y, 14, H - 14)];
+      const others = ["A", "B", "C"].filter(j => j !== k).map(j => st[j]);
+      if (others.some(o => Math.hypot(o[0] - np[0], o[1] - np[1]) < 30)) return;
+      // keep the triangle from going flat
+      const [p, q] = others, area = Math.abs((q[0] - p[0]) * (np[1] - p[1]) - (q[1] - p[1]) * (np[0] - p[0])) / 2;
+      if (area < 900) return;
+      st[k] = np; draw();
+    }
+    svgEl.addEventListener("pointerdown", e => { const h = e.target.closest(".handle"); if (!h) return; drag = h.dataset.k; svgEl.setPointerCapture(e.pointerId); e.preventDefault(); });
+    svgEl.addEventListener("pointermove", e => { if (!drag) return; const p = toSvg(e); move(drag, p.x, p.y); });
+    const stop = () => { if (!drag) return; const k = drag; drag = null; const h = svgEl.querySelector(`.handle[data-k="${k}"]`); h && h.focus({ preventScroll: true }); };
+    svgEl.addEventListener("pointerup", stop); svgEl.addEventListener("pointercancel", stop);
+    svgEl.addEventListener("keydown", e => {
+      const h = e.target.closest(".handle"); if (!h) return;
+      const k = h.dataset.k, s = e.shiftKey ? 16 : 4, d = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+      if (!d) return; e.preventDefault();
+      move(k, st[k][0] + d[0], st[k][1] + d[1]);
+      const again = svgEl.querySelector(`.handle[data-k="${k}"]`); again && again.focus();
+    });
+    draw();
+  }
+
+  /* demo: split an n-gon into triangles */
+  {
+    const NAMES = { 3: "triangle", 4: "quadrilateral", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon", 10: "decagon", 11: "hendecagon", 12: "dodecagon" };
+    let n = 6;
+    const fmt = x => { const r = Math.round(x * 100) / 100; return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0$/, ""); };
+    function draw() {
+      const o = [150, 145], V = reg(o, 115, n);
+      let s = "";
+      for (let i = 1; i < n - 1; i++) s += poly([V[0], V[i], V[i + 1]], i % 2 ? "tri-a" : "tri-b");
+      s += poly(V, "ln");
+      for (let i = 2; i <= n - 2; i++) s += L(V[0], V[i], "la");
+      for (let i = 1; i < n - 1; i++) { const c = [(V[0][0] + V[i][0] + V[i + 1][0]) / 3, (V[0][1] + V[i][1] + V[i + 1][1]) / 3]; s += T(c, String(i), "val"); }
+      s += V.map(D).join("");
+      document.getElementById("demo").innerHTML = s;
+      const k = n - 2, sum = k * 180;
+      document.getElementById("n-val").textContent = n;
+      document.getElementById("n-name").textContent = NAMES[n];
+      document.getElementById("c-tri").innerHTML = `<b>${k}</b> triangle${k === 1 ? "" : "s"} from one vertex (${n} − 2)`;
+      document.getElementById("c-sum").innerHTML = `Interior angles add up to ${k} × 180° = <b>${sum}°</b>`;
+      document.getElementById("c-each").innerHTML = `Each angle, if regular: ${sum}° ÷ ${n} = <b>${fmt(sum / n)}°</b>`;
+      document.getElementById("c-ext").innerHTML = `Each exterior angle, if regular: 360° ÷ ${n} = <b>${fmt(360 / n)}°</b>`;
+      document.getElementById("c-diag").innerHTML = `Diagonals: ${n}(${n} − 3) ÷ 2 = <b>${n * (n - 3) / 2}</b>`;
+      document.getElementById("n-down").disabled = n <= 3;
+      document.getElementById("n-up").disabled = n >= 12;
+    }
+    document.getElementById("n-down").addEventListener("click", () => { if (n > 3) { n--; draw(); } });
+    document.getElementById("n-up").addEventListener("click", () => { if (n < 12) { n++; draw(); } });
+    draw();
+  }
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+</body>
+</html>

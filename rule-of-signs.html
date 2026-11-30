@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Descartes' Rule of Signs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one readable column like a textbook page; sign chips are the recurring visual. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --ok: #2f7a4a;
+  --ok-soft: rgba(47, 122, 74, 0.1);
+  --warn: #a8382a;
+  --warn-soft: rgba(168, 56, 42, 0.08);
+  --plus: #2e5e7e;
+  --minus: #a8382a;
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --ok: #5fd49a; --ok-soft: rgba(95, 212, 154, 0.12);
+    --warn: #ff8a7e; --warn-soft: rgba(255, 138, 126, 0.1);
+    --plus: #86b4ff; --minus: #ff8a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --ok: #5fd49a; --ok-soft: rgba(95, 212, 154, 0.12);
+  --warn: #ff8a7e; --warn-soft: rgba(255, 138, 126, 0.1);
+  --plus: #86b4ff; --minus: #ff8a7e;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 40px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 60ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.55rem; margin: 0 0 12px; letter-spacing: -0.01em; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 65ch; }
+.m { font-family: var(--f-math); font-size: 1.08em; white-space: nowrap; }
+.m i { font-style: italic; }
+section { min-width: 0; }
+
+.theorem { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 20px 22px; display: grid; gap: 10px; }
+.theorem .eyebrow { margin: 0; }
+.theorem ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.theorem li { padding-left: 4px; max-width: 64ch; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+
+/* sign chips */
+.poly { font-family: var(--f-math); font-size: 1.2rem; margin: 0 0 10px; }
+.poly .lbl { color: var(--pen); font-style: italic; }
+.chips-scroll { overflow-x: auto; padding: 4px 2px 8px; }
+.chips { display: inline-flex; align-items: stretch; gap: 0; }
+.term { display: grid; justify-items: center; gap: 6px; min-width: 3.2em; }
+.term .t { font-family: var(--f-math); font-size: 1.05rem; white-space: nowrap; padding: 0 4px; }
+.sign { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 1.25rem/1 var(--f-math); color: var(--sheet); }
+.sign.p { background: var(--plus); }
+.sign.n { background: var(--minus); }
+.gap { width: 36px; display: grid; align-items: end; justify-items: center; padding-bottom: 4px; position: relative; }
+.gap .ln { width: 100%; height: 34px; display: grid; place-items: center; border-radius: 8px; }
+.gap.chg .ln { background: var(--mark); box-shadow: inset 0 0 0 1px var(--mark-edge); }
+.gap.chg .ln::after { content: "⇄"; font-size: 0.95rem; color: var(--ink); }
+button.gap { border: 0; background: none; padding: 0 0 4px; cursor: pointer; font: inherit; color: var(--muted); }
+button.gap .ln { border: 1.5px dashed var(--rule); }
+button.gap:hover .ln { border-color: var(--pen); }
+button.gap[aria-pressed="true"] .ln { background: var(--mark); border: 1px solid var(--mark-edge); }
+button.gap[aria-pressed="true"] .ln::after { content: "⇄"; color: var(--ink); }
+.count { font-size: 0.92rem; color: var(--muted); margin: 2px 0 0; }
+.count b { color: var(--ink); }
+
+.example { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; gap: 18px; }
+.step { display: grid; gap: 4px; min-width: 0; }
+.verdict { font-size: 0.98rem; margin: 0; }
+.verdict b { color: var(--pen); font-weight: 600; }
+.check { border-top: 1px dashed var(--rule); padding-top: 12px; color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 360px; }
+th, td { text-align: center; padding: 7px 14px; border-bottom: 1px solid var(--rule); }
+th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+td { font-family: var(--f-math); font-size: 1.05rem; }
+td.total { color: var(--muted); }
+
+.pitfalls { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; }
+.pitfalls li { display: grid; gap: 2px; }
+.pitfalls b { font-weight: 600; }
+.pitfalls span { color: var(--muted); max-width: 64ch; }
+
+/* practice */
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 14px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.entry { display: flex; gap: 8px; flex-wrap: wrap; }
+.entry input { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 9px 12px; }
+button.btn { font: 500 0.9rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 14px; cursor: pointer; }
+button.btn:hover { border-color: var(--pen); color: var(--pen); }
+button.btn.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+button.btn.primary:hover { filter: brightness(1.08); color: var(--sheet); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.hint { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.tag { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mark); color: var(--ink); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: var(--ok-soft); color: var(--ok); }
+.msg.no { background: var(--warn-soft); color: var(--warn); }
+.msg.info { background: var(--pen-soft); color: var(--pen); }
+.summary { display: grid; gap: 4px; border-top: 1px dashed var(--rule); padding-top: 12px; }
+.why h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.2rem; margin: 22px 0 8px; text-wrap: balance; }
+.build { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: grid; gap: 14px; margin: 4px 0 16px; }
+.build-step { display: grid; gap: 2px; min-width: 0; }
+.build-step + .build-step { border-top: 1px dashed var(--rule); padding-top: 12px; }
+.build .poly { margin: 0 0 4px; font-size: 1.1rem; white-space: normal; }
+.build .poly .m { white-space: normal; }
+.aside { font-size: 0.94rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; }
+.rrt-step { display: grid; gap: 12px; border-top: 1px dashed var(--rule); padding-top: 14px; }
+.rrt-step h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.2rem; margin: 0; }
+.field { display: grid; gap: 4px; }
+.field label { font-size: 0.9rem; font-weight: 500; }
+.field input { font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; width: 100%; min-width: 0; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.cands { display: flex; flex-wrap: wrap; gap: 6px; }
+.cand { font: 1rem var(--f-math); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); cursor: pointer; min-width: 2.6em; }
+.cand:hover { border-color: var(--pen); color: var(--pen); }
+.cand.tested { color: var(--muted); background: var(--paper); }
+.cand.root { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+.cand-row { display: grid; gap: 4px; }
+.cand-row .lbl { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+.log { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; font-family: var(--f-math); font-size: 1.02rem; }
+.log .yes { color: var(--ok); font-weight: 600; }
+.pill { display: inline-block; font-family: var(--f-math); padding: 1px 9px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); margin: 2px 2px; }
+.pill.root { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+.table-step { display: grid; gap: 10px; border-top: 1px dashed var(--rule); padding-top: 14px; }
+.table-step h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.2rem; margin: 0; }
+table.fill td { padding: 5px 8px; }
+table.fill td.num { color: var(--muted); font-size: 0.9rem; }
+table.fill input { width: 3.6em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; font-variant-numeric: tabular-nums; }
+table.fill .mk { width: 2em; font-weight: 600; font-family: var(--f-ui); }
+table.fill .mk.ok { color: var(--ok); }
+table.fill .mk.no { color: var(--warn); }
+table.fill button.x { border: 0; background: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; padding: 2px 6px; }
+table.fill button.x:hover { color: var(--warn); }
+.reasons { margin: 0; padding-left: 1.2em; color: var(--warn); font-size: 0.92rem; display: grid; gap: 2px; }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+.theme-btn:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="row" style="justify-content:space-between">
+    <a class="back" href="index.html">← <span class="brand">Scratch<em>work</em></span></a>
+      <button class="theme-btn" id="theme-toggle" type="button">Dark mode</button>
+    </div>
+    <h1>Descartes' Rule <em>of Signs</em></h1>
+    <p class="lede">Count the sign changes in a polynomial's coefficients and you learn how many positive and negative real roots it can have, before solving anything.</p>
+  </header>
+
+  <section aria-labelledby="rule-h">
+    <div class="theorem">
+      <p class="eyebrow" id="rule-h">The rule</p>
+      <ol>
+        <li>Write <span class="m"><i>p</i>(<i>x</i>)</span> in order from the highest power down, and skip any terms with a zero coefficient.</li>
+        <li>Count how many times the signs of the coefficients switch, from + to − or from − to +. Call that number <span class="m"><i>V</i></span>.</li>
+        <li>The number of <b>positive</b> real roots is <span class="m"><i>V</i></span>, or <span class="m"><i>V</i></span> minus an even number: <span class="m"><i>V</i>, <i>V</i> − 2, <i>V</i> − 4, …</span> and never below 0.</li>
+        <li>For <b>negative</b> real roots, do the same count on <span class="m"><i>p</i>(−<i>x</i>)</span>. Replacing <span class="m"><i>x</i></span> with <span class="m">−<i>x</i></span> flips the sign of every odd-power term and leaves even-power terms alone.</li>
+      </ol>
+      <p class="hint" style="margin:0">A repeated root counts as many times as it repeats. A double root at <span class="m"><i>x</i> = 2</span> counts as two positive roots.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ex-h">
+    <h2 id="ex-h">A worked example</h2>
+    <div class="example">
+      <div class="step">
+        <p class="poly"><span class="lbl">p(x)</span> = <span id="ex1-poly"></span></p>
+        <div class="chips-scroll"><div id="ex1-chips"></div></div>
+        <p class="verdict">The signs go <span class="m">+ − − +</span>: <b>2 sign changes</b>, so <i>p</i> has <b>2 or 0</b> positive real roots.</p>
+      </div>
+      <div class="step">
+        <p class="poly"><span class="lbl">p(−x)</span> = <span id="ex2-poly"></span></p>
+        <div class="chips-scroll"><div id="ex2-chips"></div></div>
+        <p class="verdict">The odd-power terms <span class="m"><i>x</i>³</span> and <span class="m"><i>x</i></span> flipped sign, giving <span class="m">− − + +</span>: <b>1 sign change</b>, so <i>p</i> has <b>exactly 1</b> negative real root.</p>
+      </div>
+      <p class="check">Check: <span class="m"><i>p</i>(<i>x</i>) = (<i>x</i> − 1)(<i>x</i> − 3)(<i>x</i> + 1)</span>, so the roots are 1, 3 and −1. That's 2 positive roots and 1 negative root, which fits.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-h" class="why">
+    <h2 id="why-h">Why the rule works</h2>
+    <p>The rule rests on two facts. The first says <span class="m"><i>V</i></span> is the most positive roots there can be. The second says the true count can only fall short of <span class="m"><i>V</i></span> by an even number.</p>
+
+    <h3>1. Each positive root adds at least one sign change</h3>
+    <p>If <span class="m"><i>r</i></span> is a positive number, multiplying a polynomial by <span class="m">(<i>x</i> − <i>r</i>)</span> always adds at least one sign change. Watch it happen. Start with <span class="m"><i>x</i> + 1</span>, which has no positive roots, then build in roots at 2 and 3:</p>
+    <div class="build">
+      <div class="build-step">
+        <p class="poly"><span class="m"><i>x</i> + 1</span></p>
+        <div class="chips-scroll"><div id="b1"></div></div>
+        <p class="count"><b>0</b> sign changes · <b>0</b> positive roots</p>
+      </div>
+      <div class="build-step">
+        <p class="poly"><span class="m">(<i>x</i> − 2)(<i>x</i> + 1) = <span id="b2-poly"></span></span></p>
+        <div class="chips-scroll"><div id="b2"></div></div>
+        <p class="count"><b>1</b> sign change · <b>1</b> positive root (2)</p>
+      </div>
+      <div class="build-step">
+        <p class="poly"><span class="m">(<i>x</i> − 3)(<i>x</i> − 2)(<i>x</i> + 1) = <span id="b3-poly"></span></span></p>
+        <div class="chips-scroll"><div id="b3"></div></div>
+        <p class="count"><b>2</b> sign changes · <b>2</b> positive roots (2 and 3)</p>
+      </div>
+    </div>
+    <p>Any polynomial with <span class="m"><i>k</i></span> positive roots can be written as <span class="m">(<i>x</i> − <i>r</i>₁)(<i>x</i> − <i>r</i>₂)⋯(<i>x</i> − <i>r<sub>k</sub></i>) · <i>q</i>(<i>x</i>)</span>. Each of those <span class="m"><i>k</i></span> factors adds at least one change, so the polynomial has at least <span class="m"><i>k</i></span> sign changes. Turned around: there can't be more positive roots than sign changes.</p>
+    <p class="aside">Why does a factor add a change? Multiplying by <span class="m">(<i>x</i> − <i>r</i>)</span> keeps the sign of the first coefficient, but the new constant term is <span class="m">−<i>r</i></span> times the old one, so the last sign flips. Whether the first and last signs match decides whether the number of changes is even or odd, so the count has to move by an odd amount. A longer argument shows it never goes down, so it goes up by at least 1.</p>
+
+    <h3>2. The roots and the sign changes are both even or both odd</h3>
+    <p>The number of sign changes is <b>even</b> when the first and last coefficients have the same sign, and <b>odd</b> when they differ. You can see this by walking along the signs: you end on the sign you started with only after an even number of switches.</p>
+    <p>The graph follows the same pattern. <span class="m"><i>p</i>(0)</span> is the constant term, the last coefficient (assume it isn't 0; if it is, factor out <span class="m"><i>x</i></span> first). For very large <span class="m"><i>x</i></span>, <span class="m"><i>p</i>(<i>x</i>)</span> takes the sign of the leading coefficient, the first one. If those two signs differ, the graph has to cross the positive <span class="m"><i>x</i></span>-axis an odd number of times to get from one to the other. If they match, it crosses an even number of times. A root where the graph only touches the axis is a double root and counts twice, which keeps the pattern.</p>
+    <p>Put the two facts together: the number of positive roots is at most <span class="m"><i>V</i></span>, and it's even or odd along with <span class="m"><i>V</i></span>. The only possibilities left are <span class="m"><i>V</i>, <i>V</i> − 2, <i>V</i> − 4, …</span></p>
+
+    <h3>3. Where the missing roots go</h3>
+    <p>When there are fewer positive roots than sign changes, the polynomial's other roots are negative or non-real, like <span class="m">2 + <i>i</i></span>. Non-real roots always come in pairs: if <span class="m">2 + <i>i</i></span> is a root, so is <span class="m">2 − <i>i</i></span>. That's another way to see why roots go missing two at a time.</p>
+
+    <h3>4. Why p(−x) counts the negative roots</h3>
+    <p>If <span class="m"><i>p</i>(−3) = 0</span>, then <span class="m"><i>p</i>(−<i>x</i>)</span> equals 0 when <span class="m"><i>x</i> = 3</span>. Every negative root of <span class="m"><i>p</i></span> becomes a positive root of <span class="m"><i>p</i>(−<i>x</i>)</span>, so counting the positive roots of <span class="m"><i>p</i>(−<i>x</i>)</span> counts the negative roots of <span class="m"><i>p</i></span>.</p>
+  </section>
+
+  <section aria-labelledby="combo-h">
+    <h2 id="combo-h">Listing the possibilities</h2>
+    <p>A degree <span class="m"><i>n</i></span> polynomial has exactly <span class="m"><i>n</i></span> roots in total, counting non-real ones. Whatever the positive and negative counts don't use up must be non-real. For the example above, with degree 3, the table looks like this. In the practice below, you'll make this table yourself.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Positive</th><th>Negative</th><th>Non-real</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>1</td><td>0</td><td class="total">3</td></tr>
+          <tr><td>0</td><td>1</td><td>2</td><td class="total">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="trip-h">
+    <h2 id="trip-h">Things that trip students up</h2>
+    <ul class="pitfalls">
+      <li><b>Missing terms are skipped, not counted as a sign.</b><span><span class="m"><i>x</i>⁴ − 2</span> has signs + −, which is one change. The missing <span class="m"><i>x</i>³</span>, <span class="m"><i>x</i>²</span> and <span class="m"><i>x</i></span> terms don't count.</span></li>
+      <li><b>Zero is neither positive nor negative.</b><span>If the constant term is 0, then <span class="m"><i>x</i> = 0</span> is a root that the rule never counts. Factor out <span class="m"><i>x</i></span> first, then apply the rule to what's left.</span></li>
+      <li><b>The rule gives possible counts, not the roots.</b><span>"2 or 0 positive roots" tells you how many to look for. Finding them still takes factoring, the rational root test or graphing.</span></li>
+      <li><b>For p(−x), only odd powers flip.</b><span><span class="m">(−<i>x</i>)²= <i>x</i>²</span> but <span class="m">(−<i>x</i>)³ = −<i>x</i>³</span>. Flipping every sign is a common slip, and it always gives the same count as <span class="m"><i>p</i>(<i>x</i>)</span>.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="rrt-h" class="why">
+    <h2 id="rrt-h">The Rational Root Theorem</h2>
+    <p>The rule of signs tells you how many roots to look for. The Rational Root Theorem gives you a short list of numbers to test. Used together, they turn guessing into a plan.</p>
+    <div class="theorem">
+      <p class="eyebrow">The theorem</p>
+      <p style="margin:0">If <span class="m"><i>p</i>(<i>x</i>)</span> has whole-number coefficients and its constant term isn't 0, then every rational root, written as a fraction <span class="m"><i>c</i>/<i>d</i></span> in lowest terms, has</p>
+      <ol>
+        <li><span class="m"><i>c</i></span> a factor of the <b>constant term</b>, and</li>
+        <li><span class="m"><i>d</i></span> a factor of the <b>leading coefficient</b>.</li>
+      </ol>
+      <p class="hint" style="margin:0">So every rational root is on the list <span class="m" style="white-space:normal">± (factor of the constant term) / (factor of the leading coefficient)</span>.</p>
+    </div>
+
+    <h3>Worked example</h3>
+    <p class="poly"><span class="lbl" style="color:var(--pen);font-style:italic">p(x)</span> = <span class="m">2<i>x</i>³ − 3<i>x</i>² − 11<i>x</i> + 6</span></p>
+    <p>Factors of the constant term 6: <span class="m">1, 2, 3, 6</span>. Factors of the leading coefficient 2: <span class="m">1, 2</span>. Dividing each of the first by each of the second, with both signs, gives 12 candidates (things like <span class="m">2/2</span> repeat ones already listed):</p>
+    <p><span class="pill">±1</span><span class="pill">±2</span><span class="pill">±3</span><span class="pill">±6</span><span class="pill">±1/2</span><span class="pill">±3/2</span></p>
+    <p>Before testing, count sign changes. The signs of <span class="m"><i>p</i>(<i>x</i>)</span> go <span class="m">+ − − +</span>, so there are 2 or 0 positive roots. <span class="m"><i>p</i>(−<i>x</i>) = −2<i>x</i>³ − 3<i>x</i>² + 11<i>x</i> + 6</span> goes <span class="m">− − + +</span>, so there is exactly 1 negative root. Now test, and stop once the counts are used up:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Test <i>c</i></th><th><i>p</i>(<i>c</i>)</th><th>Root?</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>−6</td><td class="total">no</td></tr>
+          <tr><td>3</td><td>0</td><td><b style="color:var(--ok)">yes</b></td></tr>
+          <tr><td>1/2</td><td>0</td><td><b style="color:var(--ok)">yes</b> · that's 2 positive, stop</td></tr>
+          <tr><td>−1</td><td>12</td><td class="total">no</td></tr>
+          <tr><td>−2</td><td>0</td><td><b style="color:var(--ok)">yes</b> · that's 1 negative, stop</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>So <span class="m"><i>p</i>(<i>x</i>) = (<i>x</i> − 3)(2<i>x</i> − 1)(<i>x</i> + 2)</span>. Five tests instead of twelve, because the rule of signs said when to stop.</p>
+
+    <h3>Why it works</h3>
+    <p>Take a cubic, <span class="m"><i>a</i>₃<i>x</i>³ + <i>a</i>₂<i>x</i>² + <i>a</i>₁<i>x</i> + <i>a</i>₀</span>, and suppose <span class="m"><i>c</i>/<i>d</i></span> is a root in lowest terms. Plug it in and multiply both sides by <span class="m"><i>d</i>³</span> to clear the fractions:</p>
+    <p class="poly" style="text-align:center"><span class="m"><i>a</i>₃<i>c</i>³ + <i>a</i>₂<i>c</i>²<i>d</i> + <i>a</i>₁<i>c</i><i>d</i>² + <i>a</i>₀<i>d</i>³ = 0</span></p>
+    <ul class="pitfalls">
+      <li><b>Look for <i>c</i>.</b><span>Every term except the last has a factor of <span class="m"><i>c</i></span>, so <span class="m"><i>c</i></span> divides <span class="m"><i>a</i>₀<i>d</i>³</span>. Since <span class="m"><i>c</i></span> and <span class="m"><i>d</i></span> share no factors, <span class="m"><i>c</i></span> must divide <span class="m"><i>a</i>₀</span>, the constant term.</span></li>
+      <li><b>Look for <i>d</i>.</b><span>Every term except the first has a factor of <span class="m"><i>d</i></span>, so <span class="m"><i>d</i></span> divides <span class="m"><i>a</i>₃<i>c</i>³</span>, and for the same reason <span class="m"><i>d</i></span> must divide <span class="m"><i>a</i>₃</span>, the leading coefficient.</span></li>
+    </ul>
+    <p style="margin-top:12px">The same argument works for any degree.</p>
+
+    <h3>Things to watch for</h3>
+    <ul class="pitfalls">
+      <li><b>The coefficients must be whole numbers.</b><span>For <span class="m">½<i>x</i>² − <i>x</i> + ⅓</span>, multiply everything by 6 first. The roots don't change.</span></li>
+      <li><b>A constant term of 0 means <i>x</i> = 0 is a root.</b><span>Factor out <span class="m"><i>x</i></span>, then use the theorem on what's left.</span></li>
+      <li><b>It only finds rational roots.</b><span>Roots like <span class="m">√2</span> or <span class="m">1 + <i>i</i></span> are never on the list. If no candidate works, the real roots are irrational or there are none.</span></li>
+      <li><b>A root can repeat.</b><span>After you find a root, divide it out and test the smaller polynomial. The same root might work again.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="try-h">
+    <h2 id="try-h">Practice: you do the thinking</h2>
+    <div class="practice">
+      <div class="entry">
+        <input type="text" id="poly-input" spellcheck="false" autocomplete="off" aria-label="Polynomial or list of coefficients" placeholder="2x^4 - x^3 + 5x - 7">
+        <button class="btn primary" id="load-btn">Use this polynomial</button>
+      </div>
+      <p class="hint">Type a polynomial like <code>2x^4 - x^3 + 5x - 7</code>, or just its coefficients from the highest power down, like <code>2 -1 0 5 -7</code>.</p>
+      <p class="msg no" id="parse-err" hidden></p>
+
+      <div id="work" class="step">
+        <div class="row" style="justify-content:space-between"><p class="poly" style="margin:0"><span class="lbl" id="work-lbl">p(x)</span> = <span id="work-poly"></span></p><span class="tag" id="example-tag">Example</span></div>
+        <p class="msg info" id="zero-note" hidden></p>
+        <p class="hint">Tap each gap where the sign changes, then press Check.</p>
+        <div class="chips-scroll"><div id="work-chips"></div></div>
+        <p class="count">You've marked <b id="marked-n">0</b> sign changes.</p>
+        <div class="row">
+          <button class="btn primary" id="check-btn">Check</button>
+          <button class="btn" id="clear-marks">Clear marks</button>
+          <button class="btn" id="neg-btn" hidden>Now try p(−x)</button>
+          <button class="btn" id="pos-btn" hidden>Back to p(x)</button>
+        </div>
+        <p class="msg" id="result" hidden></p>
+        <div class="summary" id="summary" hidden></div>
+
+        <div class="table-step" id="table-step" hidden>
+          <h3>Make the table of possibilities</h3>
+          <p class="hint" id="table-target" style="font-size:0.95rem"></p>
+          <div class="table-scroll">
+            <table class="fill">
+              <thead><tr><th>Row</th><th>Positive</th><th>Negative</th><th>Non-real</th><th>Total</th><th><span class="sr" style="position:absolute;left:-9999px">Check</span></th><th></th></tr></thead>
+              <tbody id="fill-body"></tbody>
+            </table>
+          </div>
+          <div class="row">
+            <button class="btn" id="add-row">Add a row</button>
+            <button class="btn primary" id="check-table">Check table</button>
+          </div>
+          <ul class="reasons" id="reasons" hidden></ul>
+          <p class="msg" id="table-result" hidden></p>
+        </div>
+
+        <div class="rrt-step" id="rrt">
+          <h3>Find the rational roots</h3>
+          <p class="msg info" id="rrt-blocked" hidden></p>
+          <div id="rrt-body" style="display:grid;gap:12px">
+            <p class="hint" id="rrt-intro" style="font-size:0.95rem"></p>
+            <p class="hint" style="margin:0"><b>Step 1.</b> List the factors. Positive factors are enough here; signs come in step 2.</p>
+            <div class="fields">
+              <div class="field"><label for="f-const" id="f-const-lbl">Factors of the constant term</label><input type="text" id="f-const" spellcheck="false" autocomplete="off" placeholder="e.g. 1, 2, 4"></div>
+              <div class="field"><label for="f-lead" id="f-lead-lbl">Factors of the leading coefficient</label><input type="text" id="f-lead" spellcheck="false" autocomplete="off" placeholder="e.g. 1, 3"></div>
+            </div>
+            <div class="row"><button class="btn primary" id="check-factors">Check factors</button></div>
+            <p class="msg" id="factors-result" hidden></p>
+
+            <div id="cand-step" hidden style="display:grid;gap:10px">
+              <p class="hint" style="margin:0"><b>Step 2.</b> List every possible rational root. Use <code>±</code> or <code>+-</code> for both signs, like <code>±1, ±2, ±1/3</code>.</p>
+              <div class="field"><label for="cand-input">Possible rational roots</label><input type="text" id="cand-input" spellcheck="false" autocomplete="off" placeholder="±1, ±2, ±1/3, …"></div>
+              <div class="row"><button class="btn primary" id="check-cands">Check list</button></div>
+              <p class="msg" id="cands-result" hidden></p>
+            </div>
+
+            <div id="test-step" hidden style="display:grid;gap:10px">
+              <p class="hint" style="margin:0"><b>Step 3.</b> Choose candidates to test. The page works out <span class="m"><i>p</i>(<i>c</i>)</span> for you. Decide when you can stop.</p>
+              <p class="msg info" id="sign-reminder"></p>
+              <div class="cand-row"><span class="lbl">Positive candidates</span><div class="cands" id="cands-pos"></div></div>
+              <div class="cand-row"><span class="lbl">Negative candidates</span><div class="cands" id="cands-neg"></div></div>
+              <ol class="log" id="test-log" hidden></ol>
+              <p class="msg ok" id="roots-found" hidden></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <a href="index.html">All tools</a>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const sup = n => String(n).split("").map(d => SUP[+d]).join("");
+  const fmtNum = v => { const a = Math.abs(v); return Number.isInteger(a) ? String(a) : String(parseFloat(a.toFixed(4))); };
+
+  /* coefs: array indexed by degree */
+  function termText(c, d, first) {
+    const a = Math.abs(c);
+    const sign = c < 0 ? (first ? "−" : "− ") : (first ? "" : "+ ");
+    const coef = (a === 1 && d > 0) ? "" : fmtNum(a);
+    const x = d === 0 ? "" : d === 1 ? "<i>x</i>" : `<i>x</i>${sup(d)}`;
+    return sign + coef + x;
+  }
+  function polyHTML(coefs) {
+    const out = [];
+    for (let d = coefs.length - 1; d >= 0; d--) if (coefs[d]) out.push(termText(coefs[d], d, !out.length));
+    return out.join(" ") || "0";
+  }
+  function terms(coefs) {
+    const t = [];
+    for (let d = coefs.length - 1; d >= 0; d--) if (coefs[d]) t.push({ c: coefs[d], d });
+    return t;
+  }
+  const changes = ts => ts.slice(1).map((t, i) => (t.c > 0) !== (ts[i].c > 0));
+  const negate = coefs => coefs.map((c, d) => (d % 2 ? -c : c) || 0);
+
+  /* chips: display mode highlights real changes; practice mode makes gaps toggle buttons */
+  function chipsHTML(ts, opts) {
+    const ch = changes(ts);
+    let h = '<div class="chips">';
+    ts.forEach((t, i) => {
+      if (i > 0) {
+        if (opts.practice) {
+          const on = opts.marks.has(i - 1);
+          h += `<button class="gap" data-gap="${i - 1}" aria-pressed="${on}" aria-label="Gap between term ${i} and term ${i + 1}: ${on ? "marked" : "not marked"} as a sign change"><span class="ln"></span></button>`;
+        } else h += `<div class="gap${ch[i - 1] ? " chg" : ""}" aria-hidden="true"><span class="ln"></span></div>`;
+      }
+      const cls = t.c > 0 ? "p" : "n";
+      h += `<div class="term"><span class="t">${termText(t.c, t.d, true)}</span><span class="sign ${cls}" aria-label="${t.c > 0 ? "plus" : "minus"}">${t.c > 0 ? "+" : "−"}</span></div>`;
+    });
+    return h + "</div>";
+  }
+
+  /* worked example */
+  const EX = [3, -1, -3, 1];
+  $("ex1-poly").innerHTML = polyHTML(EX);
+  $("ex1-chips").innerHTML = chipsHTML(terms(EX), {});
+  $("ex2-poly").innerHTML = polyHTML(negate(EX));
+  $("ex2-chips").innerHTML = chipsHTML(terms(negate(EX)), {});
+
+  /* "why it works": build roots in one factor at a time (coefficients by degree) */
+  const B1 = [1, 1], B2 = [-2, -1, 1], B3 = [6, 1, -4, 1];
+  $("b1").innerHTML = chipsHTML(terms(B1), {});
+  $("b2-poly").innerHTML = polyHTML(B2); $("b2").innerHTML = chipsHTML(terms(B2), {});
+  $("b3-poly").innerHTML = polyHTML(B3); $("b3").innerHTML = chipsHTML(terms(B3), {});
+
+  /* parsing */
+  function parseNum(s) {
+    if (s.includes("/")) { const [a, b] = s.split("/"); const x = parseFloat(a), y = parseFloat(b); return y ? x / y : NaN; }
+    return s === "" ? NaN : Number(s);
+  }
+  function parse(raw) {
+    let s = raw.replace(/[−–]/g, "-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => "^" + [...m].map(c => SUP.indexOf(c)).join("")).trim();
+    if (!s) throw new Error("Type a polynomial or a list of coefficients.");
+    // coefficient list: numbers separated by spaces or commas
+    if (/^[-+]?[\d.\/]+([\s,]+[-+]?[\d.\/]+)+$/.test(s)) {
+      const nums = s.split(/[\s,]+/).map(parseNum);
+      if (nums.some(n => !isFinite(n))) throw new Error("One of the coefficients isn't a number.");
+      return nums.reverse();
+    }
+    s = s.replace(/\s+/g, "").replace(/\*/g, "").replace(/X/g, "x");
+    if (/[^0-9x^+\-./]/.test(s)) throw new Error("Use x as the variable, ^ for powers, and + or − between terms, e.g. 2x^4 - x^3 + 5x - 7.");
+    const parts = s.match(/[+-]?[^+-]+/g) || [];
+    const coefs = [];
+    for (const p of parts) {
+      const m = /^([+-]?)([\d.\/]*)(x(?:\^(\d+))?)?$/.exec(p);
+      if (!m || (!m[2] && !m[3])) throw new Error(`I can't read "${p}". Write terms like 3x^2, -x or 7.`);
+      let c = m[2] === "" ? 1 : parseNum(m[2]);
+      if (!isFinite(c)) throw new Error(`"${m[2]}" isn't a number.`);
+      if (m[1] === "-") c = -c;
+      const d = m[3] ? (m[4] !== undefined ? parseInt(m[4], 10) : 1) : 0;
+      if (d > 20) throw new Error("Keep the degree at 20 or below.");
+      coefs[d] = (coefs[d] || 0) + c;
+    }
+    for (let i = 0; i < coefs.length; i++) coefs[i] = coefs[i] || 0;
+    return coefs;
+  }
+
+  /* practice state */
+  let base = null, side = "pos", marks = new Set(), solved = { pos: null, neg: null };
+  const current = () => side === "pos" ? base : negate(base);
+
+  function possible(V, word) {
+    if (V === 0) return `no ${word} real roots`;
+    if (V === 1) return `exactly 1 ${word} real root`;
+    const list = []; for (let k = V; k >= 0; k -= 2) list.push(k);
+    return `${list.slice(0, -1).join(", ")} or ${list[list.length - 1]} ${word} real roots`;
+  }
+
+  function renderWork() {
+    const ts = terms(current());
+    $("work-lbl").textContent = side === "pos" ? "p(x)" : "p(−x)";
+    $("work-poly").innerHTML = polyHTML(current());
+    $("work-chips").innerHTML = ts.length < 2
+      ? '<p class="hint">This has only one nonzero term, so there are no gaps and no sign changes.</p>'
+      : chipsHTML(ts, { practice: true, marks });
+    $("marked-n").textContent = marks.size;
+    $("neg-btn").hidden = !(side === "pos" && solved.pos !== null);
+    $("pos-btn").hidden = side !== "neg";
+    renderSummary();
+  }
+  function renderSummary() {
+    const lines = [];
+    if (solved.pos !== null) lines.push(`<p class="verdict" style="margin:0"><i>p</i>(<i>x</i>): ${solved.pos} sign change${solved.pos === 1 ? "" : "s"}, so <b>${possible(solved.pos, "positive")}</b>.</p>`);
+    if (solved.neg !== null) lines.push(`<p class="verdict" style="margin:0"><i>p</i>(−<i>x</i>): ${solved.neg} sign change${solved.neg === 1 ? "" : "s"}, so <b>${possible(solved.neg, "negative")}</b>.</p>`);
+    $("summary").innerHTML = lines.join("");
+    $("summary").hidden = !lines.length;
+    const ready = solved.pos !== null && solved.neg !== null;
+    if (ready && !tableOpen) { tableOpen = true; rows = [blankRow()]; renderTable(); }
+    $("table-step").hidden = !ready;
+    if (typeof updateReminder === "function") updateReminder();
+  }
+
+  /* ---------- possibilities table: the student fills it in, the page checks it ---------- */
+  let rows = [], tableOpen = false;
+  const blankRow = () => ({ p: "", q: "", r: "", mark: null });
+  const countsList = V => { const a = []; for (let k = V; k >= 0; k -= 2) a.push(k); return a; };
+  function rootTotal() {
+    let z = 0; while (base[z] === 0) z++;
+    return { n: base.length - 1 - z, zero: z };
+  }
+  function validCombos() {
+    const { n } = rootTotal(), out = [];
+    for (const p of countsList(solved.pos)) for (const q of countsList(solved.neg)) { const r = n - p - q; if (r >= 0) out.push(`${p},${q},${r}`); }
+    return out;
+  }
+  const totalText = row => { const v = [row.p, row.q, row.r].filter(x => x !== ""); return v.length ? String(v.reduce((s, x) => s + Number(x), 0)) : "—"; };
+  function renderTable() {
+    const { n, zero } = rootTotal();
+    $("table-target").innerHTML = `<i>p</i> has ${zero ? `${n} roots that aren't 0` : `degree ${n}`}, so every row must add up to <b>${n}</b>.`
+      + (zero ? (zero > 1 ? ` (<i>x</i> = 0 is a root ${zero} times, and those don't go in the table.)` : ` (<i>x</i> = 0 is a root, and it doesn't go in the table.)`) : "")
+      + " Add one row for each combination that could happen.";
+    $("fill-body").innerHTML = rows.map((row, i) => `<tr>
+        <td class="num">${i + 1}</td>
+        ${["p", "q", "r"].map((k, j) => `<td><input type="number" min="0" step="1" inputmode="numeric" data-i="${i}" data-k="${k}" value="${row[k]}" aria-label="Row ${i + 1} ${["positive", "negative", "non-real"][j]} roots"></td>`).join("")}
+        <td class="total" data-total="${i}">${totalText(row)}</td>
+        <td class="mk ${row.mark === true ? "ok" : row.mark === false ? "no" : ""}" data-mk="${i}">${row.mark === true ? "✓" : row.mark === false ? "✗" : ""}</td>
+        <td><button class="x" data-del="${i}" aria-label="Delete row ${i + 1}">×</button></td>
+      </tr>`).join("");
+  }
+  $("fill-body").addEventListener("input", e => {
+    const t = e.target; if (!t.dataset.k) return;
+    const i = +t.dataset.i, row = rows[i];
+    row[t.dataset.k] = t.value.trim(); row.mark = null;
+    $("fill-body").querySelector(`[data-total="${i}"]`).textContent = totalText(row);
+    const mk = $("fill-body").querySelector(`[data-mk="${i}"]`); mk.textContent = ""; mk.className = "mk";
+    $("table-result").hidden = true;
+  });
+  $("fill-body").addEventListener("click", e => {
+    const d = e.target.closest("[data-del]"); if (!d) return;
+    rows.splice(+d.dataset.del, 1);
+    if (!rows.length) rows.push(blankRow());
+    $("reasons").hidden = true; $("table-result").hidden = true;
+    renderTable();
+  });
+  $("add-row").addEventListener("click", () => {
+    rows.push(blankRow()); renderTable();
+    const last = $("fill-body").querySelector(`[data-i="${rows.length - 1}"][data-k="p"]`); last && last.focus();
+  });
+  $("check-table").addEventListener("click", () => {
+    const { n } = rootTotal(), posL = countsList(solved.pos), negL = countsList(solved.neg);
+    const seen = new Map(), reasons = [];
+    let good = 0;
+    rows.forEach((row, i) => {
+      const vals = [row.p, row.q, row.r];
+      let why = "";
+      if (vals.some(v => v === "")) why = "Fill in all three numbers.";
+      else if (vals.some(v => !Number.isInteger(Number(v)) || Number(v) < 0)) why = "Use whole numbers, 0 or more.";
+      else {
+        const [p, q, r] = vals.map(Number), key = `${p},${q},${r}`;
+        if (!posL.includes(p)) why = "Positive isn't one of the possible counts for p(x).";
+        else if (!negL.includes(q)) why = "Negative isn't one of the possible counts for p(−x).";
+        else if (p + q + r !== n) why = `This row adds up to ${p + q + r}, but it should add up to ${n}.`;
+        else if (r % 2) why = "Non-real roots come in pairs, so this should be even.";
+        else if (seen.has(key)) why = `This row is the same as row ${seen.get(key) + 1}.`;
+        else { seen.set(key, i); good++; }
+      }
+      row.mark = !why;
+      if (why) reasons.push(`<li>Row ${i + 1}: ${why}</li>`);
+    });
+    renderTable();
+    $("reasons").innerHTML = reasons.join(""); $("reasons").hidden = !reasons.length;
+    const total = validCombos().length, r = $("table-result");
+    if (reasons.length) { r.className = "msg no"; r.textContent = "Fix the rows marked ✗, then check again."; }
+    else if (good < total) { r.className = "msg info"; r.textContent = `Every row is right, but there are more combinations. You have ${good} of ${total}.`; }
+    else { r.className = "msg ok"; r.textContent = `Your table is complete: ${total} possible combination${total === 1 ? "" : "s"}.`; }
+    r.hidden = false;
+  });
+  function showResult(kind, html) { const r = $("result"); r.className = "msg " + kind; r.innerHTML = html; r.hidden = false; }
+
+  $("work-chips").addEventListener("click", e => {
+    const g = e.target.closest("[data-gap]"); if (!g) return;
+    const i = +g.dataset.gap;
+    marks.has(i) ? marks.delete(i) : marks.add(i);
+    $("result").hidden = true;
+    const keep = i; renderWork();
+    const again = $("work-chips").querySelector(`[data-gap="${keep}"]`); again && again.focus();
+  });
+  $("clear-marks").addEventListener("click", () => { marks.clear(); $("result").hidden = true; renderWork(); });
+  $("check-btn").addEventListener("click", () => {
+    const ch = changes(terms(current()));
+    const right = ch.every((c, i) => c === marks.has(i));
+    if (right) {
+      const V = ch.filter(Boolean).length;
+      solved[side] = V;
+      const word = side === "pos" ? "positive" : "negative";
+      showResult("ok", `Right: ${V} sign change${V === 1 ? "" : "s"}. So <i>p</i> has <b>${possible(V, word)}</b>.` + (side === "pos" ? " Next, count the changes in <i>p</i>(−<i>x</i>) for the negative roots." : ""));
+    } else {
+      const n = marks.size, V = ch.filter(Boolean).length;
+      const hint = n !== V ? "Your number of marks isn't right yet." : "You have the right number of marks, but at least one is in the wrong gap.";
+      showResult("no", `Not yet. ${hint} A sign change is a gap where one circle is + and the next is −, or the other way around.`);
+    }
+    renderWork();
+  });
+  $("neg-btn").addEventListener("click", () => { side = "neg"; marks = new Set(); $("result").hidden = true; renderWork(); });
+  $("pos-btn").addEventListener("click", () => { side = "pos"; marks = new Set(); tableOpen = false; $("result").hidden = true; renderWork(); });
+
+  function load(raw, isExample) {
+    let coefs;
+    try { coefs = parse(raw); } catch (e) { $("parse-err").textContent = e.message; $("parse-err").hidden = false; return; }
+    while (coefs.length && !coefs[coefs.length - 1]) coefs.pop();
+    if (!coefs.some(Boolean)) { $("parse-err").textContent = "That polynomial is just 0, so the rule doesn't apply. Try another one."; $("parse-err").hidden = false; return; }
+    $("parse-err").hidden = true;
+    base = coefs; side = "pos"; marks = new Set(); solved = { pos: null, neg: null }; tableOpen = false; $("reasons").hidden = true; $("table-result").hidden = true;
+    setupRRT();
+    $("example-tag").hidden = !isExample;
+    $("result").hidden = true;
+    const zero = coefs[0] === 0 && coefs.length > 1;
+    $("zero-note").hidden = !zero;
+    if (zero) $("zero-note").innerHTML = "The constant term is 0, so <i>x</i> = 0 is a root. The rule doesn't count it. The count below is for the other roots.";
+    renderWork();
+  }
+  $("load-btn").addEventListener("click", () => load($("poly-input").value, false));
+  $("poly-input").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); load($("poly-input").value, false); } });
+
+  /* ---------- Rational Root Theorem practice ---------- */
+  const igcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  const bgcd = (a, b) => { if (a < 0n) a = -a; if (b < 0n) b = -b; while (b) [a, b] = [b, a % b]; return a; };
+  function divisors(n) {
+    n = Math.abs(n); const out = [];
+    for (let i = 1; i * i <= n; i++) if (n % i === 0) { out.push(i); if (i * i !== n) out.push(n / i); }
+    return out.sort((a, b) => a - b);
+  }
+  const fracText = (s, t) => (s < 0 ? "−" : "") + Math.abs(s) + (t === 1 ? "" : "/" + t);
+  const fracKey = (s, t) => { const g = igcd(s, t) || 1; return `${s / g}/${t / g}`; };
+  let rr = null;
+
+  function setupRRT() {
+    let z = 0; while (base[z] === 0) z++;
+    const coefs = base.slice(z);
+    rr = { coefs, zero: z, tested: new Map() };
+    ["f-const", "f-lead", "cand-input"].forEach(id => { $(id).value = ""; });
+    ["factors-result", "cands-result", "test-log", "roots-found"].forEach(id => { $(id).hidden = true; });
+    $("cand-step").hidden = true; $("test-step").hidden = true;
+    const whole = coefs.every(c => Number.isInteger(c) && Math.abs(c) <= 1e7);
+    let blocked = "";
+    if (!whole) blocked = "The Rational Root Theorem needs whole-number coefficients. Multiply the whole polynomial by a common denominator, then type it in again. The roots stay the same.";
+    else if (coefs.length < 2) blocked = "After factoring out x, there's nothing left to solve. The only root is x = 0.";
+    $("rrt-blocked").textContent = blocked; $("rrt-blocked").hidden = !blocked; $("rrt-body").hidden = !!blocked;
+    if (blocked) return;
+    rr.a0 = coefs[0]; rr.an = coefs[coefs.length - 1];
+    $("rrt-intro").innerHTML = (z ? `The constant term is 0, so <i>x</i> = 0 is a root. Factoring out <i>x</i>${z > 1 ? sup(z) : ""} leaves ${polyHTML(coefs)}. Work with that. ` : "")
+      + `Constant term: <b>${fmtSigned(rr.a0)}</b> · Leading coefficient: <b>${fmtSigned(rr.an)}</b>`;
+    $("f-const-lbl").textContent = `Factors of ${Math.abs(rr.a0)}`;
+    $("f-lead-lbl").textContent = `Factors of ${Math.abs(rr.an)}`;
+    updateReminder();
+  }
+  const fmtSigned = v => (v < 0 ? "−" : "") + Math.abs(v);
+  function updateReminder() {
+    if (!rr || !$("sign-reminder")) return;
+    const r = $("sign-reminder");
+    if (solved.pos !== null && solved.neg !== null) r.innerHTML = `From the rule of signs: <b>${possible(solved.pos, "positive")}</b> and <b>${possible(solved.neg, "negative")}</b>. Use that to decide when to stop testing.`;
+    else r.innerHTML = "Tip: count the sign changes above first, so you know how many positive and negative roots to look for.";
+  }
+  function readInts(str) {
+    return str.split(/[\s,;]+/).map(t => t.replace(/^(±|\+\/-|\+-|[+-])/, "")).filter(Boolean).map(Number);
+  }
+  function factorFeedback(given, n, label) {
+    const want = divisors(n), msgs = [];
+    const bad = given.filter(x => !Number.isInteger(x) || x <= 0);
+    if (bad.length) return { ok: false, text: `For ${label}, use whole numbers only.` };
+    const extra = [...new Set(given.filter(x => !want.includes(x)))];
+    const missing = want.filter(x => !given.includes(x)).length;
+    if (extra.length) msgs.push(`${extra.slice(0, 3).join(", ")} ${extra.length === 1 ? "isn't a factor" : "aren't factors"} of ${Math.abs(n)}.`);
+    if (missing) msgs.push(`You're missing ${missing} factor${missing === 1 ? "" : "s"} of ${Math.abs(n)}.`);
+    return { ok: !msgs.length, text: msgs.join(" ") };
+  }
+  $("check-factors").addEventListener("click", () => {
+    const a = factorFeedback(readInts($("f-const").value), rr.a0, "the constant term");
+    const b = factorFeedback(readInts($("f-lead").value), rr.an, "the leading coefficient");
+    const r = $("factors-result");
+    if (a.ok && b.ok) { r.className = "msg ok"; r.textContent = "Both lists are right. Now build the candidates."; $("cand-step").hidden = false; }
+    else { r.className = "msg no"; r.textContent = [a.text, b.text].filter(Boolean).join(" "); }
+    r.hidden = false;
+  });
+
+  function wantedCands() {
+    const set = new Map();
+    for (const c of divisors(rr.a0)) for (const d of divisors(rr.an)) for (const s of [1, -1]) {
+      const g = igcd(c, d), key = fracKey(s * c, d);
+      set.set(key, { s: s * c / g, t: d / g });
+    }
+    return set;
+  }
+  function parseCands(str) {
+    const out = new Map(), bad = [];
+    for (const tok of str.replace(/−/g, "-").split(/[\s,;]+/).filter(Boolean)) {
+      const m = /^(±|\+\/-|\+-|-|\+)?(\d+)(?:\/(\d+))?$/.exec(tok);
+      if (!m || (m[3] !== undefined && +m[3] === 0)) { bad.push(tok); continue; }
+      const num = +m[2], den = m[3] !== undefined ? +m[3] : 1;
+      const signs = m[1] && m[1] !== "-" && m[1] !== "+" ? [1, -1] : m[1] === "-" ? [-1] : [1];
+      for (const s of signs) { const g = igcd(num, den) || 1; out.set(fracKey(s * num, den), { s: s * num / g, t: den / g }); }
+    }
+    return { out, bad };
+  }
+  $("check-cands").addEventListener("click", () => {
+    const want = wantedCands(), { out, bad } = parseCands($("cand-input").value), r = $("cands-result");
+    const msgs = [];
+    if (bad.length) msgs.push(`I can't read ${bad.slice(0, 3).map(b => `"${b}"`).join(", ")}. Write numbers like ±2 or ±1/3.`);
+    const extra = [...out.entries()].filter(([k]) => !want.has(k)).map(([, v]) => v);
+    for (const v of extra.slice(0, 3)) {
+      const num = Math.abs(v.s);
+      const why = rr.a0 % num !== 0 ? `${num} isn't a factor of ${Math.abs(rr.a0)}` : rr.an % v.t !== 0 ? `${v.t} isn't a factor of ${Math.abs(rr.an)}` : "it isn't on the list";
+      msgs.push(`${fracText(v.s, v.t)} can't be a rational root: ${why}.`);
+    }
+    if (v0(out)) msgs.push("0 is never a candidate here, since the constant term isn't 0.");
+    const missing = [...want.keys()].filter(k => !out.has(k)).length;
+    if (missing) msgs.push(`You're missing ${missing} candidate${missing === 1 ? "" : "s"}. Remember each one comes in a + and a − version.`);
+    if (!msgs.length) {
+      r.className = "msg ok"; r.textContent = `That's the full list: ${want.size} candidates.`;
+      renderCands(want); $("test-step").hidden = false;
+    } else { r.className = "msg no"; r.textContent = msgs.join(" "); }
+    r.hidden = false;
+  });
+  const v0 = m => [...m.values()].some(v => v.s === 0);
+
+  function renderCands(want) {
+    const list = [...want.values()].sort((a, b) => Math.abs(a.s / a.t) - Math.abs(b.s / b.t));
+    const btn = v => { const k = fracKey(v.s, v.t), res = rr.tested.get(k);
+      return `<button class="cand${res ? (res.zero ? " root" : " tested") : ""}" data-s="${v.s}" data-t="${v.t}" aria-label="Test ${fracText(v.s, v.t)}">${fracText(v.s, v.t)}</button>`; };
+    $("cands-pos").innerHTML = list.filter(v => v.s > 0).map(btn).join("");
+    $("cands-neg").innerHTML = list.filter(v => v.s < 0).map(btn).join("");
+  }
+  function evalAt(s, t) {
+    const n = rr.coefs.length - 1, S = BigInt(s), T = BigInt(t);
+    let num = 0n;
+    rr.coefs.forEach((a, k) => { num += BigInt(a) * S ** BigInt(k) * T ** BigInt(n - k); });
+    let den = T ** BigInt(n);
+    const g = bgcd(num, den) || 1n; num /= g; den /= g;
+    return { num, den };
+  }
+  const bigText = (n, d) => (n < 0n ? "−" : "") + (n < 0n ? -n : n) + (d === 1n ? "" : "/" + d);
+  function onTest(e) {
+    const b = e.target.closest(".cand"); if (!b) return;
+    const s = +b.dataset.s, t = +b.dataset.t, k = fracKey(s, t);
+    if (!rr.tested.has(k)) {
+      const v = evalAt(s, t);
+      rr.tested.set(k, { s, t, zero: v.num === 0n, text: bigText(v.num, v.den) });
+    }
+    renderCands(wantedCands());
+    const items = [...rr.tested.values()].map(x => `<li>p(${fracText(x.s, x.t)}) = ${x.text}${x.zero ? ` <span class="yes">→ ${fracText(x.s, x.t)} is a root</span>` : ""}</li>`);
+    $("test-log").innerHTML = items.join(""); $("test-log").hidden = false;
+    const roots = [...rr.tested.values()].filter(x => x.zero);
+    const pos = roots.filter(x => x.s > 0).length, neg = roots.filter(x => x.s < 0).length;
+    const allTested = rr.tested.size === wantedCands().size;
+    const rf = $("roots-found");
+    if (roots.length) { rf.className = "msg ok"; rf.textContent = `Roots found so far: ${roots.map(x => fracText(x.s, x.t)).join(", ")} (${pos} positive, ${neg} negative).`; }
+    else if (allTested) { rf.className = "msg info"; rf.textContent = "None of the candidates work, so p has no rational roots. Any real roots it has are irrational."; }
+    rf.hidden = !roots.length && !allTested;
+    const again = document.querySelector(`.cand[data-s="${s}"][data-t="${t}"]`); again && again.focus();
+  }
+  $("cands-pos").addEventListener("click", onTest);
+  $("cands-neg").addEventListener("click", onTest);
+
+  const START = "3x^3 + x^2 - 8x + 4";
+  $("poly-input").value = START;
+  load(START, true);
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+</body>
+</html>

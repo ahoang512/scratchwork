@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Row Reduction Workbench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: graph-paper worksheet. Left rail = setup + operation reference; right = the chronological work, ending in the live matrix and the operation line. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --ok: #2f7a4a;
+  --ok-soft: rgba(47, 122, 74, 0.1);
+  --warn: #a8382a;
+  --warn-soft: rgba(168, 56, 42, 0.08);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2);
+    --ok: #5fd49a; --ok-soft: rgba(95, 212, 154, 0.12);
+    --warn: #ff8a7e; --warn-soft: rgba(255, 138, 126, 0.1);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2);
+  --ok: #5fd49a; --ok-soft: rgba(95, 212, 154, 0.12);
+  --warn: #ff8a7e; --warn-soft: rgba(255, 138, 126, 0.1);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.pair { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; max-width: 100%; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 22px; }
+h1 { font-family: var(--f-math); font-weight: 600; font-size: 1.9rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { margin: 2px 0 0; color: var(--muted); max-width: 60ch; }
+.opts { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+.opts label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+.layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+.panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: grid; gap: 12px; }
+.rail { display: grid; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); }
+@media (max-width: 860px) { .rail { position: static; } }
+.eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; margin: 0; }
+textarea, input[type="text"] {
+  width: 100%; font-family: var(--f-mono); font-size: 0.92rem; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 10px 12px;
+}
+textarea { min-height: 116px; resize: vertical; line-height: 1.6; }
+textarea:focus, input:focus { outline: 2px solid var(--pen); outline-offset: 1px; border-color: transparent; }
+.hint { font-size: 0.82rem; color: var(--muted); margin: 0; }
+.hint code, .ref code { font-family: var(--f-mono); font-size: 0.86em; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button {
+  font: 500 0.88rem var(--f-ui); color: var(--ink); background: var(--sheet);
+  border: 1px solid var(--rule); border-radius: 7px; padding: 7px 12px; cursor: pointer;
+}
+button:hover { border-color: var(--pen); color: var(--pen); }
+button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+button.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+button.primary:hover { filter: brightness(1.08); color: var(--sheet); }
+button.link { border: 0; background: none; padding: 2px 4px; color: var(--muted); font-size: 0.8rem; }
+button.link:hover { color: var(--pen); text-decoration: underline; }
+button.danger { color: var(--warn); border-color: var(--warn); }
+.err { color: var(--warn); background: var(--warn-soft); border-radius: 6px; padding: 8px 10px; font-size: 0.85rem; margin: 0; }
+
+.ref { display: grid; gap: 10px; }
+.ref-item { display: grid; gap: 4px; }
+.ref-item b { font-weight: 600; font-size: 0.86rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-mono); font-size: 0.8rem; padding: 3px 8px; background: var(--pen-soft); border: 1px solid transparent; color: var(--pen); border-radius: 5px; }
+.chip:hover { border-color: var(--pen); }
+
+/* Work column */
+.work { display: grid; gap: 14px; min-width: 0; }
+.sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 12px; min-width: 0; }
+.fig { margin: 0; display: grid; justify-items: center; gap: 4px; padding: 6px; border-radius: 8px; min-width: 0; max-width: 100%; }
+.fig.current { background: var(--pen-soft); }
+.fig figcaption { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em; }
+.fig figcaption .link { font-size: 0.72rem; padding: 0 2px; }
+.arrow { display: inline-flex; flex-direction: column; align-items: stretch; gap: 2px; min-width: 64px; text-align: center; }
+.shaft { position: relative; height: 0; border-top: 1.5px solid var(--pen); margin-right: 5px; }
+.shaft::after { content: ""; position: absolute; right: -6px; top: -5.5px; border: 5px solid transparent; border-left: 7px solid var(--pen); border-right: 0; }
+.op { font-family: var(--f-math); font-size: 1.05rem; font-style: italic; color: var(--pen); white-space: nowrap; padding: 0 4px; }
+.op sub { font-style: normal; font-size: 0.7em; }
+
+.mat-scroll { overflow-x: auto; padding: 2px 0 4px; }
+.mat-line { display: inline-flex; align-items: stretch; gap: 10px; }
+.labels { display: grid; align-content: stretch; font-family: var(--f-math); font-style: italic; color: var(--muted); font-size: 0.9rem; }
+.labels span { display: flex; align-items: center; justify-content: flex-end; padding: 0 2px; }
+.labels sub { font-style: normal; font-size: 0.72em; }
+.mat { position: relative; display: grid; padding: 4px 12px; font-family: var(--f-math); font-size: 1.02rem; font-variant-numeric: tabular-nums lining-nums; }
+.mat::before, .mat::after { content: ""; position: absolute; top: 0; bottom: 0; width: 7px; border: 1.6px solid var(--ink); }
+.mat::before { left: 0; border-right: 0; }
+.mat::after { right: 0; border-left: 0; }
+.cell { display: flex; align-items: center; justify-content: center; min-width: 2.2em; min-height: 2.3em; padding: 0 6px; }
+.cell.aug { border-left: 1.4px solid var(--muted); margin-left: 6px; padding-left: 14px; }
+.cell.hl { background: var(--mark); }
+.cell.hl.first { border-radius: 4px 0 0 4px; }
+.cell.hl.last { border-radius: 0 4px 4px 0; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; font-size: 0.86em; }
+.frac .bar { align-self: stretch; border-top: 1px solid currentColor; margin: 1px 0; }
+.sign { margin-right: 2px; }
+
+.status { font-size: 0.78rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status.none { color: var(--muted); background: var(--pen-soft); }
+.status.ref { color: var(--pen); background: var(--pen-soft); }
+.status.rref { color: var(--ok); background: var(--ok-soft); }
+
+.entry { display: grid; gap: 8px; background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 14px 16px; }
+.entry-line { display: flex; gap: 8px; }
+.entry-line input { flex: 1; min-width: 0; font-size: 1rem; }
+.preview { font-size: 0.85rem; color: var(--muted); min-height: 1.4em; margin: 0; }
+.preview .op { font-size: 1rem; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+.confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.85rem; color: var(--warn); }
+.toast { font-size: 0.82rem; color: var(--ok); }
+.copy-fallback { width: 100%; min-height: 160px; font-size: 0.8rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .fig.fresh { animation: drop 0.28s ease-out; }
+  @keyframes drop { from { transform: translateX(-8px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+}
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+.theme-btn:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Row Reduction <em>Workbench</em></h1>
+      <p class="lede">Type one row operation at a time and watch the matrix change. The arithmetic is done for you; every decision about which operation to use is yours.</p>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="opt-status" checked> Show echelon status</label>
+      <label><input type="checkbox" id="opt-dec"> Show decimals</label>
+      <button class="theme-btn" id="theme-toggle" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="rail">
+      <section class="panel" aria-labelledby="setup-h">
+        <p class="eyebrow" id="setup-h">Matrix</p>
+        <textarea id="matrix-input" spellcheck="false" aria-label="Matrix entries, one row per line"></textarea>
+        <p class="hint">One row per line, entries separated by spaces. Fractions like <code>-3/4</code> work. Put <code>|</code> before the augmented column(s).</p>
+        <p class="err" id="setup-err" hidden></p>
+        <div class="row" id="start-row">
+          <button class="primary" id="start-btn">Start with this matrix</button>
+        </div>
+        <div class="confirm" id="start-confirm" hidden>
+          <span id="confirm-msg"></span>
+          <button class="danger" id="confirm-yes">Replace</button>
+          <button id="confirm-no">Keep working</button>
+        </div>
+        <div class="row" style="gap:4px">
+          <span class="hint">Examples:</span>
+          <button class="link" data-example="0">3×3 system</button>
+          <button class="link" data-example="1">free variable</button>
+          <button class="link" data-example="2">inverse [A | I]</button>
+        </div>
+      </section>
+
+      <section class="panel ref" aria-labelledby="ref-h">
+        <p class="eyebrow" id="ref-h">Operations</p>
+        <div class="ref-item">
+          <b>Swap two rows</b>
+          <div class="chips"><button class="chip" data-insert="R1 <-> R2">R1 &lt;-&gt; R2</button></div>
+        </div>
+        <div class="ref-item">
+          <b>Scale a row</b>
+          <div class="chips">
+            <button class="chip" data-insert="(1/3)R2">(1/3)R2</button>
+            <button class="chip" data-insert="R2/3">R2/3</button>
+            <button class="chip" data-insert="-R1">-R1</button>
+          </div>
+        </div>
+        <div class="ref-item">
+          <b>Add a multiple of another row</b>
+          <div class="chips">
+            <button class="chip" data-insert="R3 - 2R1">R3 - 2R1</button>
+            <button class="chip" data-insert="R2 + (3/2)R1">R2 + (3/2)R1</button>
+          </div>
+        </div>
+        <p class="hint">The row with coefficient 1 is the one that gets replaced (if that’s unclear, the first row you write). The line under the box shows how your entry was read. Writing <code>R3 = R3 - 2R1</code> or <code>-2R1 + R3 -&gt; R3</code> also works. Press <kbd>↑</kbd> to recall what you typed before.</p>
+      </section>
+    </aside>
+
+    <main class="work" id="work" aria-live="polite"></main>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ---------- exact rational arithmetic (BigInt) ---------- */
+  const gcd = (a, b) => { if (a < 0n) a = -a; if (b < 0n) b = -b; while (b) [a, b] = [b, a % b]; return a; };
+  const Q = (n, d = 1n) => {
+    if (d === 0n) throw new Error("Division by zero");
+    if (d < 0n) { n = -n; d = -d; }
+    const g = gcd(n, d) || 1n;
+    return { n: n / g, d: d / g };
+  };
+  const add = (a, b) => Q(a.n * b.d + b.n * a.d, a.d * b.d);
+  const mul = (a, b) => Q(a.n * b.n, a.d * b.d);
+  const isZero = a => a.n === 0n;
+  const isOne = a => a.n === 1n && a.d === 1n;
+  const neg = a => Q(-a.n, a.d);
+  const ONE = Q(1n), ZERO = Q(0n);
+  const qText = a => a.d === 1n ? a.n.toString() : `${a.n}/${a.d}`;
+  const qFromText = s => { const [n, d] = s.split("/"); return Q(BigInt(n), BigInt(d || "1")); };
+
+  function stripParens(s) {
+    while (s.startsWith("(") && s.endsWith(")")) {
+      let depth = 0, ok = true;
+      for (let i = 0; i < s.length; i++) {
+        if (s[i] === "(") depth++;
+        else if (s[i] === ")") { depth--; if (depth === 0 && i < s.length - 1) { ok = false; break; } }
+      }
+      if (!ok) break;
+      s = s.slice(1, -1);
+    }
+    return s;
+  }
+  function parseDec(s) {
+    const m = /^(\d*)(?:\.(\d*))?$/.exec(s);
+    if (!m || (m[1] === "" && !m[2])) return null;
+    const frac = m[2] || "";
+    return Q(BigInt((m[1] || "0") + frac), 10n ** BigInt(frac.length));
+  }
+  function parseNum(s) {
+    s = stripParens(s.replace(/\s+/g, "").replace(/[−–]/g, "-"));
+    let negative = false;
+    while (s[0] === "-" || s[0] === "+") { if (s[0] === "-") negative = !negative; s = stripParens(s.slice(1)); }
+    if (s === "") return null;
+    let val;
+    if (s.includes("/")) {
+      const i = s.indexOf("/");
+      const a = parseNum(s.slice(0, i)), b = parseNum(s.slice(i + 1));
+      if (!a || !b || isZero(b)) return null;
+      val = Q(a.n * b.d, a.d * b.n);
+    } else val = parseDec(s);
+    if (!val) return null;
+    return negative ? neg(val) : val;
+  }
+
+  /* ---------- matrix text ---------- */
+  function parseMatrix(text) {
+    const lines = text.split("\n").map(l => l.replace(/[\[\]]/g, " ").trim()).filter(Boolean);
+    if (!lines.length) return { error: "Type at least one row." };
+    let aug = undefined, width = undefined;
+    const rows = [];
+    for (let li = 0; li < lines.length; li++) {
+      const parts = lines[li].split("|");
+      if (parts.length > 2) return { error: `Row ${li + 1} has more than one “|”.` };
+      const tok = s => s.split(/[\s,;]+/).filter(Boolean);
+      const left = tok(parts[0]), right = parts.length === 2 ? tok(parts[1]) : [];
+      const thisAug = parts.length === 2 ? left.length : null;
+      if (aug === undefined) aug = thisAug;
+      else if (aug !== thisAug) return { error: `Row ${li + 1} puts the “|” in a different place than row 1.` };
+      const all = [...left, ...right];
+      if (width === undefined) width = all.length;
+      else if (all.length !== width) return { error: `Row ${li + 1} has ${all.length} entries, but row 1 has ${width}.` };
+      const row = [];
+      for (const t of all) {
+        const v = parseNum(t);
+        if (!v) return { error: `“${t}” in row ${li + 1} isn’t a number I can read.` };
+        row.push(v);
+      }
+      rows.push(row);
+    }
+    if (aug === 0 || aug === width) aug = null;
+    if (width > 12 || rows.length > 12) return { error: "Keep it to 12 rows and 12 columns or fewer." };
+    return { rows, aug };
+  }
+
+  /* ---------- operation parsing ---------- */
+  const sub = i => `R<sub>${i + 1}</sub>`;
+  function coefHTML(q, first) {
+    const abs = q.n < 0n ? neg(q) : q;
+    const sign = q.n < 0n ? (first ? "−" : " − ") : (first ? "" : " + ");
+    const body = isOne(abs) ? "" : abs.d === 1n ? abs.n.toString() : `(${abs.n}/${abs.d})`;
+    return sign + body;
+  }
+  function coefText(q, first) {
+    const abs = q.n < 0n ? neg(q) : q;
+    const sign = q.n < 0n ? (first ? "-" : " - ") : (first ? "" : " + ");
+    const body = isOne(abs) ? "" : abs.d === 1n ? abs.n.toString() : `(${abs.n}/${abs.d})`;
+    return sign + body;
+  }
+
+  function parseOp(raw, m) {
+    let s = raw.replace(/[−–]/g, "-").replace(/\s+/g, "");
+    if (!s) return null;
+    const rowIdx = str => {
+      const k = parseInt(str, 10);
+      if (!(k >= 1 && k <= m)) throw new Error(`There is no row ${str}. This matrix has ${m} row${m === 1 ? "" : "s"}.`);
+      return k - 1;
+    };
+    // swap
+    let sw = /^R(\d+)(?:<->|<=>|↔|<>|⇄|swap)R(\d+)$/i.exec(s) || /^swapR?(\d+),?R?(\d+)$/i.exec(s);
+    if (sw) {
+      const i = rowIdx(sw[1]), j = rowIdx(sw[2]);
+      if (i === j) throw new Error("Swapping a row with itself doesn’t change anything.");
+      return { kind: "swap", i, j, html: `${sub(i)} ↔ ${sub(j)}`, text: `R${i + 1} <-> R${j + 1}` };
+    }
+    s = s.replace(/->|→|←|:=/g, "=");
+    const eq = s.split("=");
+    if (eq.length > 2) throw new Error("Use at most one = or -> in an operation.");
+    const single = x => { const r = /^R(\d+)$/i.exec(x); return r ? rowIdx(r[1]) : null; };
+    let t = null, expr = s;
+    if (eq.length === 2) {
+      const L = single(eq[0]), Rt = single(eq[1]);
+      if (L !== null) { t = L; expr = eq[1]; }
+      else if (Rt !== null) { t = Rt; expr = eq[0]; }
+      else throw new Error("One side of = or -> should be a single row, like R2.");
+    }
+    if (!expr) throw new Error("Write the combination of rows, e.g. R3 - 2R1.");
+    // split expression into signed terms at top-level + / -
+    const terms = []; let buf = "", depth = 0;
+    for (const ch of expr) {
+      if (ch === "(") depth++;
+      if (ch === ")") depth--;
+      if ((ch === "+" || ch === "-") && depth === 0 && buf.replace(/^[+-]+/, "") !== "" && !/[*/]$/.test(buf)) { terms.push(buf); buf = ch; }
+      else buf += ch;
+    }
+    if (buf) terms.push(buf);
+    if (!terms.length) throw new Error("The right side is empty.");
+    const coefs = new Map();
+    for (const term of terms) {
+      const tm = /^([+-]*)(.*?)\*?R(\d+)(?:\/(.+))?$/i.exec(term);
+      if (!tm) throw new Error(`I can’t read “${term}”. Each term should look like 2R1, (1/3)R2 or R2/3.`);
+      let c = tm[2] === "" ? ONE : parseNum(tm[2]);
+      if (!c) throw new Error(`“${tm[2]}” isn’t a number I can read.`);
+      if (tm[4] !== undefined) {
+        const dv = parseNum(tm[4]);
+        if (!dv || isZero(dv)) throw new Error(`Can’t divide by “${tm[4]}”.`);
+        c = Q(c.n * dv.d, c.d * dv.n);
+      }
+      if ((tm[1].match(/-/g) || []).length % 2) c = neg(c);
+      const r = rowIdx(tm[3]);
+      coefs.set(r, add(coefs.get(r) || ZERO, c));
+    }
+    if (t === null) {
+      const written = [...coefs.keys()];
+      const ones = written.filter(r => isOne(coefs.get(r)));
+      t = ones.length === 1 ? ones[0] : written[0];
+    }
+    for (const [r, c] of [...coefs]) if (isZero(c) && r !== t) coefs.delete(r);
+    const a = coefs.get(t);
+    if (!a) throw new Error(`The new R${t + 1} has to include R${t + 1} itself, e.g. R${t + 1} = R${t + 1} - 2R1.`);
+    if (isZero(a)) throw new Error(`That multiplies R${t + 1} by 0, which isn’t a valid row operation.`);
+    const others = [...coefs.keys()].filter(r => r !== t);
+    if (others.length > 1) throw new Error("Use one other row per step. Split this into two operations.");
+    const j = others[0], b = j === undefined ? null : coefs.get(j);
+    if (j === undefined && isOne(a)) throw new Error("That leaves the row unchanged.");
+    let html = `${sub(t)} → ${coefHTML(a, true)}${sub(t)}`;
+    let text = `R${t + 1} -> ${coefText(a, true)}R${t + 1}`;
+    if (b) { html += `${coefHTML(b, false)}${sub(j)}`; text += `${coefText(b, false)}R${j + 1}`; }
+    return { kind: "combo", t, a, j, b, html, text };
+  }
+
+  function applyOp(rows, op) {
+    const out = rows.map(r => r.slice());
+    if (op.kind === "swap") { [out[op.i], out[op.j]] = [out[op.j], out[op.i]]; return { rows: out, changed: [op.i, op.j] }; }
+    out[op.t] = rows[op.t].map((v, k) => {
+      let x = mul(op.a, v);
+      if (op.b) x = add(x, mul(op.b, rows[op.j][k]));
+      return x;
+    });
+    return { rows: out, changed: [op.t] };
+  }
+
+  function echelonStatus(rows) {
+    let lead = -1, zeroSeen = false, reduced = true;
+    for (let r = 0; r < rows.length; r++) {
+      const p = rows[r].findIndex(v => !isZero(v));
+      if (p === -1) { zeroSeen = true; continue; }
+      if (zeroSeen || p <= lead) return "none";
+      if (!isOne(rows[r][p])) reduced = false;
+      for (let q = 0; q < rows.length; q++) if (q !== r && !isZero(rows[q][p])) { if (q < r) reduced = false; }
+      lead = p;
+    }
+    return reduced ? "rref" : "ref";
+  }
+
+  /* ---------- state ---------- */
+  const EXAMPLES = [
+    "2 1 -1 | 8\n-3 -1 2 | -11\n-2 1 2 | -3",
+    "1 2 -1 3 | 4\n2 4 1 0 | 5\n-1 -2 3 1 | 2",
+    "2 1 1 | 1 0 0\n1 3 2 | 0 1 0\n1 0 0 | 0 0 1",
+  ];
+  const STORE = "rref-workbench-v1";
+  let state = { aug: null, steps: [], typed: [], showStatus: true, decimals: false, source: EXAMPLES[0] };
+  let recall = -1, freshIndex = -1;
+
+  const $ = id => document.getElementById(id);
+  const work = $("work"), input = $("matrix-input");
+
+  function serialize() {
+    return {
+      aug: state.aug, typed: state.typed.slice(-50), showStatus: state.showStatus, decimals: state.decimals,
+      source: input.value,
+      steps: state.steps.map(s => ({ rows: s.rows.map(r => r.map(qText)), op: s.op ? s.op.text : null, html: s.op ? s.op.html : null, changed: s.changed })),
+    };
+  }
+  function deserialize(d) {
+    if (!d || !Array.isArray(d.steps) || !d.steps.length) return false;
+    state.aug = d.aug ?? null;
+    state.typed = d.typed || [];
+    state.showStatus = d.showStatus !== false;
+    state.decimals = !!d.decimals;
+    state.source = d.source || "";
+    state.steps = d.steps.map(s => ({ rows: s.rows.map(r => r.map(qFromText)), op: s.op ? { text: s.op, html: s.html } : null, changed: s.changed || [] }));
+    return true;
+  }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(serialize())); } catch (e) {} }
+
+  /* ---------- rendering ---------- */
+  function cellHTML(q) {
+    if (state.decimals) {
+      if (q.d === 1n) return fmtInt(q.n);
+      const v = Number(q.n) / Number(q.d);
+      return (v < 0 ? "−" : "") + parseFloat(Math.abs(v).toFixed(4)).toString();
+    }
+    if (q.d === 1n) return fmtInt(q.n);
+    const s = q.n < 0n ? `<span class="sign">−</span>` : "";
+    const n = q.n < 0n ? -q.n : q.n;
+    return `${s}<span class="frac"><span>${n}</span><span class="bar"></span><span>${q.d}</span></span>`;
+  }
+  const fmtInt = n => (n < 0n ? "−" + (-n) : n.toString());
+
+  function matrixHTML(rows, changed) {
+    const n = rows[0].length;
+    const labels = rows.map((_, i) => `<span>R<sub>${i + 1}</sub></span>`).join("");
+    let cells = "";
+    rows.forEach((r, i) => r.forEach((v, k) => {
+      const cls = ["cell"];
+      if (state.aug !== null && k === state.aug) cls.push("aug");
+      if (changed.includes(i)) { cls.push("hl"); if (k === 0) cls.push("first"); if (k === n - 1) cls.push("last"); }
+      cells += `<div class="${cls.join(" ")}">${cellHTML(v)}</div>`;
+    }));
+    return `<div class="mat-scroll"><div class="mat-line">
+      <div class="labels" style="grid-template-rows:repeat(${rows.length},1fr);padding-block:4px">${labels}</div>
+      <div class="mat" style="grid-template-columns:repeat(${n},auto)">${cells}</div>
+    </div></div>`;
+  }
+
+  const STATUS = { none: "Not in echelon form yet", ref: "Row echelon form", rref: "Reduced row echelon form" };
+
+  function render() {
+    const last = state.steps.length - 1;
+    let flow = "";
+    state.steps.forEach((s, i) => {
+      const isCur = i === last;
+      if (i > 0) flow += `<div class="pair"><div class="arrow"><span class="op">${s.op.html}</span><span class="shaft" aria-hidden="true"></span></div>`;
+      flow += `<figure class="fig${isCur ? " current" : ""}${i === freshIndex ? " fresh" : ""}">${matrixHTML(s.rows, s.changed)}<figcaption>${i === 0 ? "Start" : "Step " + i}${isCur ? "" : ` · <button class="link" data-rewind="${i}">go back here</button>`}</figcaption></figure>${i > 0 ? "</div>" : ""}`;
+    });
+    const st = echelonStatus(state.steps[last].rows);
+    const status = state.showStatus ? `<span class="status ${st}">${STATUS[st]}</span>` : "";
+    work.innerHTML = `<section class="sheet" id="sheet" aria-label="Your work">${flow}</section>` + [0].map(() => {
+      const entry = `<div class="entry">
+          <div class="toolbar"><p class="eyebrow">Next operation</p>${status}</div>
+          <div class="entry-line">
+            <input type="text" id="op-input" autocomplete="off" spellcheck="false" placeholder="e.g. R2 + (3/2)R1" aria-label="Row operation">
+            <button class="primary" id="apply-btn">Apply</button>
+          </div>
+          <p class="preview" id="preview"></p>
+          <div class="toolbar">
+            <div class="row">
+              <button id="undo-btn" ${last === 0 ? "disabled" : ""}>Undo last step</button>
+              <button id="copy-btn">Copy my work</button>
+              <span class="toast" id="toast"></span>
+            </div>
+            <span class="hint">${last} operation${last === 1 ? "" : "s"} so far</span>
+          </div>
+          <div id="copy-area"></div>
+        </div>`;
+      return entry;
+    }).join("");
+    freshIndex = -1;
+    wireEntry();
+    save();
+  }
+
+  function wireEntry() {
+    const op = $("op-input"), prev = $("preview");
+    if (!op) return;
+    const m = state.steps[state.steps.length - 1].rows.length;
+    const updatePreview = () => {
+      prev.classList.remove("err");
+      try {
+        const p = parseOp(op.value, m);
+        prev.innerHTML = p ? `Will apply: <span class="op">${p.html}</span>` : "";
+      } catch (e) { prev.textContent = op.value.trim() ? "Keep typing…" : ""; }
+    };
+    op.addEventListener("input", () => { recall = -1; updatePreview(); });
+    op.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); submit(); }
+      else if (e.key === "ArrowUp" && state.typed.length) {
+        e.preventDefault();
+        recall = recall === -1 ? state.typed.length - 1 : Math.max(0, recall - 1);
+        op.value = state.typed[recall]; updatePreview();
+      } else if (e.key === "ArrowDown" && recall !== -1) {
+        e.preventDefault();
+        recall++;
+        if (recall >= state.typed.length) { recall = -1; op.value = ""; } else op.value = state.typed[recall];
+        updatePreview();
+      }
+    });
+    $("apply-btn").addEventListener("click", submit);
+    $("undo-btn").addEventListener("click", () => { if (state.steps.length > 1) { state.steps.pop(); render(); focusOp(); } });
+    $("copy-btn").addEventListener("click", copyWork);
+  }
+  const focusOp = (val) => { const op = $("op-input"); if (op) { if (val) op.value = val; op.focus({ preventScroll: false }); op.scrollIntoView({ block: "nearest", behavior: "smooth" }); } };
+
+  function submit() {
+    const op = $("op-input"), prev = $("preview");
+    const cur = state.steps[state.steps.length - 1];
+    let p;
+    try { p = parseOp(op.value, cur.rows.length); }
+    catch (e) { prev.innerHTML = ""; prev.textContent = e.message; prev.classList.add("err"); return; }
+    if (!p) return;
+    const res = applyOp(cur.rows, p);
+    state.typed.push(op.value.trim());
+    recall = -1;
+    state.steps.push({ rows: res.rows, op: { html: p.html, text: p.text }, changed: res.changed });
+    freshIndex = state.steps.length - 1;
+    render();
+    focusOp();
+  }
+
+  function plainMatrix(rows) {
+    const strs = rows.map(r => r.map(v => (state.decimals && v.d !== 1n) ? parseFloat((Number(v.n) / Number(v.d)).toFixed(4)).toString() : qText(v)));
+    const w = strs[0].map((_, k) => Math.max(...strs.map(r => r[k].length)));
+    return strs.map(r => "[ " + r.map((s, k) => (state.aug !== null && k === state.aug ? "| " : "") + s.padStart(w[k])).join("  ") + " ]").join("\n");
+  }
+  function copyWork() {
+    const text = state.steps.map((s, i) => `${i === 0 ? "Start" : `Step ${i}: ${s.op.text}`}\n${plainMatrix(s.rows)}`).join("\n\n");
+    const toast = $("toast"), area = $("copy-area");
+    const fallback = () => {
+      area.innerHTML = `<textarea class="copy-fallback" id="copy-text" readonly></textarea><p class="hint">Copying was blocked here. The text is selected; press Ctrl+C or ⌘C.</p>`;
+      const ta = $("copy-text"); ta.value = text; ta.focus(); ta.select();
+    };
+    try {
+      navigator.clipboard.writeText(text).then(() => { toast.textContent = "Copied"; setTimeout(() => { toast.textContent = ""; }, 1800); }, fallback);
+    } catch (e) { fallback(); }
+  }
+
+  /* ---------- setup panel ---------- */
+  function startFrom(text) {
+    const res = parseMatrix(text);
+    const err = $("setup-err");
+    if (res.error) { err.textContent = res.error; err.hidden = false; return; }
+    err.hidden = true;
+    state.aug = res.aug;
+    state.steps = [{ rows: res.rows, op: null, changed: [] }];
+    freshIndex = 0;
+    render();
+    focusOp();
+  }
+  let pending = null;
+  function requestStart(text) {
+    if (state.steps.length > 1) {
+      pending = text;
+      $("confirm-msg").textContent = `This replaces your ${state.steps.length - 1} step${state.steps.length === 2 ? "" : "s"}.`;
+      $("start-confirm").hidden = false; $("start-row").hidden = true;
+    } else startFrom(text);
+  }
+  const closeConfirm = () => { $("start-confirm").hidden = true; $("start-row").hidden = false; pending = null; };
+  $("start-btn").addEventListener("click", () => requestStart(input.value));
+  $("confirm-yes").addEventListener("click", () => { const t = pending; closeConfirm(); startFrom(t); });
+  $("confirm-no").addEventListener("click", closeConfirm);
+  document.querySelectorAll("[data-example]").forEach(b => b.addEventListener("click", () => {
+    input.value = EXAMPLES[+b.dataset.example];
+    requestStart(input.value);
+  }));
+  document.querySelectorAll("[data-insert]").forEach(b => b.addEventListener("click", () => {
+    const op = $("op-input");
+    if (!op) return;
+    op.value = b.dataset.insert;
+    op.dispatchEvent(new Event("input"));
+    focusOp();
+  }));
+  input.addEventListener("input", save);
+
+  work.addEventListener("click", e => {
+    const r = e.target.closest("[data-rewind]");
+    if (!r) return;
+    state.steps = state.steps.slice(0, +r.dataset.rewind + 1);
+    render(); focusOp();
+  });
+
+  $("opt-status").addEventListener("change", e => { state.showStatus = e.target.checked; render(); });
+  $("opt-dec").addEventListener("change", e => { state.decimals = e.target.checked; render(); });
+
+  /* ---------- boot ---------- */
+  function start(hotData) {
+    let restored = false;
+    if (hotData && hotData.steps) restored = deserialize(hotData);
+    if (!restored) { try { restored = deserialize(JSON.parse(localStorage.getItem(STORE) || "null")); } catch (e) {} }
+    $("opt-status").checked = state.showStatus;
+    $("opt-dec").checked = state.decimals;
+    if (restored) { input.value = state.source; render(); }
+    else { input.value = EXAMPLES[0]; startFrom(EXAMPLES[0]); }
+  }
+  window.claude?.hot?.snapshot?.(() => serialize());
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Circle Theorems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one textbook column; each theorem pairs a compass-drawn figure with its statement, proofs as ruled two-column charts. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --fig-a: #2e5e7e;
+  --fig-b: #a8382a;
+  --fig-a-soft: rgba(46, 94, 126, 0.12);
+  --fig-b-soft: rgba(168, 56, 42, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --fig-a: #86b4ff; --fig-b: #ff8a7e;
+    --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --fig-a: #86b4ff; --fig-b: #ff8a7e;
+  --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 44px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.6rem; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.m { font-family: var(--f-math); font-size: 1.07em; white-space: nowrap; }
+.m i { font-style: italic; }
+.seg { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+section { min-width: 0; }
+
+/* figures */
+svg.fig { display: block; width: 100%; height: auto; max-width: 300px; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+.cc { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb2 { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.arc-hl { stroke: var(--mark-edge); stroke-width: 7; fill: none; stroke-linecap: round; opacity: 0.85; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+
+/* vocabulary */
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+@media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.terms { display: grid; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+
+/* theorem list */
+.thms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.thms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.thms li:last-child { border-bottom: 0; }
+.thms b { font-weight: 600; }
+.thms .what { grid-column: 1; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+.thms .go { grid-column: 2; grid-row: 1; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .thms li { grid-template-columns: minmax(0, 1fr); } .thms .go { grid-column: 1; grid-row: auto; } }
+
+/* demo */
+.demo { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 28px; align-items: center; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.demo svg { max-width: 320px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke-width: 2.5; }
+.handle.a .knob, .handle.b .knob { stroke: var(--ink); }
+.handle.p .knob { stroke: var(--fig-b); }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.big { font-family: var(--f-math); font-size: 1.35rem; display: grid; gap: 2px; }
+.big .r1 { color: var(--fig-b); }
+.big .r2 { color: var(--fig-a); }
+.big .eq { color: var(--muted); font-size: 1.05rem; }
+
+/* theorem + proof blocks */
+.thm { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (max-width: 680px) { .thm { grid-template-columns: minmax(0, 1fr); } .thm svg.fig { margin: 0 auto; } }
+.thm .body { display: grid; gap: 10px; min-width: 0; }
+.statement { font-size: 1.02rem; background: var(--mark); border-radius: 6px; padding: 8px 12px; margin: 0; max-width: none; }
+.given { font-family: var(--f-math); font-size: 1.05rem; margin: 0; }
+.given b { font-family: var(--f-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.proofs { display: grid; gap: 18px; }
+
+table.pf { width: 100%; border-collapse: collapse; }
+.pf-scroll { overflow-x: auto; }
+.pf th { font-family: var(--f-math); font-weight: 600; font-size: 1rem; text-align: left; padding: 4px 10px 6px; border-bottom: 2px solid var(--ink); }
+.pf th:nth-child(2) { border-right: 2px solid var(--ink); }
+.pf td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 0.95rem; }
+.pf td:first-child { color: var(--muted); font-family: var(--f-math); width: 1.8em; padding-right: 2px; text-align: right; }
+.pf td:nth-child(2) { font-family: var(--f-math); font-size: 1.04rem; border-right: 2px solid var(--ink); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.steps li { max-width: 64ch; padding-left: 2px; }
+.aside { font-size: 0.93rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; margin: 0; }
+
+.cta { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cta p { margin: 0; }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 14px; border-radius: 7px; }
+.btn-link:hover { filter: brightness(1.08); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="row" style="justify-content:space-between">
+      <a class="back" href="index.html">← <span class="brand">Scratch<em>work</em></span></a>
+      <button class="theme-btn" id="theme-toggle" type="button">Dark mode</button>
+    </div>
+    <h1>Circle <em>Theorems</em></h1>
+    <p class="lede">The parts of a circle, the theorems that connect them, and proofs of five of them. Most circle proofs come down to one idea: every radius has the same length.</p>
+  </header>
+
+  <section aria-labelledby="parts-h">
+    <h2 id="parts-h">Parts of a circle</h2>
+    <div class="vocab">
+      <div id="fig-vocab"></div>
+      <dl class="terms">
+        <div><dt>Center</dt><dd>The point <span class="m"><i>O</i></span> every point of the circle is the same distance from.</dd></div>
+        <div><dt>Radius</dt><dd>A segment from the center to the circle. All radii are congruent.</dd></div>
+        <div><dt>Chord</dt><dd>A segment with both endpoints on the circle.</dd></div>
+        <div><dt>Diameter</dt><dd>A chord through the center. It's two radii long.</dd></div>
+        <div><dt>Tangent</dt><dd>A line that touches the circle at exactly one point.</dd></div>
+        <div><dt>Arc</dt><dd>A piece of the circle between two points. Its measure is the central angle that cuts it off.</dd></div>
+        <div><dt>Central angle</dt><dd>An angle with its vertex at the center.</dd></div>
+        <div><dt>Inscribed angle</dt><dd>An angle with its vertex on the circle and sides that are chords.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">The theorems at a glance</h2>
+    <ul class="thms">
+      <li><b>Inscribed Angle Theorem</b><span class="what">An inscribed angle is half the central angle that cuts off the same arc.</span><a class="go" href="#p-inscribed">Proof below</a></li>
+      <li><b>Inscribed angles on the same arc are congruent</b><span class="what">Every inscribed angle cutting off a given arc is half that arc, so they're all equal.</span><a class="go" href="#p-inscribed">Follows from the first</a></li>
+      <li><b>Angle in a semicircle</b><span class="what">An inscribed angle that cuts off a diameter is a right angle.</span><a class="go" href="#p-thales">Proof below</a></li>
+      <li><b>Cyclic quadrilaterals</b><span class="what">If all four vertices of a quadrilateral are on a circle, opposite angles add up to 180°. Together they cut off the whole circle, 360°, and each is half its arc.</span></li>
+      <li><b>Tangent ⊥ radius</b><span class="what">A tangent is perpendicular to the radius drawn to the point where it touches.</span></li>
+      <li><b>Tangent segments</b><span class="what">The two tangent segments from a point outside a circle are congruent.</span><a class="go" href="#p-tangent">Proof below</a></li>
+      <li><b>Radius ⊥ chord</b><span class="what">A radius perpendicular to a chord cuts the chord in half.</span><a class="go" href="#p-chord">Proof below</a></li>
+      <li><b>Congruent chords</b><span class="what">In one circle, congruent chords cut off congruent arcs and are the same distance from the center.</span></li>
+      <li><b>Intersecting chords</b><span class="what">When two chords cross, the products of their pieces are equal: <span class="m"><i>AE</i> · <i>EB</i> = <i>CE</i> · <i>ED</i></span>.</span><a class="go" href="#p-chords">Proof below</a></li>
+      <li><b>Secants and tangents from a point</b><span class="what">From an outside point, (whole secant) · (outside piece) is the same for every secant, and equals (tangent)².</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="demo-h">
+    <h2 id="demo-h">See the Inscribed Angle Theorem</h2>
+    <div class="demo">
+      <svg class="fig" id="demo" viewBox="0 0 300 270" role="img" aria-label="A circle with points A, B and P you can drag. Inscribed angle APB and the arc AB it cuts off are measured."></svg>
+      <div class="readout">
+        <p class="hint" style="margin:0">Drag <b>A</b>, <b>B</b> and <b>P</b> around the circle, or focus a point and use the arrow keys.</p>
+        <div class="big" aria-live="polite">
+          <span class="r1" id="ro-ins"></span>
+          <span class="r2" id="ro-arc"></span>
+          <span class="eq" id="ro-eq"></span>
+        </div>
+        <p class="hint" style="margin:0">Slide <b>P</b> along the circle without crossing <b>A</b> or <b>B</b>: the angle never changes, because the arc it cuts off doesn't change.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="proofs-h">
+    <h2 id="proofs-h">Proofs</h2>
+    <div class="proofs">
+
+      <article class="thm" id="p-inscribed">
+        <div id="fig-inscribed"></div>
+        <div class="body">
+          <h3>Inscribed Angle Theorem</h3>
+          <p class="statement">An inscribed angle is half the central angle that cuts off the same arc.</p>
+          <p>Here is the key case, where one side of the inscribed angle <span class="m">∠<i>CPB</i></span> is a diameter, <span class="m"><span class="seg"><i>PC</i></span></span>. Call <span class="m">∠<i>CPB</i> = <i>x</i></span>.</p>
+          <ol class="steps">
+            <li><span class="m"><span class="seg"><i>OP</i></span> ≅ <span class="seg"><i>OB</i></span></span> because they're both radii, so <span class="m">△<i>OPB</i></span> is isosceles.</li>
+            <li>Base angles of an isosceles triangle are congruent, so <span class="m">∠<i>OBP</i> = ∠<i>OPB</i> = <i>x</i></span>.</li>
+            <li><span class="m">∠<i>COB</i></span> is an exterior angle of <span class="m">△<i>OPB</i></span>, so it equals the sum of the two far angles: <span class="m">∠<i>COB</i> = <i>x</i> + <i>x</i> = 2<i>x</i></span>.</li>
+            <li>So <span class="m">∠<i>CPB</i> = <i>x</i> = ½ ∠<i>COB</i></span>.</li>
+          </ol>
+          <p class="aside">If the center is inside the angle, draw the diameter from <span class="m"><i>P</i></span> and add two key cases together. If the center is outside, subtract one key case from the other. Either way you still get half.</p>
+        </div>
+      </article>
+
+      <article class="thm" id="p-thales">
+        <div id="fig-thales"></div>
+        <div class="body">
+          <h3>Angle in a semicircle</h3>
+          <p class="statement">An inscribed angle that cuts off a diameter is a right angle.</p>
+          <ol class="steps">
+            <li><span class="m">∠<i>APB</i></span> is inscribed, and its sides end at <span class="m"><i>A</i></span> and <span class="m"><i>B</i></span>, the ends of a diameter.</li>
+            <li>The central angle on the same arc is <span class="m">∠<i>AOB</i></span>, a straight angle: 180°.</li>
+            <li>By the Inscribed Angle Theorem, <span class="m">∠<i>APB</i> = ½ · 180° = 90°</span>.</li>
+          </ol>
+          <p class="aside">This works wherever <span class="m"><i>P</i></span> sits on the circle. It's a quick way to build a right angle with a compass.</p>
+        </div>
+      </article>
+
+      <article class="thm" id="p-tangent">
+        <div id="fig-tangent"></div>
+        <div class="body">
+          <h3>Tangent segments are congruent</h3>
+          <p class="given"><b>Given</b><span class="seg"><i>PA</i></span> and <span class="seg"><i>PB</i></span> are tangent to ⊙<i>O</i> at <i>A</i> and <i>B</i></p>
+          <p class="given"><b>Prove</b><span class="seg"><i>PA</i></span> ≅ <span class="seg"><i>PB</i></span></p>
+          <div class="pf-scroll"><table class="pf">
+            <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+            <tbody>
+              <tr><td>1.</td><td><span class="seg">PA</span>, <span class="seg">PB</span> tangent to ⊙O at A, B</td><td>Given</td></tr>
+              <tr><td>2.</td><td><span class="seg">OA</span> ⊥ <span class="seg">PA</span>, <span class="seg">OB</span> ⊥ <span class="seg">PB</span></td><td>A tangent is ⊥ to the radius at the point of tangency</td></tr>
+              <tr><td>3.</td><td>∠OAP and ∠OBP are right angles</td><td>Definition of perpendicular lines</td></tr>
+              <tr><td>4.</td><td><span class="seg">OA</span> ≅ <span class="seg">OB</span></td><td>All radii of a circle are congruent</td></tr>
+              <tr><td>5.</td><td><span class="seg">OP</span> ≅ <span class="seg">OP</span></td><td>Reflexive Property</td></tr>
+              <tr><td>6.</td><td>△OAP ≅ △OBP</td><td>HL</td></tr>
+              <tr><td>7.</td><td><span class="seg">PA</span> ≅ <span class="seg">PB</span></td><td>CPCTC</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </article>
+
+      <article class="thm" id="p-chord">
+        <div id="fig-chord"></div>
+        <div class="body">
+          <h3>A radius perpendicular to a chord bisects it</h3>
+          <p class="given"><b>Given</b><span class="seg"><i>OC</i></span> is a radius of ⊙<i>O</i>, and <span class="seg"><i>OC</i></span> ⊥ <span class="seg"><i>AB</i></span> at <i>M</i></p>
+          <p class="given"><b>Prove</b><span class="seg"><i>OC</i></span> bisects <span class="seg"><i>AB</i></span></p>
+          <div class="pf-scroll"><table class="pf">
+            <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+            <tbody>
+              <tr><td>1.</td><td><span class="seg">OC</span> ⊥ <span class="seg">AB</span> at M</td><td>Given</td></tr>
+              <tr><td>2.</td><td>∠OMA and ∠OMB are right angles</td><td>Definition of perpendicular lines</td></tr>
+              <tr><td>3.</td><td><span class="seg">OA</span> ≅ <span class="seg">OB</span></td><td>All radii of a circle are congruent</td></tr>
+              <tr><td>4.</td><td><span class="seg">OM</span> ≅ <span class="seg">OM</span></td><td>Reflexive Property</td></tr>
+              <tr><td>5.</td><td>△OMA ≅ △OMB</td><td>HL</td></tr>
+              <tr><td>6.</td><td><span class="seg">AM</span> ≅ <span class="seg">BM</span></td><td>CPCTC</td></tr>
+              <tr><td>7.</td><td><span class="seg">OC</span> bisects <span class="seg">AB</span></td><td>Definition of segment bisector</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </article>
+
+      <article class="thm" id="p-chords">
+        <div id="fig-chords"></div>
+        <div class="body">
+          <h3>Intersecting chords</h3>
+          <p class="given"><b>Given</b>Chords <span class="seg"><i>AB</i></span> and <span class="seg"><i>CD</i></span> of ⊙<i>O</i> meet at <i>E</i></p>
+          <p class="given"><b>Prove</b><i>AE</i> · <i>EB</i> = <i>CE</i> · <i>ED</i></p>
+          <p class="hint">Draw <span class="seg">AC</span> and <span class="seg">DB</span> to make the two shaded triangles.</p>
+          <div class="pf-scroll"><table class="pf">
+            <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+            <tbody>
+              <tr><td>1.</td><td>Chords <span class="seg">AB</span> and <span class="seg">CD</span> meet at E</td><td>Given</td></tr>
+              <tr><td>2.</td><td>∠AEC ≅ ∠DEB</td><td>Vertical Angles Theorem</td></tr>
+              <tr><td>3.</td><td>∠CAB ≅ ∠CDB</td><td>Inscribed angles that cut off the same arc (arc CB) are congruent</td></tr>
+              <tr><td>4.</td><td>△AEC ~ △DEB</td><td>AA Similarity</td></tr>
+              <tr><td>5.</td><td><i>AE</i>/<i>DE</i> = <i>CE</i>/<i>BE</i></td><td>Corresponding sides of similar triangles are proportional</td></tr>
+              <tr><td>6.</td><td><i>AE</i> · <i>EB</i> = <i>CE</i> · <i>ED</i></td><td>Multiply both sides by <i>DE</i> · <i>BE</i></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Practice">
+    <p>Want to try one yourself first? Copy the Given and Prove lines into the Proof Builder and write the steps before you look.</p>
+    <a class="btn-link" href="proof-builder.html">Open the Proof Builder →</a>
+  </section>
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <a href="index.html">All tools</a>
+  </footer>
+</div>
+
+<script>
+(() => {
+  /* ---------- tiny figure kit: points placed by angle on a circle, so everything is exact ---------- */
+  const f = n => +n.toFixed(1);
+  const at = (o, r, deg) => { const t = deg * Math.PI / 180; return [o[0] + r * Math.cos(t), o[1] - r * Math.sin(t)]; };
+  const mathAngle = (from, to) => Math.atan2(-(to[1] - from[1]), to[0] - from[0]) * 180 / Math.PI;
+  const norm = d => ((d % 360) + 360) % 360;
+  const L = (a, b, c = "ln") => `<line class="${c}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`;
+  const C = (o, r) => `<circle class="cc" cx="${f(o[0])}" cy="${f(o[1])}" r="${r}"/>`;
+  const D = a => `<circle class="dot" cx="${f(a[0])}" cy="${f(a[1])}" r="3.2"/>`;
+  const T = (a, s, c = "") => `<text${c ? ` class="${c}"` : ""} x="${f(a[0])}" y="${f(a[1])}" text-anchor="middle" dominant-baseline="central">${s}</text>`;
+  // arc drawn counterclockwise (math sense) from d1 to d2
+  const Arc = (o, r, d1, d2, c) => {
+    const m = norm(d2 - d1), a = at(o, r, d1), b = at(o, r, d2);
+    return `<path class="${c}" d="M${f(a[0])} ${f(a[1])} A${r} ${r} 0 ${m > 180 ? 1 : 0} 0 ${f(b[0])} ${f(b[1])}"/>`;
+  };
+  // the smaller angle at vertex v between rays to p and q
+  const angleSpan = (v, p, q) => {
+    let a1 = mathAngle(v, p), a2 = mathAngle(v, q);
+    if (norm(a2 - a1) > 180) [a1, a2] = [a2, a1];
+    return [a1, a1 + norm(a2 - a1)];
+  };
+  const AM = (v, p, q, r = 18, c = "am") => { const [a1, a2] = angleSpan(v, p, q); return Arc(v, r, a1, a2, c); };
+  const AL = (v, p, q, r, s, c = "val") => { const [a1, a2] = angleSpan(v, p, q); return T(at(v, r, (a1 + a2) / 2), s, c); };
+  const RM = (v, p, q, s = 10) => {
+    const u = [p[0] - v[0], p[1] - v[1]], w = [q[0] - v[0], q[1] - v[1]];
+    const lu = Math.hypot(...u), lw = Math.hypot(...w);
+    const a = [v[0] + u[0] / lu * s, v[1] + u[1] / lu * s], b = [v[0] + w[0] / lw * s, v[1] + w[1] / lw * s];
+    return `<path class="rm" d="M${f(a[0])} ${f(a[1])} L${f(a[0] + b[0] - v[0])} ${f(a[1] + b[1] - v[1])} L${f(b[0])} ${f(b[1])}"/>`;
+  };
+  const tri = (pts, c) => `<polygon class="${c}" points="${pts.map(p => f(p[0]) + "," + f(p[1])).join(" ")}"/>`;
+  const svg = (vb, inner, label) => `<svg class="fig" viewBox="${vb}" role="img" aria-label="${label}">${inner}</svg>`;
+  const meet = (p1, p2, p3, p4) => {
+    const d = (p1[0] - p2[0]) * (p3[1] - p4[1]) - (p1[1] - p2[1]) * (p3[0] - p4[0]);
+    const a = p1[0] * p2[1] - p1[1] * p2[0], b = p3[0] * p4[1] - p3[1] * p4[0];
+    return [(a * (p3[0] - p4[0]) - (p1[0] - p2[0]) * b) / d, (a * (p3[1] - p4[1]) - (p1[1] - p2[1]) * b) / d];
+  };
+  const put = (id, html) => { document.getElementById(id).innerHTML = html; };
+
+  /* parts of a circle */
+  {
+    const o = [150, 128], r = 92;
+    const rad = at(o, r, 35), d1 = at(o, r, 155), d2 = at(o, r, 335), c1 = at(o, r, 212), c2 = at(o, r, 292), tp = at(o, r, 90);
+    put("fig-vocab", svg("0 0 300 250",
+      Arc(o, r, 335, 35, "arc-hl") + C(o, r)
+      + L([tp[0] - 80, tp[1]], [tp[0] + 80, tp[1]], "lb2") + L(o, rad, "la") + L(d1, d2) + L(c1, c2)
+      + [o, rad, d1, d2, c1, c2, tp].map(D).join("")
+      + T([o[0] - 4, o[1] + 14], "O")
+      + T([186, 86], "radius", "word") + T([92, 125], "diameter", "word") + T([172, 218], "chord", "word")
+      + T([tp[0] + 62, tp[1] - 10], "tangent", "word") + T(at(o, r + 22, 5), "arc", "word"),
+      "A circle with center O, a radius, a diameter, a chord, a tangent line at the top and a highlighted arc."));
+  }
+
+  /* inscribed angle, key case: one side is a diameter */
+  {
+    const o = [130, 130], r = 95, P = at(o, r, 100), Cc = at(o, r, 280), B = at(o, r, 330);
+    put("fig-inscribed", svg("0 0 260 260",
+      Arc(o, r, 280, 330, "arc-hl") + C(o, r) + L(P, Cc) + L(P, B) + L(o, B, "soft")
+      + AM(P, Cc, B, 30) + AM(B, P, o, 24) + AM(o, Cc, B, 16, "am2")
+      + AL(P, Cc, B, 44, "x") + AL(B, P, o, 38, "x") + AL(o, Cc, B, 30, "2x", "val")
+      + [o, P, Cc, B].map(D).join("")
+      + T(at(o, r + 15, 100), "P") + T(at(o, r + 15, 280), "C") + T(at(o, r + 15, 330), "B") + T([o[0] - 14, o[1] - 4], "O"),
+      "Circle with center O. P and C are ends of a diameter. Angle CPB is x, angle OBP is x, and central angle COB is 2x."));
+  }
+
+  /* angle in a semicircle */
+  {
+    const o = [130, 130], r = 95, A = at(o, r, 180), B = at(o, r, 0), P = at(o, r, 62);
+    put("fig-thales", svg("0 0 260 250",
+      C(o, r) + L(A, B) + L(P, A, "la") + L(P, B, "la") + RM(P, A, B, 12)
+      + [o, A, B, P].map(D).join("")
+      + T(at(o, r + 15, 180), "A") + T(at(o, r + 15, 0), "B") + T(at(o, r + 15, 62), "P") + T([o[0], o[1] + 15], "O"),
+      "Circle with diameter AB and a point P on the circle. Angle APB is marked as a right angle."));
+  }
+
+  /* tangent segments */
+  {
+    const o = [92, 120], r = 66, P = [262, 120], al = Math.acos(r / (P[0] - o[0])) * 180 / Math.PI;
+    const A = at(o, r, al), B = at(o, r, -al);
+    put("fig-tangent", svg("0 0 290 240",
+      tri([o, A, P], "tri-a") + tri([o, B, P], "tri-b")
+      + C(o, r) + L(P, A, "la") + L(P, B, "lb2") + L(o, A) + L(o, B) + L(o, P, "soft")
+      + RM(A, o, P, 10) + RM(B, o, P, 10)
+      + [o, A, B, P].map(D).join("")
+      + T(at(o, r + 15, al), "A") + T(at(o, r + 15, -al), "B") + T([P[0] + 14, P[1]], "P") + T([o[0] - 14, o[1]], "O"),
+      "Circle with center O and outside point P. Tangent segments PA and PB touch the circle at A and B, with right angles at A and B."));
+  }
+
+  /* radius perpendicular to a chord */
+  {
+    const o = [130, 120], r = 95, A = at(o, r, 205), B = at(o, r, 335), Cc = at(o, r, 270), M = [o[0], A[1]];
+    put("fig-chord", svg("0 0 260 240",
+      tri([o, M, A], "tri-a") + tri([o, M, B], "tri-b")
+      + C(o, r) + L(A, B) + L(o, Cc, "la") + L(o, A, "soft") + L(o, B, "soft") + RM(M, B, o, 9)
+      + [o, A, B, Cc, M].map(D).join("")
+      + T(at(o, r + 15, 205), "A") + T(at(o, r + 15, 335), "B") + T(at(o, r + 15, 270), "C") + T([o[0] + 13, o[1] - 6], "O") + T([M[0] - 12, M[1] + 13], "M"),
+      "Circle with center O and chord AB. Radius OC crosses AB at M at a right angle."));
+  }
+
+  /* intersecting chords */
+  {
+    const o = [130, 125], r = 98, A = at(o, r, 155), B = at(o, r, 320), Cc = at(o, r, 72), Dd = at(o, r, 222), E = meet(A, B, Cc, Dd);
+    put("fig-chords", svg("0 0 260 250",
+      tri([A, E, Cc], "tri-a") + tri([Dd, E, B], "tri-b")
+      + C(o, r) + L(A, B) + L(Cc, Dd) + L(A, Cc, "la") + L(Dd, B, "lb2")
+      + AM(A, Cc, E, 22) + AM(Dd, B, E, 22)
+      + [A, B, Cc, Dd, E].map(D).join("")
+      + T(at(o, r + 15, 155), "A") + T(at(o, r + 15, 320), "B") + T(at(o, r + 15, 72), "C") + T(at(o, r + 15, 222), "D") + T([E[0] + 4, E[1] + 16], "E"),
+      "Circle with chords AB and CD crossing at E. Triangles AEC and DEB are shaded, with matching angle marks at A and D."));
+  }
+
+  /* ---------- interactive inscribed angle ---------- */
+  const demo = document.getElementById("demo");
+  const o = [150, 132], r = 105;
+  const st = { a: 215, b: 325, p: 100 };
+  function ccwContains(from, to, x) { return norm(x - from) < norm(to - from); }
+  function draw() {
+    const A = at(o, r, st.a), B = at(o, r, st.b), Pp = at(o, r, st.p);
+    // the arc AB that does NOT contain P
+    const [s, e] = ccwContains(st.a, st.b, st.p) ? [st.b, st.a] : [st.a, st.b];
+    const arcDeg = norm(e - s);
+    const v1 = [A[0] - Pp[0], A[1] - Pp[1]], v2 = [B[0] - Pp[0], B[1] - Pp[1]];
+    const ins = Math.acos((v1[0] * v2[0] + v1[1] * v2[1]) / (Math.hypot(...v1) * Math.hypot(...v2))) * 180 / Math.PI;
+    const centralLines = arcDeg < 180 ? AM(o, A, B, 20, "am2") : Arc(o, 20, s, e, "am2");
+    demo.innerHTML = Arc(o, r, s, e, "arc-hl") + C(o, r)
+      + L(o, A, "soft") + L(o, B, "soft") + L(Pp, A, "lb2") + L(Pp, B, "lb2")
+      + centralLines + AM(Pp, A, B, 24)
+      + D(o) + T([o[0] + 12, o[1] + 12], "O")
+      + handle("a", A, "A") + handle("b", B, "B") + handle("p", Pp, "P")
+      + T(at(o, r + 20, st.a), "A") + T(at(o, r + 20, st.b), "B") + T(at(o, r + 20, st.p), "P");
+    const fmt = n => { const x = Math.round(n * 10) / 10; return Number.isInteger(x) ? String(x) : x.toFixed(1); };
+    document.getElementById("ro-ins").textContent = `∠APB = ${fmt(ins)}°`;
+    document.getElementById("ro-arc").textContent = `arc AB = ${fmt(arcDeg)}°`;
+    document.getElementById("ro-eq").textContent = `½ × ${fmt(arcDeg)}° = ${fmt(arcDeg / 2)}°`;
+  }
+  const handle = (k, p, name) => `<g class="handle ${k}" data-k="${k}" tabindex="0" role="slider" aria-label="Point ${name}, at ${Math.round(st[k])} degrees around the circle" aria-valuemin="0" aria-valuemax="359" aria-valuenow="${Math.round(norm(st[k]))}"><circle class="hit" cx="${f(p[0])}" cy="${f(p[1])}" r="18"/><circle class="knob" cx="${f(p[0])}" cy="${f(p[1])}" r="7"/></g>`;
+  const tooClose = (k, deg) => ["a", "b", "p"].some(j => j !== k && Math.min(norm(deg - st[j]), norm(st[j] - deg)) < 8);
+  function setPoint(k, deg) {
+    deg = Math.round(norm(deg));
+    if (tooClose(k, deg)) return false;
+    st[k] = deg; draw(); return true;
+  }
+  let dragging = null;
+  const toSvg = e => { const pt = demo.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(demo.getScreenCTM().inverse()); };
+  demo.addEventListener("pointerdown", e => {
+    const h = e.target.closest(".handle"); if (!h) return;
+    dragging = h.dataset.k; demo.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  demo.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const p = toSvg(e); setPoint(dragging, Math.atan2(-(p.y - o[1]), p.x - o[0]) * 180 / Math.PI);
+  });
+  const stop = () => { if (dragging) { const k = dragging; dragging = null; const h = demo.querySelector(`.handle.${k}`); h && h.focus({ preventScroll: true }); } };
+  demo.addEventListener("pointerup", stop); demo.addEventListener("pointercancel", stop);
+  demo.addEventListener("keydown", e => {
+    const h = e.target.closest(".handle"); if (!h) return;
+    const k = h.dataset.k, step = e.shiftKey ? 10 : 2;
+    let d = 0;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") d = step;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") d = -step;
+    else return;
+    e.preventDefault();
+    let target = st[k] + d;
+    while (tooClose(k, norm(target)) && Math.abs(target - st[k]) < 360) target += d;
+    setPoint(k, target);
+    const again = demo.querySelector(`.handle.${k}`); again && again.focus();
+  });
+  draw();
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+</body>
+</html>
