@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* polynomial page */
+.anatomy { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 22px 16px 16px; }
+.part { display: grid; justify-items: center; gap: 8px; padding: 0 6px; }
+.part .t { font-family: var(--f-math); font-size: clamp(1.5rem, 5vw, 2.2rem); }
+.part .tag-l { font-size: 0.75rem; color: var(--muted); border-top: 2px solid var(--rule); padding-top: 4px; white-space: nowrap; }
+.part.lead .tag-l { border-color: var(--fig-a); color: var(--fig-a); }
+.part.const .tag-l { border-color: var(--fig-b); color: var(--fig-b); }
+.glossary { margin-top: 18px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.glossary div { grid-template-columns: 9.5em minmax(0, 1fr); }
+@media (max-width: 520px) { .glossary div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+table.mini-t { border-collapse: collapse; width: 100%; }
+table.mini-t td { padding: 5px 8px; border-bottom: 1px solid var(--rule); }
+table.mini-t td:first-child { font-family: var(--f-math); color: var(--muted); width: 2.2em; text-align: right; }
+table.mini-t td:nth-child(2) { font-weight: 500; }
+h3.sub { margin: 18px 0 8px; font-size: 1.15rem; }
+.ends { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+@media (max-width: 700px) { .ends { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.end-fig { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; display: grid; gap: 6px; min-width: 0; }
+.end-fig svg, .sym-fig { width: 100%; height: auto; display: block; }
+.sym-fig { max-width: 240px; margin: 0 auto; }
+.end-fig figcaption { display: grid; gap: 2px; font-size: 0.8rem; text-align: center; }
+.end-fig figcaption span { color: var(--muted); }
+.axis { stroke: var(--rule); stroke-width: 1.2; }
+.curve { fill: none; stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; }
+.ahead { fill: var(--pen); }
+.walk { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 16px 18px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.walk-head { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: space-between; align-items: center; }
+.btn { font: 500 0.88rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); color: var(--sheet); }
+.step-n { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: center; }
+.ld-scroll { overflow-x: auto; padding: 4px 0; }
+.ld { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; row-gap: 2px; }
+.ld-c { padding: 3px 8px; text-align: center; white-space: nowrap; }
+.ld-c.dv { text-align: right; padding-right: 12px; }
+.ld-c.dd { border-top: 1.8px solid var(--ink); }
+.ld-c.dd.first { border-left: 1.8px solid var(--ink); border-top-left-radius: 10px; }
+.ld-c.q { color: var(--fig-a); font-weight: 600; }
+.ld-c.pr { color: var(--fig-b); border-bottom: 1.4px solid var(--ink); }
+.ld-c.rem { box-shadow: inset 0 0 0 1.5px var(--fig-b); border-radius: 5px; }
+.ld-c.hot { background: var(--mark); border-radius: 4px; }
+.caption { margin: 0; min-height: 3em; font-size: 0.98rem; }
+.pitfalls { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.pitfalls li { display: grid; gap: 2px; }
+.pitfalls b { font-weight: 600; }
+.pitfalls span { color: var(--muted); max-width: 64ch; }
+.syn-wrap { overflow-x: auto; display: grid; justify-content: center; padding: 6px 0; }
+.syn { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; }
+.sc { padding: 6px 8px; text-align: center; min-height: 2.4em; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.sc.cbox { border-right: 1.8px solid var(--ink); border-bottom: 1.8px solid var(--ink); color: var(--pen); font-weight: 600; margin-right: 6px; }
+.sc.mid { border-bottom: 1.8px solid var(--ink); color: var(--muted); }
+.sc.bot { font-weight: 600; }
+.sc.rbox { box-shadow: inset 0 0 0 1.8px var(--fig-b); border-radius: 4px; }
+.sc.good { background: rgba(47, 122, 74, 0.14); border-radius: 4px; }
+.sc.bad { background: rgba(168, 56, 42, 0.14); border-radius: 4px; }
+.si { width: 3.4em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.si:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.9rem; font-weight: 500; }
+.field input { font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; width: 100%; min-width: 0; }
+.tag { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mark); color: var(--ink); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: rgba(47, 122, 74, 0.12); color: var(--ink); }
+.msg.no { background: rgba(168, 56, 42, 0.1); color: var(--ink); }
+.msg.info { background: var(--pen-soft); color: var(--ink); }
+</style>
+<title>Polynomials and Division</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one textbook column; ruler-drawn figures beside each statement, proofs as ruled two-column charts, the quadrilateral family as a property grid. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --fig-a: #2e5e7e;
+  --fig-b: #a8382a;
+  --fig-a-soft: rgba(46, 94, 126, 0.12);
+  --fig-b-soft: rgba(168, 56, 42, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --fig-a: #86b4ff; --fig-b: #ff8a7e;
+    --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --fig-a: #86b4ff; --fig-b: #ff8a7e;
+  --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 44px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.6rem; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.m { font-family: var(--f-math); font-size: 1.07em; white-space: nowrap; }
+.m i { font-style: italic; }
+.seg { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+section { min-width: 0; }
+
+/* figures */
+svg.fig { display: block; width: 100%; height: auto; max-width: 300px; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+.cc { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb2 { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.arc-hl { stroke: var(--mark-edge); stroke-width: 7; fill: none; stroke-linecap: round; opacity: 0.85; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+
+/* vocabulary */
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+@media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.terms { display: grid; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+
+/* theorem list */
+.thms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.thms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.thms li:last-child { border-bottom: 0; }
+.thms b { font-weight: 600; }
+.thms .what { grid-column: 1; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+.thms .go { grid-column: 2; grid-row: 1; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .thms li { grid-template-columns: minmax(0, 1fr); } .thms .go { grid-column: 1; grid-row: auto; } }
+
+/* demo */
+.demo { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 28px; align-items: center; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.demo svg { max-width: 320px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke-width: 2.5; }
+.handle.a .knob, .handle.b .knob { stroke: var(--ink); }
+.handle.p .knob { stroke: var(--fig-b); }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.big { font-family: var(--f-math); font-size: 1.35rem; display: grid; gap: 2px; }
+.big .r1 { color: var(--fig-b); }
+.big .r2 { color: var(--fig-a); }
+.big .eq { color: var(--muted); font-size: 1.05rem; }
+
+/* theorem + proof blocks */
+.thm { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (max-width: 680px) { .thm { grid-template-columns: minmax(0, 1fr); } .thm svg.fig { margin: 0 auto; } }
+.thm .body { display: grid; gap: 10px; min-width: 0; }
+.statement { font-size: 1.02rem; background: var(--mark); border-radius: 6px; padding: 8px 12px; margin: 0; max-width: none; }
+.given { font-family: var(--f-math); font-size: 1.05rem; margin: 0; }
+.given b { font-family: var(--f-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.proofs { display: grid; gap: 18px; }
+
+table.pf { width: 100%; border-collapse: collapse; }
+.pf-scroll { overflow-x: auto; }
+.pf th { font-family: var(--f-math); font-weight: 600; font-size: 1rem; text-align: left; padding: 4px 10px 6px; border-bottom: 2px solid var(--ink); }
+.pf th:nth-child(2) { border-right: 2px solid var(--ink); }
+.pf td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 0.95rem; }
+.pf td:first-child { color: var(--muted); font-family: var(--f-math); width: 1.8em; padding-right: 2px; text-align: right; }
+.pf td:nth-child(2) { font-family: var(--f-math); font-size: 1.04rem; border-right: 2px solid var(--ink); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.steps li { max-width: 64ch; padding-left: 2px; }
+.aside { font-size: 0.93rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; margin: 0; }
+
+.cta { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cta p { margin: 0; }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 14px; border-radius: 7px; }
+.btn-link:hover { filter: brightness(1.08); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* polygon page additions */
+.mid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 680px) { .mid-grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.15rem; }
+.card .statement { font-size: 0.97rem; }
+.card svg.fig { margin: 0 auto; max-width: 280px; }
+.work { margin: 0; padding-left: 1.2em; display: grid; gap: 3px; font-family: var(--f-math); font-size: 1.03rem; }
+.work li::marker { color: var(--muted); font-family: var(--f-ui); font-size: 0.85rem; }
+#mid-demo { max-width: 340px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; stroke: var(--pen); }
+.dash { stroke-dasharray: 5 4; }
+table.names { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 auto; }
+table.names th, table.names td { padding: 4px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.names th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.names td:first-child { font-family: var(--f-math); text-align: right; color: var(--muted); }
+.vocab .terms div { grid-template-columns: 7em minmax(0, 1fr); }
+.pair-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.pair-figs figure, .quads figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.pair-figs figcaption, .quads figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (max-width: 520px) { .pair-figs { grid-template-columns: minmax(0, 1fr); } }
+table.formulas { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; min-width: 460px; }
+table.formulas th, table.formulas td { padding: 9px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.formulas th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.formulas td.m { font-size: 1.08rem; }
+table.formulas td:last-child { font-family: var(--f-math); color: var(--pen); font-variant-numeric: tabular-nums; }
+.stepper { display: inline-flex; align-items: center; gap: 12px; }
+.step-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 1.2rem var(--f-ui); cursor: pointer; }
+.step-btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.step-btn:disabled { opacity: 0.4; cursor: default; }
+.n-show { font-size: 1.05rem; }
+.n-show b { font-family: var(--f-math); font-size: 1.3rem; color: var(--pen); }
+.calc { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.98rem; }
+.calc b { font-family: var(--f-math); font-size: 1.1rem; color: var(--fig-b); }
+.quads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+@media (max-width: 760px) { .quads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+svg.fig.mini { max-width: 120px; }
+table.qtable { border-collapse: collapse; width: 100%; min-width: 720px; background: var(--sheet); border: 1px solid var(--rule); }
+table.qtable th, table.qtable td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: center; font-size: 0.88rem; vertical-align: middle; }
+table.qtable thead th { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+table.qtable tbody th { text-align: left; font-weight: 500; position: sticky; left: 0; background: var(--sheet); min-width: 13em; }
+table.qtable td.yes { color: var(--fig-a); font-size: 1.05rem; font-weight: 600; }
+table.qtable td.no { color: var(--muted); }
+table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--pen-soft); }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="row" style="justify-content:space-between">
+      <a class="back" href="index.html">← <span class="brand">Scratch<em>work</em></span></a>
+      <button class="theme-btn" id="theme-toggle" type="button">Dark mode</button>
+    </div>
+    <h1>Polynomials <em>and Division</em></h1>
+    <p class="lede">The words used to describe polynomials, then two ways to divide them: long division, which always works, and synthetic division, the shortcut for dividing by <span class="m"><i>x</i> − <i>c</i></span>.</p>
+  </header>
+
+  <section aria-labelledby="anat-h">
+    <h2 id="anat-h">Parts of a polynomial</h2>
+    <div class="anatomy" aria-label="4x cubed minus 2x squared plus 7x minus 5, with each part labeled">
+      <div class="part lead"><span class="t">4<i>x</i>³</span><span class="tag-l">leading term</span></div>
+      <div class="part"><span class="t">− 2<i>x</i>²</span><span class="tag-l">coefficient −2</span></div>
+      <div class="part"><span class="t">+ 7<i>x</i></span><span class="tag-l">term of degree 1</span></div>
+      <div class="part const"><span class="t">− 5</span><span class="tag-l">constant term</span></div>
+    </div>
+    <p class="hint" style="text-align:center;margin-top:8px">Leading coefficient 4 · degree 3 · four terms · cubic</p>
+
+    <dl class="terms glossary">
+      <div><dt>Term</dt><dd>One piece of the polynomial: a number times a power of <i>x</i>, like −2<i>x</i>². Terms are separated by + and −.</dd></div>
+      <div><dt>Coefficient</dt><dd>The number in front of the variable. In −2<i>x</i>² it's −2, sign included. In <i>x</i>³ it's 1.</dd></div>
+      <div><dt>Constant term</dt><dd>The term with no <i>x</i>. It's the polynomial's value at <i>x</i> = 0, its <i>y</i>-intercept.</dd></div>
+      <div><dt>Degree of a term</dt><dd>The exponent on <i>x</i>. 7<i>x</i> has degree 1, and a constant has degree 0.</dd></div>
+      <div><dt>Degree</dt><dd>The highest degree of any term. It tells you the most roots and turns the graph can have.</dd></div>
+      <div><dt>Leading term</dt><dd>The term with the highest degree. Its coefficient is the <b>leading coefficient</b>.</dd></div>
+      <div><dt>Standard form</dt><dd>Terms written from highest degree to lowest, like 4<i>x</i>³ − 2<i>x</i>² + 7<i>x</i> − 5.</dd></div>
+      <div><dt>Root (zero)</dt><dd>A value of <i>x</i> that makes the polynomial equal 0. Real roots are where the graph crosses or touches the <i>x</i>-axis.</dd></div>
+    </dl>
+
+    <div class="mid-grid" style="margin-top:16px">
+      <div class="card">
+        <h3>Names by degree</h3>
+        <table class="mini-t">
+          <tbody>
+            <tr><td>0</td><td>Constant</td><td class="m">7</td></tr>
+            <tr><td>1</td><td>Linear</td><td class="m">3<i>x</i> − 1</td></tr>
+            <tr><td>2</td><td>Quadratic</td><td class="m"><i>x</i>² + 4<i>x</i></td></tr>
+            <tr><td>3</td><td>Cubic</td><td class="m">2<i>x</i>³ − <i>x</i></td></tr>
+            <tr><td>4</td><td>Quartic</td><td class="m"><i>x</i>⁴ − 16</td></tr>
+            <tr><td>5</td><td>Quintic</td><td class="m"><i>x</i>⁵ + <i>x</i>²</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Names by number of terms</h3>
+        <table class="mini-t">
+          <tbody>
+            <tr><td>1</td><td>Monomial</td><td class="m">−5<i>x</i>³</td></tr>
+            <tr><td>2</td><td>Binomial</td><td class="m"><i>x</i> − 4</td></tr>
+            <tr><td>3</td><td>Trinomial</td><td class="m"><i>x</i>² + 5<i>x</i> + 6</td></tr>
+            <tr><td>4+</td><td>Polynomial</td><td class="m"><i>x</i>³ − <i>x</i>² + <i>x</i> − 1</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">Both names together describe it: <i>x</i>² − 9 is a quadratic binomial.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="eo-h">
+    <h2 id="eo-h">Even and odd</h2>
+    <p>"Even" and "odd" mean two different things for polynomials. Students mix them up all the time, so keep them apart.</p>
+
+    <h3 class="sub">1. Even or odd degree: end behavior</h3>
+    <p>For large <i>x</i>, the leading term takes over, so the degree and the sign of the leading coefficient decide which way the ends of the graph point.</p>
+    <div class="ends" id="ends"></div>
+    <p class="hint">Even degree: both ends go the same way. Odd degree: the ends go opposite ways.</p>
+
+    <h3 class="sub">2. Even and odd functions: symmetry</h3>
+    <div class="mid-grid">
+      <div class="card">
+        <h3>Even function</h3>
+        <p class="statement" style="margin:0"><i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>)</p>
+        <div id="fig-even"></div>
+        <p style="margin:0">Mirror image across the <i>y</i>-axis. A polynomial is even when <b>every</b> power of <i>x</i> is even. The constant term counts as <i>x</i>⁰, which is even.</p>
+        <p class="m" style="margin:0;white-space:normal"><i>x</i>⁴ − 3<i>x</i>² + 1</p>
+      </div>
+      <div class="card">
+        <h3>Odd function</h3>
+        <p class="statement" style="margin:0"><i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>)</p>
+        <div id="fig-odd"></div>
+        <p style="margin:0">Symmetric about the origin: turn it 180° and it looks the same. A polynomial is odd when <b>every</b> power of <i>x</i> is odd, with no constant term.</p>
+        <p class="m" style="margin:0;white-space:normal"><i>x</i>³ − 4<i>x</i></p>
+      </div>
+    </div>
+    <p class="aside" style="margin-top:14px">Most polynomials are <b>neither</b>. <i>x</i>² + <i>x</i> has even degree, but it isn't an even function, because it has an odd power. Even degree describes the ends of the graph. Even function describes symmetry.</p>
+  </section>
+
+  <section aria-labelledby="long-h">
+    <h2 id="long-h">Long division</h2>
+    <p>Polynomial long division works like long division with numbers: <b>divide, multiply, subtract, bring down</b>, and repeat. It works for any divisor.</p>
+    <div class="walk">
+      <div class="walk-head">
+        <p class="m" style="margin:0;font-size:1.15rem;white-space:normal">(2<i>x</i>³ + 3<i>x</i>² − 5<i>x</i> + 6) ÷ (<i>x</i> + 3)</p>
+        <div class="row">
+          <button class="btn" id="ld-back">← Back</button>
+          <span class="step-n" id="ld-n"></span>
+          <button class="btn primary" id="ld-next">Next step →</button>
+        </div>
+      </div>
+      <div class="ld-scroll"><div class="ld" id="ld"></div></div>
+      <p class="caption" id="ld-cap" aria-live="polite"></p>
+    </div>
+    <ul class="pitfalls" style="margin-top:14px">
+      <li><b>Fill in missing terms with 0.</b><span>Divide <i>x</i>³ − 8 as <i>x</i>³ + 0<i>x</i>² + 0<i>x</i> − 8 so the columns line up.</span></li>
+      <li><b>Subtract the whole row.</b><span>Subtracting (2<i>x</i>³ + 6<i>x</i>²) changes the sign of <i>both</i> terms. Forgetting the second one is the most common mistake.</span></li>
+      <li><b>Writing the answer with a remainder.</b><span>Quotient + remainder ÷ divisor. Here: 2<i>x</i>² − 3<i>x</i> + 4 − 6/(<i>x</i> + 3).</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="syn-h">
+    <h2 id="syn-h">Synthetic division</h2>
+    <p>When the divisor is <span class="m"><i>x</i> − <i>c</i></span>, you can skip the variables and work with the coefficients alone. Same problem, divided by <span class="m"><i>x</i> + 3</span>, so <span class="m"><i>c</i> = −3</span>:</p>
+    <div class="mid-grid">
+      <div class="card">
+        <div class="syn-wrap"><div class="syn" id="syn-ex"></div></div>
+        <p class="hint" style="text-align:center">Read the bottom row: 2<i>x</i>² − 3<i>x</i> + 4, remainder −6. Same answer as long division.</p>
+      </div>
+      <div class="card">
+        <h3>The steps</h3>
+        <ol class="steps">
+          <li>Write <span class="m"><i>c</i></span> in the box. For <span class="m"><i>x</i> + 3</span>, <span class="m"><i>c</i> = −3</span>, because <i>x</i> + 3 = <i>x</i> − (−3).</li>
+          <li>Write the coefficients in order, with 0 for any missing term.</li>
+          <li>Bring the first coefficient straight down.</li>
+          <li>Multiply it by <span class="m"><i>c</i></span> and write the result under the next coefficient. Add the column.</li>
+          <li>Repeat across. The last number is the remainder. The others are the quotient's coefficients, one degree lower than the dividend.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rt-h">
+    <h2 id="rt-h">Remainder and Factor Theorems</h2>
+    <div class="mid-grid">
+      <div class="card">
+        <h3>Remainder Theorem</h3>
+        <p class="statement" style="margin:0">When <i>p</i>(<i>x</i>) is divided by <i>x</i> − <i>c</i>, the remainder is <i>p</i>(<i>c</i>).</p>
+        <p style="margin:0">Check with the example: <span class="m" style="white-space:normal"><i>p</i>(−3) = 2(−27) + 3(9) − 5(−3) + 6 = −6</span>, the same remainder synthetic division gave.</p>
+        <p class="hint">Why: <i>p</i>(<i>x</i>) = (<i>x</i> − <i>c</i>) · <i>q</i>(<i>x</i>) + <i>r</i>. Plug in <i>x</i> = <i>c</i> and the first part becomes 0, leaving <i>r</i>.</p>
+      </div>
+      <div class="card">
+        <h3>Factor Theorem</h3>
+        <p class="statement" style="margin:0"><i>x</i> − <i>c</i> is a factor of <i>p</i>(<i>x</i>) exactly when <i>p</i>(<i>c</i>) = 0.</p>
+        <p style="margin:0">So a remainder of 0 means you've found a root and a factor. Synthetic division is the fast way to test the candidates from the <a href="rule-of-signs.html">Rational Root Theorem</a>, and the quotient is the smaller polynomial left to factor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="prac-h">
+    <h2 id="prac-h">Practice: synthetic division</h2>
+    <div class="practice">
+      <div class="fields">
+        <div class="field"><label for="dividend">Dividend</label><input type="text" id="dividend" spellcheck="false" autocomplete="off" placeholder="x^3 - 4x^2 + x + 6"></div>
+        <div class="field"><label for="divisor">Divide by</label><input type="text" id="divisor" spellcheck="false" autocomplete="off" placeholder="x - 2"></div>
+      </div>
+      <div class="row"><button class="btn primary" id="set-up">Set up the table</button><span class="tag" id="ex-tag">Example</span></div>
+      <p class="msg no" id="setup-err" hidden></p>
+      <div id="prac-area">
+        <p class="hint" id="prac-hint"></p>
+        <div class="syn-wrap"><div class="syn" id="syn-prac"></div></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" id="check-syn">Check</button>
+          <button class="btn" id="clear-syn">Clear</button>
+          <button class="btn" id="show-q" hidden>Show the quotient</button>
+        </div>
+        <p class="msg" id="syn-result" hidden></p>
+        <p class="msg ok" id="q-result" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <span class="foot-links"><a href="index.html">All tools</a> · <a href="index.html#contact">Contact</a></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const sup = n => String(n).split("").map(d => SUP[+d]).join("");
+  const fmt = v => { if (Math.abs(v) < 1e-12) v = 0; const r = Math.round(v * 10000) / 10000; return Number.isInteger(r) ? String(r) : String(r); };
+  const minus = s => s.replace(/^-/, "−");
+  // one term as HTML; first = no leading "+"
+  function term(c, d, first, showZero = true) {
+    if (Math.abs(c) < 1e-12) c = 0;
+    if (c === 0 && !showZero) return "";
+    const neg = c < 0, a = Math.abs(c);
+    const coef = (a === 1 && d > 0) ? "" : fmt(a);
+    const x = d === 0 ? "" : d === 1 ? "<i>x</i>" : `<i>x</i>${sup(d)}`;
+    const sign = first ? (neg ? "−" : "") : (neg ? "− " : "+ ");
+    return sign + coef + x;
+  }
+  const polyHTML = (desc, top) => desc.map((c, i) => term(c, top - i, i === 0, false)).filter(Boolean).join(" ").replace(/^\+ /, "") || "0";
+
+  /* ---------- end behavior sketches ---------- */
+  const sketch = (fn, label, sub) => {
+    const W = 150, H = 110, pts = [];
+    for (let i = 0; i <= 60; i++) { const x = -1.55 + 3.1 * i / 60, y = fn(x); pts.push([75 + x * 40, 55 - y * 26]); }
+    const d = "M" + pts.map(p => p[0].toFixed(1) + " " + Math.max(-20, Math.min(130, p[1])).toFixed(1)).join(" L");
+    return `<figure class="end-fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">
+      <line class="axis" x1="6" y1="55" x2="144" y2="55"/><line class="axis" x1="75" y1="4" x2="75" y2="106"/>
+      <path class="curve" d="${d}" marker-start="url(#ah)" marker-end="url(#ah)"/></svg>
+      <figcaption><b>${label}</b><span>${sub}</span></figcaption></figure>`;
+  };
+  $("ends").innerHTML = `<svg width="0" height="0" style="position:absolute"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahead" d="M0 0 L10 5 L0 10 z"/></marker></defs></svg>`
+    + sketch(x => x * x - 1, "Even degree, positive", "up and up · like <i>x</i>²")
+    + sketch(x => 1 - x * x, "Even degree, negative", "down and down · like −<i>x</i>²")
+    + sketch(x => x * x * x - 1.2 * x, "Odd degree, positive", "down on the left, up on the right · like <i>x</i>³")
+    + sketch(x => -(x * x * x - 1.2 * x), "Odd degree, negative", "up on the left, down on the right · like −<i>x</i>³");
+
+  const symFig = (fn, label) => {
+    const pts = []; for (let i = 0; i <= 80; i++) { const x = -2.3 + 4.6 * i / 80, y = fn(x); pts.push([110 + x * 40, 80 - y * 18]); }
+    const d = "M" + pts.map(p => p[0].toFixed(1) + " " + Math.max(-10, Math.min(170, p[1])).toFixed(1)).join(" L");
+    return `<svg class="sym-fig" viewBox="0 0 220 160" role="img" aria-label="${label}"><line class="axis" x1="8" y1="80" x2="212" y2="80"/><line class="axis" x1="110" y1="6" x2="110" y2="154"/><path class="curve" d="${d}"/></svg>`;
+  };
+  $("fig-even").innerHTML = symFig(x => x ** 4 - 3 * x * x + 1, "Graph of x to the fourth minus 3x squared plus 1, a mirror image across the y-axis.");
+  $("fig-odd").innerHTML = symFig(x => x ** 3 - 4 * x, "Graph of x cubed minus 4x, symmetric about the origin.");
+
+  /* ---------- long division walkthrough ---------- */
+  // dividend and divisor in descending order
+  const N = [2, 3, -5, 6], Dv = [1, 3];
+  const n = N.length - 1, m = Dv.length - 1;
+  const steps = [];  // each: {q:[deg, coef], prod:{deg->coef}, diff:{deg->coef}}
+  {
+    let R = N.slice();             // working remainder, aligned with N by degree index (index i ↔ degree n - i)
+    for (let j = n - m; j >= 0; j--) {
+      const lead = R[n - (j + m)], qc = lead / Dv[0];
+      const prod = {}, diff = {};
+      Dv.forEach((dc, k) => { const deg = j + m - k; prod[deg] = qc * dc; R[n - deg] -= qc * dc; });
+      const lo = j >= 1 ? j - 1 : 0;
+      for (let deg = j + m - 1; deg >= lo; deg--) diff[deg] = R[n - deg];
+      steps.push({ deg: j, qc, prod, diff, last: j === 0 });
+    }
+  }
+  const divisorHTML = polyHTML(Dv, m);
+  // stages: 0 = setup; then for each step: divide, multiply, subtract; then final
+  const stages = [{ cap: "Set it up like number long division: the divisor outside, the dividend inside, every power of <i>x</i> in its own column." }];
+  steps.forEach((s, k) => {
+    const leadDeg = s.deg + m, leadCoef = k === 0 ? N[0] : steps[k - 1].diff[leadDeg];
+    const leadT = term(leadCoef, leadDeg, true), qT = term(s.qc, s.deg, true);
+    stages.push({ k, part: 1, cap: `<b>Divide.</b> The first term ${leadT} divided by <i>x</i> is ${qT}. Write it on top, over the ${s.deg === 0 ? "constants" : (s.deg === 1 ? "<i>x</i>" : "<i>x</i>" + sup(s.deg)) + " column"}.` });
+    stages.push({ k, part: 2, cap: `<b>Multiply.</b> ${qT} · (${divisorHTML}) = ${Object.keys(s.prod).sort((a, b) => b - a).map((d, i) => term(s.prod[d], +d, i === 0)).join(" ")}. Write it underneath.` });
+    const diffTerms = Object.keys(s.diff).sort((a, b) => b - a);
+    const brought = !s.last ? `, and bring down ${term(N[n - (s.deg - 1)], s.deg - 1, false).replace(/^\+ /, "+").replace(/^− /, "−")}` : "";
+    stages.push({ k, part: 3, cap: `<b>Subtract</b>, changing the sign of every term in the row${brought}.` + (s.last ? ` What's left, ${term(s.diff[0], 0, true)}, is the remainder.` : "") });
+  });
+  const Q = steps.map(s => s.qc), rem = steps[steps.length - 1].diff[0];
+  stages.push({ final: true, cap: `<b>Done.</b> The quotient is ${polyHTML(Q, n - m)} and the remainder is ${fmt(rem).replace("-", "−")}, so (2<i>x</i>³ + 3<i>x</i>² − 5<i>x</i> + 6) ÷ (<i>x</i> + 3) = ${polyHTML(Q, n - m)} ${rem < 0 ? "−" : "+"} ${fmt(Math.abs(rem))}/(<i>x</i> + 3).` });
+
+  let stage = 0;
+  function renderLD() {
+    const cols = n + 1;  // degree n ... 0
+    const col = deg => 2 + (n - deg);
+    const cell = (row, deg, html, cls = "") => `<div class="ld-c ${cls}" style="grid-row:${row};grid-column:${col(deg)}">${html}</div>`;
+    let h = "", row = 1;
+    const st = stages[stage];
+    const doneK = st.final ? steps.length : st.k === undefined ? -1 : st.k;
+    // quotient row
+    steps.forEach((s, k) => { if (k < doneK || (k === doneK && st.part >= 1) || st.final) h += cell(1, s.deg, term(s.qc, s.deg, k === 0), "q" + (k === st.k && st.part === 1 ? " hot" : "")); });
+    // divisor + dividend
+    h += `<div class="ld-c dv" style="grid-row:2;grid-column:1">${divisorHTML}</div>`;
+    N.forEach((c, i) => { h += cell(2, n - i, term(c, n - i, i === 0), "dd" + (i === 0 ? " first" : "")); });
+    row = 3;
+    steps.forEach((s, k) => {
+      const showProd = k < doneK || st.final || (k === doneK && st.part >= 2);
+      const showDiff = k < doneK || st.final || (k === doneK && st.part >= 3);
+      if (showProd) {
+        const ds = Object.keys(s.prod).map(Number).sort((a, b) => b - a);
+        ds.forEach((d, i) => { const t = term(s.prod[d], d, i === 0); h += cell(row, d, (i === 0 ? "−(" : "") + t + (i === ds.length - 1 ? ")" : ""), "pr" + (k === st.k && st.part === 2 ? " hot" : "")); });
+      }
+      row++;
+      if (showDiff) {
+        const ds = Object.keys(s.diff).map(Number).sort((a, b) => b - a);
+        ds.forEach((d, i) => { h += cell(row, d, term(s.diff[d], d, i === 0), "df" + (s.last && d === 0 ? " rem" : "") + (k === st.k && st.part === 3 ? " hot" : "")); });
+      }
+      row++;
+    });
+    $("ld").style.gridTemplateColumns = `auto repeat(${cols}, minmax(3.6em, auto))`;
+    $("ld").innerHTML = h;
+    $("ld-cap").innerHTML = st.cap;
+    $("ld-n").textContent = `Step ${stage + 1} of ${stages.length}`;
+    $("ld-back").disabled = stage === 0;
+    $("ld-next").disabled = stage === stages.length - 1;
+  }
+  $("ld-next").addEventListener("click", () => { if (stage < stages.length - 1) { stage++; renderLD(); } });
+  $("ld-back").addEventListener("click", () => { if (stage > 0) { stage--; renderLD(); } });
+  renderLD();
+
+  /* ---------- synthetic division tables ---------- */
+  function synth(coefs, c) { const bot = [coefs[0]], mid = [null]; for (let i = 1; i < coefs.length; i++) { mid.push(bot[i - 1] * c); bot.push(coefs[i] + mid[i]); } return { mid, bot }; }
+  function synTable(el, coefs, c, mode) {
+    const k = coefs.length, { mid, bot } = synth(coefs, c);
+    el.style.gridTemplateColumns = `auto repeat(${k}, minmax(3.2em, auto))`;
+    let h = `<div class="sc cbox" style="grid-row:1;grid-column:1">${minus(fmt(c))}</div>`;
+    coefs.forEach((v, i) => { h += `<div class="sc top" style="grid-row:1;grid-column:${i + 2}">${minus(fmt(v))}</div>`; });
+    for (let i = 0; i < k; i++) {
+      const midCell = i === 0 ? "" : mode === "show" ? minus(fmt(mid[i])) : `<input class="si" inputmode="decimal" data-r="m" data-i="${i}" aria-label="Middle row, column ${i + 1}">`;
+      h += `<div class="sc mid" style="grid-row:2;grid-column:${i + 2}">${midCell}</div>`;
+      const botCell = mode === "show" ? minus(fmt(bot[i])) : `<input class="si" inputmode="decimal" data-r="b" data-i="${i}" aria-label="${i === k - 1 ? "Remainder" : "Bottom row, column " + (i + 1)}">`;
+      h += `<div class="sc bot${i === k - 1 ? " rbox" : ""}" style="grid-row:3;grid-column:${i + 2}">${botCell}</div>`;
+    }
+    el.innerHTML = h;
+    return { mid, bot };
+  }
+  synTable($("syn-ex"), N, -3, "show");
+
+  /* ---------- practice ---------- */
+  function parseNum(s) { s = s.trim().replace(/[−–]/g, "-"); if (/^[-+]?\d+(\.\d+)?\/\d+(\.\d+)?$/.test(s)) { const [a, b] = s.split("/").map(Number); return b ? a / b : NaN; } return s === "" ? NaN : Number(s); }
+  function parsePoly(raw) {
+    let s = raw.replace(/[−–]/g, "-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => "^" + [...m].map(c => SUP.indexOf(c)).join("")).replace(/\s+/g, "").replace(/\*/g, "").replace(/X/g, "x");
+    if (!s) throw new Error("Type the dividend, like x^3 - 4x^2 + x + 6.");
+    if (/[^0-9x^+\-./]/.test(s)) throw new Error("Use x as the variable and ^ for powers, like 2x^3 - x + 5.");
+    const parts = s.match(/[+-]?[^+-]+/g) || [], byDeg = [];
+    for (const p of parts) {
+      const mm = /^([+-]?)([\d.\/]*)(x(?:\^(\d+))?)?$/.exec(p);
+      if (!mm || (!mm[2] && !mm[3])) throw new Error(`I can't read "${p}". Write terms like 3x^2, -x or 7.`);
+      let c = mm[2] === "" ? 1 : parseNum(mm[2]);
+      if (!isFinite(c)) throw new Error(`"${mm[2]}" isn't a number.`);
+      if (mm[1] === "-") c = -c;
+      const d = mm[3] ? (mm[4] !== undefined ? +mm[4] : 1) : 0;
+      if (d > 10) throw new Error("Keep the degree at 10 or below.");
+      byDeg[d] = (byDeg[d] || 0) + c;
+    }
+    const top = byDeg.length - 1;
+    if (top < 1) throw new Error("The dividend needs at least an x term.");
+    const desc = []; for (let d = top; d >= 0; d--) desc.push(byDeg[d] || 0);
+    return desc;
+  }
+  function parseDivisor(raw) {
+    const s = raw.replace(/[−–]/g, "-").replace(/\s+/g, "");
+    if (/^\d*\.?\d+x/.test(s) && !/^1x/.test(s)) throw new Error("Synthetic division needs a divisor like x − c, with no number in front of x. For 2x − 1, use long division, or divide by x − 1/2 and then divide the answer by 2.");
+    const mm = /^1?x([+-])([\d.]+(?:\/[\d.]+)?)$/.exec(s);
+    if (!mm) throw new Error("Write the divisor like x - 2 or x + 3.");
+    const v = parseNum(mm[2]);
+    if (!isFinite(v)) throw new Error("The number in the divisor isn't readable.");
+    return mm[1] === "-" ? v : -v;
+  }
+  let P = null;
+  function setUp(isExample) {
+    let coefs, c;
+    try { coefs = parsePoly($("dividend").value); c = parseDivisor($("divisor").value); }
+    catch (e) { $("setup-err").textContent = e.message; $("setup-err").hidden = false; return; }
+    $("setup-err").hidden = true; $("ex-tag").hidden = !isExample;
+    P = { coefs, c, ...synTable($("syn-prac"), coefs, c, "blank") };
+    const missing = coefs.slice(1, -1).some(v => v === 0);
+    $("prac-hint").innerHTML = `Dividing by ${$("divisor").value.trim().replace(/-/g, "−")}, so <i>c</i> = ${minus(fmt(c))}.` + (missing ? " The 0s are placeholders for missing terms." : "") + " Fill in the middle and bottom rows. Press Enter to jump to the next box in order.";
+    $("syn-result").hidden = true; $("q-result").hidden = true; $("show-q").hidden = true;
+  }
+  const order = () => { const out = []; for (let i = 0; i < P.coefs.length; i++) { if (i > 0) out.push(`[data-r="m"][data-i="${i}"]`); out.push(`[data-r="b"][data-i="${i}"]`); } return out; };
+  $("syn-prac").addEventListener("keydown", e => {
+    if (e.key !== "Enter" || !e.target.matches(".si")) return;
+    e.preventDefault();
+    const o = order(), me = `[data-r="${e.target.dataset.r}"][data-i="${e.target.dataset.i}"]`, i = o.indexOf(me);
+    if (i < o.length - 1) $("syn-prac").querySelector(o[i + 1]).focus(); else $("check-syn").click();
+  });
+  $("syn-prac").addEventListener("input", e => { if (e.target.matches(".si")) e.target.parentElement.classList.remove("good", "bad"); });
+  $("check-syn").addEventListener("click", () => {
+    if (!P) return;
+    let wrong = 0, blank = 0;
+    $("syn-prac").querySelectorAll(".si").forEach(inp => {
+      const i = +inp.dataset.i, want = inp.dataset.r === "m" ? P.mid[i] : P.bot[i];
+      const cell = inp.parentElement; cell.classList.remove("good", "bad");
+      if (inp.value.trim() === "") { blank++; return; }
+      const v = parseNum(inp.value);
+      const ok = isFinite(v) && Math.abs(v - want) < 1e-6 * Math.max(1, Math.abs(want));
+      cell.classList.add(ok ? "good" : "bad"); if (!ok) wrong++;
+    });
+    const r = $("syn-result");
+    if (wrong) { r.className = "msg no"; r.textContent = `${wrong} box${wrong === 1 ? " needs" : "es need"} another look. Each middle number is c times the bottom number to its left, and each bottom number is the column added up.`; }
+    else if (blank) { r.className = "msg info"; r.textContent = `Everything so far is right. ${blank} box${blank === 1 ? " is" : "es are"} still empty.`; }
+    else {
+      const remv = P.bot[P.bot.length - 1];
+      r.className = "msg ok"; r.textContent = `All correct. The remainder is ${minus(fmt(remv))}${Math.abs(remv) < 1e-9 ? ", so x − c is a factor" : ""}. Now write the quotient from the bottom row.`;
+      $("show-q").hidden = false;
+    }
+    r.hidden = false;
+  });
+  $("clear-syn").addEventListener("click", () => { if (P) { P = { ...P, ...synTable($("syn-prac"), P.coefs, P.c, "blank") }; $("syn-result").hidden = true; $("q-result").hidden = true; $("show-q").hidden = true; } });
+  $("show-q").addEventListener("click", () => {
+    const q = P.bot.slice(0, -1), remv = P.bot[P.bot.length - 1], top = P.coefs.length - 2;
+    $("q-result").innerHTML = `Quotient: ${polyHTML(q, top)}` + (Math.abs(remv) < 1e-9 ? "" : `, remainder ${minus(fmt(remv))}`);
+    $("q-result").hidden = false;
+  });
+  $("set-up").addEventListener("click", () => setUp(false));
+  ["dividend", "divisor"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); setUp(false); } }));
+  $("dividend").value = "x^3 - 4x^2 + x + 6"; $("divisor").value = "x - 2";
+  setUp(true);
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+</body>
+</html>
