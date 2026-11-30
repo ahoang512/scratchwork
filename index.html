@@ -127,7 +127,17 @@ a.tool:hover .go { color: var(--pen); }
 .rule h3 { font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
 .rule p { margin: 0; color: var(--muted); max-width: 52ch; }
 
-footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); }
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.contact { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px; display: grid; gap: 12px; }
+.contact h2 { margin-bottom: 0; }
+.contact p { margin: 0; color: var(--muted); max-width: 60ch; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.addr { font-family: var(--f-mono); font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; user-select: all; overflow-wrap: anywhere; min-width: 0; }
+.copy-btn { font: 500 0.9rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.copy-btn:hover { border-color: var(--pen); color: var(--pen); }
+.copy-btn:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.contact .cta { padding: 9px 16px; font-size: 0.92rem; }
+.copy-msg { font-size: 0.85rem; color: var(--pen); min-height: 1.2em; }
 .theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
 .theme-btn:hover { color: var(--pen); border-color: var(--pen); }
 .theme-btn:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
@@ -138,7 +148,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
 <div class="wrap">
   <nav>
     <span class="brand">Scratch<em>work</em></span>
-    <span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="#tools">Tools</a><a href="#explainers">Explainers</a><a href="#geometry">Geometry</a><button class="theme-btn" id="theme-toggle" type="button">Dark mode</button></span>
+    <span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="#tools">Tools</a><a href="#explainers">Explainers</a><a href="#geometry">Geometry</a><a href="#contact">Contact</a><button class="theme-btn" id="theme-toggle" type="button">Dark mode</button></span>
   </nav>
 
   <section class="hero">
@@ -258,7 +268,19 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
     </div>
   </section>
 
-  <footer>Scratchwork · Math tools for tutoring sessions and homework.</footer>
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <p class="eyebrow" style="margin:0">Contact</p>
+    <h2 id="contact-h">Questions, ideas or tutoring</h2>
+    <p>Email me about the tools, a topic you'd like added, or setting up a tutoring session.</p>
+    <div class="contact-row">
+      <span class="addr" id="contact-email">anthony.hoang.dev@gmail.com</span>
+      <button class="copy-btn" id="copy-email" type="button">Copy address</button>
+      <a class="cta" href="mailto:anthony.hoang.dev@gmail.com?subject=Scratchwork">Email me →</a>
+    </div>
+    <p class="copy-msg" id="copy-msg" aria-live="polite"></p>
+  </section>
+
+  <footer><span>Scratchwork · Math tools for tutoring sessions and homework.</span><a href="#contact">Contact</a></footer>
 </div>
 
 <script>
@@ -281,6 +303,16 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
   if (mq && mq.addEventListener) mq.addEventListener("change", label);
   new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   label();
+})();
+</script>
+<script>
+(() => {
+  const btn = document.getElementById("copy-email"), msg = document.getElementById("copy-msg"), addr = document.getElementById("contact-email");
+  const selectIt = () => { const r = document.createRange(); r.selectNodeContents(addr); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = "Selected. Press Ctrl+C or ⌘C to copy."; };
+  btn.addEventListener("click", () => {
+    try { navigator.clipboard.writeText(addr.textContent.trim()).then(() => { msg.textContent = "Copied"; setTimeout(() => { msg.textContent = ""; }, 2000); }, selectIt); }
+    catch (e) { selectIt(); }
+  });
 })();
 </script>
 </body>
