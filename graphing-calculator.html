@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* polynomial page */
+.anatomy { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 22px 16px 16px; }
+.part { display: grid; justify-items: center; gap: 8px; padding: 0 6px; }
+.part .t { font-family: var(--f-math); font-size: clamp(1.5rem, 5vw, 2.2rem); }
+.part .tag-l { font-size: 0.75rem; color: var(--muted); border-top: 2px solid var(--rule); padding-top: 4px; white-space: nowrap; }
+.part.lead .tag-l { border-color: var(--fig-a); color: var(--fig-a); }
+.part.const .tag-l { border-color: var(--fig-b); color: var(--fig-b); }
+.glossary { margin-top: 18px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.glossary div { grid-template-columns: 9.5em minmax(0, 1fr); }
+@media (max-width: 520px) { .glossary div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+table.mini-t { border-collapse: collapse; width: 100%; }
+table.mini-t td { padding: 5px 8px; border-bottom: 1px solid var(--rule); }
+table.mini-t td:first-child { font-family: var(--f-math); color: var(--muted); width: 2.2em; text-align: right; }
+table.mini-t td:nth-child(2) { font-weight: 500; }
+h3.sub { margin: 18px 0 8px; font-size: 1.15rem; }
+.ends { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+@media (max-width: 700px) { .ends { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.end-fig { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; display: grid; gap: 6px; min-width: 0; }
+.end-fig svg, .sym-fig { width: 100%; height: auto; display: block; }
+.sym-fig { max-width: 240px; margin: 0 auto; }
+.end-fig figcaption { display: grid; gap: 2px; font-size: 0.8rem; text-align: center; }
+.end-fig figcaption span { color: var(--muted); }
+.axis { stroke: var(--rule); stroke-width: 1.2; }
+.curve { fill: none; stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; }
+.ahead { fill: var(--pen); }
+.walk { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 16px 18px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.walk-head { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: space-between; align-items: center; }
+.btn { font: 500 0.88rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); color: var(--sheet); }
+.step-n { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: center; }
+.ld-scroll { overflow-x: auto; padding: 4px 0; }
+.ld { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; row-gap: 2px; }
+.ld-c { padding: 3px 8px; text-align: center; white-space: nowrap; }
+.ld-c.dv { text-align: right; padding-right: 12px; }
+.ld-c.dd { border-top: 1.8px solid var(--ink); }
+.ld-c.dd.first { border-left: 1.8px solid var(--ink); border-top-left-radius: 10px; }
+.ld-c.q { color: var(--fig-a); font-weight: 600; }
+.ld-c.pr { color: var(--fig-b); border-bottom: 1.4px solid var(--ink); }
+.ld-c.rem { box-shadow: inset 0 0 0 1.5px var(--fig-b); border-radius: 5px; }
+.ld-c.hot { background: var(--mark); border-radius: 4px; }
+.caption { margin: 0; min-height: 3em; font-size: 0.98rem; }
+.pitfalls { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.pitfalls li { display: grid; gap: 2px; }
+.pitfalls b { font-weight: 600; }
+.pitfalls span { color: var(--muted); max-width: 64ch; }
+.syn-wrap { overflow-x: auto; display: grid; justify-content: center; padding: 6px 0; }
+.syn { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; }
+.sc { padding: 6px 8px; text-align: center; min-height: 2.4em; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.sc.cbox { border-right: 1.8px solid var(--ink); border-bottom: 1.8px solid var(--ink); color: var(--pen); font-weight: 600; margin-right: 6px; }
+.sc.mid { border-bottom: 1.8px solid var(--ink); color: var(--muted); }
+.sc.bot { font-weight: 600; }
+.sc.rbox { box-shadow: inset 0 0 0 1.8px var(--fig-b); border-radius: 4px; }
+.sc.good { background: rgba(47, 122, 74, 0.14); border-radius: 4px; }
+.sc.bad { background: rgba(168, 56, 42, 0.14); border-radius: 4px; }
+.si { width: 3.4em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.si:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.9rem; font-weight: 500; }
+.field input { font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; width: 100%; min-width: 0; }
+.tag { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mark); color: var(--ink); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: rgba(47, 122, 74, 0.12); color: var(--ink); }
+.msg.no { background: rgba(168, 56, 42, 0.1); color: var(--ink); }
+.msg.info { background: var(--pen-soft); color: var(--ink); }
+
+/* subject colors and the subject bar */
+:root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
+:root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+.subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
+.subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
+.subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font: 500 0.85rem var(--f-ui); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--subj); text-decoration: underline; }
+.crumbs .subj-name { font: 600 1.05rem var(--f-math); color: var(--subj); text-transform: uppercase; letter-spacing: 0.08em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtabs a { font: 500 0.85rem var(--f-ui); color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.subtabs a:hover { border-color: var(--subj); color: var(--subj); }
+.subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
+.subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+
+/* pop-out practice window */
+.pop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.pop-head h2 { margin-bottom: 14px; }
+.pop-btn { font: 500 0.85rem var(--f-ui); color: var(--pen); background: var(--sheet); border: 1px solid var(--pen); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pop-btn:hover { background: var(--pen-soft); }
+.pop-btn:focus-visible, .fp-bar button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pop-placeholder { border: 1.5px dashed var(--rule); border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; color: var(--muted); }
+.pop-placeholder p { margin: 0; max-width: 52ch; }
+.float-panel { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  width: min(500px, calc(100vw - 32px)); height: min(72vh, 680px); min-width: 300px; min-height: 160px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); resize: both; overflow: hidden; }
+.fp-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; background: var(--pen-soft); border-bottom: 1px solid var(--rule); cursor: move; user-select: none; touch-action: none; }
+.fp-title { flex: 1; min-width: 0; font: 600 0.95rem var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-bar button { font: 500 0.8rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.fp-bar button:hover { border-color: var(--pen); color: var(--pen); }
+.fp-body { flex: 1; overflow: auto; padding: 14px 16px 18px; overscroll-behavior: contain; }
+.float-panel .practice { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+.float-panel .tf-grid, .float-panel .fields { grid-template-columns: minmax(0, 1fr); }
+.float-panel.min { height: auto !important; min-height: 0; resize: none; }
+.float-panel.min .fp-body { display: none; }
+@media (max-width: 640px) {
+  .float-panel { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: auto !important; height: 55vh !important; min-width: 0; resize: none; top: auto !important; }
+  .fp-bar { cursor: default; }
+}
+
+/* graphing calculator */
+:root { --c1: #b8432f; --c2: #2e63a8; --c3: #2f7d4a; --c4: #7b4aa8; --c5: #c27612; --c6: #2b2118;
+  --g-minor: rgba(120, 85, 50, 0.08); --g-major: rgba(120, 85, 50, 0.2); --g-axis: #4a3a2c; --danger: #a8382a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #ff8a7e; --c2: #86b4ff; --c3: #7fd1a1; --c4: #c39bff; --c5: #ffb35c; --c6: #e5e9ef;
+  --g-minor: rgba(140, 180, 255, 0.06); --g-major: rgba(140, 180, 255, 0.16); --g-axis: #b7c2d0; --danger: #ff8a7e; } }
+:root[data-theme="dark"] { --c1: #ff8a7e; --c2: #86b4ff; --c3: #7fd1a1; --c4: #c39bff; --c5: #ffb35c; --c6: #e5e9ef;
+  --g-minor: rgba(140, 180, 255, 0.06); --g-major: rgba(140, 180, 255, 0.16); --g-axis: #b7c2d0; --danger: #ff8a7e; }
+.wrap.graph-wrap { max-width: 1400px; gap: 18px; }
+.g-head h1 { margin-bottom: 4px; }
+.app { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); height: min(78vh, 780px); min-height: 460px; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--sheet); }
+@media (max-width: 820px) { .app { grid-template-columns: minmax(0, 1fr); height: auto; } .plot-area { height: 58vh; min-height: 320px; order: -1; border-bottom: 1px solid var(--rule); } .panel-list { border-right: 0; } .exprs { max-height: 50vh; } }
+.panel-list { display: flex; flex-direction: column; border-right: 1px solid var(--rule); min-height: 0; background: var(--paper); }
+.list-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-bottom: 1px solid var(--rule); background: var(--sheet); }
+.list-bar .btn { padding: 6px 10px; font-size: 0.85rem; }
+.btn.danger { color: var(--danger); border-color: var(--danger); }
+.confirm-clear { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px; font-size: 0.88rem; border-bottom: 1px solid var(--rule); background: var(--sheet); }
+.help { padding: 10px 12px; border-bottom: 1px solid var(--rule); background: var(--sheet); font-size: 0.85rem; max-height: 45%; overflow-y: auto; }
+.help table { border-collapse: collapse; width: 100%; }
+.help td { padding: 3px 4px; vertical-align: top; }
+.help td:first-child { white-space: nowrap; }
+.help code { font-family: var(--f-mono); font-size: 0.82rem; background: var(--paper); border-radius: 4px; padding: 1px 4px; }
+.exprs { flex: 1; overflow-y: auto; min-height: 0; }
+.expr { display: grid; grid-template-columns: 30px minmax(0, 1fr) 30px; align-items: start; gap: 6px; padding: 8px 8px 8px 6px; border-bottom: 1px solid var(--rule); background: var(--sheet); }
+.expr:focus-within { box-shadow: inset 3px 0 0 var(--pen); }
+.swatch { width: 22px; height: 22px; margin: 6px 0 0 2px; border-radius: 50%; border: 2.5px solid currentColor; background: currentColor; cursor: pointer; padding: 0; }
+.expr.is-hidden .swatch { background: transparent; }
+.swatch.c0 { color: var(--c1); } .swatch.c1 { color: var(--c2); } .swatch.c2 { color: var(--c3); } .swatch.c3 { color: var(--c4); } .swatch.c4 { color: var(--c5); } .swatch.c5 { color: var(--c6); }
+.expr-main { display: grid; gap: 4px; min-width: 0; }
+.expr-in { width: 100%; min-width: 0; font: 1.05rem var(--f-math); color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 6px 8px; }
+.expr-in:hover { border-color: var(--rule); }
+.expr-in:focus { outline: none; border-color: var(--pen); background: var(--paper); }
+.expr.is-hidden .expr-in { color: var(--muted); }
+.expr-msg { font-size: 0.8rem; color: var(--muted); padding: 0 8px; }
+.expr-msg:empty { display: none; }
+.expr-msg.err { color: var(--danger); }
+.expr-msg.warn { color: var(--ink); }
+.mini { font: 500 0.75rem var(--f-ui); color: var(--pen); background: var(--pen-soft); border: 1px solid transparent; border-radius: 999px; padding: 2px 8px; cursor: pointer; margin: 2px 2px 0 0; }
+.mini:hover { border-color: var(--pen); }
+.slider-ui { display: grid; gap: 4px; padding: 0 8px; }
+.slider-ui input[type=range] { width: 100%; accent-color: var(--pen); }
+.slider-bounds { display: flex; align-items: center; gap: 4px; font-size: 0.75rem; color: var(--muted); }
+.slider-bounds input { width: 4.2em; font: 0.8rem var(--f-ui); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 5px; padding: 2px 4px; }
+.expr-del { width: 26px; height: 26px; margin-top: 5px; border: 0; background: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; border-radius: 6px; }
+.expr-del:hover { color: var(--danger); background: var(--paper); }
+.swatch:focus-visible, .expr-del:focus-visible, .mini:focus-visible, .zoom-btns button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.kp-toggle { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; font-size: 0.83rem; color: var(--muted); border-top: 1px solid var(--rule); background: var(--sheet); cursor: pointer; }
+.kp-toggle input { accent-color: var(--pen); margin-top: 2px; }
+.plot-area { position: relative; min-width: 0; min-height: 0; }
+#plot { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#plot:active { cursor: grabbing; }
+#plot:focus-visible { outline: 3px solid var(--pen); outline-offset: -3px; }
+.zoom-btns { position: absolute; top: 10px; right: 10px; display: grid; gap: 6px; }
+.zoom-btns button { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 1.1rem var(--f-ui); cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
+.zoom-btns button:hover { border-color: var(--pen); color: var(--pen); }
+.trace { position: absolute; pointer-events: none; font: 0.9rem var(--f-math); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 3px 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); white-space: nowrap; }
+.plot-hint { position: absolute; left: 10px; bottom: 8px; margin: 0; font-size: 0.75rem; color: var(--muted); background: var(--sheet); border-radius: 5px; padding: 2px 6px; opacity: 0.9; pointer-events: none; }
+</style>
+<title>Graphing Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one textbook column; ruler-drawn figures beside each statement, proofs as ruled two-column charts, the quadrilateral family as a property grid. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --fig-a: #2e5e7e;
+  --fig-b: #a8382a;
+  --fig-a-soft: rgba(46, 94, 126, 0.12);
+  --fig-b-soft: rgba(168, 56, 42, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --fig-a: #86b4ff; --fig-b: #ff8a7e;
+    --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --fig-a: #86b4ff; --fig-b: #ff8a7e;
+  --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 44px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.6rem; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.m { font-family: var(--f-math); font-size: 1.07em; white-space: nowrap; }
+.m i { font-style: italic; }
+.seg { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+section { min-width: 0; }
+
+/* figures */
+svg.fig { display: block; width: 100%; height: auto; max-width: 300px; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+.cc { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb2 { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.arc-hl { stroke: var(--mark-edge); stroke-width: 7; fill: none; stroke-linecap: round; opacity: 0.85; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+
+/* vocabulary */
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+@media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.terms { display: grid; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+
+/* theorem list */
+.thms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.thms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.thms li:last-child { border-bottom: 0; }
+.thms b { font-weight: 600; }
+.thms .what { grid-column: 1; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+.thms .go { grid-column: 2; grid-row: 1; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .thms li { grid-template-columns: minmax(0, 1fr); } .thms .go { grid-column: 1; grid-row: auto; } }
+
+/* demo */
+.demo { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 28px; align-items: center; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.demo svg { max-width: 320px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke-width: 2.5; }
+.handle.a .knob, .handle.b .knob { stroke: var(--ink); }
+.handle.p .knob { stroke: var(--fig-b); }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.big { font-family: var(--f-math); font-size: 1.35rem; display: grid; gap: 2px; }
+.big .r1 { color: var(--fig-b); }
+.big .r2 { color: var(--fig-a); }
+.big .eq { color: var(--muted); font-size: 1.05rem; }
+
+/* theorem + proof blocks */
+.thm { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (max-width: 680px) { .thm { grid-template-columns: minmax(0, 1fr); } .thm svg.fig { margin: 0 auto; } }
+.thm .body { display: grid; gap: 10px; min-width: 0; }
+.statement { font-size: 1.02rem; background: var(--mark); border-radius: 6px; padding: 8px 12px; margin: 0; max-width: none; }
+.given { font-family: var(--f-math); font-size: 1.05rem; margin: 0; }
+.given b { font-family: var(--f-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.proofs { display: grid; gap: 18px; }
+
+table.pf { width: 100%; border-collapse: collapse; }
+.pf-scroll { overflow-x: auto; }
+.pf th { font-family: var(--f-math); font-weight: 600; font-size: 1rem; text-align: left; padding: 4px 10px 6px; border-bottom: 2px solid var(--ink); }
+.pf th:nth-child(2) { border-right: 2px solid var(--ink); }
+.pf td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 0.95rem; }
+.pf td:first-child { color: var(--muted); font-family: var(--f-math); width: 1.8em; padding-right: 2px; text-align: right; }
+.pf td:nth-child(2) { font-family: var(--f-math); font-size: 1.04rem; border-right: 2px solid var(--ink); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.steps li { max-width: 64ch; padding-left: 2px; }
+.aside { font-size: 0.93rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; margin: 0; }
+
+.cta { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cta p { margin: 0; }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 14px; border-radius: 7px; }
+.btn-link:hover { filter: brightness(1.08); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* polygon page additions */
+.mid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 680px) { .mid-grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.15rem; }
+.card .statement { font-size: 0.97rem; }
+.card svg.fig { margin: 0 auto; max-width: 280px; }
+.work { margin: 0; padding-left: 1.2em; display: grid; gap: 3px; font-family: var(--f-math); font-size: 1.03rem; }
+.work li::marker { color: var(--muted); font-family: var(--f-ui); font-size: 0.85rem; }
+#mid-demo { max-width: 340px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; stroke: var(--pen); }
+.dash { stroke-dasharray: 5 4; }
+table.names { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 auto; }
+table.names th, table.names td { padding: 4px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.names th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.names td:first-child { font-family: var(--f-math); text-align: right; color: var(--muted); }
+.vocab .terms div { grid-template-columns: 7em minmax(0, 1fr); }
+.pair-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.pair-figs figure, .quads figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.pair-figs figcaption, .quads figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (max-width: 520px) { .pair-figs { grid-template-columns: minmax(0, 1fr); } }
+table.formulas { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; min-width: 460px; }
+table.formulas th, table.formulas td { padding: 9px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.formulas th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.formulas td.m { font-size: 1.08rem; }
+table.formulas td:last-child { font-family: var(--f-math); color: var(--pen); font-variant-numeric: tabular-nums; }
+.stepper { display: inline-flex; align-items: center; gap: 12px; }
+.step-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 1.2rem var(--f-ui); cursor: pointer; }
+.step-btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.step-btn:disabled { opacity: 0.4; cursor: default; }
+.n-show { font-size: 1.05rem; }
+.n-show b { font-family: var(--f-math); font-size: 1.3rem; color: var(--pen); }
+.calc { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.98rem; }
+.calc b { font-family: var(--f-math); font-size: 1.1rem; color: var(--fig-b); }
+.quads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+@media (max-width: 760px) { .quads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+svg.fig.mini { max-width: 120px; }
+table.qtable { border-collapse: collapse; width: 100%; min-width: 720px; background: var(--sheet); border: 1px solid var(--rule); }
+table.qtable th, table.qtable td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: center; font-size: 0.88rem; vertical-align: middle; }
+table.qtable thead th { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+table.qtable tbody th { text-align: left; font-weight: 500; position: sticky; left: 0; background: var(--sheet); min-width: 13em; }
+table.qtable td.yes { color: var(--fig-a); font-size: 1.05rem; font-weight: 600; }
+table.qtable td.no { color: var(--muted); }
+table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--pen-soft); }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+<div class="wrap graph-wrap">
+  <nav class="subnav subj-algebra" aria-label="Algebra 2 topics">
+    <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-2.html">Algebra 2</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
+    <div class="subtabs"><a href="graphing-calculator.html" aria-current="page">Graphing</a><a href="polynomials.html">Polynomials</a><a href="rule-of-signs.html">Rule of Signs</a><a href="row-reduction-workbench.html">Row Reduction</a></div>
+  </nav>
+  <header class="g-head">
+    <h1>Graphing <em>Calculator</em></h1>
+    <p class="lede">Type an equation and see it graphed. Use a letter like <i>a</i> and turn it into a slider to watch the graph change.</p>
+  </header>
+
+  <div class="app">
+    <aside class="panel-list" aria-label="Expressions">
+      <div class="list-bar">
+        <button class="btn" id="add-expr" type="button">+ Add</button>
+        <button class="btn" id="clear-all" type="button">Clear all</button>
+        <button class="btn" id="help-btn" type="button" aria-expanded="false" aria-controls="help">How to type</button>
+      </div>
+      <div class="confirm-clear" id="confirm-clear" hidden>
+        <span>Remove every expression?</span>
+        <button class="btn danger" id="clear-yes" type="button">Clear all</button>
+        <button class="btn" id="clear-no" type="button">Keep them</button>
+      </div>
+      <div class="help" id="help" hidden>
+        <table>
+          <tr><td><code>y = 2x + 1</code></td><td>a line</td></tr>
+          <tr><td><code>f(x) = x^2 - 4</code></td><td>a named function, usable later as <code>f(3)</code></td></tr>
+          <tr><td><code>x^2 + y^2 = 9</code></td><td>any equation in <i>x</i> and <i>y</i></td></tr>
+          <tr><td><code>x = 3</code></td><td>a vertical line</td></tr>
+          <tr><td><code>(2, -1)</code></td><td>a point</td></tr>
+          <tr><td><code>a = 2</code></td><td>a slider you can drag</td></tr>
+          <tr><td><code>sqrt(x)</code> <code>|x|</code> <code>abs(x)</code></td><td>square root, absolute value</td></tr>
+          <tr><td><code>sin cos tan</code> <code>ln log exp</code></td><td>trig (radians), logs, e<sup>x</sup></td></tr>
+          <tr><td><code>pi</code> <code>e</code> <code>x^(1/3)</code></td><td>constants and powers</td></tr>
+        </table>
+        <p class="hint">You can skip the <code>*</code>: <code>2x</code>, <code>3(x+1)</code> and <code>a sin(x)</code> all work.</p>
+      </div>
+      <div class="exprs" id="exprs"></div>
+      <label class="kp-toggle"><input type="checkbox" id="show-kp"> Show intercepts, turning points and intersections</label>
+    </aside>
+
+    <div class="plot-area">
+      <canvas id="plot" aria-label="Graph of the expressions" role="img"></canvas>
+      <div class="zoom-btns">
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="zoom-home" aria-label="Reset the view">⌂</button>
+      </div>
+      <div class="trace" id="trace" hidden></div>
+      <p class="plot-hint">Drag to move · scroll or pinch to zoom · point at a curve to trace it</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <span class="foot-links"><a href="index.html">All tools</a> · <a href="index.html#contact">Contact</a></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  /* ================= math parser: turns text into a function, never runs it as code ================= */
+  const FUNCS = {
+    sin: Math.sin, cos: Math.cos, tan: Math.tan, sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x), cot: x => 1 / Math.tan(x),
+    asin: Math.asin, acos: Math.acos, atan: Math.atan, arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan,
+    sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs,
+    ln: Math.log, log: Math.log10, exp: Math.exp, floor: Math.floor, ceil: Math.ceil, round: Math.round, sign: Math.sign,
+  };
+  const FUNCS2 = { min: Math.min, max: Math.max };
+  const CONSTS = { pi: Math.PI, "π": Math.PI, e: Math.E };
+  const KNOWN = [...Object.keys(FUNCS), ...Object.keys(FUNCS2), "pi"].sort((a, b) => b.length - a.length);
+
+  function tokenize(src, userFns) {
+    const s = src.replace(/[−–]/g, "-").replace(/[×·]/g, "*").replace(/÷/g, "/").replace(/√/g, "sqrt").replace(/²/g, "^2").replace(/³/g, "^3");
+    const out = []; let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (/[0-9.]/.test(c)) {
+        const m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+        if (!m) throw new Error(`I can't read the number near "${s.slice(i, i + 4)}".`);
+        out.push({ t: "num", v: parseFloat(m[0]) }); i += m[0].length; continue;
+      }
+      if (/[a-zA-Zπθ]/.test(c)) {
+        let w = ""; while (i < s.length && /[a-zA-Zπθ]/.test(s[i])) w += s[i++];
+        // split a run of letters into known names and single-letter variables, e.g. "axsin" → a, x, sin
+        while (w) {
+          const hit = [...(userFns || []), ...KNOWN].find(k => w.startsWith(k) && k.length > 1);
+          if (hit) { out.push({ t: "id", v: hit }); w = w.slice(hit.length); }
+          else { out.push({ t: "id", v: w[0] }); w = w.slice(1); }
+        }
+        continue;
+      }
+      if ("+-*/^(),|".includes(c)) { out.push({ t: "op", v: c }); i++; continue; }
+      throw new Error(`"${c}" isn't something I can graph.`);
+    }
+    return out;
+  }
+  function parse(src, userFns = []) {
+    const tk = tokenize(src, userFns); let p = 0;
+    const peek = () => tk[p], next = () => tk[p++];
+    const isOp = v => tk[p] && tk[p].t === "op" && tk[p].v === v;
+    const startsOperand = () => { const t = tk[p]; return t && (t.t === "num" || t.t === "id" || (t.t === "op" && t.v === "(")); };
+    const isFnName = t => t && t.t === "id" && (FUNCS[t.v] || FUNCS2[t.v] || userFns.includes(t.v));
+    function expr() { let a = term(false); while (isOp("+") || isOp("-")) { const o = next().v; a = { k: "b", o, a, b: term(false) }; } return a; }
+    function term(implicitOnly) {
+      let a = unary();
+      for (;;) {
+        if (!implicitOnly && (isOp("*") || isOp("/"))) { const o = next().v; a = { k: "b", o, a, b: unary() }; }
+        else if (startsOperand() && !(implicitOnly && isFnName(peek()))) a = { k: "b", o: "*", a, b: unary() };
+        else return a;
+      }
+    }
+    function unary() { if (isOp("-")) { next(); return { k: "neg", a: unary() }; } if (isOp("+")) { next(); return unary(); } return power(); }
+    function power() { const base = primary(); if (isOp("^")) { next(); return { k: "b", o: "^", a: base, b: unary() }; } return base; }
+    function primary() {
+      const t = next();
+      if (!t) throw new Error("The expression ends too early.");
+      if (t.t === "num") return { k: "n", v: t.v };
+      if (t.t === "op" && t.v === "(") { const e = expr(); if (!isOp(")")) throw new Error("A “(” is missing its “)”."); next(); return e; }
+      if (t.t === "op" && t.v === "|") { const e = expr(); if (!isOp("|")) throw new Error("An absolute value bar “|” is missing its partner."); next(); return { k: "f", n: "abs", args: [e] }; }
+      if (t.t === "id") {
+        if (FUNCS[t.v] || FUNCS2[t.v] || userFns.includes(t.v)) {
+          let args;
+          if (isOp("(")) { next(); args = [expr()]; while (isOp(",")) { next(); args.push(expr()); } if (!isOp(")")) throw new Error(`${t.v}( is missing its “)”.`); next(); }
+          else if (FUNCS[t.v]) args = [term(true)];             // sin x, sin 2x
+          else throw new Error(`Write ${t.v} with parentheses, like ${t.v}(2).`);
+          if (isOp("^") && FUNCS[t.v]) { next(); return { k: "b", o: "^", a: { k: "f", n: t.v, args }, b: unary() }; }  // sin(x)^2
+          return userFns.includes(t.v) ? { k: "call", n: t.v, args } : { k: "f", n: t.v, args };
+        }
+        if (t.v in CONSTS) return { k: "n", v: CONSTS[t.v] };
+        return { k: "v", n: t.v };
+      }
+      throw new Error(`Something is missing before “${t.v}”.`);
+    }
+    const tree = expr();
+    if (p < tk.length) throw new Error(`I couldn't make sense of “${tk[p].v}” here.`);
+    return tree;
+  }
+  function freeVars(n, acc = new Set()) {
+    if (!n) return acc;
+    if (n.k === "v") acc.add(n.n);
+    ["a", "b"].forEach(k => n[k] && freeVars(n[k], acc));
+    (n.args || []).forEach(a => freeVars(a, acc));
+    return acc;
+  }
+  function compile(n, fns) {
+    switch (n.k) {
+      case "n": { const v = n.v; return () => v; }
+      case "v": { const name = n.n; return s => s[name]; }
+      case "neg": { const a = compile(n.a, fns); return s => -a(s); }
+      case "f": {
+        const f = FUNCS[n.n] || FUNCS2[n.n], as = n.args.map(a => compile(a, fns));
+        if (FUNCS2[n.n]) return s => f(...as.map(a => a(s)));
+        if (as.length !== 1) throw new Error(`${n.n} takes one input.`);
+        const a = as[0]; return s => f(a(s));
+      }
+      case "call": {
+        const as = n.args.map(a => compile(a, fns)), name = n.n;
+        return s => { const d = fns[name]; if (!d) return NaN; const inner = Object.create(s); d.params.forEach((pn, i) => { inner[pn] = as[i] ? as[i](s) : NaN; }); return d.fn(inner); };
+      }
+      case "b": {
+        const a = compile(n.a, fns), b = compile(n.b, fns);
+        if (n.o === "+") return s => a(s) + b(s);
+        if (n.o === "-") return s => a(s) - b(s);
+        if (n.o === "*") return s => a(s) * b(s);
+        if (n.o === "/") return s => a(s) / b(s);
+        if (n.o === "^") {
+          // odd roots of negatives: (-8)^(1/3) = -2, like on a calculator
+          return s => { const x = a(s), y = b(s); if (x < 0 && !Number.isInteger(y)) { const r = Math.round(1 / y); if (Math.abs(1 / y - r) < 1e-9 && r % 2) return -Math.pow(-x, y); } return Math.pow(x, y); };
+        }
+      }
+    }
+    throw new Error("Something went wrong reading this.");
+  }
+
+  /* ================= expression lines ================= */
+  const PALETTE = 6;
+  let lines = [], uid = 0, showKP = false;
+  const mk = (text, extra = {}) => ({ id: ++uid, text, color: (uid - 1) % PALETTE, hidden: false, ...extra });
+  const EXAMPLE = () => [mk("y = x^2 - 2x - 3"), mk("y = a sin(x)"), mk("a = 2", { slider: { min: -5, max: 5, step: 0.1 } }), mk("(1, -4)")];
+
+  function splitTop(s, ch) {          // split on a character that isn't inside parentheses
+    let d = 0; for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === "(") d++; else if (c === ")") d--; else if (c === ch && d === 0) return [s.slice(0, i), s.slice(i + 1)]; } return null;
+  }
+  // read every line into what it is: slider, variable, function, graph, point, ...
+  function analyze() {
+    const fns = {}, vars = {}, info = {};
+    const userFns = [];
+    lines.forEach(L => { const m = /^\s*([a-zA-Z])\s*\(\s*([a-z])\s*\)\s*=/.exec(L.text); if (m && !"xye".includes(m[1])) userFns.push(m[1]); });
+    // pass 1: sliders, constants, functions
+    for (const L of lines) {
+      const s = L.text.trim(), r = info[L.id] = { kind: "empty" };
+      if (!s) continue;
+      try {
+        const fm = /^\s*([a-zA-Z])\s*\(\s*([a-z])\s*\)\s*=(.*)$/.exec(s);
+        if (fm && !"xye".includes(fm[1])) {
+          const tree = parse(fm[3], userFns);
+          fns[fm[1]] = { params: [fm[2]], fn: compile(tree, fns) };
+          Object.assign(r, { kind: fm[2] === "x" ? "func" : "fdef", name: fm[1], tree, free: freeVars(tree), param: fm[2] });
+          continue;
+        }
+        const sm = /^\s*([a-zA-Zθ])\s*=\s*(-?(\d+\.?\d*|\.\d+))\s*$/.exec(s);
+        if (sm && !"xye".includes(sm[1])) {
+          const v = parseFloat(sm[2]); vars[sm[1]] = v;
+          if (!L.slider) L.slider = { min: Math.min(-10, Math.floor(v)), max: Math.max(10, Math.ceil(v)), step: 0.1 };
+          Object.assign(r, { kind: "slider", name: sm[1], value: v }); continue;
+        }
+        L.slider = null;
+        const eq = splitTop(s, "=");
+        if (eq) {
+          const [lhs, rhs] = eq.map(t => t.trim());
+          if (/^[a-zA-Zθ]$/.test(lhs) && !"xye".includes(lhs)) {
+            const tree = parse(rhs, userFns), fv = freeVars(tree);
+            if (fv.has("x") || fv.has("y")) throw new Error(`A letter like ${lhs} can't depend on x or y. Graph y = … instead.`);
+            Object.assign(r, { kind: "define", name: lhs, tree, free: fv }); continue;
+          }
+          Object.assign(r, { kind: "eq", lhs, rhs }); continue;
+        }
+        if (s.startsWith("(") && s.endsWith(")") && splitTop(s.slice(1, -1), ",")) {
+          const [a, b] = splitTop(s.slice(1, -1), ",");
+          const ta = parse(a, userFns), tb = parse(b, userFns);
+          Object.assign(r, { kind: "point", ta, tb, free: new Set([...freeVars(ta), ...freeVars(tb)]) }); continue;
+        }
+        const tree = parse(s, userFns), fv = freeVars(tree);
+        if (fv.has("y")) throw new Error("This has y in it but no “=”. Write it as an equation, like y = … or … = 0.");
+        Object.assign(r, { kind: fv.has("x") ? "func" : "value", tree, free: fv });
+      } catch (e) { Object.assign(r, { kind: "error", msg: e.message }); }
+    }
+    // pass 2: letters defined from other letters (b = 2a), in dependency order
+    for (let pass = 0; pass < 6; pass++) for (const L of lines) { const r = info[L.id]; if (r.kind === "define") { try { vars[r.name] = compile(r.tree, fns)(Object.assign(Object.create(null), CONSTS, vars)); } catch (e) {} } }
+    // pass 3: compile the graphs
+    const scopeVars = Object.assign(Object.create(null), CONSTS, vars);
+    for (const L of lines) {
+      const r = info[L.id];
+      try {
+        if (r.kind === "func") r.f = compile(r.tree, fns);
+        if (r.kind === "value") r.val = compile(r.tree, fns)(scopeVars);
+        if (r.kind === "point") { r.px = compile(r.ta, fns)(scopeVars); r.py = compile(r.tb, fns)(scopeVars); }
+        if (r.kind === "eq") {
+          const tl = parse(r.lhs, userFns), tr = parse(r.rhs, userFns), fl = freeVars(tl), fr = freeVars(tr);
+          r.free = new Set([...fl, ...fr]);
+          if (r.lhs === "y" && !fr.has("y")) Object.assign(r, { kind: "func", f: compile(tr, fns), tree: tr });
+          else if (r.rhs === "y" && !fl.has("y")) Object.assign(r, { kind: "func", f: compile(tl, fns), tree: tl });
+          else if (r.lhs === "x" && !fr.has("x")) Object.assign(r, fr.has("y") ? { kind: "xofy", f: compile(tr, fns) } : { kind: "vline", f: compile(tr, fns) });
+          else { const a = compile(tl, fns), b = compile(tr, fns); Object.assign(r, { kind: "implicit", F: s => a(s) - b(s) }); }
+        }
+        if (r.free) {
+          const missing = [...r.free].filter(v => !"xy".includes(v) && !(v in vars) && !(r.kind === "fdef" && v === r.param) && !(v in CONSTS));
+          if (missing.length) Object.assign(r, { kind: "missing", missing });
+        }
+      } catch (e) { Object.assign(r, { kind: "error", msg: e.message }); }
+    }
+    return { info, vars: scopeVars, fns };
+  }
+
+  /* ================= expression list UI ================= */
+  const fmt = v => { if (!isFinite(v)) return "undefined"; const a = Math.abs(v); if (a !== 0 && (a < 1e-4 || a >= 1e7)) return v.toExponential(3).replace("-", "−"); return String(+v.toFixed(4)).replace("-", "−"); };
+  const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  function renderList(focusId) {
+    $("exprs").innerHTML = lines.map((L, i) => `
+      <div class="expr${L.hidden ? " is-hidden" : ""}" data-id="${L.id}">
+        <button type="button" class="swatch c${L.color}" data-act="toggle" aria-pressed="${!L.hidden}" aria-label="${L.hidden ? "Show" : "Hide"} expression ${i + 1}"></button>
+        <div class="expr-main">
+          <input class="expr-in" type="text" value="${esc(L.text)}" spellcheck="false" autocomplete="off" aria-label="Expression ${i + 1}" data-act="text">
+          <div class="expr-msg" aria-live="polite"></div>
+          <div class="slider-ui" hidden>
+            <input type="range" data-act="range" aria-label="Slider for expression ${i + 1}">
+            <div class="slider-bounds"><input type="number" data-act="min" aria-label="Slider minimum"><span>to</span><input type="number" data-act="max" aria-label="Slider maximum"><span>step</span><input type="number" data-act="step" aria-label="Slider step"></div>
+          </div>
+        </div>
+        <button type="button" class="expr-del" data-act="del" aria-label="Delete expression ${i + 1}">×</button>
+      </div>`).join("");
+    if (focusId) { const el = document.querySelector(`.expr[data-id="${focusId}"] .expr-in`); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+    refresh();
+  }
+  let state = null;
+  function refresh() {
+    state = analyze();
+    for (const L of lines) {
+      const row = document.querySelector(`.expr[data-id="${L.id}"]`); if (!row) continue;
+      const r = state.info[L.id], msg = row.querySelector(".expr-msg"), sl = row.querySelector(".slider-ui");
+      msg.className = "expr-msg"; msg.innerHTML = "";
+      if (r.kind === "error") { msg.classList.add("err"); msg.textContent = r.msg; }
+      else if (r.kind === "missing") { msg.classList.add("warn"); msg.innerHTML = `${r.missing.map(v => `<i>${v}</i>`).join(", ")} ${r.missing.length > 1 ? "aren't" : "isn't"} defined yet. ` + r.missing.map(v => `<button type="button" class="mini" data-act="addslider" data-v="${v}">Add slider for ${v}</button>`).join(" "); }
+      else if (r.kind === "value") msg.textContent = "= " + fmt(r.val);
+      else if (r.kind === "define") msg.textContent = `${r.name} = ${fmt(state.vars[r.name])}`;
+      else if (r.kind === "point" && (!isFinite(r.px) || !isFinite(r.py))) { msg.classList.add("warn"); msg.textContent = "This point isn't defined."; }
+      else if (r.kind === "fdef") msg.textContent = `Defines ${r.name}(${r.param}). Use it like ${r.name}(2).`;
+      sl.hidden = r.kind !== "slider";
+      if (r.kind === "slider") {
+        const [range, mn, mx, st] = ["range", "min", "max", "step"].map(a => sl.querySelector(`[data-act="${a}"]`));
+        Object.assign(range, { min: L.slider.min, max: L.slider.max, step: L.slider.step });
+        range.value = r.value;
+        if (document.activeElement !== mn) mn.value = L.slider.min; if (document.activeElement !== mx) mx.value = L.slider.max; if (document.activeElement !== st) st.value = L.slider.step;
+      }
+    }
+    save(); draw();
+  }
+  const exprs = $("exprs");
+  exprs.addEventListener("input", e => {
+    const row = e.target.closest(".expr"); if (!row) return;
+    const L = lines.find(l => l.id === +row.dataset.id), act = e.target.dataset.act;
+    if (act === "text") { L.text = e.target.value; refresh(); }
+    else if (act === "range") { if (!state || state.info[L.id].kind !== "slider") return; const m = /^\s*([a-zA-Zθ])\s*=/.exec(L.text); const v = +e.target.value; L.text = `${m[1]} = ${+v.toFixed(4)}`; row.querySelector(".expr-in").value = L.text; refresh(); }
+    else if (["min", "max", "step"].includes(act)) { const v = parseFloat(e.target.value); if (isFinite(v) && (act !== "step" || v > 0)) { L.slider[act] = v; refresh(); } }
+  });
+  exprs.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const row = b.closest(".expr"), L = lines.find(l => l.id === +row.dataset.id);
+    if (b.dataset.act === "toggle") { L.hidden = !L.hidden; renderList(); }
+    else if (b.dataset.act === "del") { const i = lines.indexOf(L); lines.splice(i, 1); if (!lines.length) lines.push(mk("")); renderList(lines[Math.max(0, i - 1)].id); }
+    else if (b.dataset.act === "addslider") { const nl = mk(`${b.dataset.v} = 1`, { slider: { min: -10, max: 10, step: 0.1 } }); lines.splice(lines.indexOf(L) + 1, 0, nl); renderList(); }
+  });
+  exprs.addEventListener("keydown", e => {
+    if (!e.target.matches(".expr-in")) return;
+    const row = e.target.closest(".expr"), L = lines.find(l => l.id === +row.dataset.id), i = lines.indexOf(L);
+    if (e.key === "Enter") { e.preventDefault(); const nl = mk(""); lines.splice(i + 1, 0, nl); renderList(nl.id); }
+    else if (e.key === "Backspace" && !e.target.value && lines.length > 1) { e.preventDefault(); lines.splice(i, 1); renderList(lines[Math.max(0, i - 1)].id); }
+    else if (e.key === "ArrowDown" && lines[i + 1]) { e.preventDefault(); document.querySelector(`.expr[data-id="${lines[i + 1].id}"] .expr-in`).focus(); }
+    else if (e.key === "ArrowUp" && lines[i - 1]) { e.preventDefault(); document.querySelector(`.expr[data-id="${lines[i - 1].id}"] .expr-in`).focus(); }
+  });
+  $("add-expr").addEventListener("click", () => { const nl = mk(""); lines.push(nl); renderList(nl.id); });
+  $("clear-all").addEventListener("click", () => { $("confirm-clear").hidden = false; });
+  $("clear-no").addEventListener("click", () => { $("confirm-clear").hidden = true; });
+  $("clear-yes").addEventListener("click", () => { $("confirm-clear").hidden = true; uid = 0; lines = [mk("")]; renderList(lines[0].id); });
+  $("help-btn").addEventListener("click", () => { const h = $("help"); h.hidden = !h.hidden; $("help-btn").setAttribute("aria-expanded", String(!h.hidden)); });
+  $("show-kp").addEventListener("change", e => { showKP = e.target.checked; save(); draw(); });
+
+  /* ================= the graph ================= */
+  const cv = $("plot"), ctx = cv.getContext("2d"), area = cv.parentElement;
+  let W = 0, H = 0, dpr = 1;
+  let view = { cx: 0, cy: 0, scale: 32 };              // scale = pixels per unit
+  const HOME = () => ({ cx: 0, cy: 0, scale: Math.max(18, Math.min(W, H) / 20) });
+  const toPx = x => W / 2 + (x - view.cx) * view.scale, toPy = y => H / 2 - (y - view.cy) * view.scale;
+  const toX = px => view.cx + (px - W / 2) / view.scale, toY = py => view.cy - (py - H / 2) / view.scale;
+  function resize() {
+    const r = area.getBoundingClientRect(); dpr = window.devicePixelRatio || 1;
+    const first = !W; W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + "px"; cv.style.height = H + "px";
+    if (first && !loadedView) view = HOME();
+    draw();
+  }
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+  const label = (v, step) => { const d = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)); const s = Math.abs(v) < step / 1e6 ? "0" : v.toFixed(d); return s.replace("-", "−"); };
+  let trace = null, keyPts = [];
+  function draw() {
+    if (!W || !state) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = css("--sheet"); ctx.fillRect(0, 0, W, H);
+    // grid
+    const major = niceStep(90 / view.scale), lead = Math.round(major / Math.pow(10, Math.floor(Math.log10(major) + 1e-9))), minor = major / (lead === 2 ? 4 : 5);
+    const x0 = toX(0), x1 = toX(W), y0 = toY(H), y1 = toY(0);
+    ctx.lineWidth = 1;
+    const gridLines = (step, color) => { ctx.strokeStyle = color; ctx.beginPath(); for (let x = Math.ceil(x0 / step) * step; x <= x1; x += step) { const px = Math.round(toPx(x)) + 0.5; ctx.moveTo(px, 0); ctx.lineTo(px, H); } for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) { const py = Math.round(toPy(y)) + 0.5; ctx.moveTo(0, py); ctx.lineTo(W, py); } ctx.stroke(); };
+    gridLines(minor, css("--g-minor")); gridLines(major, css("--g-major"));
+    // axes
+    const ax = toPy(0), ay = toPx(0);
+    ctx.strokeStyle = css("--g-axis"); ctx.lineWidth = 1.5; ctx.beginPath();
+    if (ax >= 0 && ax <= H) { ctx.moveTo(0, ax); ctx.lineTo(W, ax); }
+    if (ay >= 0 && ay <= W) { ctx.moveTo(ay, 0); ctx.lineTo(ay, H); }
+    ctx.stroke();
+    // axis numbers (pinned to the edge when the axis is off screen)
+    ctx.fillStyle = css("--muted"); ctx.font = `12px ${css("--f-ui") || "sans-serif"}`;
+    const ly = Math.min(Math.max(ax + 4, 4), H - 18);
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (let x = Math.ceil(x0 / major) * major; x <= x1; x += major) { if (Math.abs(x) < major / 2) continue; haloText(label(x, major), toPx(x), ly); }
+    const lx = Math.min(Math.max(ay - 6, 26), W - 6);
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (let y = Math.ceil(y0 / major) * major; y <= y1; y += major) { if (Math.abs(y) < major / 2) continue; haloText(label(y, major), lx, toPy(y)); }
+    if (ax >= 0 && ax <= H && ay >= 0 && ay <= W) { ctx.textAlign = "right"; ctx.textBaseline = "top"; haloText("0", ay - 5, ax + 4); }
+    // graphs
+    const sc = Object.create(state.vars);
+    keyPts = [];
+    const funcs = [];
+    for (const L of lines) {
+      const r = state.info[L.id]; if (L.hidden) continue;
+      const color = css(`--c${L.color + 1}`);
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.lineCap = "round";
+      try {
+        if (r.kind === "func") { const f = r.f; plotFunc(x => { sc.x = x; return f(sc); }); funcs.push({ f: x => { sc.x = x; return f(sc); } }); }
+        else if (r.kind === "vline") { sc.y = 0; const v = r.f(sc); if (isFinite(v)) { ctx.beginPath(); ctx.moveTo(toPx(v), 0); ctx.lineTo(toPx(v), H); ctx.stroke(); } }
+        else if (r.kind === "xofy") plotXofY(y => { sc.y = y; return r.f(sc); });
+        else if (r.kind === "implicit") plotImplicit((x, y) => { sc.x = x; sc.y = y; return r.F(sc); });
+        else if (r.kind === "point" && isFinite(r.px) && isFinite(r.py)) {
+          const px = toPx(r.px), py = toPy(r.py);
+          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = css("--ink"); ctx.font = `13px ${css("--f-math")}`; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+          haloText(`(${fmt(r.px)}, ${fmt(r.py)})`, px + 8, py - 4);
+          keyPts.push({ x: r.px, y: r.py });
+        }
+      } catch (e) {}
+    }
+    if (showKP) drawKeyPoints(funcs);
+    if (trace) drawTrace();
+  }
+  function haloText(t, x, y) { ctx.save(); ctx.lineWidth = 3; ctx.strokeStyle = css("--sheet"); ctx.strokeText(t, x, y); ctx.restore(); ctx.fillText(t, x, y); }
+  function plotFunc(f) {
+    ctx.beginPath(); let pen = false, prev = null;
+    for (let px = -1; px <= W + 1; px += 0.5) {
+      const py = toPy(f(toX(px)));
+      if (!isFinite(py)) { pen = false; prev = null; continue; }
+      if (prev !== null && Math.abs(py - prev) > H * 1.2) pen = false;   // a jump (asymptote): don't connect
+      const cy = Math.max(-H, Math.min(2 * H, py));
+      if (pen) ctx.lineTo(px, cy); else ctx.moveTo(px, cy);
+      pen = true; prev = py;
+    }
+    ctx.stroke();
+  }
+  function plotXofY(g) {
+    ctx.beginPath(); let pen = false, prev = null;
+    for (let py = -1; py <= H + 1; py += 0.5) {
+      const px = toPx(g(toY(py)));
+      if (!isFinite(px)) { pen = false; prev = null; continue; }
+      if (prev !== null && Math.abs(px - prev) > W * 1.2) pen = false;
+      const cx = Math.max(-W, Math.min(2 * W, px));
+      if (pen) ctx.lineTo(cx, py); else ctx.moveTo(cx, py);
+      pen = true; prev = px;
+    }
+    ctx.stroke();
+  }
+  function plotImplicit(F) {          // marching squares on a 4px grid
+    const c = 4, cols = Math.ceil(W / c) + 1, rows = Math.ceil(H / c) + 1, v = new Float64Array(cols * rows);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) v[j * cols + i] = F(toX(i * c), toY(j * c));
+    ctx.beginPath();
+    const lerp = (a, b) => (Math.abs(a - b) < 1e-12 ? 0.5 : a / (a - b));
+    for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+      const a = v[j * cols + i], b = v[j * cols + i + 1], d = v[(j + 1) * cols + i], e = v[(j + 1) * cols + i + 1];
+      if (![a, b, d, e].every(isFinite)) continue;
+      const pts = [], X = i * c, Y = j * c;
+      if ((a > 0) !== (b > 0)) pts.push([X + c * lerp(a, b), Y]);
+      if ((b > 0) !== (e > 0)) pts.push([X + c, Y + c * lerp(b, e)]);
+      if ((d > 0) !== (e > 0)) pts.push([X + c * lerp(d, e), Y + c]);
+      if ((a > 0) !== (d > 0)) pts.push([X, Y + c * lerp(a, d)]);
+      if (pts.length >= 2 && Math.max(Math.abs(a), Math.abs(b), Math.abs(d), Math.abs(e)) < 1e6) {
+        ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]);
+        if (pts.length === 4) { ctx.moveTo(pts[2][0], pts[2][1]); ctx.lineTo(pts[3][0], pts[3][1]); }
+      }
+    }
+    ctx.stroke();
+  }
+  /* intercepts, turning points and intersections: only when the student switches them on */
+  function roots(g, a, b, n = 600) {
+    const out = []; let px = a, py = g(a);
+    for (let i = 1; i <= n; i++) {
+      const x = a + (b - a) * i / n, y = g(x);
+      if (isFinite(py) && isFinite(y)) {
+        if (py === 0) out.push(px);
+        else if ((py < 0) !== (y < 0) && y !== 0) {
+          let lo = px, hi = x, flo = py;
+          for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2, fm = g(m); if ((fm < 0) === (flo < 0)) { lo = m; flo = fm; } else hi = m; }
+          const r = (lo + hi) / 2;
+          if (Math.abs(g(r)) < 1e-6 * (1 + Math.abs(py) + Math.abs(y))) out.push(r);   // a real crossing, not an asymptote
+        }
+      }
+      px = x; py = y;
+    }
+    return out;
+  }
+  function extrema(g, a, b, n = 600) {
+    const out = [], xs = [], ys = [];
+    for (let i = 0; i <= n; i++) { xs.push(a + (b - a) * i / n); ys.push(g(xs[i])); }
+    for (let i = 1; i < n; i++) {
+      const y0 = ys[i - 1], y1 = ys[i], y2 = ys[i + 1];
+      if (![y0, y1, y2].every(isFinite)) continue;
+      const isMax = y1 > y0 && y1 >= y2, isMin = y1 < y0 && y1 <= y2;
+      if (!isMax && !isMin) continue;
+      let lo = xs[i - 1], hi = xs[i + 1];
+      for (let k = 0; k < 60; k++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if ((g(m1) < g(m2)) === isMax) lo = m1; else hi = m2; }
+      const x = (lo + hi) / 2; out.push([x, g(x)]);
+    }
+    return out;
+  }
+  function drawKeyPoints(funcs) {
+    const a = toX(0), b = toX(W), pts = [];
+    for (const { f } of funcs) {
+      roots(f, a, b).forEach(x => pts.push([x, 0]));
+      const y0 = f(0); if (isFinite(y0) && 0 >= a && 0 <= b) pts.push([0, y0]);
+      extrema(f, a, b).forEach(p => pts.push(p));
+    }
+    for (let i = 0; i < funcs.length; i++) for (let j = i + 1; j < funcs.length; j++) {
+      const f = funcs[i].f, g = funcs[j].f;
+      roots(x => f(x) - g(x), a, b).forEach(x => pts.push([x, f(x)]));
+    }
+    ctx.lineWidth = 2; ctx.strokeStyle = css("--muted"); ctx.fillStyle = css("--sheet");
+    for (const [x, y] of pts) {
+      if (!isFinite(y)) continue;
+      const px = toPx(x), py = toPy(y); if (px < -10 || px > W + 10 || py < -10 || py > H + 10) continue;
+      ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      keyPts.push({ x, y });
+    }
+  }
+  function drawTrace() {
+    const { px, py, color } = trace;
+    ctx.fillStyle = color; ctx.strokeStyle = css("--sheet"); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+  function updateTrace(mx, my) {
+    let best = null;
+    for (const k of keyPts) { const d = Math.hypot(toPx(k.x) - mx, toPy(k.y) - my); if (d < 12 && (!best || d < best.d)) best = { d, x: k.x, y: k.y, px: toPx(k.x), py: toPy(k.y), color: css("--muted") }; }
+    if (!best) {
+      const sc = Object.create(state.vars), x = toX(mx);
+      for (const L of lines) {
+        const r = state.info[L.id]; if (L.hidden || r.kind !== "func") continue;
+        sc.x = x; const y = r.f(sc), py = toPy(y);
+        if (isFinite(py) && Math.abs(py - my) < 14 && (!best || Math.abs(py - my) < best.d)) best = { d: Math.abs(py - my), x, y, px: mx, py, color: css(`--c${L.color + 1}`) };
+      }
+    }
+    trace = best; draw();
+    const t = $("trace");
+    if (best) { t.hidden = false; t.textContent = `(${fmt(best.x)}, ${fmt(best.y)})`; t.style.left = Math.min(W - 10, best.px + 12) + "px"; t.style.top = Math.max(4, best.py - 34) + "px"; }
+    else t.hidden = true;
+  }
+
+  /* pan, zoom, pinch, trace */
+  const ptrs = new Map(); let lastPinch = null, moved = false;
+  cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = false; lastPinch = null; });
+  cv.addEventListener("pointermove", e => {
+    const p = ptrs.get(e.pointerId);
+    if (!p) { if (e.pointerType === "mouse") updateTrace(e.offsetX, e.offsetY); return; }
+    if (ptrs.size === 1) {
+      const dx = e.offsetX - p.x, dy = e.offsetY - p.y;
+      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+      view.cx -= dx / view.scale; view.cy += dy / view.scale; p.x = e.offsetX; p.y = e.offsetY;
+      $("trace").hidden = true; trace = null; draw();
+    } else if (ptrs.size === 2) {
+      p.x = e.offsetX; p.y = e.offsetY; moved = true;
+      const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (lastPinch) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, d / lastPinch);
+      lastPinch = d;
+    }
+  });
+  const up = e => {
+    if (ptrs.has(e.pointerId) && !moved && e.pointerType !== "mouse") updateTrace(e.offsetX, e.offsetY);
+    ptrs.delete(e.pointerId); lastPinch = null; if (moved) save();
+  };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  cv.addEventListener("pointerleave", () => { if (!ptrs.size) { trace = null; $("trace").hidden = true; draw(); } });
+  function zoomAt(mx, my, factor) {
+    const x = toX(mx), y = toY(my);
+    view.scale = Math.max(1e-3, Math.min(1e6, view.scale * factor));
+    view.cx = x - (mx - W / 2) / view.scale; view.cy = y + (my - H / 2) / view.scale;
+    draw();
+  }
+  cv.addEventListener("wheel", e => { e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0015)); trace = null; $("trace").hidden = true; save(); }, { passive: false });
+  $("zoom-in").addEventListener("click", () => { zoomAt(W / 2, H / 2, 1.5); save(); });
+  $("zoom-out").addEventListener("click", () => { zoomAt(W / 2, H / 2, 1 / 1.5); save(); });
+  $("zoom-home").addEventListener("click", () => { view = HOME(); draw(); save(); });
+  cv.tabIndex = 0;
+  cv.addEventListener("keydown", e => {
+    const s = 40 / view.scale, k = e.key;
+    if (k === "ArrowLeft") view.cx -= s; else if (k === "ArrowRight") view.cx += s; else if (k === "ArrowUp") view.cy += s; else if (k === "ArrowDown") view.cy -= s;
+    else if (k === "+" || k === "=") { e.preventDefault(); return zoomAt(W / 2, H / 2, 1.25); } else if (k === "-") { e.preventDefault(); return zoomAt(W / 2, H / 2, 0.8); } else return;
+    e.preventDefault(); draw();
+  });
+
+  /* save in this browser */
+  const KEY = "scratchwork-graph";
+  let loadedView = false;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ lines: lines.map(({ text, color, hidden, slider }) => ({ text, color, hidden, slider })), view, showKP })); } catch (e) {} }
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (d && Array.isArray(d.lines) && d.lines.length) {
+      lines = d.lines.map(l => ({ id: ++uid, text: String(l.text || ""), color: (l.color | 0) % PALETTE, hidden: !!l.hidden, slider: l.slider || null }));
+      if (d.view && isFinite(d.view.scale) && isFinite(d.view.cx) && isFinite(d.view.cy)) { view = d.view; loadedView = true; }
+      showKP = !!d.showKP;
+    }
+  } catch (e) {}
+  if (!lines.length) lines = EXAMPLE();
+  $("show-kp").checked = showKP;
+  renderList();
+  new ResizeObserver(resize).observe(area);
+  new MutationObserver(() => draw()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  const mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", () => draw());
+  window.__graph = { lines: () => lines, analyze, view: () => view, toPx, toPy, roots, extrema, parse };   // used only by automated checks
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+</body>
+</html>
