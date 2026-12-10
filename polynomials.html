@@ -552,6 +552,29 @@ html { scroll-behavior: smooth; }
     </div>
   </section>
 
+  <section aria-labelledby="prac-h">
+    <h2 id="prac-h">Practice: synthetic division</h2>
+    <div class="practice">
+      <div class="fields">
+        <div class="field"><label for="dividend">Dividend</label><input type="text" id="dividend" spellcheck="false" autocomplete="off" placeholder="x^3 - 4x^2 + x + 6"></div>
+        <div class="field"><label for="divisor">Divide by</label><input type="text" id="divisor" spellcheck="false" autocomplete="off" placeholder="x - 2"></div>
+      </div>
+      <div class="row"><button class="btn primary" id="set-up">Set up the table</button><span class="tag" id="ex-tag">Example</span></div>
+      <p class="msg no" id="setup-err" hidden></p>
+      <div id="prac-area">
+        <p class="hint" id="prac-hint"></p>
+        <div class="syn-wrap"><div class="syn" id="syn-prac"></div></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" id="check-syn">Check</button>
+          <button class="btn" id="clear-syn">Clear</button>
+          <button class="btn" id="show-q" hidden>Show the quotient</button>
+        </div>
+        <p class="msg" id="syn-result" hidden></p>
+        <p class="msg ok" id="q-result" hidden></p>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="rt-h">
     <h2 id="rt-h">Remainder and Factor Theorems</h2>
     <div class="mid-grid">
@@ -624,6 +647,29 @@ html { scroll-behavior: smooth; }
     </div>
   </section>
 
+  <section aria-labelledby="prac2-h">
+    <h2 id="prac2-h">Practice: graphing from the zeros</h2>
+    <div class="practice">
+      <p class="poly" style="margin:0;font-size:1.2rem" id="g-q"></p>
+      <p class="hint" style="margin:0">Read the factored form and answer each part. The graph appears when everything is right.</p>
+      <div class="gp-grid">
+        <div class="gp-left">
+          <div class="field"><label for="g-deg">Degree</label><input type="number" id="g-deg" min="0" step="1" inputmode="numeric" placeholder="degree"></div>
+          <div id="g-zeros"></div>
+          <div class="g-ends">
+            <div class="field"><label for="g-left">Left end (as <i>x</i> → −∞)</label><select id="g-left"><option value="">choose…</option><option value="up">goes up</option><option value="down">goes down</option></select></div>
+            <div class="field"><label for="g-right">Right end (as <i>x</i> → ∞)</label><select id="g-right"><option value="">choose…</option><option value="up">goes up</option><option value="down">goes down</option></select></div>
+          </div>
+          <div class="field"><label for="g-yint"><i>y</i>-intercept, <i>p</i>(0)</label><input type="text" id="g-yint" inputmode="decimal" autocomplete="off" placeholder="number"></div>
+          <div class="row"><button class="btn primary" id="g-check" type="button">Check</button><button class="btn" id="g-new" type="button">New problem</button><span class="hint" id="g-score" aria-live="polite"></span></div>
+          <ul class="reasons" id="g-reasons" hidden></ul>
+          <p class="msg" id="g-result" hidden></p>
+        </div>
+        <div id="g-plot"></div>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="asy-h">
     <h2 id="asy-h">Rational functions: asymptotes and holes</h2>
     <p>A <b>rational function</b> is a polynomial divided by a polynomial: <span class="m"><i>f</i>(<i>x</i>) = <i>p</i>(<i>x</i>) / <i>q</i>(<i>x</i>)</span>. It can't be evaluated where <i>q</i>(<i>x</i>) = 0, and what the graph does there depends on whether that factor cancels with one in the numerator.</p>
@@ -691,52 +737,6 @@ html { scroll-behavior: smooth; }
       </div>
     </div>
     <p class="hint" style="margin-top:10px">To graph an unfactored function, use the <a href="graphing-calculator.html">Graphing Calculator</a>.</p>
-  </section>
-
-  <section aria-labelledby="prac-h">
-    <h2 id="prac-h">Practice: synthetic division</h2>
-    <div class="practice">
-      <div class="fields">
-        <div class="field"><label for="dividend">Dividend</label><input type="text" id="dividend" spellcheck="false" autocomplete="off" placeholder="x^3 - 4x^2 + x + 6"></div>
-        <div class="field"><label for="divisor">Divide by</label><input type="text" id="divisor" spellcheck="false" autocomplete="off" placeholder="x - 2"></div>
-      </div>
-      <div class="row"><button class="btn primary" id="set-up">Set up the table</button><span class="tag" id="ex-tag">Example</span></div>
-      <p class="msg no" id="setup-err" hidden></p>
-      <div id="prac-area">
-        <p class="hint" id="prac-hint"></p>
-        <div class="syn-wrap"><div class="syn" id="syn-prac"></div></div>
-        <div class="row" style="margin-top:12px">
-          <button class="btn primary" id="check-syn">Check</button>
-          <button class="btn" id="clear-syn">Clear</button>
-          <button class="btn" id="show-q" hidden>Show the quotient</button>
-        </div>
-        <p class="msg" id="syn-result" hidden></p>
-        <p class="msg ok" id="q-result" hidden></p>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="prac2-h">
-    <h2 id="prac2-h">Practice: graphing from the zeros</h2>
-    <div class="practice">
-      <p class="poly" style="margin:0;font-size:1.2rem" id="g-q"></p>
-      <p class="hint" style="margin:0">Read the factored form and answer each part. The graph appears when everything is right.</p>
-      <div class="gp-grid">
-        <div class="gp-left">
-          <div class="field"><label for="g-deg">Degree</label><input type="number" id="g-deg" min="0" step="1" inputmode="numeric" placeholder="degree"></div>
-          <div id="g-zeros"></div>
-          <div class="g-ends">
-            <div class="field"><label for="g-left">Left end (as <i>x</i> → −∞)</label><select id="g-left"><option value="">choose…</option><option value="up">goes up</option><option value="down">goes down</option></select></div>
-            <div class="field"><label for="g-right">Right end (as <i>x</i> → ∞)</label><select id="g-right"><option value="">choose…</option><option value="up">goes up</option><option value="down">goes down</option></select></div>
-          </div>
-          <div class="field"><label for="g-yint"><i>y</i>-intercept, <i>p</i>(0)</label><input type="text" id="g-yint" inputmode="decimal" autocomplete="off" placeholder="number"></div>
-          <div class="row"><button class="btn primary" id="g-check" type="button">Check</button><button class="btn" id="g-new" type="button">New problem</button><span class="hint" id="g-score" aria-live="polite"></span></div>
-          <ul class="reasons" id="g-reasons" hidden></ul>
-          <p class="msg" id="g-result" hidden></p>
-        </div>
-        <div id="g-plot"></div>
-      </div>
-    </div>
   </section>
 
   <section aria-labelledby="prac3-h">
