@@ -338,6 +338,64 @@ table.qtable tbody th { text-align: left; font-weight: 500; position: sticky; le
 table.qtable td.yes { color: var(--fig-a); font-size: 1.05rem; font-weight: 600; }
 table.qtable td.no { color: var(--muted); }
 table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--pen-soft); }
+/* zeros, multiplicity, asymptotes */
+.toc { display: flex; flex-wrap: wrap; gap: 6px; }
+.toc a { font: 500 0.8rem var(--f-ui); color: var(--muted); text-decoration: none; padding: 4px 11px; border: 1px solid var(--rule); border-radius: 999px; background: var(--sheet); }
+.toc a:hover { color: var(--pen); border-color: var(--pen); }
+.toc a:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+section h2[id] { scroll-margin-top: 16px; }
+.gfig { display: block; width: 100%; height: auto; max-width: 460px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; }
+.pg { stroke: var(--rule); stroke-width: 0.7; }
+.pa { stroke: var(--muted); stroke-width: 1.3; }
+.pc { fill: none; stroke: var(--pen); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.pv { stroke: var(--fig-b); stroke-width: 1.6; stroke-dasharray: 6 4; fill: none; }
+.pz { fill: var(--ink); }
+.ph { fill: var(--sheet); stroke: var(--pen); stroke-width: 2.2; }
+.py { fill: var(--fig-b); }
+.pt { font: 10.5px var(--f-ui); fill: var(--muted); }
+.pl { font: italic 12px var(--f-math); fill: var(--fig-b); }
+.mult-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 6px 0 14px; }
+@media (max-width: 700px) { .mult-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mult-figs figure { margin: 0; display: grid; gap: 6px; min-width: 0; }
+.mult-figs figcaption { font-size: 0.82rem; text-align: center; color: var(--muted); }
+.mult-figs figcaption b { color: var(--ink); display: block; }
+.mult-t td:first-child { font-family: var(--f-math); font-size: 1.1rem; text-align: center; width: 6em; }
+.mult-t td:last-child { color: var(--muted); font-family: var(--f-ui); }
+.explore2 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px 24px; align-items: start; background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 16px 18px; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 820px) { .explore2 { grid-template-columns: minmax(0, 1fr); } }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.mrows { display: grid; gap: 6px; }
+.mrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); }
+.mrow .zl { font-family: var(--f-math); }
+.mstep { display: inline-flex; align-items: center; gap: 8px; }
+.mstep button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 1.05rem var(--f-ui); cursor: pointer; }
+.mstep button:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.mstep button:disabled { opacity: 0.4; cursor: default; }
+.mstep button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.mstep output { min-width: 4.8em; text-align: center; font-size: 0.85rem; }
+.info-box { display: grid; gap: 4px; font-size: 0.93rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }
+.info-box b { font-weight: 600; }
+.info-box .m { font-size: 1rem; }
+.info-box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-row button, .choice { font: 500 0.82rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+.chip-row button:hover, .choice:hover { border-color: var(--pen); color: var(--pen); }
+.chip-row button[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.chip-row button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.rf { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-family: var(--f-math); line-height: 1.25; }
+.rf .rn { padding: 0 6px; border-bottom: 1.5px solid currentColor; }
+.rf .rd { padding: 0 6px; }
+.gp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px 24px; align-items: start; }
+@media (max-width: 820px) { .gp-grid { grid-template-columns: minmax(0, 1fr); } }
+.gp-left { display: grid; gap: 10px; min-width: 0; }
+.g-ends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gp-left select, .gp-left input[type=number] { font: 1rem var(--f-ui); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 10px; width: 100%; min-width: 0; }
+.gp-left input[type=text] { font-family: var(--f-mono); }
+.gz-row { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr); gap: 10px; align-items: center; margin-bottom: 6px; }
+.gz-row .zl { font-family: var(--f-math); }
+.reasons { margin: 0; padding-left: 1.2em; color: var(--ink); font-size: 0.92rem; display: grid; gap: 2px; }
+.float-panel .gp-grid { grid-template-columns: minmax(0, 1fr); }
+
 </style>
 <script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 </head>
@@ -349,8 +407,12 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
   </nav>
     <header>
         <h1>Polynomials <em>and Division</em></h1>
-    <p class="lede">The words used to describe polynomials, then two ways to divide them: long division, which always works, and synthetic division, the shortcut for dividing by <span class="m"><i>x</i> − <i>c</i></span>.</p>
+    <p class="lede">The words used to describe polynomials, then two ways to divide them: long division, which always works, and synthetic division, the shortcut for dividing by <span class="m"><i>x</i> − <i>c</i></span>. After that, how a graph looks from its zeros and their multiplicity, and how asymptotes and holes appear in rational functions.</p>
   </header>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#anat-h">Vocabulary</a><a href="#eo-h">Even and odd</a><a href="#long-h">Long division</a><a href="#syn-h">Synthetic division</a><a href="#rt-h">Theorems</a><a href="#mult-h">Zeros and multiplicity</a><a href="#asy-h">Asymptotes and holes</a><a href="#prac-h">Practice</a>
+  </nav>
 
   <section aria-labelledby="anat-h">
     <h2 id="anat-h">Parts of a polynomial</h2>
@@ -491,6 +553,130 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
     </div>
   </section>
 
+  <section aria-labelledby="mult-h">
+    <h2 id="mult-h">Zeros and multiplicity: how the graph looks</h2>
+    <p>By the Factor Theorem, every zero <i>r</i> of a polynomial gives a factor <span class="m">(<i>x</i> − <i>r</i>)</span>. If that factor appears <i>m</i> times, <i>r</i> is a zero of <b>multiplicity <i>m</i></b>. In <span class="m"><i>p</i>(<i>x</i>) = (<i>x</i> + 2)(<i>x</i> − 1)²(<i>x</i> − 3)</span>, the zero 1 has multiplicity 2 and the zeros −2 and 3 each have multiplicity 1.</p>
+    <p>The multiplicity tells you what the graph does where it meets the <i>x</i>-axis:</p>
+    <div class="mult-figs" id="mult-figs"></div>
+    <div class="pf-scroll">
+      <table class="formulas mult-t">
+        <thead><tr><th>Multiplicity</th><th>Factor</th><th>At that zero the graph…</th><th>Looks like</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="m">(<i>x</i> − <i>r</i>)</td><td>crosses the axis</td><td>a line</td></tr>
+          <tr><td>2</td><td class="m">(<i>x</i> − <i>r</i>)²</td><td>touches the axis and turns around</td><td>the bottom of a parabola</td></tr>
+          <tr><td>3</td><td class="m">(<i>x</i> − <i>r</i>)³</td><td>crosses, flattening out as it goes through</td><td><i>x</i>³</td></tr>
+          <tr><td>4</td><td class="m">(<i>x</i> − <i>r</i>)⁴</td><td>touches and turns around, flatter than a parabola</td><td><i>x</i>⁴</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="aside" style="margin-top:12px"><b>Odd multiplicity: the graph crosses. Even multiplicity: it touches and turns around.</b> The bigger the multiplicity, the flatter the graph is at that zero. A repeated root is counted as many times as it repeats, the same way as in the <a href="rule-of-signs.html">Rule of Signs</a>.</p>
+
+    <h3 class="sub">Sketching a graph from the factored form</h3>
+    <div class="mid-grid">
+      <div class="card">
+        <ol class="steps">
+          <li><b>Factor completely.</b> List each zero with its multiplicity.</li>
+          <li><b>Mark the zeros</b> on the <i>x</i>-axis. Odd multiplicity means the graph will cross there. Even means it touches and turns.</li>
+          <li><b>Find the <i>y</i>-intercept</b> by plugging in <i>x</i> = 0.</li>
+          <li><b>Find the end behavior.</b> The degree is the sum of the multiplicities. Use it with the sign of the leading coefficient (see Even and odd above).</li>
+          <li><b>Connect the pieces</b> from the left end, through each zero in order.</li>
+        </ol>
+        <p class="hint">A polynomial of degree <i>n</i> has at most <i>n</i> real zeros (counting multiplicity) and at most <i>n</i> − 1 turning points.</p>
+      </div>
+      <div class="card">
+        <h3>Worked example</h3>
+        <p class="m" style="margin:0;white-space:normal"><i>p</i>(<i>x</i>) = −(<i>x</i> + 2)(<i>x</i> − 1)²(<i>x</i> − 3)</p>
+        <ol class="work">
+          <li>Zeros: −2 (mult. 1), 1 (mult. 2), 3 (mult. 1)</li>
+          <li>Crosses at −2, touches at 1, crosses at 3</li>
+          <li><i>p</i>(0) = −(2)(1)(−3) = <b>6</b></li>
+          <li>Degree 1 + 2 + 1 = 4, even, leading coefficient negative: <b>both ends down</b></li>
+        </ol>
+        <div id="fig-worked"></div>
+        <p class="hint">Starts low on the left, crosses up at −2, dips to touch the axis at 1 and turns back up, then crosses down at 3. The graph is stretched vertically to fit, so read the shape, not the heights.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Try it: set the multiplicities</h3>
+    <div class="explore2">
+      <div id="poly-plot"></div>
+      <div class="readout">
+        <div class="mrows" id="mrows"></div>
+        <button class="btn" id="sign-btn" type="button" aria-pressed="false">Leading coefficient: +</button>
+        <div class="info-box" id="poly-info" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="asy-h">
+    <h2 id="asy-h">Rational functions: asymptotes and holes</h2>
+    <p>A <b>rational function</b> is a polynomial divided by a polynomial: <span class="m"><i>f</i>(<i>x</i>) = <i>p</i>(<i>x</i>) / <i>q</i>(<i>x</i>)</span>. It can't be evaluated where <i>q</i>(<i>x</i>) = 0, and what the graph does there depends on whether that factor cancels with one in the numerator.</p>
+
+    <h3 class="sub">Step 1: factor the top and bottom, then cancel</h3>
+    <p>Factor both polynomials completely. Any factor that appears in <b>both</b> cancels. The factor that cancels leaves a <b>hole</b>. A factor that's left in the denominator makes a <b>vertical asymptote</b>.</p>
+    <div class="mid-grid">
+      <div class="card">
+        <h3>Hole (removable)</h3>
+        <p class="statement" style="margin:0">A factor of the denominator that cancels completely.</p>
+        <p style="margin:0">The graph looks like the simplified function, with a single point missing, drawn as an open circle. To find its height, plug the <i>x</i>-value into the <b>simplified</b> function.</p>
+      </div>
+      <div class="card">
+        <h3>Vertical asymptote</h3>
+        <p class="statement" style="margin:0">A factor of the denominator that does not cancel.</p>
+        <p style="margin:0">The graph shoots up or down along the line <span class="m"><i>x</i> = <i>c</i></span> and never touches it. Multiplicity decides how: <b>odd</b> means it goes up on one side and down on the other. <b>Even</b> means it goes the same way on both sides.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Step 2: look at the degrees for the horizontal asymptote</h3>
+    <p>The horizontal asymptote is what <i>f</i>(<i>x</i>) approaches as <i>x</i> gets very large or very small. It depends only on the degrees of the top and bottom (after canceling).</p>
+    <div class="pf-scroll">
+      <table class="formulas">
+        <thead><tr><th>Degrees</th><th>Asymptote</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Top &lt; bottom</td><td class="m"><i>y</i> = 0</td><td class="m"><span class="rf"><span class="rn">3<i>x</i></span><span class="rd"><i>x</i>² + 1</span></span> → 0</td></tr>
+          <tr><td>Top = bottom</td><td class="m"><i>y</i> = ratio of leading coefficients</td><td class="m"><span class="rf"><span class="rn">2<i>x</i>² + 1</span><span class="rd">5<i>x</i>² − 4</span></span> → <i>y</i> = <span class="rf"><span class="rn">2</span><span class="rd">5</span></span></td></tr>
+          <tr><td>Top = bottom + 1</td><td>none, but a <b>slant (oblique) asymptote</b></td><td class="m"><span class="rf"><span class="rn"><i>x</i>² − 2<i>x</i> − 3</span><span class="rd"><i>x</i> − 1</span></span> → <i>y</i> = <i>x</i> − 1</td></tr>
+          <tr><td>Top &gt; bottom + 1</td><td>none</td><td class="m"><span class="rf"><span class="rn"><i>x</i>³</span><span class="rd"><i>x</i></span></span> grows like <i>x</i>²</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="aside" style="margin-top:12px">For a slant asymptote, divide the top by the bottom with <a href="#long-h">polynomial long division</a> or <a href="#syn-h">synthetic division</a>. In the example, (<i>x</i>² − 2<i>x</i> − 3) ÷ (<i>x</i> − 1) = <i>x</i> − 1 with remainder −4, so the quotient <i>y</i> = <i>x</i> − 1 is the slant asymptote. The remainder part shrinks toward 0 for large <i>x</i>.</p>
+
+    <h3 class="sub">Putting it together</h3>
+    <div class="card">
+      <p class="m" style="margin:0;white-space:normal"><i>f</i>(<i>x</i>) = <span class="rf"><span class="rn"><i>x</i>² − 1</span><span class="rd"><i>x</i>² − <i>x</i> − 2</span></span></p>
+      <ol class="work">
+        <li>Factor: (<i>x</i> − 1)(<i>x</i> + 1) over (<i>x</i> − 2)(<i>x</i> + 1)</li>
+        <li>(<i>x</i> + 1) cancels, so there's a <b>hole</b> at <i>x</i> = −1</li>
+        <li>Simplified: (<i>x</i> − 1)/(<i>x</i> − 2). At <i>x</i> = −1 that's (−2)/(−3) = 2/3, so the hole is at (−1, 2/3)</li>
+        <li>(<i>x</i> − 2) is left in the denominator: <b>vertical asymptote</b> <i>x</i> = 2</li>
+        <li>Degrees are equal and both leading coefficients are 1: <b>horizontal asymptote</b> <i>y</i> = 1</li>
+        <li><i>x</i>-intercept: the top factor (<i>x</i> − 1) is left, so (1, 0)</li>
+      </ol>
+    </div>
+    <ul class="pitfalls" style="margin-top:14px">
+      <li><b>Cancel before you decide.</b><span><span class="m">(<i>x</i> − 1)² / (<i>x</i> − 1)</span> simplifies to <span class="m"><i>x</i> − 1</span> with a hole at (1, 0). But <span class="m">(<i>x</i> − 1) / (<i>x</i> − 1)²</span> simplifies to <span class="m">1/(<i>x</i> − 1)</span>, which has a vertical asymptote, not a hole.</span></li>
+      <li><b>Zeros of the numerator that don't cancel are <i>x</i>-intercepts.</b><span>They cross or touch the axis by their multiplicity, exactly as for a polynomial.</span></li>
+      <li><b>A graph can cross a horizontal asymptote.</b><span>It describes what happens far away, so near the middle the graph may cross it. It can never cross a vertical asymptote.</span></li>
+    </ul>
+
+    <h3 class="sub">Try it: explore a rational function</h3>
+    <div class="explore2 rat">
+      <div id="rat-plot"></div>
+      <div class="readout">
+        <div class="chip-row" id="rat-presets" role="group" aria-label="Example functions"></div>
+        <div class="fields" style="grid-template-columns:minmax(0,1fr)">
+          <div class="field"><label for="rat-num">Top (factored)</label><input type="text" id="rat-num" spellcheck="false" autocomplete="off"></div>
+          <div class="field"><label for="rat-den">Bottom (factored)</label><input type="text" id="rat-den" spellcheck="false" autocomplete="off"></div>
+        </div>
+        <p class="hint" style="margin:0">Write each as factors, like <code>2(x-1)(x+3)^2</code>. Factors that match cancel.</p>
+        <p class="msg no" id="rat-err" hidden></p>
+        <div class="info-box" id="rat-info" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:10px">To graph an unfactored function, use the <a href="graphing-calculator.html">Graphing Calculator</a>.</p>
+  </section>
+
   <section aria-labelledby="prac-h">
     <h2 id="prac-h">Practice: synthetic division</h2>
     <div class="practice">
@@ -510,6 +696,49 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
         </div>
         <p class="msg" id="syn-result" hidden></p>
         <p class="msg ok" id="q-result" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="prac2-h">
+    <h2 id="prac2-h">Practice: graphing from the zeros</h2>
+    <div class="practice">
+      <p class="poly" style="margin:0;font-size:1.2rem" id="g-q"></p>
+      <p class="hint" style="margin:0">Read the factored form and answer each part. The graph appears when everything is right.</p>
+      <div class="gp-grid">
+        <div class="gp-left">
+          <div class="field"><label for="g-deg">Degree</label><input type="number" id="g-deg" min="0" step="1" inputmode="numeric" placeholder="degree"></div>
+          <div id="g-zeros"></div>
+          <div class="g-ends">
+            <div class="field"><label for="g-left">Left end (as <i>x</i> → −∞)</label><select id="g-left"><option value="">choose…</option><option value="up">goes up</option><option value="down">goes down</option></select></div>
+            <div class="field"><label for="g-right">Right end (as <i>x</i> → ∞)</label><select id="g-right"><option value="">choose…</option><option value="up">goes up</option><option value="down">goes down</option></select></div>
+          </div>
+          <div class="field"><label for="g-yint"><i>y</i>-intercept, <i>p</i>(0)</label><input type="text" id="g-yint" inputmode="decimal" autocomplete="off" placeholder="number"></div>
+          <div class="row"><button class="btn primary" id="g-check" type="button">Check</button><button class="btn" id="g-new" type="button">New problem</button><span class="hint" id="g-score" aria-live="polite"></span></div>
+          <ul class="reasons" id="g-reasons" hidden></ul>
+          <p class="msg" id="g-result" hidden></p>
+        </div>
+        <div id="g-plot"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="prac3-h">
+    <h2 id="prac3-h">Practice: asymptotes and holes</h2>
+    <div class="practice">
+      <p class="poly" style="margin:0;font-size:1.25rem" id="a-q"></p>
+      <p class="hint" style="margin:0">Cancel common factors first. Type <code>none</code> when there isn't one, and separate several answers with commas.</p>
+      <div class="gp-grid">
+        <div class="gp-left">
+          <div class="field"><label for="a-hole">Hole(s) at <i>x</i> =</label><input type="text" id="a-hole" autocomplete="off" spellcheck="false" placeholder="number, or none"></div>
+          <div class="field"><label for="a-holey">Height of the hole, <i>y</i> =</label><input type="text" id="a-holey" autocomplete="off" spellcheck="false" placeholder="number, fraction like 2/3, or none"></div>
+          <div class="field"><label for="a-va">Vertical asymptote(s) at <i>x</i> =</label><input type="text" id="a-va" autocomplete="off" spellcheck="false" placeholder="numbers, or none"></div>
+          <div class="field"><label for="a-ha">Horizontal asymptote, <i>y</i> =</label><input type="text" id="a-ha" autocomplete="off" spellcheck="false" placeholder="number, or none"></div>
+          <div class="row"><button class="btn primary" id="a-check" type="button">Check</button><button class="btn" id="a-new" type="button">New problem</button><span class="hint" id="a-score" aria-live="polite"></span></div>
+          <ul class="reasons" id="a-reasons" hidden></ul>
+          <p class="msg" id="a-result" hidden></p>
+        </div>
+        <div id="a-plot"></div>
       </div>
     </div>
   </section>
@@ -758,9 +987,295 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
 })();
 </script>
 <script>
-/* pop the practice out into a floating window that stays on screen while scrolling */
+/* zeros and multiplicity, rational functions, and their practice */
 (() => {
-  const prac = document.querySelector(".practice"); if (!prac) return;
+  const $ = id => document.getElementById(id);
+  const SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const sup = n => String(n).split("").map(d => SUPD[+d]).join("");
+  const minus = s => String(s).replace("-", "−");
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  function numText(v) {
+    if (!isFinite(v)) return "undefined";
+    if (Math.abs(v - Math.round(v)) < 1e-9) return minus(String(Math.round(v)));
+    for (let q = 2; q <= 12; q++) { const p = Math.round(v * q); if (Math.abs(v * q - p) < 1e-9) return minus(p + "/" + q); }
+    return minus(String(+v.toFixed(3)));
+  }
+  function parseNum(s) {
+    s = String(s).trim().replace(/[−–]/g, "-");
+    if (/^[-+]?\d+(\.\d+)?\/\d+(\.\d+)?$/.test(s)) { const [a, b] = s.split("/").map(Number); return b ? a / b : NaN; }
+    return s === "" ? NaN : Number(s);
+  }
+  const key = r => Math.round(r * 1e9);
+
+  /* ---------- text for factored forms ---------- */
+  const factorHTML = ([r, m]) => (r === 0 ? "<i>x</i>" : `(<i>x</i> ${r < 0 ? "+" : "−"} ${numText(Math.abs(r))})`) + (m > 1 ? `<sup>${m}</sup>` : "");
+  const listHTML = list => list.filter(([, m]) => m > 0).map(factorHTML).join("");
+  const coefHTML = a => (a === 1 ? "" : a === -1 ? "−" : numText(a));
+  function fracHTML(a, num, den) {
+    const top = (coefHTML(a) + listHTML(num)) || (a === 1 ? "1" : numText(a));
+    const bot = listHTML(den) || "1";
+    return `<span class="rf"><span class="rn">${top === "−" ? "−1" : top}</span><span class="rd">${bot}</span></span>`;
+  }
+
+  /* ---------- a small SVG plotter ---------- */
+  let gid = 0;
+  function plot(o) {
+    const W = o.W || 420, H = o.H || 280, xmin = o.xmin, xmax = o.xmax, ymin = o.ymin, ymax = o.ymax;
+    const X = x => (x - xmin) / (xmax - xmin) * W, Y = y => H - (y - ymin) / (ymax - ymin) * H, id = "gp" + (++gid);
+    const f1 = n => +n.toFixed(1);
+    let s = `<defs><clipPath id="${id}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+    const xs = o.xstep || 1, ys = o.ystep || 1;
+    for (let x = Math.ceil(xmin / xs) * xs; x <= xmax + 1e-9; x += xs) s += `<line class="pg" x1="${f1(X(x))}" y1="0" x2="${f1(X(x))}" y2="${H}"/>`;
+    for (let y = Math.ceil(ymin / ys) * ys; y <= ymax + 1e-9; y += ys) s += `<line class="pg" x1="0" y1="${f1(Y(y))}" x2="${W}" y2="${f1(Y(y))}"/>`;
+    if (ymin < 0 && ymax > 0) s += `<line class="pa" x1="0" y1="${f1(Y(0))}" x2="${W}" y2="${f1(Y(0))}"/>`;
+    if (xmin < 0 && xmax > 0) s += `<line class="pa" x1="${f1(X(0))}" y1="0" x2="${f1(X(0))}" y2="${H}"/>`;
+    if (o.labels) {
+      const ly = Math.min(Math.max(Y(0) + 13, 12), H - 4), lx = Math.min(Math.max(X(0) - 5, 14), W - 4);
+      for (let x = Math.ceil(xmin / xs) * xs; x <= xmax + 1e-9; x += xs) if (Math.abs(x) > 1e-9) s += `<text class="pt" x="${f1(X(x))}" y="${f1(ly)}" text-anchor="middle">${minus(Math.round(x))}</text>`;
+      for (let y = Math.ceil(ymin / ys) * ys; y <= ymax + 1e-9; y += ys) if (Math.abs(y) > 1e-9) s += `<text class="pt" x="${f1(lx)}" y="${f1(Y(y) + 3.5)}" text-anchor="end">${minus(Math.round(y))}</text>`;
+    }
+    s += `<g clip-path="url(#${id})">`;
+    (o.vas || []).forEach(x => { s += `<line class="pv" x1="${f1(X(x))}" y1="0" x2="${f1(X(x))}" y2="${H}"/>`; });
+    if (o.ha !== null && o.ha !== undefined) s += `<line class="pv" x1="0" y1="${f1(Y(o.ha))}" x2="${W}" y2="${f1(Y(o.ha))}"/>`;
+    if (o.slant) s += `<line class="pv" x1="0" y1="${f1(Y(o.slant.m * xmin + o.slant.b))}" x2="${W}" y2="${f1(Y(o.slant.m * xmax + o.slant.b))}"/>`;
+    const N = 1000, cap = (ymax - ymin) * 3, breaks = o.breaks || [];
+    let d = "", pen = false, prev = null;
+    for (let i = 0; i <= N; i++) {
+      const x = xmin + (xmax - xmin) * i / N, y = o.f(x);
+      if (!isFinite(y) || Math.abs(y) > cap) { pen = false; prev = null; continue; }
+      if (prev !== null && breaks.some(b => b > prev && b < x)) pen = false;
+      d += (pen ? "L" : "M") + f1(X(x)) + " " + f1(Y(y)) + " "; pen = true; prev = x;
+    }
+    s += `<path class="pc" d="${d}"/></g>`;
+    (o.holes || []).forEach(([x, y]) => { if (isFinite(y)) s += `<circle class="ph" cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.5"/>`; });
+    (o.zeros || []).forEach(([x, y, lab]) => { s += `<circle class="pz" cx="${f1(X(x))}" cy="${f1(Y(y))}" r="4.2"/>`; if (lab) s += `<text class="pl" x="${f1(X(x))}" y="${f1(Y(y) - 9)}" text-anchor="middle">${lab}</text>`; });
+    (o.pts || []).forEach(([x, y]) => { s += `<circle class="py" cx="${f1(X(x))}" cy="${f1(Y(y))}" r="4.4"/>`; });
+    return `<svg class="gfig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label || "Graph"}">${s}</svg>`;
+  }
+
+  /* ---------- polynomials in factored form ---------- */
+  const polyNorm = (zs, lo, hi, target) => {
+    let M = 0; for (let x = lo; x <= hi; x += (hi - lo) / 400) { let v = 1; for (const [r, m] of zs) v *= Math.pow(x - r, m); M = Math.max(M, Math.abs(v)); }
+    return M ? target / M : 1;
+  };
+  const polyFn = (zs, s, k) => x => { let v = s * k; for (const [r, m] of zs) v *= Math.pow(x - r, m); return v; };
+  const behavior = m => (m % 2 ? (m === 1 ? "crosses straight through" : "crosses, flattened out like <i>x</i>" + sup(m)) : (m === 2 ? "touches and turns around, like a parabola" : "touches and turns around, flatter than a parabola"));
+  const ends = (d, s) => { const right = s > 0 ? "up" : "down", left = d % 2 === 0 ? right : (right === "up" ? "down" : "up"); return { left, right }; };
+
+  // the four multiplicity pictures
+  $("mult-figs").innerHTML = [1, 2, 3, 4].map(m => {
+    const zs = [[0, m]], k = polyNorm(zs, -1.5, 1.5, 1.8);
+    return `<figure>${plot({ W: 200, H: 150, xmin: -2, xmax: 2, ymin: -2.4, ymax: 2.4, f: polyFn(zs, 1, k), zeros: [[0, 0]], label: `Graph of x to the power ${m} near its zero.` })}<figcaption><b>multiplicity ${m}</b>${m % 2 ? "crosses" : "touches and turns"}</figcaption></figure>`;
+  }).join("");
+
+  // worked example
+  {
+    const zs = [[-2, 1], [1, 2], [3, 1]], k = polyNorm(zs, -2.7, 3.7, 3), f = polyFn(zs, -1, k);
+    $("fig-worked").innerHTML = plot({ W: 420, H: 250, xmin: -5.5, xmax: 5.5, ymin: -4, ymax: 4, f, zeros: [[-2, 0], [1, 0, "×2"], [3, 0]], pts: [[0, f(0)]], label: "Graph of negative (x+2)(x−1)²(x−3): both ends down, crossing at −2 and 3, touching at 1." });
+  }
+
+  // explorer
+  {
+    const Z = [-2, 1, 3]; let ms = [1, 2, 1], sgn = 1;
+    const rows = () => {
+      $("mrows").innerHTML = Z.map((z, i) => `<div class="mrow"><span class="zl">zero at <i>x</i> = ${numText(z)}</span><span class="mstep"><button type="button" data-i="${i}" data-d="-1" aria-label="Decrease multiplicity at ${numText(z)}">−</button><output aria-live="polite">${ms[i] === 0 ? "not a zero" : "multiplicity " + ms[i]}</output><button type="button" data-i="${i}" data-d="1" aria-label="Increase multiplicity at ${numText(z)}">+</button></span></div>`).join("");
+      $("mrows").querySelectorAll("button").forEach(b => { const i = +b.dataset.i, d = +b.dataset.d; b.disabled = (d < 0 && ms[i] === 0) || (d > 0 && ms[i] === 4); });
+    };
+    function render() {
+      rows();
+      const zs = Z.map((z, i) => [z, ms[i]]).filter(([, m]) => m > 0), deg = zs.reduce((a, [, m]) => a + m, 0);
+      $("sign-btn").textContent = "Leading coefficient: " + (sgn > 0 ? "+" : "−"); $("sign-btn").setAttribute("aria-pressed", String(sgn < 0));
+      if (!deg) {
+        $("poly-plot").innerHTML = plot({ xmin: -5.5, xmax: 5.5, ymin: -4, ymax: 4, f: () => sgn * 2, label: "A constant function." });
+        $("poly-info").innerHTML = "Choose a multiplicity of 1 or more for at least one zero."; return;
+      }
+      const k = polyNorm(zs, Math.min(...zs.map(z => z[0])) - 0.7, Math.max(...zs.map(z => z[0])) + 0.7, 3), f = polyFn(zs, sgn, k);
+      $("poly-plot").innerHTML = plot({ xmin: -5.5, xmax: 5.5, ymin: -4, ymax: 4, f, zeros: zs.map(([r, m]) => [r, 0, m > 1 ? "×" + m : ""]), pts: [[0, f(0)]], label: "Graph of the polynomial with the chosen multiplicities." });
+      const e = ends(deg, sgn), p0 = zs.reduce((a, [r, m]) => a * Math.pow(-r, m), sgn);
+      $("poly-info").innerHTML = `<span class="m"><i>p</i>(<i>x</i>) = ${sgn < 0 ? "−" : ""}${listHTML(zs)}</span>`
+        + `<span>Degree <b>${deg}</b> (${deg % 2 ? "odd" : "even"}), leading coefficient ${sgn > 0 ? "positive" : "negative"}</span>`
+        + `<span>Left end <b>${e.left}</b>, right end <b>${e.right}</b></span>`
+        + `<span><i>y</i>-intercept <i>p</i>(0) = <b>${numText(p0)}</b> (the red dot, stretched to fit)</span>`
+        + `<ul>${zs.map(([r, m]) => `<li><i>x</i> = ${numText(r)}: ${behavior(m)}</li>`).join("")}</ul>`
+        + `<span>At most ${deg - 1} turning point${deg - 1 === 1 ? "" : "s"}. The graph is stretched vertically to fit, so read the shape, not the heights.</span>`;
+    }
+    $("mrows").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; ms[+b.dataset.i] += +b.dataset.d; render(); });
+    $("sign-btn").addEventListener("click", () => { sgn = -sgn; render(); });
+    render();
+  }
+
+  /* ---------- rational functions ---------- */
+  function analyzeR(R) {
+    const nm = new Map(), dm = new Map();
+    R.num.forEach(([r, m]) => nm.set(key(r), [r, (nm.get(key(r)) || [r, 0])[1] + m]));
+    R.den.forEach(([r, m]) => dm.set(key(r), [r, (dm.get(key(r)) || [r, 0])[1] + m]));
+    const rn = [], rd = [], holeX = [], vas = [];
+    new Set([...nm.keys(), ...dm.keys()]).forEach(k => {
+      const r = (nm.get(k) || dm.get(k))[0], n = nm.has(k) ? nm.get(k)[1] : 0, d = dm.has(k) ? dm.get(k)[1] : 0, c = Math.min(n, d);
+      if (n - c > 0) rn.push([r, n - c]);
+      if (d - c > 0) { rd.push([r, d - c]); vas.push([r, d - c]); }
+      if (c > 0 && d - c === 0) holeX.push(r);
+    });
+    const f = x => { let v = R.a; for (const [r, m] of rn) v *= Math.pow(x - r, m); for (const [r, m] of rd) v /= Math.pow(x - r, m); return v; };
+    const dn = rn.reduce((a, [, m]) => a + m, 0), dd = rd.reduce((a, [, m]) => a + m, 0);
+    const sn = rn.reduce((a, [r, m]) => a + r * m, 0), sd = rd.reduce((a, [r, m]) => a + r * m, 0);
+    return {
+      R, f, rn, rd, vas, holes: holeX.map(x => [x, f(x)]),
+      ha: dd === 0 ? null : dn < dd ? 0 : dn === dd ? R.a : null, slant: dd > 0 && dn === dd + 1 ? { m: R.a, b: R.a * (sd - sn) } : null, dn, dd,
+      vaSide: vas.map(([r, m]) => ({ r, m, dir: f(r - 1e-3) > 0 ? "up" : "down" })),
+    };
+  }
+  function parseFactored(str) {
+    let s = str.replace(/\s+/g, "").replace(/[−–]/g, "-").replace(/\*/g, "");
+    if (!s) throw new Error("Type the factors here, like (x-1)(x+2).");
+    let a = 1, m = /^([+-]?)(\d+(?:\.\d+)?(?:\/\d+)?)?/.exec(s);
+    if (m[0]) { const c = m[2] === undefined ? 1 : parseNum(m[2]); a = (m[1] === "-" ? -1 : 1) * c; s = s.slice(m[0].length); }
+    const fs = []; let deg = 0;
+    while (s) {
+      let r, mm;
+      if ((mm = /^\(x([+-])(\d+(?:\.\d+)?(?:\/\d+)?)\)(?:\^(\d+))?/.exec(s))) r = (mm[1] === "-" ? 1 : -1) * parseNum(mm[2]);
+      else if ((mm = /^\(?x\)?(?:\^(\d+))?/.exec(s))) { r = 0; mm = [mm[0], null, null, mm[1]]; }
+      else throw new Error(`I can read factored forms like 2(x-1)(x+3)^2. I couldn't read “${s.slice(0, 8)}”. Factor it first, or use the Graphing Calculator.`);
+      const mult = mm[3] ? +mm[3] : 1; if (mult > 6) throw new Error("Keep each exponent at 6 or less.");
+      fs.push([r, mult]); deg += mult; s = s.slice(mm[0].length);
+    }
+    if (deg > 8) throw new Error("Keep the total degree at 8 or less.");
+    if (!isFinite(a) || a === 0) throw new Error("The leading number can't be 0.");
+    return { a, factors: fs };
+  }
+  const PRESETS = [
+    ["One asymptote", "1", "(x-2)"],
+    ["A hole", "(x-1)(x+2)", "(x-1)(x-3)"],
+    ["Two asymptotes", "2(x+1)", "(x-2)(x+3)"],
+    ["Same on both sides", "1", "(x-1)^2"],
+    ["Slant", "(x+1)(x-3)", "(x-1)"],
+    ["Horizontal at 3", "3(x+2)(x-2)", "(x+1)(x-3)"],
+  ];
+  function describeR(A) {
+    const lines = [];
+    lines.push(A.holes.length ? `Holes: ${A.holes.map(([x, y]) => `(${numText(x)}, ${numText(y)})`).join(", ")}` : "Holes: none");
+    lines.push(A.vaSide.length ? `Vertical asymptotes: ${A.vaSide.map(v => `<i>x</i> = ${numText(v.r)}` + (v.m % 2 ? " (opposite directions on the two sides)" : ` (${v.dir} on both sides)`)).join("; ")}` : "Vertical asymptotes: none");
+    lines.push(A.slant ? `Slant asymptote: <i>y</i> = ${numText(A.slant.m) === "1" ? "" : numText(A.slant.m) === "−1" ? "−" : numText(A.slant.m)}<i>x</i> ${A.slant.b < 0 ? "−" : "+"} ${numText(Math.abs(A.slant.b))}` : A.ha !== null ? `Horizontal asymptote: <i>y</i> = ${numText(A.ha)}` : "Horizontal asymptote: none");
+    const xi = A.rn.filter(([r]) => !A.holes.some(h => key(h[0]) === key(r)));
+    lines.push(xi.length ? `<i>x</i>-intercepts: ${xi.map(([r, m]) => `${numText(r)} (${m % 2 ? "crosses" : "touches"})`).join(", ")}` : "<i>x</i>-intercepts: none");
+    const y0 = (A.vas.some(([r]) => r === 0) || A.holes.some(([x]) => x === 0)) ? null : A.f(0);
+    lines.push(y0 === null ? "<i>y</i>-intercept: none" : `<i>y</i>-intercept: ${numText(y0)}`);
+    return `<ul>${lines.map(l => `<li>${l}</li>`).join("")}</ul>`;
+  }
+  const plotR = (A, label) => plot({ xmin: -6, xmax: 6, ymin: -6, ymax: 6, labels: true, f: A.f, breaks: A.vas.map(v => v[0]), vas: A.vas.map(v => v[0]), ha: A.ha, slant: A.slant, holes: A.holes, zeros: A.rn.filter(([r]) => !A.holes.some(h => key(h[0]) === key(r))).map(([r]) => [r, 0]), label });
+  {
+    let current = 1;
+    $("rat-presets").innerHTML = PRESETS.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${i === current}">${p[0]}</button>`).join("");
+    function show() {
+      let n, d;
+      try { n = parseFactored($("rat-num").value); d = parseFactored($("rat-den").value); }
+      catch (e) { $("rat-err").textContent = e.message; $("rat-err").hidden = false; return; }
+      $("rat-err").hidden = true;
+      const A = analyzeR({ a: n.a / d.a, num: n.factors, den: d.factors });
+      $("rat-plot").innerHTML = plotR(A, "Graph of the rational function with its asymptotes dashed and holes as open circles.");
+      const top = (coefHTML(n.a) + listHTML(n.factors)) || numText(n.a), bot = (coefHTML(d.a) + listHTML(d.factors)) || numText(d.a);
+      const fix = t => (t === "−" ? "−1" : t);
+      $("rat-info").innerHTML = `<span class="m" style="white-space:normal"><i>f</i>(<i>x</i>) = <span class="rf"><span class="rn">${fix(top)}</span><span class="rd">${fix(bot)}</span></span></span>` + describeR(A);
+    }
+    function setPreset(i) { current = i; $("rat-num").value = PRESETS[i][1]; $("rat-den").value = PRESETS[i][2]; $("rat-presets").querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === i))); show(); }
+    $("rat-presets").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setPreset(+b.dataset.i); });
+    ["rat-num", "rat-den"].forEach(id => $(id).addEventListener("input", () => { $("rat-presets").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", "false")); show(); }));
+    setPreset(current);
+  }
+
+  /* ---------- practice 1: graphing from the zeros ---------- */
+  let gP = null, gRight = 0, gTries = 0;
+  function gNew() {
+    let zs; do {
+      const n = rnd(2, 3), set = new Set(); while (set.size < n) set.add(rnd(-4, 4));
+      zs = [...set].sort((a, b) => a - b).map(r => [r, pick([1, 1, 2, 3])]);
+    } while (zs.reduce((a, [, m]) => a + m, 0) > 6 || zs.every(([, m]) => m === 1) && Math.random() < 0.6);
+    const s = Math.random() < 0.5 ? 1 : -1; gP = { zs, s, deg: zs.reduce((a, [, m]) => a + m, 0) };
+    $("g-q").innerHTML = `<i>p</i>(<i>x</i>) = ${s < 0 ? "−" : ""}${listHTML(zs)}`;
+    $("g-deg").value = ""; $("g-left").value = ""; $("g-right").value = ""; $("g-yint").value = "";
+    $("g-zeros").innerHTML = zs.map(([r], i) => `<div class="gz-row"><span class="zl">at <i>x</i> = ${numText(r)}</span><select id="g-z${i}" aria-label="Behavior at x = ${numText(r)}"><option value="">choose…</option><option value="cross">crosses the axis</option><option value="touch">touches and turns around</option></select></div>`).join("");
+    $("g-reasons").hidden = true; $("g-result").hidden = true;
+    $("g-plot").innerHTML = "";
+  }
+  $("g-check").addEventListener("click", () => {
+    const why = [], P = gP, e = ends(P.deg, P.s), p0 = P.zs.reduce((a, [r, m]) => a * Math.pow(-r, m), P.s);
+    const deg = $("g-deg").value.trim();
+    if (deg === "") why.push("Degree: fill it in. Add up the exponents (a factor with no exponent counts as 1).");
+    else if (+deg !== P.deg) why.push("Degree: not yet. Add up all the exponents, counting a missing exponent as 1.");
+    P.zs.forEach(([r, m], i) => {
+      const v = $("g-z" + i).value, want = m % 2 ? "cross" : "touch";
+      if (!v) why.push(`Zero at ${numText(r)}: choose what the graph does.`);
+      else if (v !== want) why.push(`Zero at ${numText(r)}: not yet. Look at the exponent on that factor. Odd crosses and even touches.`);
+    });
+    const L = $("g-left").value, R = $("g-right").value;
+    if (!L || !R) why.push("End behavior: choose both ends.");
+    else if (L !== e.left || R !== e.right) why.push("End behavior: not yet. Use whether the degree is even or odd, and whether the leading coefficient is positive or negative.");
+    const yi = $("g-yint").value.trim();
+    if (yi === "") why.push("<i>y</i>-intercept: plug in <i>x</i> = 0.");
+    else if (Math.abs(parseNum(yi) - p0) > 1e-9 || !isFinite(parseNum(yi))) why.push("<i>y</i>-intercept: not yet. Put 0 in for every <i>x</i> and multiply, keeping the sign in front.");
+    const ul = $("g-reasons"), r = $("g-result"); gTries++;
+    ul.innerHTML = why.map(w => `<li>${w}</li>`).join(""); ul.hidden = !why.length;
+    if (why.length) { r.className = "msg no"; r.textContent = "Fix the items above, then check again."; }
+    else {
+      gRight++; r.className = "msg ok"; r.textContent = "All correct. Here's the graph.";
+      const k = polyNorm(P.zs, P.zs[0][0] - 0.7, P.zs[P.zs.length - 1][0] + 0.7, 3), f = polyFn(P.zs, P.s, k);
+      $("g-plot").innerHTML = plot({ xmin: -5.5, xmax: 5.5, ymin: -4, ymax: 4, f, zeros: P.zs.map(([x, m]) => [x, 0, m > 1 ? "×" + m : ""]), pts: [[0, f(0)]], label: "Graph of the polynomial." });
+    }
+    r.hidden = false; $("g-score").textContent = `${gRight} solved`;
+  });
+  $("g-new").addEventListener("click", gNew);
+  gNew();
+
+  /* ---------- practice 2: asymptotes and holes ---------- */
+  let aP = null, aRight = 0;
+  function aNew() {
+    const pool = [-4, -3, -2, -1, 1, 2, 3, 4], used = new Set(), take = () => { let r; do { r = pick(pool); } while (used.has(r)); used.add(r); return r; };
+    const scenario = pick(["ha0", "ha0", "hab", "hab", "slant"]), k = rnd(1, 2), doubled = Math.random() < 0.2;
+    const den = Array.from({ length: k }, (_, i) => [take(), i === 0 && doubled ? 2 : 1]), dd = den.reduce((x, [, m]) => x + m, 0);
+    const j = scenario === "ha0" ? dd - 1 : scenario === "hab" ? dd : dd + 1;
+    const num = Array.from({ length: j }, () => [take(), 1]);
+    if (Math.random() < 0.55 && used.size < pool.length) { const h = take(); num.push([h, 1]); den.push([h, 1]); }   // a shared factor makes a hole
+    const a = pick([1, 1, 1, 2, 3, -1, -2]), A = analyzeR({ a, num, den });
+    aP = { A, a, num, den };
+    $("a-q").innerHTML = `<i>f</i>(<i>x</i>) = ${fracHTML(aP.a, aP.num, aP.den)}`;
+    ["a-hole", "a-holey", "a-va", "a-ha"].forEach(id => { $(id).value = ""; });
+    $("a-reasons").hidden = true; $("a-result").hidden = true; $("a-plot").innerHTML = "";
+  }
+  const readList = s => { s = s.trim().toLowerCase(); if (!s) return null; if (/^(none|no|dne)$/.test(s)) return []; return s.split(/[\s,;]+/).filter(Boolean).map(parseNum); };
+  const sameSet = (got, want) => got.length === want.length && want.every(w => got.some(g => Math.abs(g - w) < 1e-9));
+  $("a-check").addEventListener("click", () => {
+    const A = aP.A, why = [], hx = A.holes.map(h => h[0]), vx = A.vas.map(v => v[0]);
+    const H = readList($("a-hole").value), V = readList($("a-va").value), HY = $("a-holey").value.trim().toLowerCase(), HA = $("a-ha").value.trim().toLowerCase();
+    if (H === null) why.push("Holes: fill it in, or type none.");
+    else if (H.some(isNaN)) why.push("Holes: type numbers like 1 or −3, or none.");
+    else if (!sameSet(H, hx)) why.push(hx.length ? "Holes: not yet. A hole comes from a factor that appears on both the top and the bottom and cancels." : "Holes: not yet. Check whether any factor appears on both the top and the bottom.");
+    if (hx.length) {
+      if (!HY || /^none$/.test(HY)) why.push("Height of the hole: plug the hole's <i>x</i> into the simplified function.");
+      else if (!isFinite(parseNum(HY)) || Math.abs(parseNum(HY) - A.holes[0][1]) > 1e-6) why.push("Height of the hole: not yet. Cancel the common factor first, then plug the <i>x</i>-value into what's left.");
+    } else if (HY && !/^none$/.test(HY)) why.push("Height of the hole: this function has no hole, so type none.");
+    if (V === null) why.push("Vertical asymptotes: fill it in, or type none.");
+    else if (V.some(isNaN)) why.push("Vertical asymptotes: type numbers like 2 or −3, or none.");
+    else if (!sameSet(V, vx)) why.push("Vertical asymptotes: not yet. They come from factors left in the bottom after canceling.");
+    if (!HA) why.push("Horizontal asymptote: fill it in, or type none.");
+    else if (A.ha === null ? !/^(none|no|dne)/.test(HA) : (/^(none|no|dne)/.test(HA) || Math.abs(parseNum(HA) - A.ha) > 1e-9 || !isFinite(parseNum(HA)))) why.push("Horizontal asymptote: not yet. Compare the degrees of the top and bottom after canceling.");
+    const ul = $("a-reasons"), r = $("a-result"); ul.innerHTML = why.map(w => `<li>${w}</li>`).join(""); ul.hidden = !why.length;
+    if (why.length) { r.className = "msg no"; r.textContent = "Fix the items above, then check again."; }
+    else {
+      aRight++; r.className = "msg ok";
+      r.innerHTML = "All correct." + (A.slant ? ` (The top is one degree higher, so there's a slant asymptote, <i>y</i> = ${numText(A.slant.m) === "1" ? "" : numText(A.slant.m)}<i>x</i> ${A.slant.b < 0 ? "−" : "+"} ${numText(Math.abs(A.slant.b))}.)` : "");
+      $("a-plot").innerHTML = plotR(A, "Graph of the rational function with asymptotes dashed and the hole as an open circle.");
+    }
+    r.hidden = false; $("a-score").textContent = `${aRight} solved`;
+  });
+  $("a-new").addEventListener("click", aNew);
+  aNew();
+  window.__g2 = { gP: () => gP, aP: () => aP, analyzeR, parseFactored };   // used only by automated checks
+})();
+</script>
+<script>
+/* pop the practice out into a floating window that stays on screen while scrolling */
+document.querySelectorAll(".practice").forEach(prac => {
   const sec = prac.closest("section"), h2 = sec && sec.querySelector("h2"); if (!h2) return;
   const head = document.createElement("div"); head.className = "pop-head"; h2.before(head); head.append(h2);
   const btn = document.createElement("button"); btn.type = "button"; btn.className = "pop-btn";
@@ -769,7 +1284,7 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
   const ph = document.createElement("div"); ph.className = "pop-placeholder"; ph.hidden = true;
   ph.innerHTML = '<p>The practice is in a floating window, so you can scroll up to the notes while you work. Your answers are kept.</p><button type="button" class="pop-btn">Put it back here</button>';
   prac.after(ph);
-  const title = h2.textContent.replace(/:.*/, "").trim();
+  const t0 = h2.textContent.replace(/^Practice:\s*/, "").trim() || "Practice", title = t0.charAt(0).toUpperCase() + t0.slice(1);
   const panel = document.createElement("div"); panel.className = "float-panel"; panel.hidden = true;
   panel.setAttribute("role", "region"); panel.setAttribute("aria-label", title + " (floating)");
   panel.innerHTML = '<div class="fp-bar"><span class="fp-title"></span><button type="button" class="fp-min" aria-expanded="true">Minimize</button><button type="button" class="fp-dock">Put back</button></div><div class="fp-body"></div>';
@@ -811,7 +1326,7 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
   });
   const end = () => { drag = null; };
   bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
-})();
+});
 </script>
 </body>
 </html>
