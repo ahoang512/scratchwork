@@ -382,6 +382,66 @@ mark.lt-t { background: var(--pen-soft); color: inherit; padding: 0 4px; border-
 .oo-list li::before { color: var(--alg); }
 figure.card { margin: 0; }
 .ptab th.m { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.fr-in { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+.fr-in > span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; }
+.fr-in > span:last-child { border-top: 1.5px solid currentColor; padding-top: 6px; }
+.bs .bs-t { display: block; padding-top: 6px; font: 0.95rem/1.5 var(--f-ui); white-space: normal; }
+.nroot { white-space: nowrap; }
+.nroot .idx { font-size: 0.6em; vertical-align: 0.9em; margin-right: -0.35em; }
+.nroot .ov { border-top: 1.2px solid currentColor; padding: 1px 2px 0; margin-left: 1px; }
+.dr-grid { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
+.ri-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ri-row .si { width: 3.4em; }
+.nr-in .ov { display: inline-block; padding: 4px 0 0 3px; }
+.rt-fr { align-items: stretch; }
+.rt-fr > span { justify-content: center; }
+.ans-row > sub { align-self: flex-end; margin-bottom: -12px; }
+.ans-row > sub .si, .ans-row > sup .si { font-size: 0.85rem; }
+.ans-row > sup { align-self: flex-start; margin-top: -10px; }
+.sig { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin-right: 3px; }
+.sig > span:not(.sig-s) { font-size: 0.62em; }
+.sig-s { font-size: 1.55em; line-height: 1; }
+.sq-out { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.sq-pc { fill: var(--alg); stroke: var(--sheet); stroke-width: 1.5; }
+.sq-t { fill: var(--sheet); font-family: var(--f-math); font-weight: 600; }
+.uc-c { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.uc-arc { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.uc-r { stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; }
+.uc-tri { stroke: var(--fig-b); stroke-width: 2; stroke-dasharray: 5 4; }
+.uc-tri.x { stroke: var(--fig-a); }
+.uc-pt { cursor: pointer; outline: none; }
+.uc-hit { fill: transparent; }
+.uc-dot { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.uc-pt.on .uc-dot { fill: var(--pen); stroke: var(--pen); }
+.uc-pt:hover .uc-dot, .uc-pt:focus-visible .uc-dot { stroke: var(--pen); stroke-width: 2.4; }
+.uc-l { font: 10.5px var(--f-math); fill: var(--muted); }
+.uc-pt.on .uc-l { fill: var(--pen); font-weight: 700; }
+#uc-fig svg { max-width: 100%; height: auto; }
+.wv .pn { font-size: 12px; paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+#grp-fig, #sw-fig { grid-template-columns: minmax(0, 1fr); width: 100%; }
+.slots { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+.slots > span { display: grid; justify-items: center; font-family: var(--f-math); }
+.slots > span b { display: block; min-width: 2.6em; text-align: center; font-size: 1.2rem; font-weight: 400; border-bottom: 2px solid var(--ink); padding: 0 4px 2px; }
+.slots > span i { font: 0.75rem var(--f-ui); color: var(--muted); margin-top: 3px; }
+.slots > span.x { font-size: 1.2rem; padding-top: 2px; }
+.ptab.tw { min-width: 0; width: auto; }
+.ptab.tw td { text-align: center; font-family: var(--f-math); font-size: 1.05rem; }
+.ptab.tw thead th { text-align: center; }
+.ptab.tw tr > :last-child, .ptab.tw tbody tr:last-child > * { font-weight: 600; }
+#cpp-tab .ptab.tw { margin: 0 auto 6px; }
+table.dice { border-collapse: collapse; margin: 0 auto; font-family: var(--f-math); }
+table.dice caption { caption-side: top; margin-bottom: 6px; }
+table.dice th, table.dice td { width: 2.3em; height: 2.1em; text-align: center; border: 1px solid var(--rule); }
+table.dice th { color: var(--muted); font: 600 0.8rem var(--f-ui); background: var(--paper); }
+table.dice th.cnr { font-size: 0.62rem; white-space: nowrap; }
+table.dice td.on { background: var(--pen); color: var(--sheet); font-weight: 700; }
+.choice.sm { padding: 3px 9px; min-width: 2.2em; font-size: 0.85rem; }
+#dice-chips { gap: 4px; margin-top: 10px; }
+#cpp-yn[hidden] { display: none; }
+.nd-sh { fill: var(--pen); opacity: 0.22; }
+.nd-p { font-family: var(--f-ui); font-weight: 600; fill: var(--ink); }
+.bl .pn { font-size: 14px; }
+.bl .nd-p { font-size: 13px; }
 </style>
 <title>Functions and Transformations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
