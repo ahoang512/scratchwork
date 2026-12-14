@@ -440,7 +440,7 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
 <div class="wrap graph-wrap">
   <nav class="subnav subj-algebra" aria-label="Algebra 2 topics">
     <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-2.html">Algebra 2</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
-    <div class="subtabs"><a href="a2-functions.html">Functions</a><a href="systems-matrices.html">Systems</a><a href="row-reduction-workbench.html">Row Reduction</a><a href="complex-numbers.html">Complex Numbers</a><a href="polynomials.html">Polynomials</a><a href="rule-of-signs.html">Rule of Signs</a><a href="polynomial-equations.html">Poly Equations</a><a href="rational-expressions.html">Rational</a><a href="radicals.html">Radicals</a><a href="logarithms.html">Logs</a><a href="graphing-calculator.html" aria-current="page">Graphing</a></div>
+    <div class="subtabs"><a href="a2-functions.html">Functions</a><a href="systems-matrices.html">Systems</a><a href="row-reduction-workbench.html">Row Reduction</a><a href="complex-numbers.html">Complex Numbers</a><a href="polynomials.html">Polynomials</a><a href="rule-of-signs.html">Rule of Signs</a><a href="polynomial-equations.html">Poly Equations</a><a href="rational-expressions.html">Rational</a><a href="radicals.html">Radicals</a><a href="logarithms.html">Logs</a><a href="sequences-series.html">Series</a><a href="graphing-calculator.html" aria-current="page">Graphing</a></div>
   </nav>
   <header class="g-head">
     <h1>Graphing <em>Calculator</em></h1>
@@ -490,7 +490,7 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
     </div>
   </div>
 
-  <!--unitnav--><nav class="unit-pager subj-algebra" aria-label="More units"><a class="up-prev" href="logarithms.html" rel="prev"><span class="up-lbl">← Previous</span><span class="up-name">Logs</span></a><a class="up-next" href="algebra-2.html" rel="next"><span class="up-lbl">Back to →</span><span class="up-name">Algebra 2 overview</span></a></nav><!--/unitnav-->
+  <!--unitnav--><nav class="unit-pager subj-algebra" aria-label="More units"><a class="up-prev" href="sequences-series.html" rel="prev"><span class="up-lbl">← Previous</span><span class="up-name">Series</span></a><a class="up-next" href="algebra-2.html" rel="next"><span class="up-lbl">Back to →</span><span class="up-name">Algebra 2 overview</span></a></nav><!--/unitnav-->
 
   <footer>
     <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
@@ -846,7 +846,7 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
     if (ax >= 0 && ax <= H && ay >= 0 && ay <= W) { ctx.textAlign = "right"; ctx.textBaseline = "top"; haloText("0", ay - 5, ax + 4); }
     // graphs
     const sc = Object.create(state.vars);
-    keyPts = []; asymLabels = [];
+    keyPts = []; asymLabels = []; labelRects = []; lineLabels = [];
     const funcs = [];
     for (const L of lines) {
       const r = state.info[L.id]; if (L.hidden) continue;
@@ -857,6 +857,7 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
           const f = r.f;
           if (showAsym) { const g = x => { const s2 = Object.create(state.vars); s2.x = x; return f(s2); }; drawAsymptotes(g, color); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.5; }
           plotFunc(x => { sc.x = x; return f(sc); }); funcs.push({ f: x => { sc.x = x; return f(sc); } });
+          if (r.tree) drawHoles(r.tree, x => { const s2 = Object.create(state.vars); s2.x = x; return f(s2); }, color);
           if (L.table) for (const x of tablePts(L)) { sc.x = x; const y = f(sc); if (!isFinite(y)) continue; ctx.beginPath(); ctx.arc(toPx(x), toPy(y), 4.5, 0, Math.PI * 2); ctx.fill(); keyPts.push({ x, y }); }
         }
         else if (r.kind === "vline") { sc.y = 0; const v = r.f(sc); if (isFinite(v)) { ctx.beginPath(); ctx.moveTo(toPx(v), 0); ctx.lineTo(toPx(v), H); ctx.stroke(); } }
@@ -972,7 +973,18 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
   }
   /* asymptotes: vertical (the graph shoots off to ±∞), horizontal and slant (what the graph settles toward far left or right) */
   const nice = v => { const r = Math.round(v); if (Math.abs(v - r) < 1e-6) return r; const r3 = Math.round(v * 1000) / 1000; return Math.abs(v - r3) < 1e-7 ? r3 : v; };
-  let asymLabels = [];
+  let asymLabels = [], labelRects = [], lineLabels = [];
+  // draw a text label at the first spot that doesn't overlap another label; skip it if none is free
+  function placeLabel(t, spots) {
+    const w = ctx.measureText(t).width + 4, h = 14;
+    for (const [x, y, al, bl] of spots) {
+      const x0 = al === "right" ? x - w : x, y0 = bl === "bottom" ? y - h : y;
+      if (x0 < 2 || x0 + w > W - 2 || y0 < 2 || y0 + h > H - 2) continue;
+      if (labelRects.some(r => x0 < r.x + r.w && x0 + w > r.x && y0 < r.y + r.h && y0 + h > r.y)) continue;
+      labelRects.push({ x: x0, y: y0, w, h }); ctx.textAlign = al; ctx.textBaseline = bl; haloText(t, x, y); return true;
+    }
+    return false;
+  }
   const piFmt = x => { const k = x / (Math.PI / 2), r = Math.round(k); if (r !== 0 && Math.abs(k - r) < 1e-9 && Math.abs(r) <= 40) { const g = r % 2 === 0, n = g ? r / 2 : r; return `${n < 0 ? "−" : ""}${Math.abs(n) === 1 ? "" : Math.abs(n)}π${g ? "" : "/2"}`; } return fmt(x); };
   function findAsymptotes(f) {
     const a = toX(0), b = toX(W), n = Math.max(200, Math.round(W)), dx = (b - a) / n, big = 40 * (H / view.scale);
@@ -1001,15 +1013,20 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
     }
     // horizontal / slant: compare far-out behaviour on each side
     const ends = [];
+    const snap = (v, tol) => { for (let d = 1; d <= 12; d++) { const n = Math.round(v * d); if (Math.abs(v - n / d) < tol) return n / d; } return v; };
     for (const sgn of [1, -1]) {
-      const X1 = sgn * 1e5, X2 = sgn * 1e6, f1 = f(X1), f2 = f(X2);
-      if (!fin(f1) || !fin(f2)) continue;
-      const m = (f2 - f1) / (X2 - X1), c = f2 - m * X2, f3 = f(sgn * 1e7);
-      if (!fin(f3) || Math.abs(f3 - (m * sgn * 1e7 + c)) > 1e-3 * Math.max(1, Math.abs(c))) continue;
-      const mm = Math.abs(m) < 1e-7 ? 0 : nice(m), cc = nice(c);
+      const X2 = sgn * 1e7, X3 = sgn * 1e8, f2 = f(X2), f3 = f(X3);
+      if (!fin(f2) || !fin(f3)) continue;
+      const m2 = f2 / X2, m3 = f3 / X3;
+      if (Math.abs(m2 - m3) > 1e-4 * Math.max(1, Math.abs(m3))) continue;       // grows faster than a line
+      const mm = Math.abs(m3) < 1e-6 ? 0 : snap(m3, 1e-6);
+      const c2 = f2 - mm * X2, c3 = f3 - mm * X3;
+      if (!fin(c3) || Math.abs(c2 - c3) > 1e-3 * Math.max(1, Math.abs(c3))) continue;   // keeps drifting, like ln x
+      const cc = (v => Math.abs(v) < 1e-4 ? 0 : v)(snap(c3, 1e-4));
+      const cr = cc === snap(c3, 1e-4) && Number.isInteger(cc * 12) ? cc : Math.round(cc * 1e4) / 1e4;
       // skip when the graph is that line itself, like y = 3 or y = 2x + 1
-      if ([0.37, 1.91, -2.73, 4.1].every(t => { const v = f(t); return fin(v) && Math.abs(v - (mm * t + cc)) < 1e-9; })) continue;
-      if (!ends.some(e => Math.abs(e.m - mm) < 1e-9 && Math.abs(e.c - cc) < 1e-6)) ends.push({ m: mm, c: cc });
+      if ([0.37, 1.91, -2.73, 4.1].every(t => { const v = f(t); return fin(v) && Math.abs(v - (mm * t + cr)) < 1e-9; })) continue;
+      if (!ends.some(e => Math.abs(e.m - mm) < 1e-9 && Math.abs(e.c - cr) < 1e-9)) ends.push({ m: mm, c: cr });
     }
     return { vs, ends };
   }
@@ -1021,28 +1038,66 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
       const px = toPx(x); ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
       if (A.vs.length > 6) continue;               // tan and friends: lines only, labels would pile up
       if (asymLabels.some(l => Math.abs(l.x - px) < 1)) continue;   // same line already labeled
-      const t = `x = ${piFmt(x)}`, w = ctx.measureText(t).width + 10;
-      let row = 0; while (row < 6 && asymLabels.some(l => l.row === row && px < l.x + l.w && px + w > l.x)) row++;
-      asymLabels.push({ x: px, w, row });
-      ctx.save(); ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.textAlign = "left"; ctx.textBaseline = "top"; haloText(t, px + 5, 8 + row * 16); ctx.restore();
+      asymLabels.push({ x: px });
+      ctx.save(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      placeLabel(`x = ${piFmt(x)}`, [0, 1, 2, 3, 4, 5].flatMap(row => [[px + 5, 8 + row * 16, "left", "top"], [px - 5, 8 + row * 16, "right", "top"]]));
+      ctx.restore();
     }
     for (const { m, c } of A.ends) {
       const xa = toX(0), xb = toX(W);
       ctx.beginPath(); ctx.moveTo(0, toPy(m * xa + c)); ctx.lineTo(W, toPy(m * xb + c)); ctx.stroke();
       const lbl = m === 0 ? `y = ${fmt(c)}` : `y = ${m === 1 ? "" : m === -1 ? "−" : fmt(m)}x${c === 0 ? "" : c < 0 ? ` − ${fmt(-c)}` : ` + ${fmt(c)}`}`;
-      const lx = W - 70, ly = toPy(m * toX(lx) + c);
-      if (ly > 10 && ly < H - 10) { ctx.save(); ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.textAlign = "right"; ctx.textBaseline = "bottom"; haloText(lbl, W - 56, ly - 4); ctx.restore(); }
+      if (lineLabels.some(l => Math.abs(l.m - m) < 1e-9 && Math.abs(l.c - c) < 1e-9)) continue;
+      lineLabels.push({ m, c });
+      const spots = [W - 56, W - 160, W - 264].flatMap(lx => { const ly = toPy(m * toX(lx) + c); return [[lx, ly - 4, "right", "bottom"], [lx, ly + 4, "right", "top"]]; });
+      ctx.save(); ctx.setLineDash([]); ctx.globalAlpha = 1; placeLabel(lbl, spots); ctx.restore();
     }
     ctx.restore();
   }
+  /* holes: where a denominator is 0 but the graph closes up from both sides, like (x² − 1)/(x − 1) at x = 1 */
+  function denominators(n, out = []) {
+    if (!n || typeof n !== "object") return out;
+    if (n.k === "b" && n.o === "/") out.push(n.b);
+    if (n.k === "b" && n.o === "^") out.push(n.a);          // x^(-1) style
+    for (const c of [n.a, n.b, ...(n.args || [])]) denominators(c, out);
+    return out;
+  }
+  function drawHoles(tree, f, color) {
+    const a = toX(0), b = toX(W), sv = Object.create(state.vars), seen = [];
+    for (const dn of denominators(tree)) {
+      let g; try { const c = compile(dn, state.fns); g = x => { sv.x = x; return c(sv); }; } catch (e) { continue; }
+      const cand = roots(g, a, b);
+      // touching zeros like (x − 1)²: dips that reach 0 without crossing
+      const n = 600; let p0 = g(a), p1 = g(a + (b - a) / n);
+      for (let i = 2; i <= n; i++) { const x = a + (b - a) * i / n, p2 = g(x); if (isFinite(p0) && isFinite(p1) && isFinite(p2) && Math.abs(p1) < Math.abs(p0) && Math.abs(p1) <= Math.abs(p2) && Math.abs(p1) < 0.05) { let lo = x - 2 * (b - a) / n, hi = x; for (let k = 0; k < 80; k++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if (Math.abs(g(m1)) < Math.abs(g(m2))) hi = m2; else lo = m1; } const m = (lo + hi) / 2; if (Math.abs(g(m)) < 1e-9) cand.push(m); } p0 = p1; p1 = p2; }
+      for (let x0 of cand) {
+        x0 = nice(x0);
+        if (seen.some(v => Math.abs(v - x0) < 1e-7)) continue;
+        const at = f(x0); if (isFinite(at)) continue;            // defined there: not a hole
+        const L = f(x0 - 1e-6), R = f(x0 + 1e-6), L2 = f(x0 - 1e-4), R2 = f(x0 + 1e-4);
+        if (![L, R, L2, R2].every(isFinite)) continue;
+        if (Math.abs(L - R) > 1e-3 * Math.max(1, Math.abs(L)) || Math.abs(L - L2) > 0.05 * Math.max(1, Math.abs(L)) + 0.05) continue;   // jumps or blows up: not a hole
+        seen.push(x0);
+        const y0 = nice((L + R) / 2), px = toPx(x0), py = toPy(y0);
+        if (px < -10 || px > W + 10 || py < -10 || py > H + 10) continue;
+        ctx.save(); ctx.setLineDash([]); ctx.lineWidth = 2.5; ctx.strokeStyle = color; ctx.fillStyle = css("--sheet");
+        ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = css("--ink"); ctx.font = `12px ${css("--f-ui") || "sans-serif"}`; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+        placeLabel(`hole at (${fmt(x0)}, ${fmt(y0)})`, [[px + 9, py - 6, "left", "bottom"], [px + 9, py + 6, "left", "top"], [px - 9, py - 6, "right", "bottom"], [px - 9, py + 6, "right", "top"], [px + 9, py - 22, "left", "bottom"], [px - 9, py + 22, "right", "top"]]);
+        ctx.restore();
+        keyPts.push({ x: x0, y: y0, hole: true });
+      }
+    }
+  }
   function drawTrace() {
     const { px, py, color } = trace;
+    if (trace.hole) return;
     ctx.fillStyle = color; ctx.strokeStyle = css("--sheet"); ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
   function updateTrace(mx, my) {
     let best = null;
-    for (const k of keyPts) { const d = Math.hypot(toPx(k.x) - mx, toPy(k.y) - my); if (d < 12 && (!best || d < best.d)) best = { d, x: k.x, y: k.y, px: toPx(k.x), py: toPy(k.y), color: css("--muted") }; }
+    for (const k of keyPts) { const d = Math.hypot(toPx(k.x) - mx, toPy(k.y) - my); if (d < 12 && (!best || d < best.d)) best = { d, x: k.x, y: k.y, px: toPx(k.x), py: toPy(k.y), color: css("--muted"), hole: !!k.hole }; }
     if (!best) {
       const sc = Object.create(state.vars), x = toX(mx);
       for (const L of lines) {
@@ -1053,7 +1108,7 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
     }
     trace = best; draw();
     const t = $("trace");
-    if (best) { t.hidden = false; t.textContent = `(${fmt(best.x)}, ${fmt(best.y)})`; t.style.left = Math.min(W - 10, best.px + 12) + "px"; t.style.top = Math.max(4, best.py - 34) + "px"; }
+    if (best) { t.hidden = false; t.textContent = best.hole ? `Hole: (${fmt(best.x)}, ${fmt(best.y)}) isn't on the graph` : `(${fmt(best.x)}, ${fmt(best.y)})`; t.style.left = Math.min(W - 10, best.px + 12) + "px"; t.style.top = Math.max(4, best.py - 34) + "px"; }
     else t.hidden = true;
   }
 
