@@ -179,6 +179,27 @@ h3.sub { margin: 22px 0 10px; font-size: 1.15rem; }
 @media (max-width: 520px) { .wb-lines { font-size: 1.12rem; column-gap: 8px; } }
 .float-panel .wb-lines { font-size: 1.12rem; }
 .work .hint { font-family: var(--f-ui); font-size: 0.8rem; margin-left: 10px; }
+
+/* number line */
+.nl { display: grid; gap: 10px; }
+.nl-svg { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: manipulation; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; }
+.nl-axis { stroke: var(--ink); stroke-width: 1.6; }
+.nl-tip { fill: var(--ink); }
+.nl-tick { stroke: var(--ink); stroke-width: 1.2; }
+.nl-tick.z { stroke-width: 2.2; }
+.nl-num { font: 12.5px var(--f-math); fill: var(--muted); }
+.nl-sh { stroke: var(--pen); stroke-width: 6; stroke-linecap: butt; opacity: 0.85; }
+.nl-ah { fill: var(--pen); }
+.nl-dot { fill: var(--sheet); stroke: var(--pen); stroke-width: 3; cursor: pointer; }
+.nl-dot.closed { fill: var(--pen); }
+.nl-dot:focus { outline: none; } .nl-dot:focus-visible { stroke-width: 5; }
+.nl-ends { display: grid; gap: 6px; }
+.switch-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.switch-row input { accent-color: var(--pen); width: 18px; height: 18px; }
+.nl-card { margin: 0; display: grid; gap: 8px; }
+.nl-card figcaption { font-size: 0.92rem; color: var(--muted); }
+.nl-svg.static { cursor: default; }
+.nl-dot.sel { stroke: var(--fig-b); }
 </style>
 <title>Solving Linear Equations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -425,7 +446,7 @@ html { scroll-behavior: smooth; }
 <div class="wrap">
   <nav class="subnav subj-algebra1" aria-label="Algebra 1 topics">
     <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-1.html">Algebra 1</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
-    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html" aria-current="page">Equations</a></div>
+    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html" aria-current="page">Equations</a><a href="inequalities.html">Inequalities</a></div>
   </nav>
   <header>
     <p class="eyebrow">Unit 2</p>
@@ -788,11 +809,12 @@ window.mountWorkbench = function (root, opts) {
     const st = W.status(hist[hist.length - 1].eq);
     if (st.kind === "solved" || st.kind === "solved-right") {
       const sv = st.kind === "solved" ? `<i>${v}</i> ${relH(st.rel)} ${st.val.n < 0 ? "−" : ""}${W.numH(st.val)}` : `${st.val.n < 0 ? "−" : ""}${W.numH(st.val)} ${relH(st.rel)} <i>${v}</i>`;
-      say("ok", `The variable is alone: <b class="m">${sv}</b>. ${st.rel === "=" ? `<button type="button" class="btn" data-act="check">Check it in the original</button>` : ""}`);
+      const same = st.kind === "solved-right" && st.rel !== "=" ? ` That's the same as <span class="m"><i>${v}</i> ${relH(W.REL_FLIP[st.rel])} ${st.val.n < 0 ? "−" : ""}${W.numH(st.val)}</span>.` : "";
+      say("ok", `The variable is alone: <b class="m">${sv}</b>.${same} ${st.rel === "=" ? `<button type="button" class="btn" data-act="check">Check it in the original</button>` : `<button type="button" class="btn" data-act="test">Test points in the original</button>`}`);
       if (opts.onSolved) opts.onSolved(st, hist);
     } else if (st.kind === "const") {
       answered = false;
-      askEl.innerHTML = `<p style="margin:0 0 6px">The variable is gone and both sides are numbers. What does that tell you about the original equation?</p><div class="chips-row">${[["one", "One solution"], ["none", "No solution"], ["all", "Infinitely many solutions"]].map(c => `<button type="button" class="choice" data-sp="${c[0]}" aria-pressed="false">${c[1]}</button>`).join("")}</div>`;
+      askEl.innerHTML = `<p style="margin:0 0 6px">The variable is gone and both sides are numbers. What does that tell you about the original equation?</p><div class="chips-row">${[["one", "One solution"], ["none", "No solution"], ["all", hist[hist.length - 1].eq.rel === "=" ? "Infinitely many solutions" : "All real numbers"]].map(c => `<button type="button" class="choice" data-sp="${c[0]}" aria-pressed="false">${c[1]}</button>`).join("")}</div>`;
       askEl.hidden = false; msg.hidden = true;
     } else msg.hidden = true;
     if (opts.onChange) opts.onChange(hist);
@@ -820,7 +842,8 @@ window.mountWorkbench = function (root, opts) {
       const st = W.status(hist[hist.length - 1].eq), truth = W.relHolds(st.l, st.r, hist[hist.length - 1].eq.rel);
       root.querySelectorAll("[data-sp]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
       const want = truth ? "all" : "none";
-      if (b.dataset.sp === want) say("ok", truth ? "Right. The last line is always true, and every step kept the equation equivalent, so <b>every</b> value of the variable works. Infinitely many solutions." : "Right. The last line is false no matter what, so <b>no</b> value of the variable can make the original true. No solution.");
+      const isEq = hist[hist.length - 1].eq.rel === "=";
+      if (b.dataset.sp === want) say("ok", !isEq ? (truth ? "Right. The last line is always true, so every real number is a solution." : "Right. The last line is never true, so no number is a solution.") : truth ? "Right. The last line is always true, and every step kept the equation equivalent, so <b>every</b> value of the variable works. Infinitely many solutions." : "Right. The last line is false no matter what, so <b>no</b> value of the variable can make the original true. No solution.");
       else if (b.dataset.sp === "one") say("no", "There's no variable left to solve for. Is the last line true or false? That decides it.");
       else say("no", truth ? "Look again: is the last line true or false?" : "Look again: is the last line true or false?");
       return;
@@ -834,6 +857,14 @@ window.mountWorkbench = function (root, opts) {
     if (act === "check") {
       const st = W.status(hist[hist.length - 1].eq), o = hist[0].eq, l = W.evalSide(o.L, st.val), r = W.evalSide(o.R, st.val), f = x => (x.n < 0 ? "−" : "") + W.numH(x);
       say(W.relHolds(l, r, "=") ? "ok" : "no", `Put <i>${o.v}</i> = ${f(st.val)} into the original: the left side is <b>${f(l)}</b> and the right side is <b>${f(r)}</b>. ${W.relHolds(l, r, "=") ? "They match." : "They don't match."}`);
+      return;
+    }
+    if (act === "test") {
+      const st = W.status(hist[hist.length - 1].eq), o = hist[0].eq, rel = st.kind === "solved" ? st.rel : W.REL_FLIP[st.rel];
+      const b = W.fval(st.val), inside = rel === ">" || rel === "≥" ? Math.floor(b) + 1 : Math.ceil(b) - 1, outside = rel === ">" || rel === "≥" ? Math.ceil(b) - 1 : Math.floor(b) + 1;
+      const f = x => (x.n < 0 ? "−" : "") + W.numH(x), row = xv => { const X = W.F(xv), l = W.evalSide(o.L, X), r = W.evalSide(o.R, X), ok = W.relHolds(l, r, o.rel); return `<li><i>${o.v}</i> = ${xv < 0 ? "−" + -xv : xv}: ${f(l)} ${relH(o.rel)} ${f(r)} is <b>${ok ? "true" : "false"}</b></li>`; };
+      const bl = W.evalSide(o.L, st.val), br = W.evalSide(o.R, st.val);
+      say("info", `<span>At the boundary <i>${o.v}</i> = ${f(st.val)}, both sides equal ${f(bl)}${W.relHolds(bl, br, "=") ? "" : " (they should match)"}. Then one point on each side:</span><ul style="margin:6px 0 0;padding-left:1.2em">${row(inside)}${row(outside)}</ul>`);
       return;
     }
     if (act === "copy") {
