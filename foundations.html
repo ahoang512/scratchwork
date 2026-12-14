@@ -314,6 +314,36 @@ s.cx::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%
 .cts-c { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 4; }
 .cts-t { font: 17px var(--f-math); fill: var(--ink); text-anchor: middle; }
 .si:disabled { opacity: 0.75; }
+/* Unit 10: statistics */
+.data-list { font-size: 1.15rem !important; word-spacing: 0.15em; line-height: 1.6; }
+.stat-row { gap: 10px 18px; }
+.stat-row label { display: flex; align-items: center; gap: 6px; }
+.stat-row label span { font: 0.9rem var(--f-ui); color: var(--muted); }
+.bx-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.bx-ax { stroke: var(--muted); stroke-width: 1.4; }
+.bx-n { font: 12px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.bx-w { stroke: var(--ink); stroke-width: 2; }
+.bx-box { fill: var(--pen-soft); stroke: var(--ink); stroke-width: 2; }
+.bx-med { stroke: var(--pen); stroke-width: 3; }
+.hs-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.hs-g { stroke: var(--rule); stroke-width: 0.8; }
+.hs-ax { stroke: var(--muted); stroke-width: 1.4; }
+.hs-n { font: 11px var(--f-math); fill: var(--muted); }
+.hs-bar { fill: color-mix(in srgb, var(--pen) 55%, var(--sheet)); stroke: var(--pen); stroke-width: 1.2; }
+.quad3 .hs-svg { max-width: 240px; }
+.hb-grid { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.hb-cell { display: grid; justify-items: center; gap: 4px; font: 0.85rem var(--f-ui); color: var(--muted); }
+table.vt.tw td.tot { font-weight: 600; }
+table.vt.tw th { font: 500 0.88rem var(--f-ui); }
+.tw-in { width: 3.6em; }
+.tw-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.tw-in.good { border-color: rgb(47, 122, 74); }
+.sc-dot { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 1; }
+.lf-wrap { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 14px 24px; align-items: start; }
+@media (max-width: 760px) { .lf-wrap { grid-template-columns: 1fr; } }
+.lf-side { display: grid; gap: 10px; }
+mark.lt-t { background: var(--pen-soft); color: inherit; padding: 0 4px; border-radius: 4px; box-shadow: inset 0 -2px 0 var(--pen); }
+.lt-tab { min-width: 520px; }
 </style>
 <title>Algebra Foundations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -697,6 +727,25 @@ html { scroll-behavior: smooth; }
       <li>= 3(4) − 2(−2) + 5</li>
       <li>= 12 + 4 + 5 = 21</li>
     </ol>
+    <h3 class="sub">Like terms</h3>
+    <p>Two terms are <b>like terms</b> when their variable parts match exactly: the same letters, with each letter raised to the same power. The coefficient doesn't matter. To decide, cover up the number in front and compare what's left.</p>
+    <p>Why the variable part has to match: <span class="m"><i>x</i></span> stands for one number, so <span class="m">3<i>x</i></span> means three copies of it. Three copies plus two more copies is five copies:</p>
+    <p class="m" style="text-align:center;font-size:1.1rem">3<i>x</i> + 2<i>x</i> = (<i>x</i> + <i>x</i> + <i>x</i>) + (<i>x</i> + <i>x</i>) = 5<i>x</i></p>
+    <p>That only works when you are counting the same thing. <span class="m">3<i>x</i> + 2<i>y</i></span> is three of one number and two of another, so it can't be written as one term. The same goes for <span class="m"><i>x</i></span> and <span class="m"><i>x</i><sup>2</sup></span>: they are different amounts. If <span class="m"><i>x</i> = 3</span>, then <span class="m"><i>x</i><sup>2</sup> = 9</span>, so <span class="m">2<i>x</i> + <i>x</i><sup>2</sup> = 6 + 9 = 15</span>. Neither 3<i>x</i> (9) nor 3<i>x</i><sup>2</sup> (27) gives 15.</p>
+    <div class="pf-scroll"><table class="ptab lt-tab">
+      <thead><tr><th>Terms</th><th>Like?</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td class="m">4<i>x</i> and −<i>x</i></td><td>Yes</td><td class="w">Both are <i>x</i> to the first power. −<i>x</i> has coefficient −1.</td></tr>
+        <tr><td class="m">5<i>x</i><sup>2</sup> and −2<i>x</i><sup>2</sup></td><td>Yes</td><td class="w">Both are <i>x</i><sup>2</sup>.</td></tr>
+        <tr><td class="m">3<i>xy</i> and 7<i>yx</i></td><td>Yes</td><td class="w">Order doesn't matter when you multiply (commutative property), so <i>yx</i> = <i>xy</i>.</td></tr>
+        <tr><td class="m">6 and −10</td><td>Yes</td><td class="w">Constants are like terms with each other.</td></tr>
+        <tr><td class="m">4<i>x</i> and 4<i>x</i><sup>2</sup></td><td>No</td><td class="w">Same letter, different power.</td></tr>
+        <tr><td class="m">2<i>x</i> and 2<i>y</i></td><td>No</td><td class="w">Different letters.</td></tr>
+        <tr><td class="m"><i>x</i><sup>2</sup><i>y</i> and <i>xy</i><sup>2</sup></td><td>No</td><td class="w">Same letters, but the squares are on different letters.</td></tr>
+        <tr><td class="m">3<i>x</i> and 3</td><td>No</td><td class="w">One has a variable and the other doesn't.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="aside" style="margin-top:12px"><b>Common mistakes.</b> <span class="m"><i>x</i> + <i>x</i> = 2<i>x</i></span>, not <span class="m"><i>x</i><sup>2</sup></span>: adding copies changes the coefficient, and only multiplying (<span class="m"><i>x</i> · <i>x</i></span>) changes the power. <span class="m">4 + 3<i>x</i></span> is not <span class="m">7<i>x</i></span>, and <span class="m">3<i>x</i> + 2<i>x</i><sup>2</sup></span> is already as simple as it gets.</p>
     <h3 class="sub">Combining like terms</h3>
     <p>Add the coefficients of like terms and keep the variable part. This is the distributive property run backward: <span class="m">5<i>x</i> − 2<i>x</i> = (5 − 2)<i>x</i> = 3<i>x</i></span>.</p>
     <div class="mid-grid">
@@ -712,6 +761,18 @@ html { scroll-behavior: smooth; }
       </ol>
     </div>
     <p class="aside" style="margin-top:12px">A minus sign in front of parentheses is a −1 being distributed. It changes the sign of <b>every</b> term inside.</p>
+  </section>
+
+  <section aria-labelledby="lt-h">
+    <h2 id="lt-h">Practice: spot the like terms</h2>
+    <div class="practice" id="lt-prac">
+      <p style="margin:0" id="lt-ask"></p>
+      <p class="big-q" id="lt-q"></p>
+      <div class="choice-row" id="lt-tiles" role="group" aria-label="Terms"></div>
+      <p class="hint" style="margin:0">Tap every term that is like the highlighted one. Tap again to unselect.</p>
+      <div class="row"><button class="btn primary" id="lt-check" type="button">Check</button><button class="btn" id="lt-new" type="button">New problem</button><span class="hint" id="lt-score" aria-live="polite"></span></div>
+      <p class="msg" id="lt-r" hidden aria-live="polite"></p>
+    </div>
   </section>
 
   <section aria-labelledby="sx-h">
@@ -1213,7 +1274,82 @@ html { scroll-behavior: smooth; }
   modeChips($("pf-prac"), m => { pfMode = m; pfRender(); });
   pfNew();
 
-  window.__a1 = { oo: () => ooHist[ooHist.length - 1], isLeaf, inorder, pp: () => pp, sx: () => sx, wd: () => wd, pf: () => pf, PT, WT, makeOO, okTree, ev };   // used only by automated checks
+  /* ---------- practice: spot the like terms ---------- */
+  // a term: { c: coefficient, p: [[letter, power], ...] in display order }
+  const ltKey = p => p.slice().sort((a, b) => a[0] < b[0] ? -1 : 1).map(([l, e]) => l + e).join("");
+  const ltVar = p => p.map(([l, e]) => V(l) + (e > 1 ? `<sup>${e}</sup>` : "")).join("");
+  const ltBody = t => { const a = Math.abs(t.c); return t.p.length ? (a === 1 ? "" : a) + ltVar(t.p) : String(a); };
+  const ltTerm = t => (t.c < 0 ? "−" : "") + ltBody(t);
+  const LT_TARGETS = [[["x", 1]], [["x", 2]], [["y", 1]], [["x", 1], ["y", 1]], [["x", 2], ["y", 1]], [["a", 1]], []];
+  function ltWhy(t, target) {   // why an unlike term is not like the target
+    const A = t.p, B = target;
+    if (!A.length || !B.length) return `One of them has no variable. A constant is only like other constants.`;
+    const la = A.map(q => q[0]).sort().join(""), lb = B.map(q => q[0]).sort().join("");
+    if (la === lb) return `${ltTerm(t)} has the same letters as ${ltTerm(lt.target)}, but not the same powers.`;
+    const extraIn = (P, Q) => P.map(q => q[0]).filter(l => !Q.some(r => r[0] === l));
+    const ea = extraIn(A, B), eb = extraIn(B, A);
+    if (ea.length && !eb.length) return `${ltTerm(t)} has ${V(ea[0])} in it and ${ltTerm(lt.target)} doesn't.`;
+    if (eb.length && !ea.length) return `${ltTerm(lt.target)} has ${V(eb[0])} in it and ${ltTerm(t)} doesn't.`;
+    return `${ltTerm(t)} has different letters than ${ltTerm(lt.target)}.`;
+  }
+  let lt = null, ltRight = 0, ltTries = 0;
+  function ltNew() {
+    const tp = pick(LT_TARGETS), k = ltKey(tp), coef = () => pick([1, -1, nz(-9, 9), nz(-9, 9), nz(-9, 9)]);
+    const L = tp[0] ? tp[0][0] : "x", other = L === "x" ? "y" : "x";
+    // unlike candidates
+    const cand = [];
+    if (tp.length) {
+      cand.push([]);                                                   // constant
+      cand.push(tp.map(([l, e]) => [l === L ? other : l, e]).filter((q, i, a) => a.findIndex(r => r[0] === q[0]) === i));   // swap a letter
+      cand.push(tp.map(([l, e], i) => [l, i === 0 ? (e === 1 ? 2 : 1) : e]));   // change a power
+      if (tp.length === 1) cand.push([[L, tp[0][1]], [other, 1]]);     // add a letter
+      else cand.push([tp[0]]);                                         // drop a letter
+      if (tp.length === 2) cand.push(tp.map(([l, e]) => [l, e === 1 ? 2 : 1]));   // x²y ↔ xy²
+      if (tp.length === 1 && tp[0][1] === 1) cand.push([[L, 3]]);
+    } else cand.push([["x", 1]], [["y", 1]], [["x", 2]]);
+    const seen = new Set([k]), unlike = [];
+    for (const p of shuffle(cand)) { const kk = ltKey(p); if (!seen.has(kk)) { seen.add(kk); unlike.push(p); } }
+    const nLike = pick([1, 2, 2, 3]), nUn = Math.min(unlike.length, rnd(2, 3));
+    const terms = [];
+    for (let i = 0; i < nLike; i++) terms.push({ c: coef(), p: tp.length === 2 && Math.random() < 0.5 ? tp.slice().reverse() : tp, like: true });
+    for (let i = 0; i < nUn; i++) terms.push({ c: coef(), p: unlike[i], like: false });
+    const target = { c: tp.length ? pick([2, 3, 4, 5, 6, 7, -2, -3, -4, -5]) : pick([4, 5, 6, 7, 8, -3, -5, -8]), p: tp };
+    shuffle(terms);
+    lt = { target, terms, sel: new Set() };
+    const all = [{ ...target, isT: true }, ...terms];
+    let ex = "";
+    all.forEach((t, i) => { const h = t.isT ? `<mark class="lt-t">${ltBody(t)}</mark>` : ltBody(t); ex += i === 0 ? (t.c < 0 ? "−" : "") + h : sgn(t.c) + h; });
+    $("lt-ask").textContent = "Which other terms are like the highlighted term?";
+    $("lt-q").innerHTML = ex;
+    $("lt-tiles").innerHTML = terms.map((t, i) => `<button type="button" class="choice mathc" data-i="${i}" aria-pressed="false">${ltTerm(t)}</button>`).join("");
+    $("lt-r").hidden = true;
+  }
+  $("lt-tiles").addEventListener("click", e => {
+    const b = e.target.closest(".choice"); if (!b) return;
+    const i = +b.dataset.i; if (lt.sel.has(i)) lt.sel.delete(i); else lt.sel.add(i);
+    b.setAttribute("aria-pressed", String(lt.sel.has(i)));
+  });
+  $("lt-check").addEventListener("click", () => {
+    const r = $("lt-r"), T = lt.terms;
+    if (!lt.sel.size) { say(r, "info", "Tap at least one term. Every problem has at least one like term."); return; }
+    ltTries++;
+    const wrong = [...lt.sel].map(i => T[i]).filter(t => !t.like), missed = T.filter((t, i) => t.like && !lt.sel.has(i));
+    if (!wrong.length && !missed.length) {
+      ltRight++;
+      say(r, "ok", lt.target.p.length ? `Right. They all have the variable part ${ltVar(lt.target.p)}, so their coefficients can be added. The others have different variable parts.` : "Right. Constants are like terms with each other, so they can be added.");
+    } else if (wrong.length) say(r, "no", `${ltWhy(wrong[0], lt.target.p)} Cover the coefficients and compare what's left.`);
+    else {
+      const m = missed[0];
+      if (Math.abs(m.c) === 1 && m.p.length) say(r, "no", `You missed one. ${ltTerm(m)} counts: its coefficient is ${m.c < 0 ? "−1" : "1"}.`);
+      else if (m.p.length === 2 && m.p[0][0] !== lt.target.p[0][0]) say(r, "no", `You missed one. Look at ${ltTerm(m)}: multiplication order doesn't matter, so ${ltVar(m.p)} = ${ltVar(lt.target.p)}.`);
+      else say(r, "no", `You missed ${missed.length === 1 ? "one" : missed.length}. Compare only the variable parts, not the coefficients.`);
+    }
+    $("lt-score").textContent = `${ltRight} of ${ltTries} right`;
+  });
+  $("lt-new").addEventListener("click", ltNew);
+  ltNew();
+
+  window.__a1 = { lt: () => lt, oo: () => ooHist[ooHist.length - 1], isLeaf, inorder, pp: () => pp, sx: () => sx, wd: () => wd, pf: () => pf, PT, WT, makeOO, okTree, ev };   // used only by automated checks
 })();
 </script>
 
