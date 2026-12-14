@@ -228,6 +228,14 @@ table.vt th { background: var(--pen-soft); font-weight: 400; }
 .wide-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
 .rsel { font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 4px; }
 .dr-ans { display: grid; gap: 8px; }
+.gp-svg { cursor: crosshair; touch-action: manipulation; max-width: 360px; }
+.gp-pt { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 2; }
+.sl-tri { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 3; }
+.sl-lbl { font: 600 12px var(--f-ui); fill: var(--fig-a); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.slope-demo { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+.quad4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 760px) { .quad4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quad4 .plane { max-width: 160px; }
 </style>
 <title>Algebra Foundations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -474,7 +482,7 @@ html { scroll-behavior: smooth; }
 <div class="wrap">
   <nav class="subnav subj-algebra1" aria-label="Algebra 1 topics">
     <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-1.html">Algebra 1</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
-    <div class="subtabs"><a href="foundations.html" aria-current="page">Foundations</a><a href="linear-equations.html">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html">Functions</a></div>
+    <div class="subtabs"><a href="foundations.html" aria-current="page">Foundations</a><a href="linear-equations.html">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html">Functions</a><a href="linear-functions.html">Lines</a></div>
   </nav>
   <header>
     <p class="eyebrow">Unit 1</p>

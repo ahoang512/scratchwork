@@ -228,6 +228,14 @@ table.vt th { background: var(--pen-soft); font-weight: 400; }
 .wide-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
 .rsel { font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 4px; }
 .dr-ans { display: grid; gap: 8px; }
+.gp-svg { cursor: crosshair; touch-action: manipulation; max-width: 360px; }
+.gp-pt { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 2; }
+.sl-tri { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 3; }
+.sl-lbl { font: 600 12px var(--f-ui); fill: var(--fig-a); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.slope-demo { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+.quad4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 760px) { .quad4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quad4 .plane { max-width: 160px; }
 </style>
 <title>Functions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -474,7 +482,7 @@ html { scroll-behavior: smooth; }
 <div class="wrap">
   <nav class="subnav subj-algebra1" aria-label="Algebra 1 topics">
     <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-1.html">Algebra 1</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
-    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html" aria-current="page">Functions</a></div>
+    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html" aria-current="page">Functions</a><a href="linear-functions.html">Lines</a></div>
   </nav>
   <header>
     <p class="eyebrow">Unit 4</p>
@@ -604,11 +612,13 @@ window.Plot = (() => {
       for (let x = Math.ceil(o.x0 / st) * st; x <= o.x1; x += st) if (x) g += `<text class="pn" x="${X(x)}" y="${Math.min(Y(0) + 12, H - 2)}" text-anchor="middle">${ng(x)}</text>`;
       for (let y = Math.ceil(o.y0 / st) * st; y <= o.y1; y += st) if (y) g += `<text class="pn" x="${Math.max(X(0) - 4, 9)}" y="${Y(y) + 3.5}" text-anchor="end">${ng(y)}</text>`;
     }
-    return { W, H, X, Y, grid: g, svg: (inner, label) => `<svg class="plane" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || "Graph"}"><defs><clipPath id="clp${W}${H}"><rect x="${pad}" y="${pad}" width="${W - 2 * pad}" height="${H - 2 * pad}"/></clipPath></defs>${g}<g clip-path="url(#clp${W}${H})">${inner}</g></svg>` };
+    const IX = p => o.x0 + (p - pad) / sx, IY = p => o.y0 + (H - pad - p) / sy;
+    return { W, H, X, Y, IX, IY, o, grid: g, svg: (inner, label) => `<svg class="plane" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || "Graph"}"><defs><clipPath id="clp${W}${H}"><rect x="${pad}" y="${pad}" width="${W - 2 * pad}" height="${H - 2 * pad}"/></clipPath></defs>${g}<g clip-path="url(#clp${W}${H})">${inner}</g></svg>` };
   }
   const path = (P, f, a, b, n = 160) => { let d = ""; for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x); if (!isFinite(y)) continue; d += (d ? "L" : "M") + P.X(x).toFixed(1) + " " + P.Y(y).toFixed(1); } return d; };
   const dot = (P, x, y, cls = "") => `<circle class="pdot ${cls}" cx="${P.X(x)}" cy="${P.Y(y)}" r="4.2"/>`;
-  return { plane, path, dot, ng };
+  function at(svgEl, Q, ev) { const r = svgEl.getBoundingClientRect(); return [Q.IX((ev.clientX - r.left) * Q.W / r.width), Q.IY((ev.clientY - r.top) * Q.H / r.height)]; }
+  return { plane, path, dot, ng, at };
 })();
 </script>
 <script>
