@@ -389,8 +389,11 @@ html { scroll-behavior: smooth; }
 .unit-pager .up-lbl { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
 .unit-pager .up-name { font: 600 1.08rem var(--f-ui); color: var(--subj); }
 @media (max-width: 520px) { .unit-pager { grid-template-columns: 1fr; } .unit-pager .up-next { grid-column: 1; } }
-.sidenav .sidenav-panel a.sidenav-next { display: block; margin: 6px 6px 0; padding-top: 10px; border-top: 1px solid var(--rule); font: 600 0.85rem var(--f-ui); color: var(--subj, var(--pen)); text-decoration: none; background: none; border-radius: 0; }
-.sidenav .sidenav-panel a.sidenav-next:hover { text-decoration: underline; }
+.sidenav.is-side { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 100px); }
+.sidenav.is-side .sidenav-panel { max-height: none; min-height: 120px; flex: 0 1 auto; }
+.sidenav-units { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; align-content: start; gap: 6px; flex: none; }
+.sidenav-panel .sidenav-units { border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0 0; margin-top: 6px; overflow: visible; background: none; }
+.sidenav a[aria-current="page"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
 </style>
 <body>
 <div class="wrap">
@@ -685,7 +688,7 @@ html { scroll-behavior: smooth; }
     a.href = "#" + h.id; a.textContent = h.textContent.trim(); li.append(a); ol.append(li); links.set(h, a);
   });
   document.body.append(nav);
-  /*unitnav*/{ const cur = document.querySelector(".subtabs a[aria-current=page]"), nx = cur && cur.nextElementSibling; if (nx) { const a = document.createElement("a"); a.className = "sidenav-next"; a.href = nx.getAttribute("href"); a.textContent = "Next unit: " + nx.textContent + " →"; nav.querySelector(".sidenav-panel").append(a); } }
+  /*unitnav*/{ const tabs = [...document.querySelectorAll(".subtabs a")], hub = document.querySelector(".crumbs .subj-name"); if (tabs.length > 1) { const u = document.createElement("div"); u.className = "sidenav-units"; u.innerHTML = '<p class="sidenav-title"></p><ol></ol>'; u.firstChild.textContent = (hub ? hub.textContent.trim() : "Course") + " units"; const uol = u.querySelector("ol"); tabs.forEach(t => { const li = document.createElement("li"), a = document.createElement("a"); a.href = t.getAttribute("href"); a.textContent = t.textContent; if (t.getAttribute("aria-current") === "page") a.setAttribute("aria-current", "page"); li.append(a); uol.append(li); }); const pnl = nav.querySelector(".sidenav-panel"), place = () => { const host = nav.classList.contains("is-float") ? pnl : nav; if (u.parentNode !== host) host.append(u); }; new MutationObserver(place).observe(nav, { attributes: true, attributeFilter: ["class"] }); place(); } }
   const btn = nav.querySelector(".sidenav-btn"), panel = nav.querySelector(".sidenav-panel");
   let mode = "";
   function layout() {
