@@ -278,6 +278,33 @@ s.cx::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%
 .rad { font-size: 1.5rem; margin-right: -4px; }
 .exp-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
 .exp-demo .readout { gap: 12px; }
+/* Unit 8: polynomials and factoring */
+.box-tool, .x-tool { display: grid; gap: 12px; }
+#box-a, #box-b, #xt-own, #mp-a, #fp-a, #box-ans, #xt-ans { font-family: var(--f-mono); font-size: 0.95rem; }
+.box-own .wide-in { flex: 1 1 140px; }
+.box-grid { border-collapse: collapse; margin: 0 auto; font: 1.15rem var(--f-math); }
+.box-grid th { padding: 6px 12px; font-weight: 400; color: var(--muted); }
+.box-grid th.corner { color: var(--muted); font-size: 0.9rem; }
+.box-grid td { border: 1.5px solid var(--ink); padding: 8px; min-width: 96px; text-align: center; background: var(--sheet); }
+.box-grid.small td { min-width: 64px; }
+.box-in { width: 6.4em !important; font-family: var(--f-mono) !important; font-size: 0.95rem !important; }
+.box-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.box-in.good { border-color: rgb(47, 122, 74); }
+.box-in.dg0 { background: color-mix(in srgb, var(--fig-a) 16%, var(--sheet)); }
+.box-in.dg1 { background: color-mix(in srgb, var(--fig-b) 16%, var(--sheet)); }
+.box-in.dg2 { background: color-mix(in srgb, var(--pen) 18%, var(--sheet)); }
+.box-in.dg3 { background: color-mix(in srgb, var(--a1) 18%, var(--sheet)); }
+.box-in.dg4 { background: color-mix(in srgb, var(--geo) 18%, var(--sheet)); }
+.box-in.dg5 { background: color-mix(in srgb, var(--alg) 18%, var(--sheet)); }
+.x-wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.x-fig { display: grid; gap: 6px; justify-items: center; }
+.x-svg { width: 200px; height: auto; display: block; }
+.x-svg line { stroke: var(--ink); stroke-width: 2; }
+.x-top, .x-bot { font: 22px var(--f-math); fill: var(--pen); text-anchor: middle; }
+.x-cap { font: 20px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.x-key { display: grid; font-size: 0.85rem; color: var(--muted); text-align: center; }
+.x-side { display: grid; gap: 10px; }
+.x-lbl { font: 0.95rem var(--f-ui); }
 </style>
 <title>Functions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -524,7 +551,7 @@ html { scroll-behavior: smooth; }
 <div class="wrap">
   <nav class="subnav subj-algebra1" aria-label="Algebra 1 topics">
     <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-1.html">Algebra 1</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
-    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html" aria-current="page">Functions</a><a href="linear-functions.html">Lines</a><a href="systems.html">Systems</a><a href="exponents.html">Exponents</a></div>
+    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html" aria-current="page">Functions</a><a href="linear-functions.html">Lines</a><a href="systems.html">Systems</a><a href="exponents.html">Exponents</a><a href="factoring.html">Factoring</a></div>
   </nav>
   <header>
     <p class="eyebrow">Unit 4</p>

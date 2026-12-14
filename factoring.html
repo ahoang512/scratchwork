@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.btn { font: 500 0.88rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); color: var(--sheet); }
+.step-n { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: center; }
+.ld-scroll { overflow-x: auto; padding: 4px 0; }
+.ld { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; row-gap: 2px; }
+.ld-c { padding: 3px 8px; text-align: center; white-space: nowrap; }
+.ld-c.dv { text-align: right; padding-right: 12px; }
+.ld-c.dd { border-top: 1.8px solid var(--ink); }
+.ld-c.dd.first { border-left: 1.8px solid var(--ink); border-top-left-radius: 10px; }
+.ld-c.q { color: var(--fig-a); font-weight: 600; }
+.ld-c.pr { color: var(--fig-b); border-bottom: 1.4px solid var(--ink); }
+.ld-c.rem { box-shadow: inset 0 0 0 1.5px var(--fig-b); border-radius: 5px; }
+.ld-c.hot { background: var(--mark); border-radius: 4px; }
+.caption { margin: 0; min-height: 3em; font-size: 0.98rem; }
+.pitfalls { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.pitfalls li { display: grid; gap: 2px; }
+.pitfalls b { font-weight: 600; }
+.pitfalls span { color: var(--muted); max-width: 64ch; }
+.syn-wrap { overflow-x: auto; display: grid; justify-content: center; padding: 6px 0; }
+.syn { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; }
+.sc { padding: 6px 8px; text-align: center; min-height: 2.4em; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.sc.cbox { border-right: 1.8px solid var(--ink); border-bottom: 1.8px solid var(--ink); color: var(--pen); font-weight: 600; margin-right: 6px; }
+.sc.mid { border-bottom: 1.8px solid var(--ink); color: var(--muted); }
+.sc.bot { font-weight: 600; }
+.sc.rbox { box-shadow: inset 0 0 0 1.8px var(--fig-b); border-radius: 4px; }
+.sc.good { background: rgba(47, 122, 74, 0.14); border-radius: 4px; }
+.sc.bad { background: rgba(168, 56, 42, 0.14); border-radius: 4px; }
+.si { width: 3.4em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.si:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.9rem; font-weight: 500; }
+.field input { font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; width: 100%; min-width: 0; }
+.tag { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mark); color: var(--ink); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: rgba(47, 122, 74, 0.12); color: var(--ink); }
+.msg.no { background: rgba(168, 56, 42, 0.1); color: var(--ink); }
+.msg.info { background: var(--pen-soft); color: var(--ink); }
+/* subject colors and the subject bar */
+:root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
+:root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+.subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
+.subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
+.subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font: 500 0.85rem var(--f-ui); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--subj); text-decoration: underline; }
+.crumbs .subj-name { font: 600 1.05rem var(--f-math); color: var(--subj); text-transform: uppercase; letter-spacing: 0.08em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtabs a { font: 500 0.85rem var(--f-ui); color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.subtabs a:hover { border-color: var(--subj); color: var(--subj); }
+.subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
+.subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+
+/* pop-out practice window */
+.pop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.pop-head h2 { margin-bottom: 14px; }
+.pop-btn { font: 500 0.85rem var(--f-ui); color: var(--pen); background: var(--sheet); border: 1px solid var(--pen); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pop-btn:hover { background: var(--pen-soft); }
+.pop-btn:focus-visible, .fp-bar button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pop-placeholder { border: 1.5px dashed var(--rule); border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; color: var(--muted); }
+.pop-placeholder p { margin: 0; max-width: 52ch; }
+.float-panel { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  width: min(500px, calc(100vw - 32px)); height: min(72vh, 680px); min-width: 300px; min-height: 160px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); resize: both; overflow: hidden; }
+.fp-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; background: var(--pen-soft); border-bottom: 1px solid var(--rule); cursor: move; user-select: none; touch-action: none; }
+.fp-title { flex: 1; min-width: 0; font: 600 0.95rem var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-bar button { font: 500 0.8rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.fp-bar button:hover { border-color: var(--pen); color: var(--pen); }
+.fp-body { flex: 1; overflow: auto; padding: 14px 16px 18px; overscroll-behavior: contain; }
+.float-panel .practice { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+.float-panel .tf-grid, .float-panel .fields { grid-template-columns: minmax(0, 1fr); }
+.float-panel.min { height: auto !important; min-height: 0; resize: none; }
+.float-panel.min .fp-body { display: none; }
+@media (max-width: 640px) {
+  .float-panel { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: auto !important; height: 55vh !important; min-width: 0; resize: none; top: auto !important; }
+  .fp-bar { cursor: default; }
+}
+.q-label { margin: 0 0 6px; font-weight: 500; font-size: 0.9rem; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { font: 500 0.85rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.choice:hover { border-color: var(--pen); color: var(--pen); }
+.choice[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.choice:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+/* subject: Algebra 1 */
+:root { --a1: #6b4a8a; --a1-soft: rgba(107, 74, 138, 0.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); } }
+:root[data-theme="dark"] { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); }
+.subj-algebra1 { --subj: var(--a1); --subj-soft: var(--a1-soft); }
+
+/* foundations page */
+h3.sub { margin: 22px 0 10px; font-size: 1.15rem; }
+.sets-fig { display: block; width: 100%; max-width: 620px; height: auto; margin: 4px auto 18px; }
+.sets-fig rect { fill: var(--sheet); stroke-width: 1.6; }
+.sets-fig .s-real { fill: var(--paper); stroke: var(--muted); }
+.sets-fig .s-rat { stroke: var(--fig-a); fill: var(--fig-a-soft); }
+.sets-fig .s-int, .sets-fig .s-whole, .sets-fig .s-nat { stroke: var(--fig-a); fill: var(--sheet); }
+.sets-fig .s-irr { stroke: var(--fig-b); fill: var(--fig-b-soft); }
+.sets-fig .nm { font: 600 14px var(--f-ui); fill: var(--ink); }
+.sets-fig .ex { font: 16px var(--f-math); fill: var(--muted); }
+.sets-fig .ex.big { font-size: 19px; fill: var(--ink); }
+.terms.wide div { grid-template-columns: 8.5em minmax(0, 1fr); }
+@media (max-width: 520px) { .terms.wide div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.oo-list { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: oo; display: grid; gap: 8px; }
+.oo-list li { counter-increment: oo; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; align-items: baseline; background: var(--sheet); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; }
+.oo-list li::before { content: counter(oo); grid-row: span 2; font: 600 1.4rem var(--f-math); color: var(--a1); }
+.oo-list b { font-weight: 600; }
+.oo-list span { color: var(--muted); font-size: 0.95rem; }
+.oo-lines { display: grid; gap: 4px; font-family: var(--f-math); font-size: 1.35rem; font-variant-numeric: lining-nums tabular-nums; overflow-x: auto; padding: 4px 0; }
+.oo-line { white-space: nowrap; color: var(--muted); }
+.oo-line.cur { color: var(--ink); }
+.oo-line .eq { display: inline-block; width: 1.3em; color: var(--muted); }
+.opb { font: inherit; color: inherit; background: var(--pen-soft); border: 1px solid var(--rule); border-radius: 6px; padding: 0 6px; margin: 0 1px; cursor: pointer; line-height: 1.35; }
+.opb:hover { border-color: var(--pen); color: var(--pen); }
+.opb:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.opb.ex { font-size: 0.85em; padding: 0 4px; }
+.opb.bad { border-color: var(--fig-b); background: var(--fig-b-soft); }
+.fresh { background: var(--mark); border-radius: 4px; padding: 0 3px; }
+.ptab { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); min-width: 600px; }
+.ptab th, .ptab td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.ptab thead th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.ptab tbody th { font-weight: 600; white-space: nowrap; }
+.ptab td.m { font-size: 1.05rem; white-space: nowrap; }
+.ptab td.w { color: var(--muted); font-size: 0.92rem; }
+.big-q { font-family: var(--f-math); font-size: 1.45rem; margin: 0; text-align: center; padding: 6px 0; }
+.big-q.words { font-family: var(--f-ui); font-size: 1.15rem; font-style: italic; }
+.choice.mathc { font: 1.05rem var(--f-math); padding: 6px 14px; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.86em; line-height: 1.15; margin: 0 2px; }
+.fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.ans-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-math); font-size: 1.25rem; }
+.ans-row .si { width: 4.2em; }
+.pf-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .pf-cards { grid-template-columns: minmax(0, 1fr); } }
+.pf-cards .card .pf-scroll table { min-width: 340px; }
+.pf .rs { font: 0.9rem var(--f-ui); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 6px 8px; width: 100%; max-width: 19em; }
+.pf .rs:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.pf .si { width: 3.6em; font-size: 0.98rem; padding: 3px 4px; }
+.pf tr.good td { background: rgba(47, 122, 74, 0.09); }
+.pf tr.bad td { background: rgba(168, 56, 42, 0.08); }
+.pf .rh { font-size: 0.84rem; color: var(--muted); margin-top: 4px; max-width: 26em; }
+.pf-prac table.pf { min-width: 520px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips-row .lbl-s { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+.sidenav.subj-algebra1 { --subj: var(--a1); }
+
+/* equation workbench */
+.wb { display: grid; gap: 12px; }
+.wb-own .wb-in { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; }
+.wb-lines { display: grid; grid-template-columns: max-content max-content max-content minmax(8em, 1fr); align-items: center; column-gap: 12px; row-gap: 2px; overflow-x: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; font: 1.3rem var(--f-math); font-variant-numeric: lining-nums; }
+.wb-l { display: contents; }
+.wb-l > span { padding: 5px 0; border-bottom: 1px dashed var(--rule); white-space: nowrap; }
+.wb-l:last-child > span { border-bottom: 0; }
+.wb-L { text-align: right; }
+.wb-rel { text-align: center; color: var(--muted); }
+.wb-note { font: 0.82rem var(--f-ui); color: var(--muted); padding-left: 8px !important; white-space: normal !important; }
+.wb-l:not(.cur) .wb-L, .wb-l:not(.cur) .wb-R { color: var(--muted); }
+.wb-l.cur .wb-note { color: var(--pen); font-weight: 600; }
+.wb-opbar { display: grid; gap: 8px; }
+.wb-oplbl { font-size: 0.9rem; font-weight: 500; }
+.wb-op { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 7px; padding: 8px 12px; }
+.wb-op:focus, .wb-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.wb-ask { background: var(--pen-soft); border-radius: 9px; padding: 12px 14px; }
+@media (max-width: 520px) { .wb-lines { font-size: 1.12rem; column-gap: 8px; } }
+.float-panel .wb-lines { font-size: 1.12rem; }
+.work .hint { font-family: var(--f-ui); font-size: 0.8rem; margin-left: 10px; }
+
+/* number line */
+.nl { display: grid; gap: 10px; }
+.nl-svg { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: manipulation; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; }
+.nl-axis { stroke: var(--ink); stroke-width: 1.6; }
+.nl-tip { fill: var(--ink); }
+.nl-tick { stroke: var(--ink); stroke-width: 1.2; }
+.nl-tick.z { stroke-width: 2.2; }
+.nl-num { font: 12.5px var(--f-math); fill: var(--muted); }
+.nl-sh { stroke: var(--pen); stroke-width: 6; stroke-linecap: butt; opacity: 0.85; }
+.nl-ah { fill: var(--pen); }
+.nl-dot { fill: var(--sheet); stroke: var(--pen); stroke-width: 3; cursor: pointer; }
+.nl-dot.closed { fill: var(--pen); }
+.nl-dot:focus { outline: none; } .nl-dot:focus-visible { stroke-width: 5; }
+.nl-ends { display: grid; gap: 6px; }
+.switch-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.switch-row input { accent-color: var(--pen); width: 18px; height: 18px; }
+.nl-card { margin: 0; display: grid; gap: 8px; }
+.nl-card figcaption { font-size: 0.92rem; color: var(--muted); }
+.nl-svg.static { cursor: default; }
+.nl-dot.sel { stroke: var(--fig-b); }
+/* coordinate planes, mapping diagrams, value tables */
+.plane { display: block; width: 100%; height: auto; max-width: 300px; margin: 0 auto; background: var(--sheet); }
+.pg { stroke: var(--rule); stroke-width: 0.8; }
+.pg.ax { stroke: var(--muted); stroke-width: 1.4; }
+.pn { font: 10.5px var(--f-math); fill: var(--muted); }
+.pcurve { fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pcurve.b { stroke: var(--fig-b); }
+.pcurve.a { stroke: var(--fig-a); }
+.pdot { fill: var(--pen); stroke: var(--pen); stroke-width: 2; }
+.pdot.open { fill: var(--sheet); }
+.pdot.b { fill: var(--fig-b); stroke: var(--fig-b); }
+.pvl { stroke: var(--fig-b); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.map-svg { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
+.moval { fill: var(--pen-soft); stroke: var(--muted); stroke-width: 1.2; }
+.marr { stroke: var(--ink); stroke-width: 1.4; }
+.mah { fill: var(--ink); }
+.mnum { font: 15px var(--f-math); fill: var(--ink); }
+.pcap { font: 600 11px var(--f-ui); fill: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+table.vt { border-collapse: collapse; margin: 0 auto; font: 1.05rem var(--f-math); background: var(--sheet); }
+table.vt th, table.vt td { border: 1px solid var(--rule); padding: 6px 14px; text-align: center; font-variant-numeric: tabular-nums; }
+table.vt th { background: var(--pen-soft); font-weight: 400; }
+.fn-fig { display: grid; justify-items: center; }
+.vlt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .vlt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wide-in { flex: 1 1 160px; min-width: 0; max-width: 18em; font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px; }
+.wide-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.rsel { font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 4px; }
+.dr-ans { display: grid; gap: 8px; }
+.gp-svg { cursor: crosshair; touch-action: manipulation; max-width: 360px; }
+.gp-pt { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 2; }
+.sl-tri { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 3; }
+.sl-lbl { font: 600 12px var(--f-ui); fill: var(--fig-a); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.slope-demo { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+.quad4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 760px) { .quad4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quad4 .plane { max-width: 160px; }
+/* Unit 6: systems */
+ul.tight { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 6px; }
+.quad3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 600px) { .quad3 { grid-template-columns: 1fr; } }
+.quad3 .plane { max-width: 170px; }
+.sysbox { display: grid; justify-items: start; gap: 4px; font: 1.25rem var(--f-math); font-variant-numeric: lining-nums; padding: 4px 0 4px 14px; border-left: 3px solid var(--pen); }
+.sysbox .lab, .iq-row .lab { font: 0.8rem var(--f-ui); color: var(--muted); margin-right: 6px; }
+.sw-lines { grid-template-columns: max-content max-content max-content max-content max-content minmax(8em, 1fr); }
+.sw-lines.static { grid-template-columns: repeat(5, max-content); font-size: 1.12rem; justify-content: start; padding: 8px 12px; }
+.wb-lab { color: var(--muted); font: 0.85rem var(--f-ui); align-self: center; }
+.sw { display: grid; gap: 12px; }
+.sw-own .wide-in { font-family: var(--f-mono); font-size: 0.95rem; flex: 1 1 150px; }
+.sb-wb .wb-start { display: none; }
+.choice-col { display: grid; gap: 8px; justify-items: start; }
+.choice-col .choice { border-radius: 10px; padding: 8px 16px; text-align: left; }
+.sysmini { display: inline-block; font: 1.08rem var(--f-math); line-height: 1.5; }
+.iq-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px 24px; align-items: start; }
+@media (max-width: 760px) { .iq-grid { grid-template-columns: 1fr; } }
+.iq-side { display: grid; gap: 10px; align-content: start; }
+.iq-row { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 9px; background: var(--paper); }
+.iq-row .m { font-size: 1.15rem; }
+.iq-lbl.b { fill: var(--fig-b); }
+.iq-lbl { fill: var(--pen); }
+.shade-a { fill: var(--pen); opacity: 0.15; }
+.shade-b { fill: var(--fig-b); opacity: 0.15; }
+.pcurve.dash { stroke-dasharray: 8 6; }
+.pcurve.thin { stroke-width: 1.4; opacity: 0.7; }
+.pcurve.same { stroke-width: 7; opacity: 0.3; }
+.step-q { margin: 0; font-size: 1rem; line-height: 1.55; }
+/* Unit 7: exponents */
+.why { display: grid; gap: 12px; }
+.why-sliders { gap: 10px 22px; }
+.why-sliders label, .sl-row { display: flex; align-items: center; gap: 10px; font: 1.05rem var(--f-math); }
+.why-sliders input[type=range], .sl-row input[type=range] { accent-color: var(--pen); width: 150px; max-width: 45vw; }
+.why-out { display: grid; gap: 8px; min-width: 0; }
+.why-eq { font-size: 1.3rem; line-height: 2.3; overflow-x: auto; padding-bottom: 4px; }
+s.cx { text-decoration: none; position: relative; color: var(--muted); }
+s.cx::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%; border-top: 2px solid var(--fig-b); transform: rotate(-38deg); }
+.ans-row .sup-in { align-self: flex-start; margin-top: -8px; font-size: 0.9rem; width: 3em; }
+.rad { font-size: 1.5rem; margin-right: -4px; }
+.exp-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.exp-demo .readout { gap: 12px; }
+/* Unit 8: polynomials and factoring */
+.box-tool, .x-tool { display: grid; gap: 12px; }
+#box-a, #box-b, #xt-own, #mp-a, #fp-a, #box-ans, #xt-ans { font-family: var(--f-mono); font-size: 0.95rem; }
+.box-own .wide-in { flex: 1 1 140px; }
+.box-grid { border-collapse: collapse; margin: 0 auto; font: 1.15rem var(--f-math); }
+.box-grid th { padding: 6px 12px; font-weight: 400; color: var(--muted); }
+.box-grid th.corner { color: var(--muted); font-size: 0.9rem; }
+.box-grid td { border: 1.5px solid var(--ink); padding: 8px; min-width: 96px; text-align: center; background: var(--sheet); }
+.box-grid.small td { min-width: 64px; }
+.box-in { width: 6.4em !important; font-family: var(--f-mono) !important; font-size: 0.95rem !important; }
+.box-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.box-in.good { border-color: rgb(47, 122, 74); }
+.box-in.dg0 { background: color-mix(in srgb, var(--fig-a) 16%, var(--sheet)); }
+.box-in.dg1 { background: color-mix(in srgb, var(--fig-b) 16%, var(--sheet)); }
+.box-in.dg2 { background: color-mix(in srgb, var(--pen) 18%, var(--sheet)); }
+.box-in.dg3 { background: color-mix(in srgb, var(--a1) 18%, var(--sheet)); }
+.box-in.dg4 { background: color-mix(in srgb, var(--geo) 18%, var(--sheet)); }
+.box-in.dg5 { background: color-mix(in srgb, var(--alg) 18%, var(--sheet)); }
+.x-wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.x-fig { display: grid; gap: 6px; justify-items: center; }
+.x-svg { width: 200px; height: auto; display: block; }
+.x-svg line { stroke: var(--ink); stroke-width: 2; }
+.x-top, .x-bot { font: 22px var(--f-math); fill: var(--pen); text-anchor: middle; }
+.x-cap { font: 20px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.x-key { display: grid; font-size: 0.85rem; color: var(--muted); text-align: center; }
+.x-side { display: grid; gap: 10px; }
+.x-lbl { font: 0.95rem var(--f-ui); }
+</style>
+<title>Polynomials and Factoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one textbook column; ruler-drawn figures beside each statement, proofs as ruled two-column charts, the quadrilateral family as a property grid. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --fig-a: #2e5e7e;
+  --fig-b: #a8382a;
+  --fig-a-soft: rgba(46, 94, 126, 0.12);
+  --fig-b-soft: rgba(168, 56, 42, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --fig-a: #86b4ff; --fig-b: #ff8a7e;
+    --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --fig-a: #86b4ff; --fig-b: #ff8a7e;
+  --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 44px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.6rem; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.m { font-family: var(--f-math); font-size: 1.07em; white-space: nowrap; }
+.m i { font-style: italic; }
+.seg { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+section { min-width: 0; }
+
+/* figures */
+svg.fig { display: block; width: 100%; height: auto; max-width: 300px; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+.cc { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb2 { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.arc-hl { stroke: var(--mark-edge); stroke-width: 7; fill: none; stroke-linecap: round; opacity: 0.85; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+
+/* vocabulary */
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+@media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.terms { display: grid; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+
+/* theorem list */
+.thms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.thms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.thms li:last-child { border-bottom: 0; }
+.thms b { font-weight: 600; }
+.thms .what { grid-column: 1; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+.thms .go { grid-column: 2; grid-row: 1; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .thms li { grid-template-columns: minmax(0, 1fr); } .thms .go { grid-column: 1; grid-row: auto; } }
+
+/* demo */
+.demo { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 28px; align-items: center; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.demo svg { max-width: 320px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke-width: 2.5; }
+.handle.a .knob, .handle.b .knob { stroke: var(--ink); }
+.handle.p .knob { stroke: var(--fig-b); }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.big { font-family: var(--f-math); font-size: 1.35rem; display: grid; gap: 2px; }
+.big .r1 { color: var(--fig-b); }
+.big .r2 { color: var(--fig-a); }
+.big .eq { color: var(--muted); font-size: 1.05rem; }
+
+/* theorem + proof blocks */
+.thm { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (max-width: 680px) { .thm { grid-template-columns: minmax(0, 1fr); } .thm svg.fig { margin: 0 auto; } }
+.thm .body { display: grid; gap: 10px; min-width: 0; }
+.statement { font-size: 1.02rem; background: var(--mark); border-radius: 6px; padding: 8px 12px; margin: 0; max-width: none; }
+.given { font-family: var(--f-math); font-size: 1.05rem; margin: 0; }
+.given b { font-family: var(--f-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.proofs { display: grid; gap: 18px; }
+
+table.pf { width: 100%; border-collapse: collapse; }
+.pf-scroll { overflow-x: auto; }
+.pf th { font-family: var(--f-math); font-weight: 600; font-size: 1rem; text-align: left; padding: 4px 10px 6px; border-bottom: 2px solid var(--ink); }
+.pf th:nth-child(2) { border-right: 2px solid var(--ink); }
+.pf td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 0.95rem; }
+.pf td:first-child { color: var(--muted); font-family: var(--f-math); width: 1.8em; padding-right: 2px; text-align: right; }
+.pf td:nth-child(2) { font-family: var(--f-math); font-size: 1.04rem; border-right: 2px solid var(--ink); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.steps li { max-width: 64ch; padding-left: 2px; }
+.aside { font-size: 0.93rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; margin: 0; }
+
+.cta { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cta p { margin: 0; }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 14px; border-radius: 7px; }
+.btn-link:hover { filter: brightness(1.08); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* polygon page additions */
+.mid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 680px) { .mid-grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.15rem; }
+.card .statement { font-size: 0.97rem; }
+.card svg.fig { margin: 0 auto; max-width: 280px; }
+.work { margin: 0; padding-left: 1.2em; display: grid; gap: 3px; font-family: var(--f-math); font-size: 1.03rem; }
+.work li::marker { color: var(--muted); font-family: var(--f-ui); font-size: 0.85rem; }
+#mid-demo { max-width: 340px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; stroke: var(--pen); }
+.dash { stroke-dasharray: 5 4; }
+table.names { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 auto; }
+table.names th, table.names td { padding: 4px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.names th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.names td:first-child { font-family: var(--f-math); text-align: right; color: var(--muted); }
+.vocab .terms div { grid-template-columns: 7em minmax(0, 1fr); }
+.pair-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.pair-figs figure, .quads figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.pair-figs figcaption, .quads figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (max-width: 520px) { .pair-figs { grid-template-columns: minmax(0, 1fr); } }
+table.formulas { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; min-width: 460px; }
+table.formulas th, table.formulas td { padding: 9px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.formulas th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.formulas td.m { font-size: 1.08rem; }
+table.formulas td:last-child { font-family: var(--f-math); color: var(--pen); font-variant-numeric: tabular-nums; }
+.stepper { display: inline-flex; align-items: center; gap: 12px; }
+.step-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 1.2rem var(--f-ui); cursor: pointer; }
+.step-btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.step-btn:disabled { opacity: 0.4; cursor: default; }
+.n-show { font-size: 1.05rem; }
+.n-show b { font-family: var(--f-math); font-size: 1.3rem; color: var(--pen); }
+.calc { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.98rem; }
+.calc b { font-family: var(--f-math); font-size: 1.1rem; color: var(--fig-b); }
+.quads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+@media (max-width: 760px) { .quads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+svg.fig.mini { max-width: 120px; }
+table.qtable { border-collapse: collapse; width: 100%; min-width: 720px; background: var(--sheet); border: 1px solid var(--rule); }
+table.qtable th, table.qtable td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: center; font-size: 0.88rem; vertical-align: middle; }
+table.qtable thead th { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+table.qtable tbody th { text-align: left; font-weight: 500; position: sticky; left: 0; background: var(--sheet); min-width: 13em; }
+table.qtable td.yes { color: var(--fig-a); font-size: 1.05rem; font-weight: 600; }
+table.qtable td.no { color: var(--muted); }
+table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--pen-soft); }
+/* "On this page" sidebar */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.sidenav { --subj: var(--pen); }
+.sidenav.subj-algebra { --subj: var(--alg); } .sidenav.subj-geometry { --subj: var(--geo); }
+.sidenav-panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; gap: 6px; max-height: calc(100vh - 120px); overflow-y: auto; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1); }
+.sidenav-title { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 6px 2px; }
+.sidenav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.sidenav a { display: block; font: 500 0.84rem/1.3 var(--f-ui); color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 7px; border-left: 3px solid transparent; }
+.sidenav a:hover { color: var(--ink); background: var(--paper); }
+.sidenav a[aria-current="location"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+.sidenav a:focus-visible, .sidenav-btn:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.sidenav.is-side { position: fixed; top: 84px; width: 210px; z-index: 20; }
+.sidenav.is-side .sidenav-panel { box-shadow: none; }
+.sidenav.is-float { position: fixed; z-index: 45; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-start; }
+.sidenav.is-float .sidenav-panel { width: min(300px, calc(100vw - 32px)); max-height: min(60vh, 460px); }
+.sidenav-btn { font: 600 0.85rem var(--f-ui); color: var(--sheet); background: var(--subj); border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.sidenav-btn:hover { filter: brightness(1.08); }
+.sidenav:not(.is-float) .sidenav-btn { display: none; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+
+<body>
+<div class="wrap">
+  <nav class="subnav subj-algebra1" aria-label="Algebra 1 topics">
+    <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-1.html">Algebra 1</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
+    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html">Functions</a><a href="linear-functions.html">Lines</a><a href="systems.html">Systems</a><a href="exponents.html">Exponents</a><a href="factoring.html" aria-current="page">Factoring</a></div>
+  </nav>
+  <header>
+    <p class="eyebrow">Unit 8</p>
+    <h1>Polynomials and <em>Factoring</em></h1>
+    <p class="lede">Adding, subtracting and multiplying polynomials, with the box to keep track of every product. Then the reverse: factoring out the GCF, factoring trinomials with the X, and the special patterns. The page checks that your answer multiplies back out and is factored completely.</p>
+  </header>
+
+  <section aria-labelledby="poly-h">
+    <h2 id="poly-h">Polynomials</h2>
+    <p>A <b>polynomial</b> is a sum of terms, where each term is a number times a variable raised to a whole-number power. <span class="m">4<i>x</i><sup>3</sup> − 2<i>x</i> + 7</span> is one. <span class="m"><i>x</i><sup>−2</sup></span> and <span class="m">√<i>x</i></span> can't be terms.</p>
+    <div class="mid-grid">
+      <div class="card"><h3>Vocabulary</h3>
+        <ul class="tight">
+          <li><b>Degree</b> of a term: its exponent. Degree of the polynomial: the biggest one.</li>
+          <li><b>Standard form</b>: terms written from highest degree to lowest.</li>
+          <li><b>Leading coefficient</b>: the number in front of the highest-degree term.</li>
+        </ul>
+        <p class="hint" style="margin:0">In <span class="m">7 − 2<i>x</i> + 4<i>x</i><sup>3</sup></span>, the degree is 3 and the leading coefficient is 4.</p>
+      </div>
+      <div class="pf-scroll"><table class="ptab">
+        <thead><tr><th>Degree</th><th>Name</th><th>Terms</th><th>Name</th></tr></thead>
+        <tbody>
+          <tr><td class="m">0</td><td class="w">constant</td><td class="m">1</td><td class="w">monomial</td></tr>
+          <tr><td class="m">1</td><td class="w">linear</td><td class="m">2</td><td class="w">binomial</td></tr>
+          <tr><td class="m">2</td><td class="w">quadratic</td><td class="m">3</td><td class="w">trinomial</td></tr>
+          <tr><td class="m">3</td><td class="w">cubic</td><td class="m">4+</td><td class="w">polynomial</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cl-h">
+    <h2 id="cl-h">Practice: name it</h2>
+    <div class="practice" id="cl-prac">
+      <p class="big-q" id="cl-q"></p>
+      <div class="chips-row" role="group" aria-label="Name by degree"><span class="lbl-s">By degree</span><button type="button" class="choice" data-cd="0" aria-pressed="false">constant</button><button type="button" class="choice" data-cd="1" aria-pressed="false">linear</button><button type="button" class="choice" data-cd="2" aria-pressed="false">quadratic</button><button type="button" class="choice" data-cd="3" aria-pressed="false">cubic</button></div>
+      <div class="chips-row" role="group" aria-label="Name by number of terms"><span class="lbl-s">By terms</span><button type="button" class="choice" data-ct="1" aria-pressed="false">monomial</button><button type="button" class="choice" data-ct="2" aria-pressed="false">binomial</button><button type="button" class="choice" data-ct="3" aria-pressed="false">trinomial</button></div>
+      <div class="ans-row"><span class="lbl-s" style="font-family:var(--f-ui);font-size:0.9rem">Leading coefficient</span><input class="si" id="cl-lc" aria-label="leading coefficient" autocomplete="off" style="width:3.6em"></div>
+      <div class="row"><button class="btn primary" id="cl-check" type="button">Check</button><button class="btn" id="cl-new" type="button">New problem</button><span class="hint" id="cl-score" aria-live="polite"></span></div>
+      <p class="msg" id="cl-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="as-h">
+    <h2 id="as-h">Adding and subtracting</h2>
+    <p>Combine like terms: terms with the same power of <i>x</i>. When you subtract a polynomial, the minus sign goes to <b>every</b> term inside the parentheses.</p>
+    <div class="mid-grid">
+      <div class="card"><h3>Add</h3><ol class="work"><li>(3<i>x</i><sup>2</sup> + 2<i>x</i> − 5) + (<i>x</i><sup>2</sup> − 6<i>x</i> + 1)</li><li>= 4<i>x</i><sup>2</sup> − 4<i>x</i> − 4</li></ol></div>
+      <div class="card"><h3>Subtract</h3><ol class="work"><li>(3<i>x</i><sup>2</sup> + 2<i>x</i> − 5) − (<i>x</i><sup>2</sup> − 6<i>x</i> + 1)</li><li>= 3<i>x</i><sup>2</sup> + 2<i>x</i> − 5 − <i>x</i><sup>2</sup> + 6<i>x</i> − 1 <span class="hint">every sign flips</span></li><li>= 2<i>x</i><sup>2</sup> + 8<i>x</i> − 6</li></ol></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="mul-h">
+    <h2 id="mul-h">Multiplying</h2>
+    <p>Every term in the first polynomial multiplies every term in the second. The <b>box</b> (area model) keeps track: one row per term of the first, one column per term of the second, and each cell is a product. Then combine like terms.</p>
+    <div class="practice box-tool" id="box">
+      <div class="row box-own"><input class="wide-in" id="box-a" aria-label="First polynomial" placeholder="2x + 3" autocomplete="off" spellcheck="false"><span class="m">×</span><input class="wide-in" id="box-b" aria-label="Second polynomial" placeholder="x^2 - x + 4" autocomplete="off" spellcheck="false"><button class="btn" type="button" id="box-mine">Use mine</button><button class="btn" type="button" id="box-new">New problem</button></div>
+      <p class="big-q" id="box-q"></p>
+      <div class="pf-scroll"><table class="box-grid" id="box-grid"></table></div>
+      <div class="row"><button class="btn primary" id="box-check" type="button">Check the boxes</button><span class="hint">Type each product, like 2x^3 or −12.</span></div>
+      <div id="box-s2" hidden>
+        <p class="step-q">Cells with the same color are like terms. Add them up and write the answer in standard form.</p>
+        <div class="row"><input class="wide-in" id="box-ans" aria-label="Product in standard form" autocomplete="off" spellcheck="false" style="max-width:22em"><button class="btn primary" type="button" id="box-fin">Check</button></div>
+      </div>
+      <p class="msg" id="box-r" hidden aria-live="polite"></p>
+    </div>
+    <h3 class="sub">Special products</h3>
+    <div class="pf-scroll"><table class="ptab">
+      <thead><tr><th>Pattern</th><th>Result</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><th>Square of a sum</th><td class="m">(<i>a</i> + <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> + 2<i>ab</i> + <i>b</i><sup>2</sup></td><td class="m">(<i>x</i> + 5)<sup>2</sup> = <i>x</i><sup>2</sup> + 10<i>x</i> + 25</td></tr>
+        <tr><th>Square of a difference</th><td class="m">(<i>a</i> − <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> − 2<i>ab</i> + <i>b</i><sup>2</sup></td><td class="m">(2<i>x</i> − 3)<sup>2</sup> = 4<i>x</i><sup>2</sup> − 12<i>x</i> + 9</td></tr>
+        <tr><th>Sum times difference</th><td class="m">(<i>a</i> + <i>b</i>)(<i>a</i> − <i>b</i>) = <i>a</i><sup>2</sup> − <i>b</i><sup>2</sup></td><td class="m">(<i>x</i> + 7)(<i>x</i> − 7) = <i>x</i><sup>2</sup> − 49</td></tr>
+      </tbody>
+    </table></div>
+    <p class="aside" style="margin-top:12px">A common mistake: <span class="m">(<i>x</i> + 5)<sup>2</sup></span> is <b>not</b> <span class="m"><i>x</i><sup>2</sup> + 25</span>. Squaring means multiplying (<i>x</i> + 5)(<i>x</i> + 5), and the box has four cells, not two.</p>
+  </section>
+
+  <section aria-labelledby="mp-h">
+    <h2 id="mp-h">Practice: add, subtract and multiply</h2>
+    <div class="practice" id="mp-prac">
+      <div class="chips-row" role="group" aria-label="Problem type"><span class="lbl-s">Type</span><button type="button" class="choice" data-mk="mix" aria-pressed="true">Mixed</button><button type="button" class="choice" data-mk="add" aria-pressed="false">Add</button><button type="button" class="choice" data-mk="sub" aria-pressed="false">Subtract</button><button type="button" class="choice" data-mk="mono" aria-pressed="false">Monomial × polynomial</button><button type="button" class="choice" data-mk="bin" aria-pressed="false">Two binomials</button><button type="button" class="choice" data-mk="spec" aria-pressed="false">Special products</button><button type="button" class="choice" data-mk="tri" aria-pressed="false">Binomial × trinomial</button></div>
+      <p class="big-q" id="mp-q"></p>
+      <div class="row"><input class="wide-in" id="mp-a" aria-label="Answer in standard form" autocomplete="off" spellcheck="false" style="max-width:22em"><button class="btn primary" id="mp-check" type="button">Check</button><button class="btn" id="mp-new" type="button">New problem</button><button class="btn" id="mp-box" type="button" hidden>Open it in the box</button></div>
+      <p class="hint" style="margin:0">Type it like 6x^2 - 7x + 2. Use ^ for exponents.</p>
+      <span class="hint" id="mp-score" aria-live="polite"></span>
+      <p class="msg" id="mp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="gcf-h">
+    <h2 id="gcf-h">Factoring out the greatest common factor</h2>
+    <p><b>Factoring</b> is multiplying in reverse: write a polynomial as a product. Always start by looking for the <b>greatest common factor</b> (GCF): the biggest number and the highest power of <i>x</i> that divide every term.</p>
+    <div class="mid-grid">
+      <div class="card"><h3>Factor 6<i>x</i><sup>3</sup> + 9<i>x</i><sup>2</sup> − 3<i>x</i></h3><ol class="work"><li>GCF of 6, 9, 3 is 3. Lowest power of <i>x</i> is <i>x</i><sup>1</sup>.</li><li>GCF = 3<i>x</i></li><li>3<i>x</i>(2<i>x</i><sup>2</sup> + 3<i>x</i> − 1) <span class="hint">divide each term by 3<i>x</i></span></li></ol></div>
+      <div class="card"><h3>Check by multiplying back</h3><p style="margin:0">3<i>x</i> · 2<i>x</i><sup>2</sup> = 6<i>x</i><sup>3</sup>, 3<i>x</i> · 3<i>x</i> = 9<i>x</i><sup>2</sup>, 3<i>x</i> · (−1) = −3<i>x</i>. It matches. Don't forget the 1 (or −1) when a whole term is the GCF.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tri-h">
+    <h2 id="tri-h">Factoring trinomials</h2>
+    <div class="mid-grid">
+      <div class="card"><h3>When <i>a</i> = 1: <i>x</i><sup>2</sup> + <i>bx</i> + <i>c</i></h3><p style="margin:0">Find two numbers that <b>multiply to <i>c</i></b> and <b>add to <i>b</i></b>. For <span class="m"><i>x</i><sup>2</sup> − 2<i>x</i> − 15</span>: −5 and 3 multiply to −15 and add to −2, so it's <span class="m">(<i>x</i> − 5)(<i>x</i> + 3)</span>.</p></div>
+      <div class="card"><h3>When <i>a</i> ≠ 1: <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i></h3><p style="margin:0">Find two numbers that multiply to <b><i>a</i> · <i>c</i></b> and add to <i>b</i>. Use them to split the middle term into two, then factor by grouping (or put the four terms in a 2 × 2 box and take the GCF of each row and column).</p></div>
+    </div>
+    <h3 class="sub">The X</h3>
+    <p>The product goes on top, the sum on the bottom. You find the two side numbers.</p>
+    <div class="practice x-tool" id="xt">
+      <div class="chips-row" role="group" aria-label="Problem type"><span class="lbl-s">Problem</span><button type="button" class="choice" data-xk="a1" aria-pressed="true"><i>a</i> = 1</button><button type="button" class="choice" data-xk="a2" aria-pressed="false"><i>a</i> ≠ 1</button></div>
+      <div class="row"><input class="wide-in" id="xt-own" aria-label="Your own trinomial" placeholder="6x^2 + 11x + 3" autocomplete="off" spellcheck="false"><button class="btn" type="button" id="xt-mine">Use mine</button><button class="btn" type="button" id="xt-new">New problem</button></div>
+      <p class="big-q" id="xt-q"></p>
+      <div class="x-wrap">
+        <div class="x-fig" id="xt-fig" aria-hidden="true"></div>
+        <div class="x-side">
+          <div class="ans-row"><span class="x-lbl">Two numbers:</span><input class="si" id="xt-m" aria-label="first number" autocomplete="off" style="width:3.6em"><span>and</span><input class="si" id="xt-n" aria-label="second number" autocomplete="off" style="width:3.6em"></div>
+          <div class="row"><button class="btn primary" type="button" id="xt-check">Check the pair</button><button class="btn" type="button" id="xt-none">No pair works</button></div>
+        </div>
+      </div>
+      <div id="xt-s2" hidden>
+        <p class="step-q" id="xt-split"></p>
+        <div class="pf-scroll"><table class="box-grid small" id="xt-box"></table></div>
+        <div class="row"><input class="wide-in" id="xt-ans" aria-label="Factored form" autocomplete="off" spellcheck="false" style="max-width:20em"><button class="btn primary" type="button" id="xt-fin">Check</button></div>
+      </div>
+      <p class="msg" id="xt-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="spf-h">
+    <h2 id="spf-h">Special patterns and factoring completely</h2>
+    <div class="mid-grid">
+      <div class="card"><h3>Difference of squares</h3><p style="margin:0"><span class="m"><i>a</i><sup>2</sup> − <i>b</i><sup>2</sup> = (<i>a</i> + <i>b</i>)(<i>a</i> − <i>b</i>)</span>. So <span class="m">4<i>x</i><sup>2</sup> − 25 = (2<i>x</i> + 5)(2<i>x</i> − 5)</span>. A <b>sum</b> of squares like <span class="m"><i>x</i><sup>2</sup> + 9</span> doesn't factor.</p></div>
+      <div class="card"><h3>Perfect square trinomials</h3><p style="margin:0">If the first and last terms are squares and the middle is twice their product: <span class="m"><i>x</i><sup>2</sup> − 14<i>x</i> + 49 = (<i>x</i> − 7)<sup>2</sup></span>.</p></div>
+    </div>
+    <ol class="oo-list" style="margin-top:14px">
+      <li><b>Take out the GCF</b><span>Every time, first.</span></li>
+      <li><b>Count the terms</b><span>Two terms: is it a difference of squares? Three terms: a trinomial, so use the sum and product (or the X).</span></li>
+      <li><b>Check each factor</b><span>Can any factor be factored again? <span class="m"><i>x</i><sup>4</sup> − 16 = (<i>x</i><sup>2</sup> + 4)(<i>x</i><sup>2</sup> − 4)</span>, and <i>x</i><sup>2</sup> − 4 still factors.</span></li>
+    </ol>
+    <p class="aside">Dividing polynomials (long division and synthetic division) is on the Algebra 2 <a href="polynomials.html#long-h">Polynomials</a> page.</p>
+  </section>
+
+  <section aria-labelledby="fp-h">
+    <h2 id="fp-h">Practice: factor completely</h2>
+    <div class="practice" id="fp-prac">
+      <div class="chips-row" role="group" aria-label="Problem type"><span class="lbl-s">Type</span><button type="button" class="choice" data-fk="mix" aria-pressed="true">Mixed</button><button type="button" class="choice" data-fk="gcf">GCF</button><button type="button" class="choice" data-fk="a1"><i>a</i> = 1</button><button type="button" class="choice" data-fk="a2"><i>a</i> ≠ 1</button><button type="button" class="choice" data-fk="dos">Difference of squares</button><button type="button" class="choice" data-fk="pst">Perfect squares</button><button type="button" class="choice" data-fk="two">Two steps</button></div>
+      <p class="big-q" id="fp-q"></p>
+      <div class="row"><input class="wide-in" id="fp-a" aria-label="Factored form" autocomplete="off" spellcheck="false" style="max-width:22em"><button class="btn primary" id="fp-check" type="button">Check</button><button class="btn" id="fp-new" type="button">New problem</button><button class="btn" id="fp-x" type="button" hidden>Open it in the X</button></div>
+      <p class="hint" style="margin:0">Type it like 3x(x - 2)(x + 5) or (2x + 1)^2.</p>
+      <span class="hint" id="fp-score" aria-live="polite"></span>
+      <p class="msg" id="fp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <span class="foot-links"><a href="index.html">All tools</a> · <a href="index.html#contact">Contact</a></span>
+  </footer>
+</div>
+
+<script>
+/* Polynomials in x with integer coefficients: c[i] is the coefficient of x^i.
+   parse() reads what a student types, e.g. "3x^2 - 5x + 2" or "2x(x + 3)(x - 1)^2",
+   and keeps the factor structure so an answer can be checked for being fully factored. */
+window.Poly = (() => {
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  const trim = p => { p = p.slice(); while (p.length > 1 && p[p.length - 1] === 0) p.pop(); return p.length ? p : [0]; };
+  const add = (a, b) => trim(Array.from({ length: Math.max(a.length, b.length) }, (_, i) => (a[i] || 0) + (b[i] || 0)));
+  const neg = a => a.map(v => -v);
+  const sub = (a, b) => add(a, neg(b));
+  const mul = (a, b) => { const r = Array(a.length + b.length - 1).fill(0); a.forEach((u, i) => b.forEach((v, j) => { r[i + j] += u * v; })); return trim(r); };
+  const pow = (a, k) => { let r = [1]; for (let i = 0; i < k; i++) r = mul(r, a); return r; };
+  const deg = p => trim(p).length - 1;
+  const eq = (a, b) => { a = trim(a); b = trim(b); return a.length === b.length && a.every((v, i) => v === b[i]); };
+  const nTerms = p => p.filter(v => v !== 0).length;
+  const content = p => p.reduce((g, v) => gcd(g, v), 0);
+  const ng = n => n < 0 ? "−" + -n : String(n);
+  const mono = (c, i, v) => { const a = Math.abs(c); return (i === 0 ? String(a) : (a === 1 ? "" : a) + `<i>${v}</i>` + (i > 1 ? `<sup>${i}</sup>` : "")); };
+  function html(p, v = "x") {
+    p = trim(p); let s = "";
+    for (let i = p.length - 1; i >= 0; i--) { const c = p[i]; if (!c) continue; s += (s ? (c < 0 ? " − " : " + ") : (c < 0 ? "−" : "")) + mono(c, i, v); }
+    return s || "0";
+  }
+  function text(p, v = "x") {
+    p = trim(p); let s = "";
+    for (let i = p.length - 1; i >= 0; i--) { const c = p[i]; if (!c) continue; const a = Math.abs(c); s += (s ? (c < 0 ? " - " : " + ") : (c < 0 ? "-" : "")) + (i === 0 ? a : (a === 1 ? "" : a) + v + (i > 1 ? "^" + i : "")); }
+    return s || "0";
+  }
+  const fromTerm = (c, i) => { const p = Array(i + 1).fill(0); p[i] = c; return p; };
+  // ---- parsing ----
+  function tokenize(str) {
+    if (/\^\s*\d+\s+[\dx(]/.test(String(str)) || /\d\s+\d/.test(String(str))) throw "Put a + or − between terms.";
+    const s = String(str).replace(/[−–]/g, "-").replace(/[·×]/g, "*").replace(/²/g, "^2").replace(/³/g, "^3").replace(/\*\*/g, "^").replace(/\s+/g, "").toLowerCase();
+    if (!s) throw "Type an answer first.";
+    const out = []; let i = 0;
+    while (i < s.length) {
+      const ch = s[i];
+      if (/\d/.test(ch)) { let j = i; while (j < s.length && /\d/.test(s[j])) j++; if (s[j] === ".") throw "Use whole numbers here."; out.push({ t: "n", v: +s.slice(i, j) }); i = j; continue; }
+      if (ch === "x") { out.push({ t: "x" }); i++; continue; }
+      if ("+-*^()".includes(ch)) { out.push({ t: ch }); i++; continue; }
+      if (ch === "[" || ch === "{") { out.push({ t: "(" }); i++; continue; }
+      if (ch === "]" || ch === "}") { out.push({ t: ")" }); i++; continue; }
+      if (/[a-z]/.test(ch)) throw `Use x as the variable, not ${ch}.`;
+      throw `I can't read “${ch}”.`;
+    }
+    return out;
+  }
+  function parse(str) {
+    const T = tokenize(str); let p = 0;
+    const peek = () => T[p], eat = t => (T[p] && T[p].t === t ? (p++, true) : false);
+    function expr() {
+      const terms = []; let first = true;
+      while (true) {
+        let sign = 1;
+        if (eat("+")) {} else if (eat("-")) sign = -1; else if (!first) break;
+        const t = term(); if (sign < 0) { t.poly = neg(t.poly); t.neg = true; }
+        terms.push(t); first = false;
+        if (!peek() || peek().t === ")") break;
+        if (peek().t !== "+" && peek().t !== "-") throw "Put a + or − between terms, or multiply with parentheses.";
+      }
+      return { poly: terms.reduce((a, t) => add(a, t.poly), [0]), terms };
+    }
+    function term() {
+      const fs = [];
+      while (peek() && (peek().t === "n" || peek().t === "x" || peek().t === "(" || peek().t === "*")) {
+        if (eat("*")) { if (!fs.length) throw "Something is missing before ×."; continue; }
+        fs.push(factor());
+      }
+      if (!fs.length) throw "Something is missing in your answer.";
+      return { poly: fs.reduce((a, f) => mul(a, f.poly), [1]), factors: fs };
+    }
+    function factor() {
+      let base, paren = false;
+      const tk = peek();
+      if (eat("(")) { const e = expr(); if (!eat(")")) throw "A parenthesis is missing."; base = e.poly; paren = true; }
+      else if (tk.t === "n") { p++; base = [tk.v]; }
+      else if (tk.t === "x") { p++; base = [0, 1]; }
+      else throw "Something is missing in your answer.";
+      let k = 1;
+      if (eat("^")) { const e = peek(); if (!e || e.t !== "n") throw "Put a whole number after ^."; p++; k = e.v; if (k > 12) throw "That exponent is too big for this page."; }
+      return { base, k, paren, poly: pow(base, k) };
+    }
+    const e = expr();
+    if (p < T.length) throw T[p].t === ")" ? "There's an extra )." : "I couldn't read all of that.";
+    const r = { poly: e.poly, kind: e.terms.length === 1 ? "product" : "sum", terms: e.terms };
+    if (r.kind === "product") { r.factors = e.terms[0].factors.slice(); if (e.terms[0].neg) r.factors.unshift({ base: [-1], k: 1, poly: [-1] }); }
+    return r;
+  }
+  // ---- factoring checks ----
+  const isSq = n => n >= 0 && Number.isInteger(Math.sqrt(n));
+  const divisors = n => { n = Math.abs(n); const d = []; for (let i = 1; i <= n; i++) if (n % i === 0) d.push(i); return d; };
+  function hasRationalRoot(f) {
+    f = trim(f); if (f[0] === 0) return true;
+    const a0 = f[0], an = f[f.length - 1];
+    for (const pp of divisors(a0)) for (const qq of divisors(an)) for (const s of [1, -1]) {
+      // evaluate f(s*pp/qq) * qq^n exactly
+      const n = f.length - 1; let tot = 0; for (let i = 0; i <= n; i++) tot += f[i] * (s * pp) ** i * qq ** (n - i);
+      if (tot === 0) return true;
+    }
+    return false;
+  }
+  function reducible(f) {
+    f = trim(f); const d = f.length - 1;
+    if (d < 2 || nTerms(f) < 2) return false;
+    if (d === 2) return isSq(f[1] * f[1] - 4 * f[2] * f[0]);
+    if (d === 3) return hasRationalRoot(f);
+    if (hasRationalRoot(f)) return true;
+    if (d === 4 && f[1] === 0 && f[3] === 0) return isSq(f[2] * f[2] - 4 * f[4] * f[0]);   // quadratic in x^2
+    return false;
+  }
+  // returns {ok:true} or {ok:false, why, factor}
+  function checkFactored(target, input) {
+    const r = typeof input === "string" ? parse(input) : input;
+    if (!eq(r.poly, target)) return { ok: false, why: "mismatch", got: r.poly };
+    if (r.kind === "sum") return { ok: false, why: "notProduct" };
+    const real = r.factors.filter(f => deg(f.base) > 0);
+    if (!real.length) return { ok: false, why: "notProduct" };
+    for (const f of real) {
+      if (nTerms(f.base) === 1) continue;
+      if (content(f.base) > 1) return { ok: false, why: "content", factor: f.base, g: content(f.base) };
+      if (f.base[0] === 0) return { ok: false, why: "xcommon", factor: f.base };
+      if (reducible(f.base)) return { ok: false, why: "more", factor: f.base };
+    }
+    if (real.length === 1 && real[0].k === 1 && nTerms(real[0].base) > 1 && r.factors.length === 1) return { ok: false, why: "notProduct" };
+    return { ok: true };
+  }
+  return { trim, add, sub, neg, mul, pow, deg, eq, nTerms, content, html, text, fromTerm, parse, checkFactored, reducible, gcd, ng };
+})();
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const nz = (a, b) => { let v; do { v = rnd(a, b); } while (v === 0); return v; };
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const say = (el, cls, html) => { el.className = "msg " + cls; el.innerHTML = html; el.hidden = false; };
+  const Pl = window.Poly, H = Pl.html, ng = Pl.ng, gcd = Pl.gcd;
+  const lin = (a, b) => [b, a];                      // ax + b
+  const prod = (...ps) => ps.reduce((a, p) => Pl.mul(a, p), [1]);
+  const parenH = p => `(${H(p)})`;
+  const scoreTxt = (r, t) => `${r} of ${t} right`;
+  const chips = (sel, fn) => document.querySelectorAll(sel).forEach(b => { if (!b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => { document.querySelectorAll(sel).forEach(x => x.setAttribute("aria-pressed", String(x === b))); fn(b); }); });
+  const terms = p => { const out = []; for (let i = p.length - 1; i >= 0; i--) if (p[i]) out.push(Pl.fromTerm(p[i], i)); return out; };
+  function tryParse(s, r) { try { return Pl.parse(s); } catch (err) { say(r, "info", String(err)); return null; } }
+  // an expanded answer: equal to target, no parentheses, like terms combined
+  function checkExpanded(target, parsed) {
+    if (!Pl.eq(parsed.poly, target)) return { ok: false, why: "mismatch" };
+    if (parsed.terms.some(t => t.factors.some(f => f.paren))) return { ok: false, why: "paren" };
+    const ds = parsed.terms.map(t => Pl.deg(t.poly)); if (new Set(ds).size !== ds.length) return { ok: false, why: "combine" };
+    return { ok: true };
+  }
+
+  /* ---------- name it ---------- */
+  let cl = null, clR = 0, clT = 0, clD = null, clN = null;
+  function clNew() {
+    const d = rnd(0, 3), n = d === 0 ? 1 : rnd(1, Math.min(3, d + 1));
+    const degs = [d]; while (degs.length < n) { const k = rnd(0, d - 1); if (!degs.includes(k)) degs.push(k); }
+    const p = Array(d + 1).fill(0); degs.forEach(k => { p[k] = nz(-9, 9); });
+    const order = Math.random() < 0.4 ? degs.slice().sort(() => Math.random() - 0.5) : degs.slice().sort((a, b) => b - a);
+    const q = order.map((k, i) => { const c = p[k], a = Math.abs(c); return (i ? (c < 0 ? " − " : " + ") : (c < 0 ? "−" : "")) + (k === 0 ? a : (a === 1 ? "" : a) + "<i>x</i>" + (k > 1 ? `<sup>${k}</sup>` : "")); }).join("");
+    cl = { d, n, lc: p[d] }; clD = clN = null;
+    $("cl-q").innerHTML = q; $("cl-lc").value = ""; $("cl-r").hidden = true;
+    document.querySelectorAll("[data-cd],[data-ct]").forEach(b => b.setAttribute("aria-pressed", "false"));
+  }
+  chips("[data-cd]", b => { clD = +b.dataset.cd; }); chips("[data-ct]", b => { clN = +b.dataset.ct; });
+  $("cl-check").addEventListener("click", () => {
+    const r = $("cl-r"), lc = Number($("cl-lc").value.replace(/[−–]/g, "-"));
+    if (clD === null || clN === null || $("cl-lc").value.trim() === "" || !isFinite(lc)) { say(r, "info", "Pick a name by degree, a name by number of terms, and type the leading coefficient."); return; }
+    clT++;
+    const p = [];
+    if (clD !== cl.d) p.push(`Degree: find the biggest exponent. ${cl.d === 0 ? "There's no <i>x</i> at all." : cl.d === 1 ? "<i>x</i> by itself has exponent 1." : ""}`);
+    if (clN !== cl.n) p.push("Terms: count the pieces separated by + and − signs.");
+    if (lc !== cl.lc) p.push("Leading coefficient: the number in front of the highest-degree term, with its sign. It isn't always written first.");
+    if (!p.length) { clR++; say(r, "ok", "Right."); } else say(r, "no", `<ul style="margin:0;padding-left:1.2em">${p.map(x => `<li>${x}</li>`).join("")}</ul>`);
+    $("cl-score").textContent = scoreTxt(clR, clT);
+  });
+  $("cl-new").addEventListener("click", clNew);
+  clNew();
+
+  /* ---------- the box (area model) ---------- */
+  let bx = null;
+  const DEGC = ["dg0", "dg1", "dg2", "dg3", "dg4", "dg5"];
+  function boxLoad(A, B) {
+    const ra = terms(A), cb = terms(B);
+    if (ra.length > 4 || cb.length > 4) { say($("box-r"), "info", "Keep it to four terms or fewer in each."); return; }
+    bx = { A, B, ra, cb, target: Pl.mul(A, B), done: false };
+    $("box-q").innerHTML = `${parenH(A)}${parenH(B)}`;
+    $("box-grid").innerHTML = `<tr><th class="corner">×</th>${cb.map(t => `<th class="m">${H(t)}</th>`).join("")}</tr>` + ra.map((t, i) => `<tr><th class="m">${H(t)}</th>${cb.map((u, j) => `<td><input class="si box-in" data-i="${i}" data-j="${j}" aria-label="${Pl.text(t)} times ${Pl.text(u)}" autocomplete="off" spellcheck="false"></td>`).join("")}</tr>`).join("");
+    $("box-s2").hidden = true; $("box-ans").value = ""; $("box-r").hidden = true;
+  }
+  function boxNew() {
+    const k = pick(["bb", "bb", "bt", "sq"]);
+    let A, B;
+    if (k === "bb") { A = lin(rnd(1, 4), nz(-7, 7)); B = lin(rnd(1, 3), nz(-7, 7)); }
+    else if (k === "sq") { A = lin(rnd(1, 3), nz(-6, 6)); B = A.slice(); }
+    else { A = lin(rnd(1, 3), nz(-5, 5)); B = [nz(-6, 6), nz(-5, 5), rnd(1, 3)]; }
+    $("box-a").value = Pl.text(A); $("box-b").value = Pl.text(B);
+    boxLoad(A, B);
+  }
+  $("box-new").addEventListener("click", boxNew);
+  $("box-mine").addEventListener("click", () => {
+    const r = $("box-r"), a = tryParse($("box-a").value, r); if (!a) return; const b = tryParse($("box-b").value, r); if (!b) return;
+    boxLoad(a.poly, b.poly);
+  });
+  $("box-check").addEventListener("click", () => {
+    const r = $("box-r"); let good = 0, blank = 0, bad = 0;
+    document.querySelectorAll("#box-grid .box-in").forEach(inp => {
+      const i = +inp.dataset.i, j = +inp.dataset.j, want = Pl.mul(bx.ra[i], bx.cb[j]); inp.classList.remove("good", "bad", ...DEGC);
+      if (!inp.value.trim()) { blank++; return; }
+      let p = null; try { p = Pl.parse(inp.value).poly; } catch (e) { }
+      if (p && Pl.eq(p, want)) { good++; inp.classList.add("good", DEGC[Math.min(5, Pl.deg(want))]); } else { bad++; inp.classList.add("bad"); }
+    });
+    const total = bx.ra.length * bx.cb.length;
+    if (good === total) { say(r, "ok", "All the boxes are right."); $("box-s2").hidden = false; }
+    else say(r, bad ? "no" : "info", `${good} of ${total} right${blank ? `, ${blank} empty` : ""}.${bad ? " For a wrong box: multiply the numbers, then add the exponents of <i>x</i>. Watch the signs." : ""}`);
+  });
+  $("box-fin").addEventListener("click", () => {
+    const r = $("box-r"), p = tryParse($("box-ans").value, r); if (!p) return;
+    const c = checkExpanded(bx.target, p);
+    if (c.ok) say(r, "ok", `Right: ${parenH(bx.A)}${parenH(bx.B)} = ${H(bx.target)}.`);
+    else if (c.why === "combine") say(r, "no", "That's equal, but some like terms aren't combined yet. Add the boxes with the same color together.");
+    else if (c.why === "paren") say(r, "no", "Write the answer without parentheses: add up the boxes.");
+    else say(r, "no", "Not quite. Add the boxes with the same color together, and keep the ones that have no partner.");
+  });
+  boxNew();
+
+  /* ---------- practice: add, subtract, multiply ---------- */
+  let mp = null, mpK = "mix", mpR = 0, mpT = 0;
+  const rp = d => { const p = Array(d + 1).fill(0).map(() => rnd(-9, 9)); p[d] = nz(-6, 6); return p; };
+  const MG = {
+    add: () => { const A = rp(2), B = rp(2); return { q: `${parenH(A)} + ${parenH(B)}`, t: Pl.add(A, B), k: "add" }; },
+    sub: () => { const A = rp(2), B = rp(pick([1, 2])); return { q: `${parenH(A)} − ${parenH(B)}`, t: Pl.sub(A, B), k: "sub" }; },
+    mono: () => { const m = Pl.fromTerm(nz(-5, 5), rnd(1, 3)), B = rp(2); return { q: `${H(m)}${parenH(B)}`, t: Pl.mul(m, B), k: "mono" }; },
+    bin: () => { const A = lin(rnd(1, 4), nz(-8, 8)), B = lin(rnd(1, 3), nz(-8, 8)); return { q: `${parenH(A)}${parenH(B)}`, t: Pl.mul(A, B), k: "bin", A, B }; },
+    spec: () => { const a = rnd(1, 3), b = nz(-9, 9), s = pick(["sq", "sq", "conj"]); const A = lin(a, b), B = s === "sq" ? A : lin(a, -b); return { q: s === "sq" ? `${parenH(A)}<sup>2</sup>` : `${parenH(A)}${parenH(B)}`, t: Pl.mul(A, B), k: "spec", A, B, sq: s === "sq" }; },
+    tri: () => { const A = lin(rnd(1, 3), nz(-5, 5)), B = [nz(-6, 6), nz(-5, 5), rnd(1, 3)]; return { q: `${parenH(A)}${parenH(B)}`, t: Pl.mul(A, B), k: "tri", A, B }; },
+  };
+  function mpNew() { mp = MG[mpK === "mix" ? pick(Object.keys(MG)) : mpK](); $("mp-q").innerHTML = mp.q; $("mp-a").value = ""; $("mp-r").hidden = true; $("mp-box").hidden = !mp.A; }
+  chips("[data-mk]", b => { mpK = b.dataset.mk; mpNew(); });
+  $("mp-check").addEventListener("click", () => {
+    const r = $("mp-r"), p = tryParse($("mp-a").value, r); if (!p) return;
+    mpT++;
+    const c = checkExpanded(mp.t, p);
+    if (c.ok) { mpR++; say(r, "ok", "Right."); }
+    else if (c.why === "paren") say(r, "no", "That's equal, but it still has parentheses. Multiply it out.");
+    else if (c.why === "combine") say(r, "no", "That's equal, but some like terms aren't combined yet.");
+    else if (mp.k === "sub") say(r, "no", "Subtracting means the minus goes to <b>every</b> term in the second parentheses. Flip each of their signs, then combine.");
+    else if (mp.k === "spec" && mp.sq && Pl.eq(p.poly, Pl.add(Pl.mul([0, mp.A[1]], [0, mp.A[1]]), [mp.A[0] * mp.A[0]]))) say(r, "no", "Squaring a binomial gives <b>three</b> terms, not two. Write it as two copies multiplied together and use the box. You'll get a middle term.");
+    else if (mp.k === "add") say(r, "no", "Add the coefficients of like terms: <i>x</i><sup>2</sup> with <i>x</i><sup>2</sup>, <i>x</i> with <i>x</i>, numbers with numbers.");
+    else say(r, "no", "Not quite. Every term in the first part multiplies every term in the second. Try the box.");
+    $("mp-score").textContent = scoreTxt(mpR, mpT);
+  });
+  $("mp-a").addEventListener("keydown", e => { if (e.key === "Enter") $("mp-check").click(); });
+  $("mp-new").addEventListener("click", mpNew);
+  $("mp-box").addEventListener("click", () => { $("box-a").value = Pl.text(mp.A); $("box-b").value = Pl.text(mp.B); boxLoad(mp.A, mp.B); $("box").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  mpNew();
+
+  /* ---------- feedback for factored answers ---------- */
+  function factorMsg(target, input, r) {
+    const p = tryParse(input, r); if (!p) return null;
+    const c = Pl.checkFactored(target, p);
+    if (c.ok) return { ok: true };
+    let m;
+    if (c.why === "mismatch") m = `Your factors multiply out to ${H(c.got)}, not ${H(target)}. Check the signs and the numbers.`;
+    else if (c.why === "notProduct") m = "Write it as a product: factors in parentheses multiplied together, like 2x(x + 3).";
+    else if (c.why === "content") m = `${parenH(c.factor)} still has a common factor of ${c.g}. Take it out too.`;
+    else if (c.why === "xcommon") m = `<i>x</i> is still a common factor inside ${parenH(c.factor)}.`;
+    else { const f = c.factor, dos = Pl.nTerms(f) === 2 && f[1] === 0; m = `${parenH(f)} can still be factored${dos ? ". It's a difference of squares" : ""}.`; }
+    return { ok: false, m, why: c.why };
+  }
+
+  /* ---------- the X ---------- */
+  let xt = null, xtK = "a1";
+  function pairExists(a, b, c) { const P = a * c; for (let m = -Math.abs(P) - Math.abs(b) - 1; m <= Math.abs(P) + Math.abs(b) + 1; m++) if (m * (b - m) === P) return [m, b - m]; return null; }
+  function xtLoad(t) {
+    const a = t[2], b = t[1], c = t[0];
+    xt = { t, a, b, c, ac: a * c, stage: 1, ans: t.ans };
+    $("xt-q").innerHTML = H(t);
+    $("xt-fig").innerHTML = `<svg viewBox="0 0 220 160" class="x-svg"><line x1="30" y1="15" x2="190" y2="145"/><line x1="190" y1="15" x2="30" y2="145"/><text x="110" y="42" class="x-top">${ng(a * c)}</text><text x="110" y="135" class="x-bot">${ng(b)}</text><text x="38" y="86" class="x-cap">?</text><text x="182" y="86" class="x-cap">?</text></svg><div class="x-key"><span>top: multiply to <b>${a === 1 ? "c" : "a · c"} = ${ng(a * c)}</b></span><span>bottom: add to <b>b = ${ng(b)}</b></span></div>`;
+    $("xt-m").value = $("xt-n").value = $("xt-ans").value = ""; $("xt-s2").hidden = true; $("xt-r").hidden = true;
+  }
+  function xtGen(k) {
+    if (k === "a1") { const p = nz(-9, 9), q = nz(-9, 9), t = prod(lin(1, p), lin(1, q)); t.ans = `(${Pl.text(lin(1, p))})(${Pl.text(lin(1, q))})`; return t; }
+    let a, b, c, d; do { a = rnd(1, 5); c = rnd(1, 4); b = nz(-7, 7); d = nz(-7, 7); } while (a * c === 1 || gcd(a, b) !== 1 || gcd(c, d) !== 1);
+    const t = prod(lin(a, b), lin(c, d)); t.ans = `(${Pl.text(lin(a, b))})(${Pl.text(lin(c, d))})`; return t;
+  }
+  function xtNew() { const t = xtGen(xtK); $("xt-own").value = ""; xtLoad(t); }
+  chips("[data-xk]", b => { xtK = b.dataset.xk; xtNew(); });
+  $("xt-new").addEventListener("click", xtNew);
+  $("xt-mine").addEventListener("click", () => {
+    const r = $("xt-r"), p = tryParse($("xt-own").value, r); if (!p) return;
+    if (Pl.deg(p.poly) !== 2 || p.poly[0] === 0 || p.poly[1] === 0) { say(r, "info", "The X is for trinomials like ax^2 + bx + c, with all three terms."); return; }
+    xtLoad(p.poly);
+  });
+  $("xt-check").addEventListener("click", () => {
+    const r = $("xt-r"), m = Number($("xt-m").value.replace(/[−–]/g, "-")), n = Number($("xt-n").value.replace(/[−–]/g, "-"));
+    if ($("xt-m").value.trim() === "" || $("xt-n").value.trim() === "" || !Number.isInteger(m) || !Number.isInteger(n)) { say(r, "info", "Type two whole numbers."); return; }
+    const okP = m * n === xt.ac, okS = m + n === xt.b;
+    if (okP && okS) {
+      xt.stage = 2; xt.mn = [m, n];
+      const sp = `${H([0, 0, xt.a])} ${m < 0 ? "−" : "+"} ${H([0, Math.abs(m)])} ${n < 0 ? "−" : "+"} ${H([0, Math.abs(n)])} ${xt.c < 0 ? "−" : "+"} ${Math.abs(xt.c)}`;
+      $("xt-split").innerHTML = `Right: ${ng(m)} · ${ng(n)} = ${ng(xt.ac)} and ${ng(m)} + ${ng(n)} = ${ng(xt.b)}. Split the middle term: <span class="m">${sp}</span>. ${xt.a === 1 ? `With <i>a</i> = 1 you can go straight to (<i>x</i> ${m < 0 ? "−" : "+"} ${Math.abs(m)})(<i>x</i> ${n < 0 ? "−" : "+"} ${Math.abs(n)}).` : "In a box: take the GCF of each row and each column. Those are the factors."}`;
+      $("xt-box").innerHTML = `<tr><th class="corner"></th><th>?</th><th>?</th></tr><tr><th>?</th><td class="m">${H([0, 0, xt.a])}</td><td class="m">${H([0, m])}</td></tr><tr><th>?</th><td class="m">${H([0, n])}</td><td class="m">${H([xt.c])}</td></tr>`;
+      $("xt-s2").hidden = false; say(r, "ok", "Now write the factored form.");
+    } else if (okP) say(r, "no", `They multiply to ${ng(xt.ac)}, but they add to ${ng(m + n)}, not ${ng(xt.b)}. Try another pair of factors of ${ng(xt.ac)}${xt.ac < 0 ? " (one has to be negative)" : xt.b < 0 ? " (both negative)" : ""}.`);
+    else if (okS) say(r, "no", `They add to ${ng(xt.b)}, but they multiply to ${ng(m * n)}, not ${ng(xt.ac)}.`);
+    else say(r, "no", `List the factor pairs of ${ng(xt.ac)} and look for the pair that adds to ${ng(xt.b)}.`);
+  });
+  $("xt-none").addEventListener("click", () => {
+    const r = $("xt-r"), p = pairExists(xt.a, xt.b, xt.c);
+    if (p) say(r, "no", `There is a pair. Keep listing factor pairs of ${ng(xt.ac)}${xt.ac < 0 ? ": one positive, one negative" : ""}.`);
+    else say(r, "ok", `Right: no two whole numbers multiply to ${ng(xt.ac)} and add to ${ng(xt.b)}. This trinomial is <b>prime</b>: it can't be factored with whole numbers.`);
+  });
+  $("xt-fin").addEventListener("click", () => {
+    const r = $("xt-r"), f = factorMsg(xt.t, $("xt-ans").value, r); if (!f) return;
+    if (f.ok) say(r, "ok", `Right. Multiply it back out to check: you get ${H(xt.t)}.`); else say(r, "no", f.m);
+  });
+  ["xt-m", "xt-n"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") $("xt-check").click(); }));
+  $("xt-ans").addEventListener("keydown", e => { if (e.key === "Enter") $("xt-fin").click(); });
+  xtNew();
+
+  /* ---------- practice: factor completely ---------- */
+  let fp = null, fpK = "mix", fpR = 0, fpT = 0;
+  const FG = {
+    gcf: () => { let inner; do { const d = rnd(1, 2); inner = Array(d + 1).fill(0).map(() => nz(-7, 7)); if (Math.random() < 0.3 && d === 2) inner[1] = 0; } while (Pl.content(inner) !== 1 || Pl.reducible(inner)); const g = Pl.fromTerm(rnd(2, 8) * pick([1, 1, -1]), rnd(0, 2)); if (g.length === 1 && Math.abs(g[0]) < 2) g[0] = 3; return { t: Pl.mul(g, inner), k: "gcf", ans: `${Pl.text(g)}(${Pl.text(inner)})` }; },
+    a1: () => { const p = nz(-9, 9), q = nz(-9, 9); return { t: prod(lin(1, p), lin(1, q)), k: "a1", tri: true, ans: `(${Pl.text(lin(1, p))})(${Pl.text(lin(1, q))})` }; },
+    a2: () => { const t = xtGen("a2"); return { t, k: "a2", tri: true, ans: t.ans }; },
+    dos: () => { let a, b; do { a = rnd(1, 4); b = rnd(1, 11); } while (gcd(a, b) !== 1); return { t: prod(lin(a, b), lin(a, -b)), k: "dos", ans: `(${Pl.text(lin(a, b))})(${Pl.text(lin(a, -b))})` }; },
+    pst: () => { let a, b; do { a = rnd(1, 3); b = nz(-9, 9); } while (gcd(a, b) !== 1); return { t: prod(lin(a, b), lin(a, b)), k: "pst", tri: true, ans: `(${Pl.text(lin(a, b))})^2` }; },
+    two: () => pick([
+      () => { const g = rnd(2, 5), p = nz(-7, 7), q = nz(-7, 7); return { t: prod([g], lin(1, p), lin(1, q)), k: "two", ans: `${g}(${Pl.text(lin(1, p))})(${Pl.text(lin(1, q))})` }; },
+      () => { const g = pick([2, 3, 5]), p = nz(-6, 6), q = nz(-6, 6); return { t: prod([0, g], lin(1, p), lin(1, q)), k: "two", ans: `${g}x(${Pl.text(lin(1, p))})(${Pl.text(lin(1, q))})` }; },
+      () => { const g = pick([2, 3, 4, 5]), b = rnd(1, 7); return { t: prod([g], lin(1, b), lin(1, -b)), k: "two", ans: `${g}(${Pl.text(lin(1, b))})(${Pl.text(lin(1, -b))})` }; },
+      () => { const b = pick([1, 2, 3]); return { t: prod(lin(1, b), lin(1, -b), [b * b, 0, 1]), k: "two", ans: `(${Pl.text(lin(1, b))})(${Pl.text(lin(1, -b))})(x^2 + ${b * b})` }; },
+    ])(),
+  };
+  function fpNew() { fp = FG[fpK === "mix" ? pick(["gcf", "a1", "a1", "a2", "dos", "pst", "two"]) : fpK](); $("fp-q").innerHTML = H(fp.t); $("fp-a").value = ""; $("fp-r").hidden = true; $("fp-x").hidden = !fp.tri; }
+  chips("[data-fk]", b => { fpK = b.dataset.fk; fpNew(); });
+  $("fp-check").addEventListener("click", () => {
+    const r = $("fp-r"), f = factorMsg(fp.t, $("fp-a").value, r); if (!f) return;
+    fpT++;
+    if (f.ok) { fpR++; say(r, "ok", "Right. That's factored completely."); } else say(r, "no", f.m);
+    $("fp-score").textContent = scoreTxt(fpR, fpT);
+  });
+  $("fp-a").addEventListener("keydown", e => { if (e.key === "Enter") $("fp-check").click(); });
+  $("fp-new").addEventListener("click", fpNew);
+  $("fp-x").addEventListener("click", () => { $("xt-own").value = Pl.text(fp.t); xtLoad(fp.t); $("xt").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  fpNew();
+
+  window.__u8 = { cl: () => cl, bx: () => bx, mp: () => mp, xt: () => xt, fp: () => fp, Pl };   // used only by automated checks
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+
+<script>
+/* pop the practice out into a floating window that stays on screen while scrolling */
+document.querySelectorAll(".practice").forEach(prac => {
+  const sec = prac.closest("section"), h2 = sec && sec.querySelector("h2"); if (!h2) return;
+  const head = document.createElement("div"); head.className = "pop-head"; h2.before(head); head.append(h2);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "pop-btn";
+  btn.innerHTML = '<span aria-hidden="true">⧉</span> Pop out'; btn.title = "Keep the practice on screen while you scroll through the notes";
+  head.append(btn);
+  const ph = document.createElement("div"); ph.className = "pop-placeholder"; ph.hidden = true;
+  ph.innerHTML = '<p>The practice is in a floating window, so you can scroll up to the notes while you work. Your answers are kept.</p><button type="button" class="pop-btn">Put it back here</button>';
+  prac.after(ph);
+  const t0 = h2.textContent.replace(/^Practice:\s*/, "").trim() || "Practice", title = t0.charAt(0).toUpperCase() + t0.slice(1);
+  const panel = document.createElement("div"); panel.className = "float-panel"; panel.hidden = true;
+  panel.setAttribute("role", "region"); panel.setAttribute("aria-label", title + " (floating)");
+  panel.innerHTML = '<div class="fp-bar"><span class="fp-title"></span><button type="button" class="fp-min" aria-expanded="true">Minimize</button><button type="button" class="fp-dock">Put back</button></div><div class="fp-body"></div>';
+  panel.querySelector(".fp-title").textContent = title;
+  document.body.append(panel);
+  const body = panel.querySelector(".fp-body"), minBtn = panel.querySelector(".fp-min"), dockBtn = panel.querySelector(".fp-dock");
+  function popOut() {
+    body.append(prac); ph.hidden = false; panel.hidden = false; btn.hidden = true;
+    panel.classList.remove("min"); minBtn.textContent = "Minimize"; minBtn.setAttribute("aria-expanded", "true");
+    dockBtn.focus({ preventScroll: true });
+  }
+  function dock() {
+    ph.before(prac); ph.hidden = true; panel.hidden = true; btn.hidden = false;
+    panel.style.left = panel.style.top = ""; panel.style.right = panel.style.bottom = "";
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", popOut);
+  ph.querySelector("button").addEventListener("click", dock);
+  dockBtn.addEventListener("click", dock);
+  minBtn.addEventListener("click", () => {
+    const min = panel.classList.toggle("min");
+    minBtn.textContent = min ? "Expand" : "Minimize"; minBtn.setAttribute("aria-expanded", String(!min));
+  });
+  // drag by the title bar (not on phones, where it sits along the bottom)
+  const bar = panel.querySelector(".fp-bar"), narrow = window.matchMedia("(max-width: 640px)");
+  let drag = null;
+  bar.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || narrow.matches) return;
+    const r = panel.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    panel.style.left = r.left + "px"; panel.style.top = r.top + "px"; panel.style.right = "auto"; panel.style.bottom = "auto";
+    bar.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  bar.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const w = panel.offsetWidth, x = Math.min(Math.max(8 - w + 120, e.clientX - drag.dx), window.innerWidth - 120);
+    const y = Math.min(Math.max(8, e.clientY - drag.dy), window.innerHeight - 48);
+    panel.style.left = x + "px"; panel.style.top = y + "px";
+  });
+  const end = () => { drag = null; };
+  bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+});
+</script>
+
+<script>
+/* build an "On this page" list from the section headings */
+(() => {
+  const heads = [...document.querySelectorAll(".wrap section > h2[id], .wrap section > .pop-head > h2[id]")];
+  if (heads.length < 3) return;
+  const wrap = document.querySelector(".wrap"), nav = document.createElement("nav");
+  const subj = (document.querySelector(".subnav") || {}).className || "";
+  nav.className = "sidenav" + (/subj-algebra1/.test(subj) ? " subj-algebra1" : /subj-algebra/.test(subj) ? " subj-algebra" : /subj-geometry/.test(subj) ? " subj-geometry" : "");
+  nav.setAttribute("aria-label", "On this page");
+  nav.innerHTML = '<button type="button" class="sidenav-btn" aria-expanded="false" aria-controls="sidenav-panel">Contents</button><div class="sidenav-panel" id="sidenav-panel"><p class="sidenav-title">On this page</p><ol></ol></div>';
+  const ol = nav.querySelector("ol"), links = new Map();
+  heads.forEach(h => {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent.trim(); li.append(a); ol.append(li); links.set(h, a);
+  });
+  document.body.append(nav);
+  const btn = nav.querySelector(".sidenav-btn"), panel = nav.querySelector(".sidenav-panel");
+  let mode = "";
+  function layout() {
+    const r = wrap.getBoundingClientRect(), room = r.left, side = room >= 236;
+    const next = side ? "side" : "float";
+    if (next !== mode) {
+      mode = next; nav.classList.toggle("is-side", side); nav.classList.toggle("is-float", !side);
+      panel.hidden = !side; btn.setAttribute("aria-expanded", String(side));
+    }
+    if (side) nav.style.left = Math.max(12, r.left - 226) + "px"; else nav.style.left = "";
+  }
+  function setOpen(o) { if (mode !== "float") return; panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); }
+  btn.addEventListener("click", () => setOpen(panel.hidden));
+  ol.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && mode === "float" && !panel.hidden) { setOpen(false); btn.focus(); } });
+  document.addEventListener("click", e => { if (mode === "float" && !panel.hidden && !nav.contains(e.target)) setOpen(false); });
+  // highlight the section being read
+  let ticking = false;
+  function spy() {
+    ticking = false;
+    let cur = null;
+    for (const h of heads) { if (h.getBoundingClientRect().top <= 140) cur = h; }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6) cur = heads[heads.length - 1];   // at the very bottom
+    links.forEach((a, h) => { if (h === cur) { a.setAttribute("aria-current", "location"); } else a.removeAttribute("aria-current"); });
+    const on = cur && links.get(cur);
+    if (on && mode === "side") { const pr = panel.getBoundingClientRect(), ar = on.getBoundingClientRect(); if (ar.top < pr.top || ar.bottom > pr.bottom) on.scrollIntoView({ block: "nearest" }); }
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener("resize", () => { layout(); spy(); });
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+  layout(); spy();
+})();
+</script>
+
+</body>
+</html>
