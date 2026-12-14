@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.btn { font: 500 0.88rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); color: var(--sheet); }
+.step-n { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: center; }
+.ld-scroll { overflow-x: auto; padding: 4px 0; }
+.ld { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; row-gap: 2px; }
+.ld-c { padding: 3px 8px; text-align: center; white-space: nowrap; }
+.ld-c.dv { text-align: right; padding-right: 12px; }
+.ld-c.dd { border-top: 1.8px solid var(--ink); }
+.ld-c.dd.first { border-left: 1.8px solid var(--ink); border-top-left-radius: 10px; }
+.ld-c.q { color: var(--fig-a); font-weight: 600; }
+.ld-c.pr { color: var(--fig-b); border-bottom: 1.4px solid var(--ink); }
+.ld-c.rem { box-shadow: inset 0 0 0 1.5px var(--fig-b); border-radius: 5px; }
+.ld-c.hot { background: var(--mark); border-radius: 4px; }
+.caption { margin: 0; min-height: 3em; font-size: 0.98rem; }
+.pitfalls { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.pitfalls li { display: grid; gap: 2px; }
+.pitfalls b { font-weight: 600; }
+.pitfalls span { color: var(--muted); max-width: 64ch; }
+.syn-wrap { overflow-x: auto; display: grid; justify-content: center; padding: 6px 0; }
+.syn { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; }
+.sc { padding: 6px 8px; text-align: center; min-height: 2.4em; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.sc.cbox { border-right: 1.8px solid var(--ink); border-bottom: 1.8px solid var(--ink); color: var(--pen); font-weight: 600; margin-right: 6px; }
+.sc.mid { border-bottom: 1.8px solid var(--ink); color: var(--muted); }
+.sc.bot { font-weight: 600; }
+.sc.rbox { box-shadow: inset 0 0 0 1.8px var(--fig-b); border-radius: 4px; }
+.sc.good { background: rgba(47, 122, 74, 0.14); border-radius: 4px; }
+.sc.bad { background: rgba(168, 56, 42, 0.14); border-radius: 4px; }
+.si { width: 3.4em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.si:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.9rem; font-weight: 500; }
+.field input { font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; width: 100%; min-width: 0; }
+.tag { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mark); color: var(--ink); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: rgba(47, 122, 74, 0.12); color: var(--ink); }
+.msg.no { background: rgba(168, 56, 42, 0.1); color: var(--ink); }
+.msg.info { background: var(--pen-soft); color: var(--ink); }
+/* subject colors and the subject bar */
+:root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
+:root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+.subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
+.subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
+.subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font: 500 0.85rem var(--f-ui); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--subj); text-decoration: underline; }
+.crumbs .subj-name { font: 600 1.05rem var(--f-math); color: var(--subj); text-transform: uppercase; letter-spacing: 0.08em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtabs a { font: 500 0.85rem var(--f-ui); color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.subtabs a:hover { border-color: var(--subj); color: var(--subj); }
+.subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
+.subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+
+/* pop-out practice window */
+.pop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.pop-head h2 { margin-bottom: 14px; }
+.pop-btn { font: 500 0.85rem var(--f-ui); color: var(--pen); background: var(--sheet); border: 1px solid var(--pen); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pop-btn:hover { background: var(--pen-soft); }
+.pop-btn:focus-visible, .fp-bar button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pop-placeholder { border: 1.5px dashed var(--rule); border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; color: var(--muted); }
+.pop-placeholder p { margin: 0; max-width: 52ch; }
+.float-panel { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  width: min(500px, calc(100vw - 32px)); height: min(72vh, 680px); min-width: 300px; min-height: 160px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); resize: both; overflow: hidden; }
+.fp-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; background: var(--pen-soft); border-bottom: 1px solid var(--rule); cursor: move; user-select: none; touch-action: none; }
+.fp-title { flex: 1; min-width: 0; font: 600 0.95rem var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-bar button { font: 500 0.8rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.fp-bar button:hover { border-color: var(--pen); color: var(--pen); }
+.fp-body { flex: 1; overflow: auto; padding: 14px 16px 18px; overscroll-behavior: contain; }
+.float-panel .practice { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+.float-panel .tf-grid, .float-panel .fields { grid-template-columns: minmax(0, 1fr); }
+.float-panel.min { height: auto !important; min-height: 0; resize: none; }
+.float-panel.min .fp-body { display: none; }
+@media (max-width: 640px) {
+  .float-panel { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: auto !important; height: 55vh !important; min-width: 0; resize: none; top: auto !important; }
+  .fp-bar { cursor: default; }
+}
+.q-label { margin: 0 0 6px; font-weight: 500; font-size: 0.9rem; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { font: 500 0.85rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.choice:hover { border-color: var(--pen); color: var(--pen); }
+.choice[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.choice:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+/* subject: Algebra 1 */
+:root { --a1: #6b4a8a; --a1-soft: rgba(107, 74, 138, 0.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); } }
+:root[data-theme="dark"] { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); }
+.subj-algebra1 { --subj: var(--a1); --subj-soft: var(--a1-soft); }
+
+/* foundations page */
+h3.sub { margin: 22px 0 10px; font-size: 1.15rem; }
+.sets-fig { display: block; width: 100%; max-width: 620px; height: auto; margin: 4px auto 18px; }
+.sets-fig rect { fill: var(--sheet); stroke-width: 1.6; }
+.sets-fig .s-real { fill: var(--paper); stroke: var(--muted); }
+.sets-fig .s-rat { stroke: var(--fig-a); fill: var(--fig-a-soft); }
+.sets-fig .s-int, .sets-fig .s-whole, .sets-fig .s-nat { stroke: var(--fig-a); fill: var(--sheet); }
+.sets-fig .s-irr { stroke: var(--fig-b); fill: var(--fig-b-soft); }
+.sets-fig .nm { font: 600 14px var(--f-ui); fill: var(--ink); }
+.sets-fig .ex { font: 16px var(--f-math); fill: var(--muted); }
+.sets-fig .ex.big { font-size: 19px; fill: var(--ink); }
+.terms.wide div { grid-template-columns: 8.5em minmax(0, 1fr); }
+@media (max-width: 520px) { .terms.wide div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.oo-list { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: oo; display: grid; gap: 8px; }
+.oo-list li { counter-increment: oo; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; align-items: baseline; background: var(--sheet); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; }
+.oo-list li::before { content: counter(oo); grid-row: span 2; font: 600 1.4rem var(--f-math); color: var(--a1); }
+.oo-list b { font-weight: 600; }
+.oo-list span { color: var(--muted); font-size: 0.95rem; }
+.oo-lines { display: grid; gap: 4px; font-family: var(--f-math); font-size: 1.35rem; font-variant-numeric: lining-nums tabular-nums; overflow-x: auto; padding: 4px 0; }
+.oo-line { white-space: nowrap; color: var(--muted); }
+.oo-line.cur { color: var(--ink); }
+.oo-line .eq { display: inline-block; width: 1.3em; color: var(--muted); }
+.opb { font: inherit; color: inherit; background: var(--pen-soft); border: 1px solid var(--rule); border-radius: 6px; padding: 0 6px; margin: 0 1px; cursor: pointer; line-height: 1.35; }
+.opb:hover { border-color: var(--pen); color: var(--pen); }
+.opb:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.opb.ex { font-size: 0.85em; padding: 0 4px; }
+.opb.bad { border-color: var(--fig-b); background: var(--fig-b-soft); }
+.fresh { background: var(--mark); border-radius: 4px; padding: 0 3px; }
+.ptab { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); min-width: 600px; }
+.ptab th, .ptab td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.ptab thead th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.ptab tbody th { font-weight: 600; white-space: nowrap; }
+.ptab td.m { font-size: 1.05rem; white-space: nowrap; }
+.ptab td.w { color: var(--muted); font-size: 0.92rem; }
+.big-q { font-family: var(--f-math); font-size: 1.45rem; margin: 0; text-align: center; padding: 6px 0; }
+.big-q.words { font-family: var(--f-ui); font-size: 1.15rem; font-style: italic; }
+.choice.mathc { font: 1.05rem var(--f-math); padding: 6px 14px; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.86em; line-height: 1.15; margin: 0 2px; }
+.fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.ans-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-math); font-size: 1.25rem; }
+.ans-row .si { width: 4.2em; }
+.pf-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .pf-cards { grid-template-columns: minmax(0, 1fr); } }
+.pf-cards .card .pf-scroll table { min-width: 340px; }
+.pf .rs { font: 0.9rem var(--f-ui); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 6px 8px; width: 100%; max-width: 19em; }
+.pf .rs:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.pf .si { width: 3.6em; font-size: 0.98rem; padding: 3px 4px; }
+.pf tr.good td { background: rgba(47, 122, 74, 0.09); }
+.pf tr.bad td { background: rgba(168, 56, 42, 0.08); }
+.pf .rh { font-size: 0.84rem; color: var(--muted); margin-top: 4px; max-width: 26em; }
+.pf-prac table.pf { min-width: 520px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips-row .lbl-s { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+.sidenav.subj-algebra1 { --subj: var(--a1); }
+
+/* equation workbench */
+.wb { display: grid; gap: 12px; }
+.wb-own .wb-in { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; }
+.wb-lines { display: grid; grid-template-columns: max-content max-content max-content minmax(8em, 1fr); align-items: center; column-gap: 12px; row-gap: 2px; overflow-x: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; font: 1.3rem var(--f-math); font-variant-numeric: lining-nums; }
+.wb-l { display: contents; }
+.wb-l > span { padding: 5px 0; border-bottom: 1px dashed var(--rule); white-space: nowrap; }
+.wb-l:last-child > span { border-bottom: 0; }
+.wb-L { text-align: right; }
+.wb-rel { text-align: center; color: var(--muted); }
+.wb-note { font: 0.82rem var(--f-ui); color: var(--muted); padding-left: 8px !important; white-space: normal !important; }
+.wb-l:not(.cur) .wb-L, .wb-l:not(.cur) .wb-R { color: var(--muted); }
+.wb-l.cur .wb-note { color: var(--pen); font-weight: 600; }
+.wb-opbar { display: grid; gap: 8px; }
+.wb-oplbl { font-size: 0.9rem; font-weight: 500; }
+.wb-op { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 7px; padding: 8px 12px; }
+.wb-op:focus, .wb-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.wb-ask { background: var(--pen-soft); border-radius: 9px; padding: 12px 14px; }
+@media (max-width: 520px) { .wb-lines { font-size: 1.12rem; column-gap: 8px; } }
+.float-panel .wb-lines { font-size: 1.12rem; }
+.work .hint { font-family: var(--f-ui); font-size: 0.8rem; margin-left: 10px; }
+
+/* number line */
+.nl { display: grid; gap: 10px; }
+.nl-svg { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: manipulation; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; }
+.nl-axis { stroke: var(--ink); stroke-width: 1.6; }
+.nl-tip { fill: var(--ink); }
+.nl-tick { stroke: var(--ink); stroke-width: 1.2; }
+.nl-tick.z { stroke-width: 2.2; }
+.nl-num { font: 12.5px var(--f-math); fill: var(--muted); }
+.nl-sh { stroke: var(--pen); stroke-width: 6; stroke-linecap: butt; opacity: 0.85; }
+.nl-ah { fill: var(--pen); }
+.nl-dot { fill: var(--sheet); stroke: var(--pen); stroke-width: 3; cursor: pointer; }
+.nl-dot.closed { fill: var(--pen); }
+.nl-dot:focus { outline: none; } .nl-dot:focus-visible { stroke-width: 5; }
+.nl-ends { display: grid; gap: 6px; }
+.switch-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.switch-row input { accent-color: var(--pen); width: 18px; height: 18px; }
+.nl-card { margin: 0; display: grid; gap: 8px; }
+.nl-card figcaption { font-size: 0.92rem; color: var(--muted); }
+.nl-svg.static { cursor: default; }
+.nl-dot.sel { stroke: var(--fig-b); }
+/* coordinate planes, mapping diagrams, value tables */
+.plane { display: block; width: 100%; height: auto; max-width: 300px; margin: 0 auto; background: var(--sheet); }
+.pg { stroke: var(--rule); stroke-width: 0.8; }
+.pg.ax { stroke: var(--muted); stroke-width: 1.4; }
+.pn { font: 10.5px var(--f-math); fill: var(--muted); }
+.pcurve { fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pcurve.b { stroke: var(--fig-b); }
+.pcurve.a { stroke: var(--fig-a); }
+.pdot { fill: var(--pen); stroke: var(--pen); stroke-width: 2; }
+.pdot.open { fill: var(--sheet); }
+.pdot.b { fill: var(--fig-b); stroke: var(--fig-b); }
+.pvl { stroke: var(--fig-b); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.map-svg { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
+.moval { fill: var(--pen-soft); stroke: var(--muted); stroke-width: 1.2; }
+.marr { stroke: var(--ink); stroke-width: 1.4; }
+.mah { fill: var(--ink); }
+.mnum { font: 15px var(--f-math); fill: var(--ink); }
+.pcap { font: 600 11px var(--f-ui); fill: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+table.vt { border-collapse: collapse; margin: 0 auto; font: 1.05rem var(--f-math); background: var(--sheet); }
+table.vt th, table.vt td { border: 1px solid var(--rule); padding: 6px 14px; text-align: center; font-variant-numeric: tabular-nums; }
+table.vt th { background: var(--pen-soft); font-weight: 400; }
+.fn-fig { display: grid; justify-items: center; }
+.vlt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .vlt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wide-in { flex: 1 1 160px; min-width: 0; max-width: 18em; font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px; }
+.wide-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.rsel { font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 4px; }
+.dr-ans { display: grid; gap: 8px; }
+.gp-svg { cursor: crosshair; touch-action: manipulation; max-width: 360px; }
+.gp-pt { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 2; }
+.sl-tri { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 3; }
+.sl-lbl { font: 600 12px var(--f-ui); fill: var(--fig-a); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.slope-demo { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+.quad4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 760px) { .quad4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quad4 .plane { max-width: 160px; }
+/* Unit 6: systems */
+ul.tight { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 6px; }
+.quad3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 600px) { .quad3 { grid-template-columns: 1fr; } }
+.quad3 .plane { max-width: 170px; }
+.sysbox { display: grid; justify-items: start; gap: 4px; font: 1.25rem var(--f-math); font-variant-numeric: lining-nums; padding: 4px 0 4px 14px; border-left: 3px solid var(--pen); }
+.sysbox .lab, .iq-row .lab { font: 0.8rem var(--f-ui); color: var(--muted); margin-right: 6px; }
+.sw-lines { grid-template-columns: max-content max-content max-content max-content max-content minmax(8em, 1fr); }
+.sw-lines.static { grid-template-columns: repeat(5, max-content); font-size: 1.12rem; justify-content: start; padding: 8px 12px; }
+.wb-lab { color: var(--muted); font: 0.85rem var(--f-ui); align-self: center; }
+.sw { display: grid; gap: 12px; }
+.sw-own .wide-in { font-family: var(--f-mono); font-size: 0.95rem; flex: 1 1 150px; }
+.sb-wb .wb-start { display: none; }
+.choice-col { display: grid; gap: 8px; justify-items: start; }
+.choice-col .choice { border-radius: 10px; padding: 8px 16px; text-align: left; }
+.sysmini { display: inline-block; font: 1.08rem var(--f-math); line-height: 1.5; }
+.iq-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px 24px; align-items: start; }
+@media (max-width: 760px) { .iq-grid { grid-template-columns: 1fr; } }
+.iq-side { display: grid; gap: 10px; align-content: start; }
+.iq-row { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 9px; background: var(--paper); }
+.iq-row .m { font-size: 1.15rem; }
+.iq-lbl.b { fill: var(--fig-b); }
+.iq-lbl { fill: var(--pen); }
+.shade-a { fill: var(--pen); opacity: 0.15; }
+.shade-b { fill: var(--fig-b); opacity: 0.15; }
+.pcurve.dash { stroke-dasharray: 8 6; }
+.pcurve.thin { stroke-width: 1.4; opacity: 0.7; }
+.pcurve.same { stroke-width: 7; opacity: 0.3; }
+.step-q { margin: 0; font-size: 1rem; line-height: 1.55; }
+/* Unit 7: exponents */
+.why { display: grid; gap: 12px; }
+.why-sliders { gap: 10px 22px; }
+.why-sliders label, .sl-row { display: flex; align-items: center; gap: 10px; font: 1.05rem var(--f-math); }
+.why-sliders input[type=range], .sl-row input[type=range] { accent-color: var(--pen); width: 150px; max-width: 45vw; }
+.why-out { display: grid; gap: 8px; min-width: 0; }
+.why-eq { font-size: 1.3rem; line-height: 2.3; overflow-x: auto; padding-bottom: 4px; }
+s.cx { text-decoration: none; position: relative; color: var(--muted); }
+s.cx::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%; border-top: 2px solid var(--fig-b); transform: rotate(-38deg); }
+.ans-row .sup-in { align-self: flex-start; margin-top: -8px; font-size: 0.9rem; width: 3em; }
+.rad { font-size: 1.5rem; margin-right: -4px; }
+.exp-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.exp-demo .readout { gap: 12px; }
+/* Unit 8: polynomials and factoring */
+.box-tool, .x-tool { display: grid; gap: 12px; }
+#box-a, #box-b, #xt-own, #mp-a, #fp-a, #box-ans, #xt-ans { font-family: var(--f-mono); font-size: 0.95rem; }
+.box-own .wide-in { flex: 1 1 140px; }
+.box-grid { border-collapse: collapse; margin: 0 auto; font: 1.15rem var(--f-math); }
+.box-grid th { padding: 6px 12px; font-weight: 400; color: var(--muted); }
+.box-grid th.corner { color: var(--muted); font-size: 0.9rem; }
+.box-grid td { border: 1.5px solid var(--ink); padding: 8px; min-width: 96px; text-align: center; background: var(--sheet); }
+.box-grid.small td { min-width: 64px; }
+.box-in { width: 6.4em !important; font-family: var(--f-mono) !important; font-size: 0.95rem !important; }
+.box-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.box-in.good { border-color: rgb(47, 122, 74); }
+.box-in.dg0 { background: color-mix(in srgb, var(--fig-a) 16%, var(--sheet)); }
+.box-in.dg1 { background: color-mix(in srgb, var(--fig-b) 16%, var(--sheet)); }
+.box-in.dg2 { background: color-mix(in srgb, var(--pen) 18%, var(--sheet)); }
+.box-in.dg3 { background: color-mix(in srgb, var(--a1) 18%, var(--sheet)); }
+.box-in.dg4 { background: color-mix(in srgb, var(--geo) 18%, var(--sheet)); }
+.box-in.dg5 { background: color-mix(in srgb, var(--alg) 18%, var(--sheet)); }
+.x-wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.x-fig { display: grid; gap: 6px; justify-items: center; }
+.x-svg { width: 200px; height: auto; display: block; }
+.x-svg line { stroke: var(--ink); stroke-width: 2; }
+.x-top, .x-bot { font: 22px var(--f-math); fill: var(--pen); text-anchor: middle; }
+.x-cap { font: 20px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.x-key { display: grid; font-size: 0.85rem; color: var(--muted); text-align: center; }
+.x-side { display: grid; gap: 10px; }
+.x-lbl { font: 0.95rem var(--f-ui); }
+/* Unit 9: quadratics */
+.par-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.par-demo .readout { gap: 10px; }
+.cts-svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+.cts-a { fill: color-mix(in srgb, var(--pen) 16%, var(--sheet)); stroke: var(--ink); stroke-width: 1.4; }
+.cts-b { fill: color-mix(in srgb, var(--fig-b) 14%, var(--sheet)); stroke: var(--ink); stroke-width: 1.4; }
+.cts-c { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 4; }
+.cts-t { font: 17px var(--f-math); fill: var(--ink); text-anchor: middle; }
+.si:disabled { opacity: 0.75; }
+/* Unit 10: statistics */
+.data-list { font-size: 1.15rem !important; word-spacing: 0.15em; line-height: 1.6; }
+.stat-row { gap: 10px 18px; }
+.stat-row label { display: flex; align-items: center; gap: 6px; }
+.stat-row label span { font: 0.9rem var(--f-ui); color: var(--muted); }
+.bx-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.bx-ax { stroke: var(--muted); stroke-width: 1.4; }
+.bx-n { font: 12px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.bx-w { stroke: var(--ink); stroke-width: 2; }
+.bx-box { fill: var(--pen-soft); stroke: var(--ink); stroke-width: 2; }
+.bx-med { stroke: var(--pen); stroke-width: 3; }
+.hs-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.hs-g { stroke: var(--rule); stroke-width: 0.8; }
+.hs-ax { stroke: var(--muted); stroke-width: 1.4; }
+.hs-n { font: 11px var(--f-math); fill: var(--muted); }
+.hs-bar { fill: color-mix(in srgb, var(--pen) 55%, var(--sheet)); stroke: var(--pen); stroke-width: 1.2; }
+.quad3 .hs-svg { max-width: 240px; }
+.hb-grid { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.hb-cell { display: grid; justify-items: center; gap: 4px; font: 0.85rem var(--f-ui); color: var(--muted); }
+table.vt.tw td.tot { font-weight: 600; }
+table.vt.tw th { font: 500 0.88rem var(--f-ui); }
+.tw-in { width: 3.6em; }
+.tw-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.tw-in.good { border-color: rgb(47, 122, 74); }
+.sc-dot { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 1; }
+.lf-wrap { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 14px 24px; align-items: start; }
+@media (max-width: 760px) { .lf-wrap { grid-template-columns: 1fr; } }
+.lf-side { display: grid; gap: 10px; }
+mark.lt-t { background: var(--pen-soft); color: inherit; padding: 0 4px; border-radius: 4px; box-shadow: inset 0 -2px 0 var(--pen); }
+.lt-tab { min-width: 520px; }
+.pw { display: inline-grid; grid-template-columns: auto auto; gap: 3px 16px; vertical-align: middle; padding: 4px 0 4px 14px; border-left: 2px solid currentColor; border-radius: 14px 0 0 14px; text-align: left; font-size: 0.95em; }
+.si.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.pf-card figcaption { font-size: 0.82rem; line-height: 1.45; }
+.tx-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.tx-demo .readout { display: grid; gap: 10px; }
+.tx-demo .chips-row .choice { padding: 4px 10px; font-size: 0.82rem; }
+#dtp-choices .choice, #pfp-choices .choice { font-size: 0.88rem; }
+.tx-demo .sl-row > span { min-width: 4.4em; }
+.pf-scroll + p { margin-top: 16px; }
+.ptab th .m { text-transform: none; letter-spacing: 0; font-size: 1.05em; }
+.mx { position: relative; display: inline-grid; grid-template-columns: repeat(var(--c), auto); gap: 0 12px; padding: 4px 11px; margin: 0 3px; vertical-align: middle; font-family: var(--f-math); font-variant-numeric: tabular-nums lining-nums; line-height: 1.3; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; border: 1.5px solid currentColor; }
+.mx::before { left: 0; border-right: 0; }
+.mx::after { right: 0; border-left: 0; }
+.mx.det::before, .mx.det::after { width: 0; border-top: 0; border-bottom: 0; }
+.mx > span { text-align: right; min-width: 0.9em; padding: 1px 0; border-radius: 4px; }
+.mx > .ag { border-left: 1.4px solid currentColor; border-radius: 0; padding-left: 10px; margin-left: -4px; }
+.mx + sup { margin-left: 1px; }
+.mx > .hl { background: color-mix(in srgb, var(--pen) 18%, transparent); padding: 1px 4px; margin: 0 -4px; }
+.mx-pick > span { cursor: pointer; }
+.mx-pick > span:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.mx-in { gap: 0 8px; padding: 5px 11px; }
+.mx-in > span { padding: 3px 0; }
+.mx-in .si { width: 3.1em; text-align: center; }
+.mx-in > .ag { padding-left: 8px; }
+.mx-scroll { overflow-x: auto; max-width: 100%; min-width: 0; }
+.card > * { min-width: 0; }
+.mm-line { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; margin: 6px 0; line-height: 2.2; }
+.mm-br { flex-basis: 100%; height: 0; }
+.mm-lbl { white-space: nowrap; }
+.m.mm-read { margin: 4px 0 0; font-size: 1.05rem; white-space: normal; }
+.rr-steps { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 18px; margin: 10px 0 14px; padding: 14px 16px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; }
+.rr-steps > .mx { justify-self: start; }
+.rr-note { font-size: 0.98rem; }
+.rr-note .hint { font: 0.8rem var(--f-ui); }
+.oo-list li::before { color: var(--alg); }
+figure.card { margin: 0; }
+.ptab th.m { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.fr-in { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+.fr-in > span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; }
+.fr-in > span:last-child { border-top: 1.5px solid currentColor; padding-top: 6px; }
+.bs .bs-t { display: block; padding-top: 6px; font: 0.95rem/1.5 var(--f-ui); white-space: normal; }
+.nroot { white-space: nowrap; }
+.nroot .idx { font-size: 0.6em; vertical-align: 0.9em; margin-right: -0.35em; }
+.nroot .ov { border-top: 1.2px solid currentColor; padding: 1px 2px 0; margin-left: 1px; }
+.dr-grid { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
+.ri-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ri-row .si { width: 3.4em; }
+.nr-in .ov { display: inline-block; padding: 4px 0 0 3px; }
+.rt-fr { align-items: stretch; }
+.rt-fr > span { justify-content: center; }
+.ans-row > sub { align-self: flex-end; margin-bottom: -12px; }
+.ans-row > sub .si, .ans-row > sup .si { font-size: 0.85rem; }
+.ans-row > sup { align-self: flex-start; margin-top: -10px; }
+.sig { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin-right: 3px; }
+.sig > span:not(.sig-s) { font-size: 0.62em; }
+.sig-s { font-size: 1.55em; line-height: 1; }
+.sq-out { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.sq-pc { fill: var(--alg); stroke: var(--sheet); stroke-width: 1.5; }
+.sq-t { fill: var(--sheet); font-family: var(--f-math); font-weight: 600; }
+.uc-c { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.uc-arc { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.uc-r { stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; }
+.uc-tri { stroke: var(--fig-b); stroke-width: 2; stroke-dasharray: 5 4; }
+.uc-tri.x { stroke: var(--fig-a); }
+.uc-pt { cursor: pointer; outline: none; }
+.uc-hit { fill: transparent; }
+.uc-dot { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.uc-pt.on .uc-dot { fill: var(--pen); stroke: var(--pen); }
+.uc-pt:hover .uc-dot, .uc-pt:focus-visible .uc-dot { stroke: var(--pen); stroke-width: 2.4; }
+.uc-l { font: 10.5px var(--f-math); fill: var(--muted); }
+.uc-pt.on .uc-l { fill: var(--pen); font-weight: 700; }
+#uc-fig svg { max-width: 100%; height: auto; }
+.wv .pn { font-size: 12px; paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+#grp-fig, #sw-fig { grid-template-columns: minmax(0, 1fr); width: 100%; }
+.slots { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+.slots > span { display: grid; justify-items: center; font-family: var(--f-math); }
+.slots > span b { display: block; min-width: 2.6em; text-align: center; font-size: 1.2rem; font-weight: 400; border-bottom: 2px solid var(--ink); padding: 0 4px 2px; }
+.slots > span i { font: 0.75rem var(--f-ui); color: var(--muted); margin-top: 3px; }
+.slots > span.x { font-size: 1.2rem; padding-top: 2px; }
+.ptab.tw { min-width: 0; width: auto; }
+.ptab.tw td { text-align: center; font-family: var(--f-math); font-size: 1.05rem; }
+.ptab.tw thead th { text-align: center; }
+.ptab.tw tr > :last-child, .ptab.tw tbody tr:last-child > * { font-weight: 600; }
+#cpp-tab .ptab.tw { margin: 0 auto 6px; }
+table.dice { border-collapse: collapse; margin: 0 auto; font-family: var(--f-math); }
+table.dice caption { caption-side: top; margin-bottom: 6px; }
+table.dice th, table.dice td { width: 2.3em; height: 2.1em; text-align: center; border: 1px solid var(--rule); }
+table.dice th { color: var(--muted); font: 600 0.8rem var(--f-ui); background: var(--paper); }
+table.dice th.cnr { font-size: 0.62rem; white-space: nowrap; }
+table.dice td.on { background: var(--pen); color: var(--sheet); font-weight: 700; }
+.choice.sm { padding: 3px 9px; min-width: 2.2em; font-size: 0.85rem; }
+#dice-chips { gap: 4px; margin-top: 10px; }
+#cpp-yn[hidden] { display: none; }
+.nd-sh { fill: var(--pen); opacity: 0.22; }
+.nd-p { font-family: var(--f-ui); font-weight: 600; fill: var(--ink); }
+.bl .pn { font-size: 14px; }
+.bl .nd-p { font-size: 13px; }
+</style>
+<title>Probability and Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one textbook column; ruler-drawn figures beside each statement, proofs as ruled two-column charts, the quadrilateral family as a property grid. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --fig-a: #2e5e7e;
+  --fig-b: #a8382a;
+  --fig-a-soft: rgba(46, 94, 126, 0.12);
+  --fig-b-soft: rgba(168, 56, 42, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --fig-a: #86b4ff; --fig-b: #ff8a7e;
+    --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --fig-a: #86b4ff; --fig-b: #ff8a7e;
+  --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 44px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.6rem; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.m { font-family: var(--f-math); font-size: 1.07em; white-space: nowrap; }
+.m i { font-style: italic; }
+.seg { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+section { min-width: 0; }
+
+/* figures */
+svg.fig { display: block; width: 100%; height: auto; max-width: 300px; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+.cc { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb2 { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.arc-hl { stroke: var(--mark-edge); stroke-width: 7; fill: none; stroke-linecap: round; opacity: 0.85; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+
+/* vocabulary */
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+@media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.terms { display: grid; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+
+/* theorem list */
+.thms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.thms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.thms li:last-child { border-bottom: 0; }
+.thms b { font-weight: 600; }
+.thms .what { grid-column: 1; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+.thms .go { grid-column: 2; grid-row: 1; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .thms li { grid-template-columns: minmax(0, 1fr); } .thms .go { grid-column: 1; grid-row: auto; } }
+
+/* demo */
+.demo { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 28px; align-items: center; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.demo svg { max-width: 320px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke-width: 2.5; }
+.handle.a .knob, .handle.b .knob { stroke: var(--ink); }
+.handle.p .knob { stroke: var(--fig-b); }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.big { font-family: var(--f-math); font-size: 1.35rem; display: grid; gap: 2px; }
+.big .r1 { color: var(--fig-b); }
+.big .r2 { color: var(--fig-a); }
+.big .eq { color: var(--muted); font-size: 1.05rem; }
+
+/* theorem + proof blocks */
+.thm { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (max-width: 680px) { .thm { grid-template-columns: minmax(0, 1fr); } .thm svg.fig { margin: 0 auto; } }
+.thm .body { display: grid; gap: 10px; min-width: 0; }
+.statement { font-size: 1.02rem; background: var(--mark); border-radius: 6px; padding: 8px 12px; margin: 0; max-width: none; }
+.given { font-family: var(--f-math); font-size: 1.05rem; margin: 0; }
+.given b { font-family: var(--f-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.proofs { display: grid; gap: 18px; }
+
+table.pf { width: 100%; border-collapse: collapse; }
+.pf-scroll { overflow-x: auto; }
+.pf th { font-family: var(--f-math); font-weight: 600; font-size: 1rem; text-align: left; padding: 4px 10px 6px; border-bottom: 2px solid var(--ink); }
+.pf th:nth-child(2) { border-right: 2px solid var(--ink); }
+.pf td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 0.95rem; }
+.pf td:first-child { color: var(--muted); font-family: var(--f-math); width: 1.8em; padding-right: 2px; text-align: right; }
+.pf td:nth-child(2) { font-family: var(--f-math); font-size: 1.04rem; border-right: 2px solid var(--ink); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.steps li { max-width: 64ch; padding-left: 2px; }
+.aside { font-size: 0.93rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; margin: 0; }
+
+.cta { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cta p { margin: 0; }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 14px; border-radius: 7px; }
+.btn-link:hover { filter: brightness(1.08); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* polygon page additions */
+.mid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 680px) { .mid-grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.15rem; }
+.card .statement { font-size: 0.97rem; }
+.card svg.fig { margin: 0 auto; max-width: 280px; }
+.work { margin: 0; padding-left: 1.2em; display: grid; gap: 3px; font-family: var(--f-math); font-size: 1.03rem; }
+.work li::marker { color: var(--muted); font-family: var(--f-ui); font-size: 0.85rem; }
+#mid-demo { max-width: 340px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; stroke: var(--pen); }
+.dash { stroke-dasharray: 5 4; }
+table.names { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 auto; }
+table.names th, table.names td { padding: 4px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.names th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.names td:first-child { font-family: var(--f-math); text-align: right; color: var(--muted); }
+.vocab .terms div { grid-template-columns: 7em minmax(0, 1fr); }
+.pair-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.pair-figs figure, .quads figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.pair-figs figcaption, .quads figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (max-width: 520px) { .pair-figs { grid-template-columns: minmax(0, 1fr); } }
+table.formulas { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; min-width: 460px; }
+table.formulas th, table.formulas td { padding: 9px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.formulas th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.formulas td.m { font-size: 1.08rem; }
+table.formulas td:last-child { font-family: var(--f-math); color: var(--pen); font-variant-numeric: tabular-nums; }
+.stepper { display: inline-flex; align-items: center; gap: 12px; }
+.step-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 1.2rem var(--f-ui); cursor: pointer; }
+.step-btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.step-btn:disabled { opacity: 0.4; cursor: default; }
+.n-show { font-size: 1.05rem; }
+.n-show b { font-family: var(--f-math); font-size: 1.3rem; color: var(--pen); }
+.calc { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.98rem; }
+.calc b { font-family: var(--f-math); font-size: 1.1rem; color: var(--fig-b); }
+.quads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+@media (max-width: 760px) { .quads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+svg.fig.mini { max-width: 120px; }
+table.qtable { border-collapse: collapse; width: 100%; min-width: 720px; background: var(--sheet); border: 1px solid var(--rule); }
+table.qtable th, table.qtable td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: center; font-size: 0.88rem; vertical-align: middle; }
+table.qtable thead th { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+table.qtable tbody th { text-align: left; font-weight: 500; position: sticky; left: 0; background: var(--sheet); min-width: 13em; }
+table.qtable td.yes { color: var(--fig-a); font-size: 1.05rem; font-weight: 600; }
+table.qtable td.no { color: var(--muted); }
+table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--pen-soft); }
+/* "On this page" sidebar */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.sidenav { --subj: var(--pen); }
+.sidenav.subj-algebra { --subj: var(--alg); } .sidenav.subj-geometry { --subj: var(--geo); }
+.sidenav-panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; gap: 6px; max-height: calc(100vh - 120px); overflow-y: auto; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1); }
+.sidenav-title { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 6px 2px; }
+.sidenav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.sidenav a { display: block; font: 500 0.84rem/1.3 var(--f-ui); color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 7px; border-left: 3px solid transparent; }
+.sidenav a:hover { color: var(--ink); background: var(--paper); }
+.sidenav a[aria-current="location"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+.sidenav a:focus-visible, .sidenav-btn:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.sidenav.is-side { position: fixed; top: 84px; width: 210px; z-index: 20; }
+.sidenav.is-side .sidenav-panel { box-shadow: none; }
+.sidenav.is-float { position: fixed; z-index: 45; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-start; }
+.sidenav.is-float .sidenav-panel { width: min(300px, calc(100vw - 32px)); max-height: min(60vh, 460px); }
+.sidenav-btn { font: 600 0.85rem var(--f-ui); color: var(--sheet); background: var(--subj); border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.sidenav-btn:hover { filter: brightness(1.08); }
+.sidenav:not(.is-float) .sidenav-btn { display: none; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+
+<style id="unitnav-css">
+.unit-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 34px 0 26px; }
+.unit-pager a { display: grid; gap: 3px; padding: 14px 18px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.unit-pager a:hover { border-color: var(--subj); transform: translateY(-1px); }
+.unit-pager a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.unit-pager .up-next { grid-column: 2; text-align: right; }
+.unit-pager .up-lbl { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+.unit-pager .up-name { font: 600 1.08rem var(--f-ui); color: var(--subj); }
+@media (max-width: 520px) { .unit-pager { grid-template-columns: 1fr; } .unit-pager .up-next { grid-column: 1; } }
+.bs { display: grid; align-items: center; justify-content: start; align-content: start; align-self: start; row-gap: 3px; font-family: var(--f-math); font-size: 1.05rem; overflow-x: auto; max-width: 100%; }
+.bs > span { padding: 1px 4px; text-align: center; white-space: nowrap; }
+.bs .bs-rel { padding: 1px 6px; }
+.bs .bs-op { color: var(--pen); }
+.bs .bs-rule { align-self: start; height: 0; padding: 0; margin: 0 2px 3px; border-top: 1.5px solid var(--muted); }
+.bs .bs-note { font: 0.8rem/1.3 var(--f-ui); color: var(--muted); text-align: left; white-space: normal; padding-left: 14px; min-width: 8.5em; }
+.bs .bs-wide, .bs .bs-l { text-align: left; }
+.bs .bs-wide { white-space: normal; }
+.bs .bs-r { text-align: right; }
+.bs-fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.9em; line-height: 1.15; margin: 0 1px; }
+.bs-fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.bs .bs-d { color: var(--pen); }
+.bs-split { display: flex; flex-wrap: wrap; align-items: start; gap: 6px 16px; }
+.bs-split > .bs-or { font: 0.85rem var(--f-ui); color: var(--muted); align-self: center; }
+@media (max-width: 520px) { .bs { --bs-note: 5.5em; font-size: 1rem; } .bs .bs-note { padding-left: 10px; font-size: 0.76rem; } .bs > span { padding: 1px 3px; } .bs .bs-rel { padding: 1px 4px; } .bs-box { padding: 12px; } }
+.bs-box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.sidenav.is-side { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 100px); }
+.sidenav.is-side .sidenav-panel { max-height: none; min-height: 120px; flex: 0 1 auto; }
+.sidenav-units { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; align-content: start; gap: 6px; flex: none; }
+.sidenav-panel .sidenav-units { border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0 0; margin-top: 6px; overflow: visible; background: none; }
+.sidenav a[aria-current="page"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+</style>
+<body>
+<div class="wrap">
+  <nav class="subnav subj-algebra" aria-label="Algebra 2 topics">
+    <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-2.html">Algebra 2</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
+    <div class="subtabs"><a href="a2-functions.html">Functions</a><a href="systems-matrices.html">Systems</a><a href="row-reduction-workbench.html">Row Reduction</a><a href="complex-numbers.html">Complex Numbers</a><a href="polynomials.html">Polynomials</a><a href="rule-of-signs.html">Rule of Signs</a><a href="polynomial-equations.html">Poly Equations</a><a href="rational-expressions.html">Rational</a><a href="radicals.html">Radicals</a><a href="logarithms.html">Logs</a><a href="sequences-series.html">Series</a><a href="trigonometry.html">Trig</a><a href="probability.html" aria-current="page">Probability</a><a href="graphing-calculator.html">Graphing</a></div>
+  </nav>
+  <header>
+    <p class="eyebrow">Unit 10</p>
+    <h1>Probability <em>and Statistics</em></h1>
+    <p class="lede">How likely is it? This unit covers counting with the counting principle, permutations and combinations, the rules of probability, conditional probability and independence, and the normal distribution with z-scores and the empirical rule.</p>
+  </header>
+  <section aria-labelledby="ct-h">
+    <h2 id="ct-h">Counting</h2>
+    <p>Probability starts with counting: how many outcomes are there? Three tools cover most problems.</p>
+    <div class="mid-grid">
+      <div class="card">
+        <h3 style="margin-top:0">The counting principle</h3>
+        <p style="margin-top:0">If one choice can be made <i>a</i> ways and a second choice <i>b</i> ways, the two together can be made <span class="m"><i>a</i> · <i>b</i></span> ways. Draw a slot for each choice and multiply.</p>
+        <div class="slots" aria-label="Three slots holding 10, 9 and 8"><span><b>10</b><i>1st</i></span><span class="x">·</span><span><b>9</b><i>2nd</i></span><span class="x">·</span><span><b>8</b><i>3rd</i></span><span class="x">=</span><span><b>720</b><i>ways</i></span></div>
+        <p style="margin-bottom:0">That's a race with 10 runners: 10 can win, then 9 are left for 2nd, then 8 for 3rd. The product <span class="m">5 · 4 · 3 · 2 · 1</span> is written <b>5!</b> (“5 factorial”). By definition, 0! = 1.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Order matters, or not?</h3>
+        <ul class="oo-list" style="margin:0">
+          <li><b>Permutations: order matters</b><span>Ranking, arranging, or giving different jobs. Choose <i>r</i> of <i>n</i>: <span class="m"><sub><i>n</i></sub>P<sub><i>r</i></sub> = <span class="fr"><span><i>n</i>!</span><span>(<i>n</i> − <i>r</i>)!</span></span></span></span></li>
+          <li><b>Combinations: order doesn't matter</b><span>Teams, committees, hands of cards. Divide out the <i>r</i>! orders of each group: <span class="m"><sub><i>n</i></sub>C<sub><i>r</i></sub> = <span class="fr"><span><i>n</i>!</span><span><i>r</i>! (<i>n</i> − <i>r</i>)!</span></span></span></span></li>
+        </ul>
+      </div>
+    </div>
+    <ol class="work" style="margin-top:14px">
+      <li>President, VP and treasurer from 8 people: <span class="m"><sub>8</sub>P<sub>3</sub> = 8 · 7 · 6 = 336</span> <span class="hint">different jobs, so order matters</span></li>
+      <li>A committee of 3 from 8 people: <span class="m"><sub>8</sub>C<sub>3</sub> = <span class="fr"><span>336</span><span>3!</span></span> = <span class="fr"><span>336</span><span>6</span></span> = 56</span> <span class="hint">same job, so divide out the 6 orders</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="ctp-h">
+    <h2 id="ctp-h">Practice: counting</h2>
+    <div class="practice" id="ctp-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-cm="mix" aria-pressed="true">Mixed</button><button type="button" class="choice" data-cm="fcp" aria-pressed="false">Counting principle</button><button type="button" class="choice" data-cm="perm" aria-pressed="false">Permutations</button><button type="button" class="choice" data-cm="comb" aria-pressed="false">Combinations</button></div>
+      <p class="big-q words" id="ctp-q"></p>
+      <div class="ans-row" style="flex-wrap:wrap"><input class="si" id="ctp-a" autocomplete="off" inputmode="numeric" style="width:8em" aria-label="Number of ways"><span>ways</span></div>
+      <div class="row"><button class="btn primary" id="ctp-check" type="button">Check</button><button class="btn" id="ctp-new" type="button">New problem</button><span class="hint" id="ctp-score" aria-live="polite"></span></div>
+      <p class="msg" id="ctp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pr-h">
+    <h2 id="pr-h">Probability rules</h2>
+    <p>When every outcome is equally likely, the probability of an event is the fraction of outcomes in it:</p>
+    <p class="statement m" style="text-align:center;font-size:1.15rem">P(<i>A</i>) = <span class="fr"><span>outcomes in <i>A</i></span><span>total outcomes</span></span></p>
+    <div class="mid-grid">
+      <figure class="card"><div id="dice-fig"></div>
+        <div class="chips-row" role="group" aria-label="Highlight a sum" id="dice-chips" style="justify-content:center"></div>
+        <figcaption class="hint" id="dice-read" aria-live="polite"></figcaption></figure>
+      <div class="card">
+        <ul class="oo-list" style="margin:0">
+          <li><b>Between 0 and 1</b><span>0 means impossible and 1 means certain.</span></li>
+          <li><b>Complement</b><span>“Not <i>A</i>” is everything else: <span class="m">P(not <i>A</i>) = 1 − P(<i>A</i>)</span>. Use it when “not” is easier to count, like “at least one”.</span></li>
+          <li><b>Addition rule</b><span><span class="m">P(<i>A</i> or <i>B</i>) = P(<i>A</i>) + P(<i>B</i>) − P(<i>A</i> and <i>B</i>)</span>. Subtract the overlap, or you count it twice.</span></li>
+          <li><b>Mutually exclusive</b><span>If <i>A</i> and <i>B</i> can't both happen, the overlap is 0 and you just add.</span></li>
+        </ul>
+      </div>
+    </div>
+    <ol class="work" style="margin-top:14px">
+      <li>Draw one card. P(heart or king) = <span class="m"><span class="fr"><span>13</span><span>52</span></span> + <span class="fr"><span>4</span><span>52</span></span> − <span class="fr"><span>1</span><span>52</span></span> = <span class="fr"><span>16</span><span>52</span></span> = <span class="fr"><span>4</span><span>13</span></span></span> <span class="hint">the king of hearts is in both</span></li>
+      <li>Roll two dice. P(sum isn't 7) = <span class="m">1 − <span class="fr"><span>6</span><span>36</span></span> = <span class="fr"><span>5</span><span>6</span></span></span> <span class="hint">complement</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="prp-h">
+    <h2 id="prp-h">Practice: probability rules</h2>
+    <div class="practice" id="prp-prac">
+      <p class="big-q words" id="prp-q"></p>
+      <div class="ans-row m" style="flex-wrap:wrap"><span id="prp-l"></span><input class="si" id="prp-a" autocomplete="off" style="width:6em" aria-label="Probability"></div>
+      <p class="hint" style="margin:0">Give a fraction like <code>4/13</code>, a decimal or a percent. A deck has 52 cards: 4 suits (hearts and diamonds are red) of 13 ranks, with 12 face cards (jacks, queens, kings).</p>
+      <div class="row"><button class="btn primary" id="prp-check" type="button">Check</button><button class="btn" id="prp-new" type="button">New problem</button><span class="hint" id="prp-score" aria-live="polite"></span></div>
+      <p class="msg" id="prp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="cp-h">
+    <h2 id="cp-h">Conditional probability and independence</h2>
+    <p><span class="m">P(<i>A</i> | <i>B</i>)</span> is read “the probability of <i>A</i> given <i>B</i>”. Once you know <i>B</i> happened, only the outcomes in <i>B</i> count, so <i>B</i> becomes the new total:</p>
+    <p class="statement m" style="text-align:center;font-size:1.15rem">P(<i>A</i> | <i>B</i>) = <span class="fr"><span>P(<i>A</i> and <i>B</i>)</span><span>P(<i>B</i>)</span></span></p>
+    <div class="mid-grid">
+      <div class="card">
+        <h3 style="margin-top:0">Reading a two-way table</h3>
+        <div class="pf-scroll"><table class="ptab tw">
+          <thead><tr><th></th><th>Pet</th><th>No pet</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><th>9th grade</th><td>30</td><td>20</td><td>50</td></tr>
+            <tr><th>10th grade</th><td>45</td><td>5</td><td>50</td></tr>
+            <tr><th>Total</th><td>75</td><td>25</td><td>100</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-bottom:0">P(pet | 10th grade) uses the 10th-grade row only: <span class="m"><span class="fr"><span>45</span><span>50</span></span> = 0.9</span>. P(10th grade | pet) uses the pet column only: <span class="m"><span class="fr"><span>45</span><span>75</span></span> = 0.6</span>. The order of the bar matters.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Independent events</h3>
+        <p style="margin-top:0"><i>A</i> and <i>B</i> are <b>independent</b> when knowing one happened doesn't change the chance of the other: <span class="m">P(<i>A</i> | <i>B</i>) = P(<i>A</i>)</span>. Then the multiplication rule is simple:</p>
+        <p class="statement m" style="text-align:center">P(<i>A</i> and <i>B</i>) = P(<i>A</i>) · P(<i>B</i>)</p>
+        <p style="margin-bottom:0">To test, compare both sides. In the table, P(pet) = 0.75 but P(pet | 10th grade) = 0.9, so having a pet and grade are <b>not</b> independent.</p>
+      </div>
+    </div>
+    <p style="margin-top:14px">The formula also works backwards. 50% of students play a sport, and 40% of those also play an instrument. What fraction do both?</p>
+    <div class="card bs-box" style="max-width:640px"><h3 style="margin-top:0">P(<i>A</i> | <i>B</i>) = 0.4 and P(<i>B</i>) = 0.5. Find P(<i>A</i> and <i>B</i>).</h3><div class="bs" style="grid-template-columns:auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1">P(<i>A</i> | <i>B</i>)</span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/4/span 1/span 1"><span class="bs-fr"><span>P(<i>A</i> and <i>B</i>)</span><span>P(<i>B</i>)</span></span></span><span class="bs-note" style="grid-area:1/6/span 1/span 1">the definition</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">0.4</span><span class="bs-rel" style="grid-area:2/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/4/span 1/span 1"><span class="bs-fr"><span>P(<i>A</i> and <i>B</i>)</span><span>0.5</span></span></span><span class="bs-note" style="grid-area:2/6/span 1/span 1">put in what you know</span><span class="bs-op bs-r" style="grid-area:3/2/span 1/span 1">0.5 ·</span><span class="bs-op bs-l" style="grid-area:3/4/span 1/span 1">0.5 ·</span><span class="bs-note" style="grid-area:3/6/span 1/span 1">multiply both sides by 0.5</span><span class="bs-rule" style="grid-area:4/2/span 1/span 1"></span><span class="bs-rule" style="grid-area:4/4/span 1/span 1"></span><span class="bs-r" style="grid-area:5/2/span 1/span 1">0.2</span><span class="bs-rel" style="grid-area:5/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/4/span 1/span 1">P(<i>A</i> and <i>B</i>)</span><span class="bs-wide" style="grid-area:6/1/span 1/-1"><span class="bs-t">So 20% of all students play a sport <b>and</b> an instrument.</span></span></div></div>
+  </section>
+
+  <section aria-labelledby="cpp-h">
+    <h2 id="cpp-h">Practice: conditional probability</h2>
+    <div class="practice" id="cpp-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-km="tab" aria-pressed="true">Two-way table</button><button type="button" class="choice" data-km="ind" aria-pressed="false">Independent?</button></div>
+      <div id="cpp-tab"></div>
+      <p class="big-q m" id="cpp-q"></p>
+      <div class="ans-row m" style="flex-wrap:wrap"><span id="cpp-l"></span><input class="si" id="cpp-a" autocomplete="off" style="width:6em" aria-label="Answer"></div>
+      <div class="chips-row" role="group" aria-label="Independent?" id="cpp-yn" hidden><span class="lbl-s">Independent?</span><button type="button" class="choice" data-yn="y" aria-pressed="false">Yes</button><button type="button" class="choice" data-yn="n" aria-pressed="false">No</button></div>
+      <p class="hint" style="margin:0" id="cpp-tip"></p>
+      <div class="row"><button class="btn primary" id="cpp-check" type="button">Check</button><button class="btn" id="cpp-new" type="button">New problem</button><span class="hint" id="cpp-score" aria-live="polite"></span></div>
+      <p class="msg" id="cpp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="nd-h">
+    <h2 id="nd-h">The normal distribution</h2>
+    <p>Many measurements (heights, test scores, errors) pile up in a symmetric bell shape around the mean <i>μ</i>. The standard deviation <i>σ</i> measures the spread. In a <b>normal distribution</b>, the <b>empirical rule</b> says how much data lies within 1, 2 and 3 standard deviations of the mean:</p>
+    <figure class="card" style="margin-bottom:14px">
+      <div class="chips-row" role="group" aria-label="Shade a region" style="justify-content:center"><button type="button" class="choice" data-sd="1" aria-pressed="true">Within 1<i>σ</i></button><button type="button" class="choice" data-sd="2" aria-pressed="false">Within 2<i>σ</i></button><button type="button" class="choice" data-sd="3" aria-pressed="false">Within 3<i>σ</i></button></div>
+      <div class="fn-fig" id="nd-fig"></div>
+      <figcaption class="hint" id="nd-read" aria-live="polite"></figcaption>
+    </figure>
+    <p>The curve is symmetric, so split the percentages in half: 34% on each side within 1<i>σ</i>, then 13.5% between 1<i>σ</i> and 2<i>σ</i>, then 2.35%, then 0.15% in each tail. Add the pieces you need.</p>
+    <h3><i>z</i>-scores</h3>
+    <p>A <b><i>z</i>-score</b> says how many standard deviations a value is from the mean. Positive is above the mean and negative is below:</p>
+    <p class="statement m" style="text-align:center;font-size:1.15rem"><i>z</i> = <span class="fr"><span><i>x</i> − <i>μ</i></span><span><i>σ</i></span></span></p>
+    <p>To go from a <i>z</i>-score back to a value, solve the formula for <i>x</i>. Test scores have mean 70 and standard deviation 8. What score has <span class="m"><i>z</i> = −1.5</span>?</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1"><i>z</i></span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/4/span 1/span 3"><span class="bs-fr"><span><i>x</i> − <i>μ</i></span><span><i>σ</i></span></span></span><span class="bs-note" style="grid-area:1/7/span 1/span 1">the <i>z</i>-score formula</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">−1.5</span><span class="bs-rel" style="grid-area:2/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/4/span 1/span 3"><span class="bs-fr"><span><i>x</i> − 70</span><span>8</span></span></span><span class="bs-note" style="grid-area:2/7/span 1/span 1">put in <i>z</i>, <i>μ</i> and <i>σ</i></span><span class="bs-op bs-r" style="grid-area:3/2/span 1/span 1">8 ·</span><span class="bs-op bs-l" style="grid-area:3/4/span 1/span 3">8 ·</span><span class="bs-note" style="grid-area:3/7/span 1/span 1">multiply both sides by 8</span><span class="bs-rule" style="grid-area:4/2/span 1/span 1"></span><span class="bs-rule" style="grid-area:4/4/span 1/span 2"></span><span class="bs-r" style="grid-area:5/2/span 1/span 1">−12</span><span class="bs-rel" style="grid-area:5/3/span 1/span 1">=</span><span class="bs-r" style="grid-area:5/4/span 1/span 1"><i>x</i></span><span class="bs-l" style="grid-area:5/5/span 1/span 1">− 70</span><span class="bs-op bs-r" style="grid-area:6/2/span 1/span 1">+ 70</span><span class="bs-op bs-l" style="grid-area:6/5/span 1/span 1">+ 70</span><span class="bs-note" style="grid-area:6/7/span 1/span 1">add 70 to both sides</span><span class="bs-rule" style="grid-area:7/2/span 1/span 1"></span><span class="bs-rule" style="grid-area:7/4/span 1/span 2"></span><span class="bs-r" style="grid-area:8/2/span 1/span 1">58</span><span class="bs-rel" style="grid-area:8/3/span 1/span 1">=</span><span class="bs-r" style="grid-area:8/4/span 1/span 1"><i>x</i></span></div></div>
+  </section>
+
+  <section aria-labelledby="ndp-h">
+    <h2 id="ndp-h">Practice: normal distributions</h2>
+    <div class="practice" id="ndp-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-nm="z" aria-pressed="true">Find <i>z</i></button><button type="button" class="choice" data-nm="x" aria-pressed="false">Find the value</button><button type="button" class="choice" data-nm="pct" aria-pressed="false">Empirical rule</button></div>
+      <p class="big-q words" id="ndp-q"></p>
+      <div class="fn-fig" id="ndp-fig"></div>
+      <div class="ans-row m" style="flex-wrap:wrap"><span id="ndp-l"></span><input class="si" id="ndp-a" autocomplete="off" style="width:6em" aria-label="Answer"><span id="ndp-u"></span></div>
+      <div class="row"><button class="btn primary" id="ndp-check" type="button">Check</button><button class="btn" id="ndp-new" type="button">New problem</button><span class="hint" id="ndp-score" aria-live="polite"></span></div>
+      <p class="msg" id="ndp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!--unitnav--><nav class="unit-pager subj-algebra" aria-label="More units"><a class="up-prev" href="trigonometry.html" rel="prev"><span class="up-lbl">← Previous</span><span class="up-name">Trig</span></a><a class="up-next" href="graphing-calculator.html" rel="next"><span class="up-lbl">Next →</span><span class="up-name">Graphing</span></a></nav><!--/unitnav-->
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <span class="foot-links"><a href="index.html">All tools</a> · <a href="index.html#contact">Contact</a></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const say = (el, cls, html) => { el.className = "msg " + cls; el.innerHTML = html; el.hidden = false; };
+  const ng = n => n < 0 ? "−" + -n : String(n);
+  const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+  const score = (id, r, t) => { $(id).textContent = `${r} of ${t} right`; };
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const Q = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; };
+  const qv = q => q.n / q.d;
+  const qH = q => q.d === 1 ? ng(q.n) : (q.n < 0 ? "−" : "") + fr(Math.abs(q.n), q.d);
+  const modeChips = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(sel).forEach(x => x.setAttribute("aria-pressed", String(x === b))); fn(b);
+  }));
+  const val = id => $(id).value.trim();
+  const near = (a, b, t = 1e-9) => Math.abs(a - b) < t;
+  const num = s => { s = String(s).replace(/[,\s]/g, "").replace(/[−–]/g, "-"); return /^-?\d*\.?\d+$/.test(s) ? +s : null; };
+  const comma = n => n.toLocaleString("en-US");
+  const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+  const P = (n, r) => fact(n) / fact(n - r), C = (n, r) => P(n, r) / fact(r);
+  // a probability typed as a fraction, decimal or percent
+  function parseP(s) {
+    s = String(s).replace(/\s+/g, "").replace(/[−–]/g, "-");
+    let m = s.match(/^(-?\d*\.?\d+)%$/); if (m) return { v: +m[1] / 100, exact: false };
+    m = s.match(/^(-?\d+)\/(\d+)$/); if (m) return +m[2] ? { v: +m[1] / +m[2], exact: true } : null;
+    m = s.match(/^-?\d*\.?\d+$/); if (m) return { v: +s, exact: (s.split(".")[1] || "").length <= 2 };
+    return null;
+  }
+  const enterTo = (id, btn) => $(id).addEventListener("keydown", e => { if (e.key === "Enter") $(btn).click(); });
+  const X = "<i>x</i>", MU = "<i>μ</i>", SG = "<i>σ</i>";
+
+  /* ---------- practice: counting ---------- */
+  let ct, ctMode = "mix", ctR = 0, ctT = 0;
+  const FCP = [
+    () => { const a = rnd(3, 7), b = rnd(2, 5), c = rnd(2, 4); return { q: `You have ${a} shirts, ${b} pairs of pants and ${c} pairs of shoes. How many different outfits can you make?`, ans: a * b * c, sum: a + b + c }; },
+    () => { const a = rnd(3, 6), b = rnd(2, 5), c = rnd(3, 6); return { q: `A lunch special is one of ${a} sandwiches, one of ${b} sides and one of ${c} drinks. How many different lunches are possible?`, ans: a * b * c, sum: a + b + c }; },
+    () => { const r = pick([3, 4]); return { q: `A lock code is ${r} digits, each from 0 to 9. Digits can repeat. How many codes are possible?`, ans: 10 ** r, norep: P(10, r), rep: true }; },
+    () => { const L = pick([2, 3]), D = pick([2, 3]); return { q: `A license plate is ${L} letters followed by ${D} digits. Letters and digits can repeat. How many plates are possible?`, ans: 26 ** L * 10 ** D, norep: P(26, L) * P(10, D), rep: true }; },
+  ];
+  const PERM = [
+    () => { const n = rnd(5, 12); return { q: `${n} runners are in a race. In how many ways can the gold, silver and bronze medals be awarded?`, n, r: 3 }; },
+    () => { const n = rnd(6, 10); return { q: `A club of ${n} members elects a president, a vice president, a secretary and a treasurer. Nobody holds two jobs. How many ways can this happen?`, n, r: 4 }; },
+    () => { const n = rnd(4, 7); return { q: `In how many different orders can you line up ${n} different books on a shelf?`, n, r: n }; },
+    () => { const n = rnd(6, 10), r = rnd(2, 4); return { q: `You have ${n} different photos and a frame with ${r} slots in a row. How many ways can you fill the frame?`, n, r }; },
+    () => ({ q: "A 4-digit code uses 4 different digits from 0 to 9. How many codes are possible?", n: 10, r: 4 }),
+  ];
+  const COMB = [
+    () => { const n = rnd(6, 12), r = rnd(2, 4); return { q: `A committee of ${r} people is chosen from ${n} volunteers. How many different committees are possible?`, n, r }; },
+    () => { const n = rnd(6, 12), r = rnd(2, 4); return { q: `A pizza place has ${n} toppings. How many pizzas can you make with exactly ${r} different toppings?`, n, r }; },
+    () => { const n = rnd(7, 12), r = rnd(2, 5); return { q: `You can bring ${r} of your ${n} books on a trip. How many different sets of books can you bring?`, n, r }; },
+    () => ({ q: "How many different 2-card hands can be dealt from a 52-card deck?", n: 52, r: 2 }),
+    () => { const n = rnd(8, 15); return { q: `A coach picks ${n === 8 ? 5 : pick([5, 3])} starters (all with the same job) from ${n} players. How many different groups of starters are possible?`, n, r: 0 }; },
+  ];
+  function ctNew() {
+    const kind = ctMode === "mix" ? pick(["fcp", "perm", "comb"]) : ctMode;
+    let e;
+    if (kind === "fcp") e = { kind, ...pick(FCP)() };
+    else {
+      e = { kind, ...pick(kind === "perm" ? PERM : COMB)() };
+      if (!e.r) e.r = +e.q.match(/picks (\d+)/)[1];
+      e.perm = P(e.n, e.r); e.comb = C(e.n, e.r); e.pow = e.n ** e.r; e.ans = kind === "perm" ? e.perm : e.comb;
+    }
+    ct = e; $("ctp-q").textContent = e.q;
+    $("ctp-a").value = ""; $("ctp-a").classList.remove("bad"); $("ctp-r").hidden = true;
+  }
+  modeChips("#ctp-prac [data-cm]", b => { ctMode = b.dataset.cm; ctNew(); });
+  enterTo("ctp-a", "ctp-check");
+  $("ctp-check").addEventListener("click", () => {
+    const r = $("ctp-r"), e = ct, g = num(val("ctp-a"));
+    if (g === null) { say(r, "info", "Type a whole number of ways."); return; }
+    ctT++;
+    const ok = g === e.ans; $("ctp-a").classList.toggle("bad", !ok);
+    const slots = e.kind !== "fcp" ? Array.from({ length: e.r }, (_, i) => e.n - i).join(" · ") : "";
+    if (ok) { ctR++; say(r, "ok", e.kind === "fcp" ? `Right: ${comma(e.ans)} ways.` : e.kind === "perm" ? `Right: <span class="m"><sub>${e.n}</sub>P<sub>${e.r}</sub> = ${slots} = ${comma(e.ans)}</span>.` : `Right: <span class="m"><sub>${e.n}</sub>C<sub>${e.r}</sub> = ${fr(comma(e.perm), e.r + "!")} = ${comma(e.ans)}</span>.`); }
+    else if (e.kind === "fcp" && g === e.sum) say(r, "no", "Each choice goes with every other choice, so multiply the counts instead of adding them.");
+    else if (e.kind === "fcp" && e.rep && g === e.norep) say(r, "no", "Repeats are allowed, so every slot has all of its choices: nothing gets used up.");
+    else if (e.kind === "fcp") say(r, "no", "Draw a slot for each choice, write how many ways each slot can be filled, and multiply.");
+    else if (e.kind === "comb" && g === e.perm) say(r, "no", `That counts each group once for every order. Here order doesn't matter, so divide by ${e.r}! = ${fact(e.r)}.`);
+    else if (e.kind === "perm" && g === e.comb) say(r, "no", "Here order matters: different places or jobs make different outcomes. Don't divide by the number of orders.");
+    else if (g === e.pow) say(r, "no", "Nobody can be picked twice, so each slot has one fewer choice than the one before.");
+    else if (g === fact(e.n) && e.r < e.n) say(r, "no", `${e.n}! arranges all ${e.n}, but only ${e.r} are picked. Stop after ${e.r} slots.`);
+    else say(r, "no", e.kind === "perm" ? `Order matters. Fill ${e.r} slots: ${e.n} choices for the first, then one fewer each time.` : `Order doesn't matter. Count the ordered ways first (${e.r} slots), then divide by ${e.r}! because each group shows up in ${e.r}! orders.`);
+    score("ctp-score", ctR, ctT);
+  });
+  $("ctp-new").addEventListener("click", ctNew);
+  ctNew();
+
+  /* ---------- figure: two-dice table ---------- */
+  {
+    let s = 7;
+    const chips = $("dice-chips");
+    chips.innerHTML = `<span class="lbl-s">Sum</span>` + Array.from({ length: 11 }, (_, i) => `<button type="button" class="choice sm" data-sum="${i + 2}" aria-pressed="${i + 2 === s}">${i + 2}</button>`).join("");
+    const draw = () => {
+      let h = `<table class="dice"><caption class="hint">Two dice: 36 equally likely outcomes</caption><thead><tr><th class="cnr">1st \\ 2nd</th>`;
+      for (let b = 1; b <= 6; b++) h += `<th>${b}</th>`;
+      h += "</tr></thead><tbody>";
+      for (let a = 1; a <= 6; a++) { h += `<tr><th>${a}</th>`; for (let b = 1; b <= 6; b++) h += `<td${a + b === s ? ' class="on"' : ""}>${a + b}</td>`; h += "</tr>"; }
+      $("dice-fig").innerHTML = h + "</tbody></table>";
+      const k = 6 - Math.abs(s - 7), q = Q(k, 36);
+      $("dice-read").innerHTML = `A sum of ${s} happens ${k} way${k > 1 ? "s" : ""} out of 36, so <span class="m">P(sum = ${s}) = ${fr(k, 36)}${q.d !== 36 ? " = " + qH(q) : ""}</span>.`;
+    };
+    modeChips("#dice-chips [data-sum]", b => { s = +b.dataset.sum; draw(); });
+    draw();
+  }
+
+  /* ---------- practice: probability rules ---------- */
+  let pr, prR = 0, prT = 0;
+  const SUITS = [["a heart", 13, "s"], ["a spade", 13, "s"], ["a club", 13, "s"], ["a diamond", 13, "s"], ["a red card", 26, "c"], ["a black card", 26, "c"]];
+  const RANKS = [["a king", 4], ["an ace", 4], ["a queen", 4], ["a 7", 4], ["a face card", 12]];
+  const PR = [
+    () => { const k = rnd(1, 5); return { q: `Roll one fair die. What is the probability of rolling a number greater than ${k}?`, l: `P(greater than ${k}) =`, ans: Q(6 - k, 6), hint: `A die has 6 equally likely outcomes. List the ones greater than ${k}.` }; },
+    () => { const k = rnd(1, 6); return { q: `Roll one fair die. What is the probability of <b>not</b> rolling a ${k}?`, l: `P(not ${k}) =`, ans: Q(5, 6), comp: true, hint: "Use the complement: 1 − P(rolling it)." }; },
+    () => { const s = rnd(2, 12); return { q: `Roll two fair dice. What is the probability that the sum is ${s}?`, l: `P(sum = ${s}) =`, ans: Q(6 - Math.abs(s - 7), 36), hint: "Use the table of 36 outcomes above and count the cells with that sum." }; },
+    () => { const s = rnd(8, 11); let k = 0; for (let t = s; t <= 12; t++) k += 6 - Math.abs(t - 7); return { q: `Roll two fair dice. What is the probability that the sum is at least ${s}?`, l: `P(sum ≥ ${s}) =`, ans: Q(k, 36), hint: `“At least ${s}” means ${s} or more. Count the cells for each of those sums and add.` }; },
+    () => { const s = pick([6, 7, 8]); return { q: `Roll two fair dice. What is the probability that the sum is <b>not</b> ${s}?`, l: `P(sum isn't ${s}) =`, ans: Q(36 - (6 - Math.abs(s - 7)), 36), comp: true, hint: `Use the complement: 1 − P(sum = ${s}).` }; },
+    () => ({ q: "Roll two fair dice. What is the probability of rolling doubles (both dice the same)?", l: "P(doubles) =", ans: Q(6, 36), hint: "Doubles are the diagonal of the table: (1, 1), (2, 2), and so on." }),
+    () => { const [sn, sc, st] = pick(SUITS), [rn, rc] = pick(RANKS), ov = st === "s" ? rc / 4 : rc / 2;
+      return { q: `Draw one card from a standard deck. What is the probability that it is ${sn} or ${rn}?`, l: "P =", ans: Q(sc + rc - ov, 52), add: Q(sc + rc, 52), hint: `There are ${sc} ${sn.replace(/^an? /, "")}s and ${rc} of the other kind, but ${ov} card${ov > 1 ? "s are" : " is"} both.` }; },
+    () => { const [a, b] = [["a king", "a queen"], ["an ace", "a 2"], ["a heart", "a spade"]][rnd(0, 2)], ca = a.includes("heart") || a.includes("spade") ? 13 : 4;
+      return { q: `Draw one card from a standard deck. What is the probability that it is ${a} or ${b}?`, l: "P =", ans: Q(2 * ca, 52), excl: true, hint: "A card can't be both, so the events are mutually exclusive: just add." }; },
+    () => { const pa = rnd(3, 6) / 10, pb = rnd(2, 5) / 10, pab = rnd(1, Math.round(Math.min(pa, pb) * 10) - 1) / 10;
+      return { q: `P(<i>A</i>) = ${pa}, P(<i>B</i>) = ${pb} and P(<i>A</i> and <i>B</i>) = ${pab}. Find P(<i>A</i> or <i>B</i>).`, l: "P(<i>A</i> or <i>B</i>) =", ans: Q(Math.round((pa + pb - pab) * 10), 10), add: Q(Math.round((pa + pb) * 10), 10), hint: "Use the addition rule." }; },
+    () => { const pa = rnd(3, 6) / 10, pb = rnd(2, 5) / 10, pab = rnd(1, Math.round(Math.min(pa, pb) * 10) - 1) / 10, por = Math.round((pa + pb - pab) * 10) / 10;
+      return { q: `P(<i>A</i>) = ${pa}, P(<i>B</i>) = ${pb} and P(<i>A</i> or <i>B</i>) = ${por}. Find P(<i>A</i> and <i>B</i>).`, l: "P(<i>A</i> and <i>B</i>) =", ans: Q(Math.round(pab * 10), 10), hint: "Put the three values into the addition rule and solve for P(<i>A</i> and <i>B</i>)." }; },
+  ];
+  function prNew() { pr = pick(PR)(); $("prp-q").innerHTML = pr.q; $("prp-l").innerHTML = pr.l; $("prp-a").value = ""; $("prp-a").classList.remove("bad"); $("prp-r").hidden = true; }
+  enterTo("prp-a", "prp-check");
+  $("prp-check").addEventListener("click", () => {
+    const r = $("prp-r"), e = pr, g = parseP(val("prp-a"));
+    if (!g) { say(r, "info", "Type a fraction like 4/13, a decimal like 0.25, or a percent like 25%."); return; }
+    prT++;
+    const a = qv(e.ans), ok = near(g.v, a) || (!g.exact && near(g.v, a, 0.0011));
+    $("prp-a").classList.toggle("bad", !ok);
+    if (ok) { prR++; say(r, "ok", `Right: ${qH(e.ans)}${e.ans.d > 1 && !near(g.v, a) ? ` (about ${g.v})` : ""}.`); }
+    else if (g.v < 0 || g.v > 1) say(r, "no", "A probability is always between 0 and 1 (or 0% and 100%).");
+    else if (e.add && near(g.v, qv(e.add))) say(r, "no", "The overlap got counted twice. Subtract P(both) once.");
+    else if (a !== 0.5 && near(g.v, 1 - a)) say(r, "no", "That's the probability that it <b>doesn't</b> happen. Check which one the question asks for.");
+    else say(r, "no", e.hint);
+    score("prp-score", prR, prT);
+  });
+  $("prp-new").addEventListener("click", prNew);
+  prNew();
+
+  /* ---------- practice: conditional probability ---------- */
+  let cp, cpMode = "tab", cpR = 0, cpT = 0, cpYN = null;
+  const CTX = [
+    [["9th grade", "10th grade"], ["Pet", "No pet"], "pet", "no pet"],
+    [["Juniors", "Seniors"], ["Drives", "Doesn't drive"], "drives", "doesn't drive"],
+    [["Adults", "Teens"], ["Likes coffee", "Doesn't"], "likes coffee", "doesn't like coffee"],
+    [["Morning class", "Afternoon class"], ["Passed", "Didn't pass"], "passed", "didn't pass"],
+  ];
+  const IND = [["a student has a part-time job", "a student plays a sport"], ["it rains", "the bus is late"], ["a customer buys coffee", "a customer buys a muffin"], ["a phone has a cracked screen", "a phone is more than 2 years old"]];
+  function cpNew() {
+    const tab = cpMode === "tab";
+    $("cpp-yn").hidden = tab; cpYN = null; document.querySelectorAll("#cpp-yn [data-yn]").forEach(b => b.setAttribute("aria-pressed", "false"));
+    if (tab) {
+      const [rows, cols, c1, c2] = pick(CTX), t = [[rnd(5, 45), rnd(5, 45)], [rnd(5, 45), rnd(5, 45)]];
+      const R = t.map(x => x[0] + x[1]), Cc = [t[0][0] + t[1][0], t[0][1] + t[1][1]], N = R[0] + R[1];
+      let h = `<div class="pf-scroll"><table class="ptab tw"><thead><tr><th></th><th>${cols[0]}</th><th>${cols[1]}</th><th>Total</th></tr></thead><tbody>`;
+      for (let i = 0; i < 2; i++) h += `<tr><th>${rows[i]}</th><td>${t[i][0]}</td><td>${t[i][1]}</td><td>${R[i]}</td></tr>`;
+      $("cpp-tab").innerHTML = h + `<tr><th>Total</th><td>${Cc[0]}</td><td>${Cc[1]}</td><td>${N}</td></tr></tbody></table></div>`;
+      const i = rnd(0, 1), j = rnd(0, 1), cn = [cols[0], cols[1]][j].toLowerCase(), rn = rows[i];
+      const kind = pick(["cgr", "rgc", "and", "one"]);
+      const C = { cgr: [`P(${cn} | ${rn})`, Q(t[i][j], R[i]), Q(t[i][j], Cc[j])], rgc: [`P(${rn} | ${cn})`, Q(t[i][j], Cc[j]), Q(t[i][j], R[i])], and: [`P(${rn} and ${cn})`, Q(t[i][j], N), null], one: [`P(${cn})`, Q(Cc[j], N), null] }[kind];
+      cp = { mode: "tab", kind, t, i, j, R, Cc, N, ans: C[1], swap: C[2], rn, cn };
+      $("cpp-q").innerHTML = `Pick one person from the table at random.`; $("cpp-q").classList.remove("m"); $("cpp-q").classList.add("words");
+      $("cpp-l").innerHTML = `${C[0]} =`; $("cpp-tip").textContent = "Give a fraction or a decimal.";
+    } else {
+      const [A, B] = pick(IND), pa = rnd(2, 8) / 10, pb = rnd(2, 8) / 10, prod = Math.round(pa * pb * 100) / 100, ind = Math.random() < 0.5;
+      let pab = prod;
+      if (!ind) { const lo = Math.max(0.01, Math.round((pa + pb - 1) * 100) / 100 + 0.01), hi = Math.min(pa, pb) - 0.01; do pab = Math.round((prod + pick([-1, 1]) * rnd(3, 12) / 100) * 100) / 100; while (pab < lo || pab > hi || near(pab, prod)); }
+      cp = { mode: "ind", pa, pb, pab, prod, ind, ans: Q(Math.round(prod * 100), 100) };
+      $("cpp-tab").innerHTML = "";
+      $("cpp-q").innerHTML = `<i>A</i>: ${A}. <i>B</i>: ${B}.<br>P(<i>A</i>) = ${pa}, P(<i>B</i>) = ${pb}, P(<i>A</i> and <i>B</i>) = ${pab}`; $("cpp-q").classList.remove("m"); $("cpp-q").classList.add("words");
+      $("cpp-l").innerHTML = "P(<i>A</i>) · P(<i>B</i>) ="; $("cpp-tip").textContent = "Multiply, then compare with P(A and B) and decide.";
+    }
+    $("cpp-a").value = ""; $("cpp-a").classList.remove("bad"); $("cpp-r").hidden = true;
+  }
+  modeChips("#cpp-prac [data-km]", b => { cpMode = b.dataset.km; cpNew(); });
+  modeChips("#cpp-yn [data-yn]", b => { cpYN = b.dataset.yn; });
+  enterTo("cpp-a", "cpp-check");
+  $("cpp-check").addEventListener("click", () => {
+    const r = $("cpp-r"), e = cp, g = parseP(val("cpp-a"));
+    if (!g) { say(r, "info", "Type a fraction like 3/8 or a decimal."); return; }
+    if (e.mode === "ind" && !cpYN) { say(r, "info", "Choose Yes or No too."); return; }
+    cpT++;
+    const a = qv(e.ans), okA = near(g.v, a) || (!g.exact && near(g.v, a, 0.0011));
+    $("cpp-a").classList.toggle("bad", !okA);
+    if (e.mode === "tab") {
+      if (okA) { cpR++; say(r, "ok", `Right: ${qH(e.ans)}${e.ans.d > 1 && !near(g.v, a) ? "" : ""}.`); }
+      else if (e.swap && near(g.v, qv(e.swap))) say(r, "no", `That's the other conditional. The part after the bar is what you know, so it's the new total: use the ${e.kind === "cgr" ? `“${e.rn}” row total, ${e.R[e.i]}` : `“${e.cn}” column total, ${e.Cc[e.j]}`}.`);
+      else if (e.kind !== "and" && near(g.v, e.t[e.i][e.j] / e.N)) say(r, "no", `That's P(both) out of everyone. “Given” shrinks the total to just the ${e.kind === "cgr" ? "row" : "column"} you know.`);
+      else say(r, "no", e.kind === "and" ? `Find the one cell that is both, and divide by the grand total ${e.N}.` : e.kind === "one" ? `Use the column total and the grand total ${e.N}.` : `Find the cell that is both, then divide by the total of the ${e.kind === "cgr" ? "row" : "column"} after the bar.`);
+    } else {
+      const okY = (cpYN === "y") === e.ind;
+      if (okA && okY) { cpR++; say(r, "ok", `Right. ${e.pa} · ${e.pb} = ${e.prod}, ${e.ind ? "which equals" : "which isn't"} P(<i>A</i> and <i>B</i>) = ${e.pab}, so <i>A</i> and <i>B</i> are ${e.ind ? "" : "<b>not</b> "}independent.`); }
+      else if (!okA) say(r, "no", near(g.v, e.pa + e.pb) ? "Multiply the two probabilities, don't add them." : `Multiply ${e.pa} · ${e.pb}.`);
+      else say(r, "no", `Compare: P(<i>A</i>) · P(<i>B</i>) = ${e.prod} and P(<i>A</i> and <i>B</i>) = ${e.pab}. Independent means these are equal.`);
+    }
+    score("cpp-score", cpR, cpT);
+  });
+  $("cpp-new").addEventListener("click", cpNew);
+  cpNew();
+
+  /* ---------- bell curve ---------- */
+  const REG = [0.15, 2.35, 13.5, 34, 34, 13.5, 2.35, 0.15];   // percent in (-inf,-3), (-3,-2), ..., (3, inf)
+  const pctBetween = (a, b) => { let s = 0; for (let k = 0; k < 8; k++) { const lo = k - 4, hi = k - 3; if (lo >= a && hi <= b) s += REG[k]; } return Math.round(s * 100) / 100; };
+  function bell(el, { lo = null, hi = null, ticks, regions = true, label = "" }) {
+    const W = 480, H = 230, pl = 10, pr = 10, base = 192, top = 16, zx = z => pl + (z + 3.7) / 7.4 * (W - pl - pr);
+    const pdf = z => Math.exp(-z * z / 2), yy = z => base - pdf(z) * (base - top);
+    let s = "";
+    if (lo !== null) { const a = Math.max(lo, -3.7), b = Math.min(hi, 3.7); let d = `M ${zx(a)} ${base}`; for (let i = 0; i <= 80; i++) { const z = a + (b - a) * i / 80; d += ` L ${zx(z).toFixed(1)} ${yy(z).toFixed(1)}`; } s += `<path class="nd-sh" d="${d} L ${zx(b)} ${base} Z"/>`; }
+    for (let k = -3; k <= 3; k++) s += `<line class="pg" x1="${zx(k)}" y1="${base}" x2="${zx(k)}" y2="${yy(k)}"/>`;
+    let d = ""; for (let i = 0; i <= 200; i++) { const z = -3.7 + 7.4 * i / 200; d += (i ? "L" : "M") + zx(z).toFixed(1) + " " + yy(z).toFixed(1); }
+    s += `<path class="pcurve" d="${d}"/><line class="pg ax" x1="${pl}" y1="${base}" x2="${W - pr}" y2="${base}"/>`;
+    for (let k = -3; k <= 3; k++) s += `<line class="pg ax" x1="${zx(k)}" y1="${base}" x2="${zx(k)}" y2="${base + 5}"/><text class="pn" x="${zx(k)}" y="${base + 20}" text-anchor="middle">${ticks(k)}</text>`;
+    if (regions) { const dy = [0, 30, -16, -64, -64, -16, 30, 0]; for (let k = 1; k < 7; k++) { const z = k - 3.5; s += `<text class="pn nd-p" x="${zx(z) + (Math.abs(z) > 2 ? Math.sign(z) * 12 : 0)}" y="${Math.abs(z) > 2 ? yy(z) - 14 : base + dy[k]}" text-anchor="middle">${REG[k]}%</text>`; } }
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="plane wv bl" style="width:100%;max-width:${W}px;height:auto" role="img" aria-label="${label}">${s}</svg>`;
+  }
+  const sdTick = k => k === 0 ? "μ" : `μ ${k < 0 ? "−" : "+"} ${Math.abs(k) === 1 ? "" : Math.abs(k)}σ`;
+  {
+    const show = k => {
+      bell($("nd-fig"), { lo: -k, hi: k, ticks: sdTick, label: `Normal curve with the middle ${k} standard deviations shaded.` });
+      $("nd-read").innerHTML = `About <b>${{ 1: 68, 2: 95, 3: 99.7 }[k]}%</b> of the data is within ${k} standard deviation${k > 1 ? "s" : ""} of the mean: between <span class="m">${sdTick(-k)}</span> and <span class="m">${sdTick(k)}</span>.`;
+    };
+    modeChips("#nd-h ~ figure [data-sd]", b => show(+b.dataset.sd));
+    show(1);
+  }
+
+  /* ---------- practice: normal distributions ---------- */
+  let nd, ndMode = "z", ndR = 0, ndT = 0;
+  const NCTX = [
+    () => ({ what: "Test scores", unit: "points", mu: rnd(14, 17) * 5, sg: pick([4, 5, 6, 8, 10]) }),
+    () => ({ what: "Adult heights", unit: "inches", mu: pick([64, 66, 69]), sg: pick([2, 3, 4]) }),
+    () => ({ what: "Battery lives", unit: "hours", mu: pick([20, 30, 40, 50]), sg: pick([2, 4, 5]) }),
+    () => ({ what: "Cereal box weights", unit: "ounces", mu: pick([16, 18, 20]), sg: pick([0.5, 1, 2]) }),
+  ];
+  const r2 = x => Math.round(x * 100) / 100, un = (n, c) => n === 1 ? c.unit.replace(/s$/, "") : c.unit;
+  function ndNew() {
+    const c = pick(NCTX)();
+    $("ndp-fig").innerHTML = "";
+    if (ndMode === "z" || ndMode === "x") {
+      const z = pick([-3, -2.5, -2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2, 2.5, 3, -1.25, 0.75, 1.75]), x = r2(c.mu + z * c.sg);
+      nd = { mode: ndMode, ...c, z, x, ans: ndMode === "z" ? z : x };
+      $("ndp-q").innerHTML = ndMode === "z" ? `${c.what} are normal with mean ${c.mu} and standard deviation ${c.sg} ${un(c.sg, c)}. Find the <i>z</i>-score of ${x} ${c.unit}.` : `${c.what} are normal with mean ${c.mu} and standard deviation ${c.sg} ${un(c.sg, c)}. What value has a <i>z</i>-score of ${ng(z)}?`;
+      $("ndp-l").innerHTML = ndMode === "z" ? "<i>z</i> =" : "<i>x</i> ="; $("ndp-u").textContent = ndMode === "z" ? "" : c.unit;
+    } else {
+      let a, b; do { a = rnd(-4, 3); b = rnd(a + 1, 4); } while (a === -4 && b === 4);
+      const val = k => r2(c.mu + k * c.sg), ans = pctBetween(a, b);
+      const q = a === -4 ? `below ${val(b)}` : b === 4 ? `above ${val(a)}` : `between ${val(a)} and ${val(b)}`;
+      nd = { mode: "pct", ...c, a, b, ans };
+      $("ndp-q").innerHTML = `${c.what} are normal with mean ${c.mu} and standard deviation ${c.sg} ${un(c.sg, c)}. About what percent are ${q} ${c.unit}?`;
+      $("ndp-l").textContent = ""; $("ndp-u").textContent = "%";
+      bell($("ndp-fig"), { ticks: k => String(val(k)), regions: false, label: "Normal curve with values marked at each standard deviation." });
+    }
+    $("ndp-a").value = ""; $("ndp-a").classList.remove("bad"); $("ndp-r").hidden = true;
+  }
+  modeChips("#ndp-prac [data-nm]", b => { ndMode = b.dataset.nm; ndNew(); });
+  enterTo("ndp-a", "ndp-check");
+  $("ndp-check").addEventListener("click", () => {
+    const r = $("ndp-r"), e = nd, g = num(val("ndp-a").replace(/%$/, ""));
+    if (g === null) { say(r, "info", "Type a number."); return; }
+    ndT++;
+    const ok = near(g, e.ans, e.mode === "pct" ? 0.051 : 0.006); $("ndp-a").classList.toggle("bad", !ok);
+    if (e.mode === "z") {
+      if (ok) { ndR++; say(r, "ok", `Right: <span class="m"><i>z</i> = ${fr(`${e.x} − ${e.mu}`, e.sg)} = ${ng(e.z)}</span>. That's ${Math.abs(e.z)} standard deviation${Math.abs(e.z) === 1 ? "" : "s"} ${e.z < 0 ? "below" : "above"} the mean.`); }
+      else if (near(g, -e.z)) say(r, "no", `Check the sign: ${e.x} is ${e.z < 0 ? "below" : "above"} the mean, so <i>z</i> is ${e.z < 0 ? "negative" : "positive"}.`);
+      else if (near(g, e.x - e.mu)) say(r, "no", `That's how far ${e.x} is from the mean. Divide by ${SG} = ${e.sg} to count standard deviations.`);
+      else say(r, "no", `Subtract the mean first, then divide by the standard deviation: <span class="m">${fr(`${X} − ${MU}`, SG)}</span>.`);
+    } else if (e.mode === "x") {
+      if (ok) { ndR++; say(r, "ok", `Right: <span class="m">${e.mu} ${e.z < 0 ? "−" : "+"} ${Math.abs(e.z)} · ${e.sg} = ${e.x}</span>.`); }
+      else if (near(g, r2(e.mu - e.z * e.sg))) say(r, "no", `Check the sign: <i>z</i> = ${ng(e.z)} is ${e.z < 0 ? "below" : "above"} the mean.`);
+      else if (near(g, r2(e.z * e.sg))) say(r, "no", `${ng(r2(e.z * e.sg))} is how far from the mean. Add the mean back on.`);
+      else if (near(g, r2(e.mu + e.z), 0.006) || near(g, r2(e.mu + e.sg / e.z), 0.006)) say(r, "no", `Multiply <i>z</i> by ${SG} before adding: ${X} = ${MU} + <i>z</i>${SG}.`);
+      else say(r, "no", `Put <i>z</i>, ${MU} and ${SG} into <span class="m"><i>z</i> = ${fr(`${X} − ${MU}`, SG)}</span> and solve for ${X}: multiply both sides by ${SG}, then add ${MU}.`);
+    } else {
+      if (ok) { ndR++; say(r, "ok", `Right: about ${e.ans}%.`); }
+      else if ([68, 95, 99.7].some(p => near(g, p, 0.05)) && !(e.a === -e.b)) say(r, "no", `${g}% is for a range centered on the mean. This range isn't centered, so add the pieces: 34, 13.5, 2.35 and 0.15 on each side.`);
+      else if (near(g, 100 - e.ans, 0.051)) say(r, "no", "That's the percent outside the range. Check which side the question asks about.");
+      else say(r, "no", `Find where each value sits on the curve (how many ${SG} from the mean), then add the pieces in between: 34% next to the mean, then 13.5%, 2.35% and 0.15%.`);
+    }
+    score("ndp-score", ndR, ndT);
+  });
+  $("ndp-new").addEventListener("click", ndNew);
+  ndNew();
+
+  window.__a2u10 = { ct: () => ct, pr: () => pr, cp: () => cp, nd: () => nd };   // used only by automated checks
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+
+<script>
+/* pop the practice out into a floating window that stays on screen while scrolling */
+document.querySelectorAll(".practice").forEach(prac => {
+  const sec = prac.closest("section"), h2 = sec && sec.querySelector("h2"); if (!h2) return;
+  const head = document.createElement("div"); head.className = "pop-head"; h2.before(head); head.append(h2);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "pop-btn";
+  btn.innerHTML = '<span aria-hidden="true">⧉</span> Pop out'; btn.title = "Keep the practice on screen while you scroll through the notes";
+  head.append(btn);
+  const ph = document.createElement("div"); ph.className = "pop-placeholder"; ph.hidden = true;
+  ph.innerHTML = '<p>The practice is in a floating window, so you can scroll up to the notes while you work. Your answers are kept.</p><button type="button" class="pop-btn">Put it back here</button>';
+  prac.after(ph);
+  const t0 = h2.textContent.replace(/^Practice:\s*/, "").trim() || "Practice", title = t0.charAt(0).toUpperCase() + t0.slice(1);
+  const panel = document.createElement("div"); panel.className = "float-panel"; panel.hidden = true;
+  panel.setAttribute("role", "region"); panel.setAttribute("aria-label", title + " (floating)");
+  panel.innerHTML = '<div class="fp-bar"><span class="fp-title"></span><button type="button" class="fp-min" aria-expanded="true">Minimize</button><button type="button" class="fp-dock">Put back</button></div><div class="fp-body"></div>';
+  panel.querySelector(".fp-title").textContent = title;
+  document.body.append(panel);
+  const body = panel.querySelector(".fp-body"), minBtn = panel.querySelector(".fp-min"), dockBtn = panel.querySelector(".fp-dock");
+  function popOut() {
+    body.append(prac); ph.hidden = false; panel.hidden = false; btn.hidden = true;
+    panel.classList.remove("min"); minBtn.textContent = "Minimize"; minBtn.setAttribute("aria-expanded", "true");
+    dockBtn.focus({ preventScroll: true });
+  }
+  function dock() {
+    ph.before(prac); ph.hidden = true; panel.hidden = true; btn.hidden = false;
+    panel.style.left = panel.style.top = ""; panel.style.right = panel.style.bottom = "";
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", popOut);
+  ph.querySelector("button").addEventListener("click", dock);
+  dockBtn.addEventListener("click", dock);
+  minBtn.addEventListener("click", () => {
+    const min = panel.classList.toggle("min");
+    minBtn.textContent = min ? "Expand" : "Minimize"; minBtn.setAttribute("aria-expanded", String(!min));
+  });
+  // drag by the title bar (not on phones, where it sits along the bottom)
+  const bar = panel.querySelector(".fp-bar"), narrow = window.matchMedia("(max-width: 640px)");
+  let drag = null;
+  bar.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || narrow.matches) return;
+    const r = panel.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    panel.style.left = r.left + "px"; panel.style.top = r.top + "px"; panel.style.right = "auto"; panel.style.bottom = "auto";
+    bar.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  bar.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const w = panel.offsetWidth, x = Math.min(Math.max(8 - w + 120, e.clientX - drag.dx), window.innerWidth - 120);
+    const y = Math.min(Math.max(8, e.clientY - drag.dy), window.innerHeight - 48);
+    panel.style.left = x + "px"; panel.style.top = y + "px";
+  });
+  const end = () => { drag = null; };
+  bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+});
+</script>
+
+<script>
+/* build an "On this page" list from the section headings */
+(() => {
+  const heads = [...document.querySelectorAll(".wrap section > h2[id], .wrap section > .pop-head > h2[id]")];
+  if (heads.length < 3) return;
+  const wrap = document.querySelector(".wrap"), nav = document.createElement("nav");
+  const subj = (document.querySelector(".subnav") || {}).className || "";
+  nav.className = "sidenav" + (/subj-algebra1/.test(subj) ? " subj-algebra1" : /subj-algebra/.test(subj) ? " subj-algebra" : /subj-geometry/.test(subj) ? " subj-geometry" : "");
+  nav.setAttribute("aria-label", "On this page");
+  nav.innerHTML = '<button type="button" class="sidenav-btn" aria-expanded="false" aria-controls="sidenav-panel">Contents</button><div class="sidenav-panel" id="sidenav-panel"><p class="sidenav-title">On this page</p><ol></ol></div>';
+  const ol = nav.querySelector("ol"), links = new Map();
+  heads.forEach(h => {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent.trim(); li.append(a); ol.append(li); links.set(h, a);
+  });
+  document.body.append(nav);
+  /*unitnav*/{ const tabs = [...document.querySelectorAll(".subtabs a")], hub = document.querySelector(".crumbs .subj-name"); if (tabs.length > 1) { const u = document.createElement("div"); u.className = "sidenav-units"; u.innerHTML = '<p class="sidenav-title"></p><ol></ol>'; u.firstChild.textContent = (hub ? hub.textContent.trim() : "Course") + " units"; const uol = u.querySelector("ol"); tabs.forEach(t => { const li = document.createElement("li"), a = document.createElement("a"); a.href = t.getAttribute("href"); a.textContent = t.textContent; if (t.getAttribute("aria-current") === "page") a.setAttribute("aria-current", "page"); li.append(a); uol.append(li); }); const pnl = nav.querySelector(".sidenav-panel"), place = () => { const host = nav.classList.contains("is-float") ? pnl : nav; if (u.parentNode !== host) host.append(u); }; new MutationObserver(place).observe(nav, { attributes: true, attributeFilter: ["class"] }); place(); } }
+  const btn = nav.querySelector(".sidenav-btn"), panel = nav.querySelector(".sidenav-panel");
+  let mode = "";
+  function layout() {
+    const r = wrap.getBoundingClientRect(), room = r.left, side = room >= 236;
+    const next = side ? "side" : "float";
+    if (next !== mode) {
+      mode = next; nav.classList.toggle("is-side", side); nav.classList.toggle("is-float", !side);
+      panel.hidden = !side; btn.setAttribute("aria-expanded", String(side));
+    }
+    if (side) nav.style.left = Math.max(12, r.left - 226) + "px"; else nav.style.left = "";
+  }
+  function setOpen(o) { if (mode !== "float") return; panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); }
+  btn.addEventListener("click", () => setOpen(panel.hidden));
+  ol.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && mode === "float" && !panel.hidden) { setOpen(false); btn.focus(); } });
+  document.addEventListener("click", e => { if (mode === "float" && !panel.hidden && !nav.contains(e.target)) setOpen(false); });
+  // highlight the section being read
+  let ticking = false;
+  function spy() {
+    ticking = false;
+    let cur = null;
+    for (const h of heads) { if (h.getBoundingClientRect().top <= 140) cur = h; }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6) cur = heads[heads.length - 1];   // at the very bottom
+    links.forEach((a, h) => { if (h === cur) { a.setAttribute("aria-current", "location"); } else a.removeAttribute("aria-current"); });
+    const on = cur && links.get(cur);
+    if (on && mode === "side") { const pr = panel.getBoundingClientRect(), ar = on.getBoundingClientRect(); if (ar.top < pr.top || ar.bottom > pr.bottom) on.scrollIntoView({ block: "nearest" }); }
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener("resize", () => { layout(); spy(); });
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+  layout(); spy();
+})();
+</script>
+
+</body>
+</html>
