@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.btn { font: 500 0.88rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); color: var(--sheet); }
+.step-n { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: center; }
+.ld-scroll { overflow-x: auto; padding: 4px 0; }
+.ld { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; row-gap: 2px; }
+.ld-c { padding: 3px 8px; text-align: center; white-space: nowrap; }
+.ld-c.dv { text-align: right; padding-right: 12px; }
+.ld-c.dd { border-top: 1.8px solid var(--ink); }
+.ld-c.dd.first { border-left: 1.8px solid var(--ink); border-top-left-radius: 10px; }
+.ld-c.q { color: var(--fig-a); font-weight: 600; }
+.ld-c.pr { color: var(--fig-b); border-bottom: 1.4px solid var(--ink); }
+.ld-c.rem { box-shadow: inset 0 0 0 1.5px var(--fig-b); border-radius: 5px; }
+.ld-c.hot { background: var(--mark); border-radius: 4px; }
+.caption { margin: 0; min-height: 3em; font-size: 0.98rem; }
+.pitfalls { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.pitfalls li { display: grid; gap: 2px; }
+.pitfalls b { font-weight: 600; }
+.pitfalls span { color: var(--muted); max-width: 64ch; }
+.syn-wrap { overflow-x: auto; display: grid; justify-content: center; padding: 6px 0; }
+.syn { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; }
+.sc { padding: 6px 8px; text-align: center; min-height: 2.4em; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.sc.cbox { border-right: 1.8px solid var(--ink); border-bottom: 1.8px solid var(--ink); color: var(--pen); font-weight: 600; margin-right: 6px; }
+.sc.mid { border-bottom: 1.8px solid var(--ink); color: var(--muted); }
+.sc.bot { font-weight: 600; }
+.sc.rbox { box-shadow: inset 0 0 0 1.8px var(--fig-b); border-radius: 4px; }
+.sc.good { background: rgba(47, 122, 74, 0.14); border-radius: 4px; }
+.sc.bad { background: rgba(168, 56, 42, 0.14); border-radius: 4px; }
+.si { width: 3.4em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.si:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.9rem; font-weight: 500; }
+.field input { font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; width: 100%; min-width: 0; }
+.tag { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mark); color: var(--ink); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: rgba(47, 122, 74, 0.12); color: var(--ink); }
+.msg.no { background: rgba(168, 56, 42, 0.1); color: var(--ink); }
+.msg.info { background: var(--pen-soft); color: var(--ink); }
+/* subject colors and the subject bar */
+:root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
+:root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+.subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
+.subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
+.subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font: 500 0.85rem var(--f-ui); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--subj); text-decoration: underline; }
+.crumbs .subj-name { font: 600 1.05rem var(--f-math); color: var(--subj); text-transform: uppercase; letter-spacing: 0.08em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtabs a { font: 500 0.85rem var(--f-ui); color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.subtabs a:hover { border-color: var(--subj); color: var(--subj); }
+.subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
+.subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+
+/* pop-out practice window */
+.pop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.pop-head h2 { margin-bottom: 14px; }
+.pop-btn { font: 500 0.85rem var(--f-ui); color: var(--pen); background: var(--sheet); border: 1px solid var(--pen); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pop-btn:hover { background: var(--pen-soft); }
+.pop-btn:focus-visible, .fp-bar button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pop-placeholder { border: 1.5px dashed var(--rule); border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; color: var(--muted); }
+.pop-placeholder p { margin: 0; max-width: 52ch; }
+.float-panel { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  width: min(500px, calc(100vw - 32px)); height: min(72vh, 680px); min-width: 300px; min-height: 160px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); resize: both; overflow: hidden; }
+.fp-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; background: var(--pen-soft); border-bottom: 1px solid var(--rule); cursor: move; user-select: none; touch-action: none; }
+.fp-title { flex: 1; min-width: 0; font: 600 0.95rem var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-bar button { font: 500 0.8rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.fp-bar button:hover { border-color: var(--pen); color: var(--pen); }
+.fp-body { flex: 1; overflow: auto; padding: 14px 16px 18px; overscroll-behavior: contain; }
+.float-panel .practice { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+.float-panel .tf-grid, .float-panel .fields { grid-template-columns: minmax(0, 1fr); }
+.float-panel.min { height: auto !important; min-height: 0; resize: none; }
+.float-panel.min .fp-body { display: none; }
+@media (max-width: 640px) {
+  .float-panel { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: auto !important; height: 55vh !important; min-width: 0; resize: none; top: auto !important; }
+  .fp-bar { cursor: default; }
+}
+.q-label { margin: 0 0 6px; font-weight: 500; font-size: 0.9rem; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { font: 500 0.85rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.choice:hover { border-color: var(--pen); color: var(--pen); }
+.choice[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.choice:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+/* subject: Algebra 1 */
+:root { --a1: #6b4a8a; --a1-soft: rgba(107, 74, 138, 0.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); } }
+:root[data-theme="dark"] { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); }
+.subj-algebra1 { --subj: var(--a1); --subj-soft: var(--a1-soft); }
+
+/* foundations page */
+h3.sub { margin: 22px 0 10px; font-size: 1.15rem; }
+.sets-fig { display: block; width: 100%; max-width: 620px; height: auto; margin: 4px auto 18px; }
+.sets-fig rect { fill: var(--sheet); stroke-width: 1.6; }
+.sets-fig .s-real { fill: var(--paper); stroke: var(--muted); }
+.sets-fig .s-rat { stroke: var(--fig-a); fill: var(--fig-a-soft); }
+.sets-fig .s-int, .sets-fig .s-whole, .sets-fig .s-nat { stroke: var(--fig-a); fill: var(--sheet); }
+.sets-fig .s-irr { stroke: var(--fig-b); fill: var(--fig-b-soft); }
+.sets-fig .nm { font: 600 14px var(--f-ui); fill: var(--ink); }
+.sets-fig .ex { font: 16px var(--f-math); fill: var(--muted); }
+.sets-fig .ex.big { font-size: 19px; fill: var(--ink); }
+.terms.wide div { grid-template-columns: 8.5em minmax(0, 1fr); }
+@media (max-width: 520px) { .terms.wide div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.oo-list { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: oo; display: grid; gap: 8px; }
+.oo-list li { counter-increment: oo; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; align-items: baseline; background: var(--sheet); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; }
+.oo-list li::before { content: counter(oo); grid-row: span 2; font: 600 1.4rem var(--f-math); color: var(--a1); }
+.oo-list b { font-weight: 600; }
+.oo-list span { color: var(--muted); font-size: 0.95rem; }
+.oo-lines { display: grid; gap: 4px; font-family: var(--f-math); font-size: 1.35rem; font-variant-numeric: lining-nums tabular-nums; overflow-x: auto; padding: 4px 0; }
+.oo-line { white-space: nowrap; color: var(--muted); }
+.oo-line.cur { color: var(--ink); }
+.oo-line .eq { display: inline-block; width: 1.3em; color: var(--muted); }
+.opb { font: inherit; color: inherit; background: var(--pen-soft); border: 1px solid var(--rule); border-radius: 6px; padding: 0 6px; margin: 0 1px; cursor: pointer; line-height: 1.35; }
+.opb:hover { border-color: var(--pen); color: var(--pen); }
+.opb:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.opb.ex { font-size: 0.85em; padding: 0 4px; }
+.opb.bad { border-color: var(--fig-b); background: var(--fig-b-soft); }
+.fresh { background: var(--mark); border-radius: 4px; padding: 0 3px; }
+.ptab { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); min-width: 600px; }
+.ptab th, .ptab td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.ptab thead th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.ptab tbody th { font-weight: 600; white-space: nowrap; }
+.ptab td.m { font-size: 1.05rem; white-space: nowrap; }
+.ptab td.w { color: var(--muted); font-size: 0.92rem; }
+.big-q { font-family: var(--f-math); font-size: 1.45rem; margin: 0; text-align: center; padding: 6px 0; }
+.big-q.words { font-family: var(--f-ui); font-size: 1.15rem; font-style: italic; }
+.choice.mathc { font: 1.05rem var(--f-math); padding: 6px 14px; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.86em; line-height: 1.15; margin: 0 2px; }
+.fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.ans-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-math); font-size: 1.25rem; }
+.ans-row .si { width: 4.2em; }
+.pf-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .pf-cards { grid-template-columns: minmax(0, 1fr); } }
+.pf-cards .card .pf-scroll table { min-width: 340px; }
+.pf .rs { font: 0.9rem var(--f-ui); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 6px 8px; width: 100%; max-width: 19em; }
+.pf .rs:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.pf .si { width: 3.6em; font-size: 0.98rem; padding: 3px 4px; }
+.pf tr.good td { background: rgba(47, 122, 74, 0.09); }
+.pf tr.bad td { background: rgba(168, 56, 42, 0.08); }
+.pf .rh { font-size: 0.84rem; color: var(--muted); margin-top: 4px; max-width: 26em; }
+.pf-prac table.pf { min-width: 520px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips-row .lbl-s { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+.sidenav.subj-algebra1 { --subj: var(--a1); }
+
+/* equation workbench */
+.wb { display: grid; gap: 12px; }
+.wb-own .wb-in { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; }
+.wb-lines { display: grid; grid-template-columns: max-content max-content max-content minmax(8em, 1fr); align-items: center; column-gap: 12px; row-gap: 2px; overflow-x: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; font: 1.3rem var(--f-math); font-variant-numeric: lining-nums; }
+.wb-l { display: contents; }
+.wb-l > span { padding: 5px 0; border-bottom: 1px dashed var(--rule); white-space: nowrap; }
+.wb-l:last-child > span { border-bottom: 0; }
+.wb-L { text-align: right; }
+.wb-rel { text-align: center; color: var(--muted); }
+.wb-note { font: 0.82rem var(--f-ui); color: var(--muted); padding-left: 8px !important; white-space: normal !important; }
+.wb-l:not(.cur) .wb-L, .wb-l:not(.cur) .wb-R { color: var(--muted); }
+.wb-l.cur .wb-note { color: var(--pen); font-weight: 600; }
+.wb-opbar { display: grid; gap: 8px; }
+.wb-oplbl { font-size: 0.9rem; font-weight: 500; }
+.wb-op { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 7px; padding: 8px 12px; }
+.wb-op:focus, .wb-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.wb-ask { background: var(--pen-soft); border-radius: 9px; padding: 12px 14px; }
+@media (max-width: 520px) { .wb-lines { font-size: 1.12rem; column-gap: 8px; } }
+.float-panel .wb-lines { font-size: 1.12rem; }
+.work .hint { font-family: var(--f-ui); font-size: 0.8rem; margin-left: 10px; }
+
+/* number line */
+.nl { display: grid; gap: 10px; }
+.nl-svg { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: manipulation; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; }
+.nl-axis { stroke: var(--ink); stroke-width: 1.6; }
+.nl-tip { fill: var(--ink); }
+.nl-tick { stroke: var(--ink); stroke-width: 1.2; }
+.nl-tick.z { stroke-width: 2.2; }
+.nl-num { font: 12.5px var(--f-math); fill: var(--muted); }
+.nl-sh { stroke: var(--pen); stroke-width: 6; stroke-linecap: butt; opacity: 0.85; }
+.nl-ah { fill: var(--pen); }
+.nl-dot { fill: var(--sheet); stroke: var(--pen); stroke-width: 3; cursor: pointer; }
+.nl-dot.closed { fill: var(--pen); }
+.nl-dot:focus { outline: none; } .nl-dot:focus-visible { stroke-width: 5; }
+.nl-ends { display: grid; gap: 6px; }
+.switch-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.switch-row input { accent-color: var(--pen); width: 18px; height: 18px; }
+.nl-card { margin: 0; display: grid; gap: 8px; }
+.nl-card figcaption { font-size: 0.92rem; color: var(--muted); }
+.nl-svg.static { cursor: default; }
+.nl-dot.sel { stroke: var(--fig-b); }
+/* coordinate planes, mapping diagrams, value tables */
+.plane { display: block; width: 100%; height: auto; max-width: 300px; margin: 0 auto; background: var(--sheet); }
+.pg { stroke: var(--rule); stroke-width: 0.8; }
+.pg.ax { stroke: var(--muted); stroke-width: 1.4; }
+.pn { font: 10.5px var(--f-math); fill: var(--muted); }
+.pcurve { fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pcurve.b { stroke: var(--fig-b); }
+.pcurve.a { stroke: var(--fig-a); }
+.pdot { fill: var(--pen); stroke: var(--pen); stroke-width: 2; }
+.pdot.open { fill: var(--sheet); }
+.pdot.b { fill: var(--fig-b); stroke: var(--fig-b); }
+.pvl { stroke: var(--fig-b); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.map-svg { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
+.moval { fill: var(--pen-soft); stroke: var(--muted); stroke-width: 1.2; }
+.marr { stroke: var(--ink); stroke-width: 1.4; }
+.mah { fill: var(--ink); }
+.mnum { font: 15px var(--f-math); fill: var(--ink); }
+.pcap { font: 600 11px var(--f-ui); fill: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+table.vt { border-collapse: collapse; margin: 0 auto; font: 1.05rem var(--f-math); background: var(--sheet); }
+table.vt th, table.vt td { border: 1px solid var(--rule); padding: 6px 14px; text-align: center; font-variant-numeric: tabular-nums; }
+table.vt th { background: var(--pen-soft); font-weight: 400; }
+.fn-fig { display: grid; justify-items: center; }
+.vlt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .vlt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wide-in { flex: 1 1 160px; min-width: 0; max-width: 18em; font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px; }
+.wide-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.rsel { font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 4px; }
+.dr-ans { display: grid; gap: 8px; }
+.gp-svg { cursor: crosshair; touch-action: manipulation; max-width: 360px; }
+.gp-pt { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 2; }
+.sl-tri { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 3; }
+.sl-lbl { font: 600 12px var(--f-ui); fill: var(--fig-a); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.slope-demo { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+.quad4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 760px) { .quad4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quad4 .plane { max-width: 160px; }
+/* Unit 6: systems */
+ul.tight { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 6px; }
+.quad3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 600px) { .quad3 { grid-template-columns: 1fr; } }
+.quad3 .plane { max-width: 170px; }
+.sysbox { display: grid; justify-items: start; gap: 4px; font: 1.25rem var(--f-math); font-variant-numeric: lining-nums; padding: 4px 0 4px 14px; border-left: 3px solid var(--pen); }
+.sysbox .lab, .iq-row .lab { font: 0.8rem var(--f-ui); color: var(--muted); margin-right: 6px; }
+.sw-lines { grid-template-columns: max-content max-content max-content max-content max-content minmax(8em, 1fr); }
+.sw-lines.static { grid-template-columns: repeat(5, max-content); font-size: 1.12rem; justify-content: start; padding: 8px 12px; }
+.wb-lab { color: var(--muted); font: 0.85rem var(--f-ui); align-self: center; }
+.sw { display: grid; gap: 12px; }
+.sw-own .wide-in { font-family: var(--f-mono); font-size: 0.95rem; flex: 1 1 150px; }
+.sb-wb .wb-start { display: none; }
+.choice-col { display: grid; gap: 8px; justify-items: start; }
+.choice-col .choice { border-radius: 10px; padding: 8px 16px; text-align: left; }
+.sysmini { display: inline-block; font: 1.08rem var(--f-math); line-height: 1.5; }
+.iq-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px 24px; align-items: start; }
+@media (max-width: 760px) { .iq-grid { grid-template-columns: 1fr; } }
+.iq-side { display: grid; gap: 10px; align-content: start; }
+.iq-row { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 9px; background: var(--paper); }
+.iq-row .m { font-size: 1.15rem; }
+.iq-lbl.b { fill: var(--fig-b); }
+.iq-lbl { fill: var(--pen); }
+.shade-a { fill: var(--pen); opacity: 0.15; }
+.shade-b { fill: var(--fig-b); opacity: 0.15; }
+.pcurve.dash { stroke-dasharray: 8 6; }
+.pcurve.thin { stroke-width: 1.4; opacity: 0.7; }
+.pcurve.same { stroke-width: 7; opacity: 0.3; }
+.step-q { margin: 0; font-size: 1rem; line-height: 1.55; }
+/* Unit 7: exponents */
+.why { display: grid; gap: 12px; }
+.why-sliders { gap: 10px 22px; }
+.why-sliders label, .sl-row { display: flex; align-items: center; gap: 10px; font: 1.05rem var(--f-math); }
+.why-sliders input[type=range], .sl-row input[type=range] { accent-color: var(--pen); width: 150px; max-width: 45vw; }
+.why-out { display: grid; gap: 8px; min-width: 0; }
+.why-eq { font-size: 1.3rem; line-height: 2.3; overflow-x: auto; padding-bottom: 4px; }
+s.cx { text-decoration: none; position: relative; color: var(--muted); }
+s.cx::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%; border-top: 2px solid var(--fig-b); transform: rotate(-38deg); }
+.ans-row .sup-in { align-self: flex-start; margin-top: -8px; font-size: 0.9rem; width: 3em; }
+.rad { font-size: 1.5rem; margin-right: -4px; }
+.exp-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.exp-demo .readout { gap: 12px; }
+</style>
+<title>Exponents and Exponential Functions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one textbook column; ruler-drawn figures beside each statement, proofs as ruled two-column charts, the quadrilateral family as a property grid. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --fig-a: #2e5e7e;
+  --fig-b: #a8382a;
+  --fig-a-soft: rgba(46, 94, 126, 0.12);
+  --fig-b-soft: rgba(168, 56, 42, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --fig-a: #86b4ff; --fig-b: #ff8a7e;
+    --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --fig-a: #86b4ff; --fig-b: #ff8a7e;
+  --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 44px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.6rem; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.m { font-family: var(--f-math); font-size: 1.07em; white-space: nowrap; }
+.m i { font-style: italic; }
+.seg { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+section { min-width: 0; }
+
+/* figures */
+svg.fig { display: block; width: 100%; height: auto; max-width: 300px; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+.cc { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb2 { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.arc-hl { stroke: var(--mark-edge); stroke-width: 7; fill: none; stroke-linecap: round; opacity: 0.85; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+
+/* vocabulary */
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+@media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.terms { display: grid; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+
+/* theorem list */
+.thms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.thms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.thms li:last-child { border-bottom: 0; }
+.thms b { font-weight: 600; }
+.thms .what { grid-column: 1; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+.thms .go { grid-column: 2; grid-row: 1; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .thms li { grid-template-columns: minmax(0, 1fr); } .thms .go { grid-column: 1; grid-row: auto; } }
+
+/* demo */
+.demo { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 28px; align-items: center; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.demo svg { max-width: 320px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke-width: 2.5; }
+.handle.a .knob, .handle.b .knob { stroke: var(--ink); }
+.handle.p .knob { stroke: var(--fig-b); }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.big { font-family: var(--f-math); font-size: 1.35rem; display: grid; gap: 2px; }
+.big .r1 { color: var(--fig-b); }
+.big .r2 { color: var(--fig-a); }
+.big .eq { color: var(--muted); font-size: 1.05rem; }
+
+/* theorem + proof blocks */
+.thm { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (max-width: 680px) { .thm { grid-template-columns: minmax(0, 1fr); } .thm svg.fig { margin: 0 auto; } }
+.thm .body { display: grid; gap: 10px; min-width: 0; }
+.statement { font-size: 1.02rem; background: var(--mark); border-radius: 6px; padding: 8px 12px; margin: 0; max-width: none; }
+.given { font-family: var(--f-math); font-size: 1.05rem; margin: 0; }
+.given b { font-family: var(--f-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.proofs { display: grid; gap: 18px; }
+
+table.pf { width: 100%; border-collapse: collapse; }
+.pf-scroll { overflow-x: auto; }
+.pf th { font-family: var(--f-math); font-weight: 600; font-size: 1rem; text-align: left; padding: 4px 10px 6px; border-bottom: 2px solid var(--ink); }
+.pf th:nth-child(2) { border-right: 2px solid var(--ink); }
+.pf td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 0.95rem; }
+.pf td:first-child { color: var(--muted); font-family: var(--f-math); width: 1.8em; padding-right: 2px; text-align: right; }
+.pf td:nth-child(2) { font-family: var(--f-math); font-size: 1.04rem; border-right: 2px solid var(--ink); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.steps li { max-width: 64ch; padding-left: 2px; }
+.aside { font-size: 0.93rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; margin: 0; }
+
+.cta { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cta p { margin: 0; }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 14px; border-radius: 7px; }
+.btn-link:hover { filter: brightness(1.08); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* polygon page additions */
+.mid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 680px) { .mid-grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.15rem; }
+.card .statement { font-size: 0.97rem; }
+.card svg.fig { margin: 0 auto; max-width: 280px; }
+.work { margin: 0; padding-left: 1.2em; display: grid; gap: 3px; font-family: var(--f-math); font-size: 1.03rem; }
+.work li::marker { color: var(--muted); font-family: var(--f-ui); font-size: 0.85rem; }
+#mid-demo { max-width: 340px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; stroke: var(--pen); }
+.dash { stroke-dasharray: 5 4; }
+table.names { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 auto; }
+table.names th, table.names td { padding: 4px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.names th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.names td:first-child { font-family: var(--f-math); text-align: right; color: var(--muted); }
+.vocab .terms div { grid-template-columns: 7em minmax(0, 1fr); }
+.pair-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.pair-figs figure, .quads figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.pair-figs figcaption, .quads figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (max-width: 520px) { .pair-figs { grid-template-columns: minmax(0, 1fr); } }
+table.formulas { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; min-width: 460px; }
+table.formulas th, table.formulas td { padding: 9px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.formulas th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.formulas td.m { font-size: 1.08rem; }
+table.formulas td:last-child { font-family: var(--f-math); color: var(--pen); font-variant-numeric: tabular-nums; }
+.stepper { display: inline-flex; align-items: center; gap: 12px; }
+.step-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 1.2rem var(--f-ui); cursor: pointer; }
+.step-btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.step-btn:disabled { opacity: 0.4; cursor: default; }
+.n-show { font-size: 1.05rem; }
+.n-show b { font-family: var(--f-math); font-size: 1.3rem; color: var(--pen); }
+.calc { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.98rem; }
+.calc b { font-family: var(--f-math); font-size: 1.1rem; color: var(--fig-b); }
+.quads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+@media (max-width: 760px) { .quads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+svg.fig.mini { max-width: 120px; }
+table.qtable { border-collapse: collapse; width: 100%; min-width: 720px; background: var(--sheet); border: 1px solid var(--rule); }
+table.qtable th, table.qtable td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: center; font-size: 0.88rem; vertical-align: middle; }
+table.qtable thead th { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+table.qtable tbody th { text-align: left; font-weight: 500; position: sticky; left: 0; background: var(--sheet); min-width: 13em; }
+table.qtable td.yes { color: var(--fig-a); font-size: 1.05rem; font-weight: 600; }
+table.qtable td.no { color: var(--muted); }
+table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--pen-soft); }
+/* "On this page" sidebar */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.sidenav { --subj: var(--pen); }
+.sidenav.subj-algebra { --subj: var(--alg); } .sidenav.subj-geometry { --subj: var(--geo); }
+.sidenav-panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; gap: 6px; max-height: calc(100vh - 120px); overflow-y: auto; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1); }
+.sidenav-title { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 6px 2px; }
+.sidenav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.sidenav a { display: block; font: 500 0.84rem/1.3 var(--f-ui); color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 7px; border-left: 3px solid transparent; }
+.sidenav a:hover { color: var(--ink); background: var(--paper); }
+.sidenav a[aria-current="location"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+.sidenav a:focus-visible, .sidenav-btn:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.sidenav.is-side { position: fixed; top: 84px; width: 210px; z-index: 20; }
+.sidenav.is-side .sidenav-panel { box-shadow: none; }
+.sidenav.is-float { position: fixed; z-index: 45; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-start; }
+.sidenav.is-float .sidenav-panel { width: min(300px, calc(100vw - 32px)); max-height: min(60vh, 460px); }
+.sidenav-btn { font: 600 0.85rem var(--f-ui); color: var(--sheet); background: var(--subj); border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.sidenav-btn:hover { filter: brightness(1.08); }
+.sidenav:not(.is-float) .sidenav-btn { display: none; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+
+<body>
+<div class="wrap">
+  <nav class="subnav subj-algebra1" aria-label="Algebra 1 topics">
+    <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-1.html">Algebra 1</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
+    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html">Functions</a><a href="linear-functions.html">Lines</a><a href="systems.html">Systems</a><a href="exponents.html" aria-current="page">Exponents</a></div>
+  </nav>
+  <header>
+    <p class="eyebrow">Unit 7</p>
+    <h1>Exponents and <em>Exponential Functions</em></h1>
+    <p class="lede">The exponent rules all come from counting factors. This unit covers the rules, zero and negative exponents, scientific notation and square roots, then functions that multiply by the same amount each step: exponential growth and decay, and geometric sequences.</p>
+  </header>
+
+  <section aria-labelledby="rules-h">
+    <h2 id="rules-h">Exponent rules</h2>
+    <p>An exponent counts how many times a base is multiplied: <span class="m"><i>x</i><sup>4</sup> = <i>x</i> · <i>x</i> · <i>x</i> · <i>x</i></span>. Every rule below comes from writing the factors out and counting them.</p>
+    <div class="pf-scroll"><table class="ptab">
+      <thead><tr><th>Rule</th><th>In symbols</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><th>Product</th><td class="m"><i>x</i><sup><i>m</i></sup> · <i>x</i><sup><i>n</i></sup> = <i>x</i><sup><i>m</i>+<i>n</i></sup></td><td class="m"><i>x</i><sup>3</sup> · <i>x</i><sup>4</sup> = <i>x</i><sup>7</sup></td></tr>
+        <tr><th>Quotient</th><td class="m"><span class="fr"><span><i>x</i><sup><i>m</i></sup></span><span><i>x</i><sup><i>n</i></sup></span></span> = <i>x</i><sup><i>m</i>−<i>n</i></sup></td><td class="m"><span class="fr"><span><i>x</i><sup>6</sup></span><span><i>x</i><sup>2</sup></span></span> = <i>x</i><sup>4</sup></td></tr>
+        <tr><th>Power of a power</th><td class="m">(<i>x</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>x</i><sup><i>mn</i></sup></td><td class="m">(<i>x</i><sup>2</sup>)<sup>5</sup> = <i>x</i><sup>10</sup></td></tr>
+        <tr><th>Power of a product</th><td class="m">(<i>ab</i>)<sup><i>n</i></sup> = <i>a</i><sup><i>n</i></sup><i>b</i><sup><i>n</i></sup></td><td class="m">(3<i>x</i>)<sup>2</sup> = 9<i>x</i><sup>2</sup></td></tr>
+        <tr><th>Power of a quotient</th><td class="m">(<span class="fr"><span><i>a</i></span><span><i>b</i></span></span>)<sup><i>n</i></sup> = <span class="fr"><span><i>a</i><sup><i>n</i></sup></span><span><i>b</i><sup><i>n</i></sup></span></span></td><td class="m">(<span class="fr"><span>2</span><span>5</span></span>)<sup>3</sup> = <span class="fr"><span>8</span><span>125</span></span></td></tr>
+        <tr><th>Zero exponent</th><td class="m"><i>x</i><sup>0</sup> = 1 <span class="hint">(<i>x</i> ≠ 0)</span></td><td class="m">7<sup>0</sup> = 1</td></tr>
+        <tr><th>Negative exponent</th><td class="m"><i>x</i><sup>−<i>n</i></sup> = <span class="fr"><span>1</span><span><i>x</i><sup><i>n</i></sup></span></span></td><td class="m">2<sup>−3</sup> = <span class="fr"><span>1</span><span>8</span></span></td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="sub">See why</h3>
+    <div class="practice why" id="why">
+      <div class="chips-row" role="group" aria-label="Rule"><span class="lbl-s">Rule</span><button type="button" class="choice" data-why="prod" aria-pressed="true">Product</button><button type="button" class="choice" data-why="quot" aria-pressed="false">Quotient</button><button type="button" class="choice" data-why="pow" aria-pressed="false">Power of a power</button><button type="button" class="choice" data-why="zero" aria-pressed="false">Zero</button><button type="button" class="choice" data-why="neg" aria-pressed="false">Negative</button></div>
+      <div class="row why-sliders"><label><span id="why-ml"><i>m</i></span> = <b id="why-mv"></b><input type="range" id="why-m" min="1" max="6" value="3"></label><label><i>n</i> = <b id="why-nv"></b><input type="range" id="why-n" min="1" max="5" value="2"></label></div>
+      <div class="why-out" id="why-out" aria-live="polite"></div>
+    </div>
+    <p class="aside" style="margin-top:12px">Watch the parentheses: <span class="m">(−3)<sup>2</sup> = 9</span> because the −3 is squared, but <span class="m">−3<sup>2</sup> = −9</span> because only the 3 is squared. And <span class="m">2<i>x</i><sup>3</sup></span> means 2 · <i>x</i><sup>3</sup>, not (2<i>x</i>)<sup>3</sup>.</p>
+  </section>
+
+  <section aria-labelledby="rp-h">
+    <h2 id="rp-h">Practice: simplify</h2>
+    <div class="practice" id="rp-prac">
+      <div class="chips-row" role="group" aria-label="Problem type"><span class="lbl-s">Type</span><button type="button" class="choice" data-rk="mix" aria-pressed="true">Mixed</button><button type="button" class="choice" data-rk="prod" aria-pressed="false">Product</button><button type="button" class="choice" data-rk="quot" aria-pressed="false">Quotient</button><button type="button" class="choice" data-rk="pow" aria-pressed="false">Powers</button><button type="button" class="choice" data-rk="neg" aria-pressed="false">Zero and negative</button></div>
+      <p class="big-q" id="rp-q"></p>
+      <div class="ans-row"><input class="si" id="rp-c" aria-label="coefficient" autocomplete="off" style="width:4em"><span><i>x</i></span><input class="si sup-in" id="rp-e" aria-label="exponent" autocomplete="off" style="width:3em"></div>
+      <p class="hint" style="margin:0">Type the number in front and the exponent. A fraction like 3/2 is fine. Negative exponents are fine too.</p>
+      <div class="row"><button class="btn primary" id="rp-check" type="button">Check</button><button class="btn" id="rp-new" type="button">New problem</button><span class="hint" id="rp-score" aria-live="polite"></span></div>
+      <p class="msg" id="rp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ev-h">
+    <h2 id="ev-h">Practice: evaluate</h2>
+    <div class="practice" id="ev-prac">
+      <p class="big-q" id="ev-q"></p>
+      <div class="ans-row"><span>=</span><input class="si" id="ev-a" aria-label="value" autocomplete="off" style="width:5em"></div>
+      <p class="hint" style="margin:0">Give an exact answer. Use a fraction like 1/8 when you need one.</p>
+      <div class="row"><button class="btn primary" id="ev-check" type="button">Check</button><button class="btn" id="ev-new" type="button">New problem</button><span class="hint" id="ev-score" aria-live="polite"></span></div>
+      <p class="msg" id="ev-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sci-h">
+    <h2 id="sci-h">Scientific notation</h2>
+    <p>Very big and very small numbers are written as <span class="m"><i>a</i> × 10<sup><i>n</i></sup></span>, where <span class="m">1 ≤ <i>a</i> &lt; 10</span> and <i>n</i> is an integer. The exponent counts how many places the decimal point moves.</p>
+    <div class="mid-grid">
+      <div class="card"><h3>Big numbers: positive exponent</h3><ol class="work"><li>93,000,000</li><li>Move the point 7 places left: 9.3</li><li>9.3 × 10<sup>7</sup></li></ol></div>
+      <div class="card"><h3>Small numbers: negative exponent</h3><ol class="work"><li>0.00052</li><li>Move the point 4 places right: 5.2</li><li>5.2 × 10<sup>−4</sup></li></ol></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h3>Multiplying and dividing</h3><p style="margin:0">Work with the numbers and the powers of 10 separately, then fix the number if it isn't between 1 and 10: <span class="m">(4 × 10<sup>3</sup>)(5 × 10<sup>6</sup>) = 20 × 10<sup>9</sup> = 2 × 10<sup>10</sup></span>.</p></div>
+  </section>
+
+  <section aria-labelledby="snp-h">
+    <h2 id="snp-h">Practice: scientific notation</h2>
+    <div class="practice" id="sn-prac">
+      <p class="big-q" id="sn-q"></p>
+      <div class="ans-row" id="sn-sci"><input class="si" id="sn-a" aria-label="number between 1 and 10" autocomplete="off" style="width:4.4em"><span>× 10</span><input class="si sup-in" id="sn-n" aria-label="power of ten" autocomplete="off" style="width:3em"></div>
+      <div class="ans-row" id="sn-std" hidden><span>=</span><input class="si" id="sn-s" aria-label="number in standard form" autocomplete="off" style="width:10em"></div>
+      <div class="row"><button class="btn primary" id="sn-check" type="button">Check</button><button class="btn" id="sn-new" type="button">New problem</button><span class="hint" id="sn-score" aria-live="polite"></span></div>
+      <p class="msg" id="sn-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="rad-h">
+    <h2 id="rad-h">Square roots and radicals</h2>
+    <p>A square root undoes squaring: <span class="m">√49 = 7</span> because 7<sup>2</sup> = 49. To simplify a square root, pull out the largest perfect square factor, using <span class="m">√(<i>ab</i>) = √<i>a</i> · √<i>b</i></span>.</p>
+    <div class="mid-grid">
+      <div class="card"><h3>Simplify √72</h3><ol class="work"><li>72 = 36 · 2 <span class="hint">36 is the largest perfect square factor</span></li><li>√72 = √36 · √2</li><li>= 6√2</li></ol></div>
+      <div class="card"><h3>Perfect squares to know</h3><p class="m" style="margin:0;line-height:1.8">4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144</p><p class="hint" style="margin:6px 0 0">Using a smaller one works too, it just takes more steps: √72 = √4 · √18 = 2√18 = 2 · 3√2 = 6√2.</p></div>
+    </div>
+    <p class="aside" style="margin-top:12px">Fractional exponents are another way to write roots: <span class="m"><i>x</i><sup>1/2</sup> = √<i>x</i></span> and <span class="m"><i>x</i><sup>1/3</sup> = ∛<i>x</i></span>. So <span class="m">8<sup>1/3</sup> = 2</span>.</p>
+  </section>
+
+  <section aria-labelledby="sqp-h">
+    <h2 id="sqp-h">Practice: simplify the radical</h2>
+    <div class="practice" id="sq-prac">
+      <p class="big-q" id="sq-q"></p>
+      <div class="ans-row"><input class="si" id="sq-o" aria-label="number outside the root" autocomplete="off" style="width:3.6em"><span class="rad">√</span><input class="si" id="sq-i" aria-label="number inside the root" autocomplete="off" style="width:3.6em"></div>
+      <p class="hint" style="margin:0">If nothing is left inside, put 1 inside. If nothing comes out, put 1 outside.</p>
+      <div class="row"><button class="btn primary" id="sq-check" type="button">Check</button><button class="btn" id="sq-new" type="button">New problem</button><span class="hint" id="sq-score" aria-live="polite"></span></div>
+      <p class="msg" id="sq-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="exf-h">
+    <h2 id="exf-h">Exponential functions</h2>
+    <p>A linear function <b>adds</b> the same amount at each step. An exponential function <b>multiplies</b> by the same amount. In <span class="m"><i>y</i> = <i>a</i> · <i>b</i><sup><i>x</i></sup></span>, <i>a</i> is the starting value (at <i>x</i> = 0) and <i>b</i> is the factor it's multiplied by each step.</p>
+    <div class="demo exp-demo">
+      <div id="ex-plot"></div>
+      <div class="readout">
+        <label class="sl-row"><span><i>a</i> = <b id="ex-av"></b></span><input type="range" id="ex-a" min="0.5" max="6" step="0.5" value="2"></label>
+        <label class="sl-row"><span><i>b</i> = <b id="ex-bv"></b></span><input type="range" id="ex-b" min="0.2" max="3" step="0.1" value="1.5"></label>
+        <div id="ex-read" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="mid-grid" style="margin-top:14px">
+      <div class="card"><h3>Growth: <i>b</i> &gt; 1</h3><p style="margin:0">The values rise faster and faster. <span class="m"><i>b</i> = 1.05</span> means 5% growth per step.</p></div>
+      <div class="card"><h3>Decay: 0 &lt; <i>b</i> &lt; 1</h3><p style="margin:0">The values shrink toward 0 but never reach it. <span class="m"><i>b</i> = 0.8</span> means 20% decay per step.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tb-h">
+    <h2 id="tb-h">Practice: linear or exponential?</h2>
+    <div class="practice" id="tb-prac">
+      <div id="tb-show"></div>
+      <div class="chips-row" role="group" aria-label="Kind of function"><button type="button" class="choice" data-tb="lin" aria-pressed="false">Linear</button><button type="button" class="choice" data-tb="exp" aria-pressed="false">Exponential</button><button type="button" class="choice" data-tb="neither" aria-pressed="false">Neither</button></div>
+      <div class="row"><button class="btn" id="tb-new" type="button">New problem</button><span class="hint" id="tb-score" aria-live="polite"></span></div>
+      <p class="msg" id="tb-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="gd-h">
+    <h2 id="gd-h">Growth and decay</h2>
+    <p>When something grows or shrinks by a <b>percent</b> each period, the factor is <span class="m"><i>b</i> = 1 + <i>r</i></span> for growth and <span class="m"><i>b</i> = 1 − <i>r</i></span> for decay, with the rate <i>r</i> written as a decimal.</p>
+    <div class="mid-grid">
+      <div class="card"><h3>A town of 8,000 grows 3% a year</h3><ol class="work"><li><i>a</i> = 8000, <i>r</i> = 0.03</li><li><i>b</i> = 1 + 0.03 = 1.03</li><li><i>y</i> = 8000(1.03)<sup><i>t</i></sup></li></ol></div>
+      <div class="card"><h3>A $20,000 car loses 15% a year</h3><ol class="work"><li><i>a</i> = 20000, <i>r</i> = 0.15</li><li><i>b</i> = 1 − 0.15 = 0.85</li><li><i>y</i> = 20000(0.85)<sup><i>t</i></sup></li></ol></div>
+    </div>
+    <p class="aside" style="margin-top:12px">Reading it backward: in <span class="m"><i>y</i> = 500(0.92)<sup><i>t</i></sup></span>, 0.92 is less than 1, so it's decay, and 1 − 0.92 = 0.08 means 8% per period.</p>
+  </section>
+
+  <section aria-labelledby="gdp-h">
+    <h2 id="gdp-h">Practice: growth and decay</h2>
+    <div class="practice" id="gd-prac">
+      <p class="step-q" id="gd-q"></p>
+      <div id="gd-read" hidden>
+        <div class="chips-row" role="group" aria-label="Growth or decay"><button type="button" class="choice" data-gd="growth" aria-pressed="false">Growth</button><button type="button" class="choice" data-gd="decay" aria-pressed="false">Decay</button></div>
+        <div class="ans-row"><span>Starting value</span><input class="si" id="gd-a0" aria-label="starting value" autocomplete="off" style="width:5.5em"><span>Rate</span><input class="si" id="gd-r0" aria-label="rate in percent" autocomplete="off" style="width:3.6em"><span>%</span></div>
+      </div>
+      <div id="gd-write" hidden>
+        <div class="ans-row"><span><i>y</i> =</span><input class="si" id="gd-a" aria-label="starting value a" autocomplete="off" style="width:5.5em"><span>(</span><input class="si" id="gd-b" aria-label="factor b" autocomplete="off" style="width:4em"><span>)<sup><i>t</i></sup></span></div>
+      </div>
+      <div class="row"><button class="btn primary" id="gd-check" type="button">Check</button><button class="btn" id="gd-new" type="button">New problem</button><span class="hint" id="gd-score" aria-live="polite"></span></div>
+      <p class="msg" id="gd-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="geo-h">
+    <h2 id="geo-h">Geometric sequences</h2>
+    <p>A <b>geometric sequence</b> multiplies by the same number, the <b>common ratio</b> <i>r</i>, to get each next term. It's the sequence version of an exponential function, the way an arithmetic sequence is the sequence version of a line.</p>
+    <div class="mid-grid">
+      <div class="card"><h3>3, 6, 12, 24, …</h3><ol class="work"><li><i>r</i> = 6 ÷ 3 = 2</li><li><i>a</i><sub><i>n</i></sub> = 3 · 2<sup><i>n</i>−1</sup></li><li><i>a</i><sub>8</sub> = 3 · 2<sup>7</sup> = 384</li></ol></div>
+      <div class="card"><h3>Arithmetic or geometric?</h3><p style="margin:0">Subtract neighbors: if the differences match, it's <b>arithmetic</b>. Divide neighbors: if the ratios match, it's <b>geometric</b>. 2, 6, 18, 54 has ratio 3. 2, 6, 10, 14 has difference 4.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="gsp-h">
+    <h2 id="gsp-h">Practice: geometric sequences</h2>
+    <div class="practice" id="gq-prac">
+      <p class="big-q" id="gq-q"></p>
+      <div class="ans-row"><span><i>r</i> =</span><input class="si" id="gq-r" aria-label="common ratio" autocomplete="off" style="width:4em"><span id="gq-tl"></span><input class="si" id="gq-t" aria-label="requested term" autocomplete="off" style="width:6em"></div>
+      <div class="row"><button class="btn primary" id="gq-check" type="button">Check</button><button class="btn" id="gq-new" type="button">New problem</button><span class="hint" id="gq-score" aria-live="polite"></span></div>
+      <p class="msg" id="gq-r2" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <span class="foot-links"><a href="index.html">All tools</a> · <a href="index.html#contact">Contact</a></span>
+  </footer>
+</div>
+
+<script>
+/* small coordinate-plane drawings shared by the Algebra 1 pages */
+window.Plot = (() => {
+  const ng = n => n < 0 ? "−" + -n : String(n);
+  // opts: {x0,x1,y0,y1,size,labels}; returns {svg(inner), X, Y}
+  function plane(o) {
+    const W = o.w || 260, H = o.h || 260, pad = 14, sx = (W - 2 * pad) / (o.x1 - o.x0), sy = (H - 2 * pad) / (o.y1 - o.y0);
+    const X = x => pad + (x - o.x0) * sx, Y = y => H - pad - (y - o.y0) * sy;
+    let g = "";
+    for (let x = Math.ceil(o.x0); x <= o.x1; x++) g += `<line class="pg${x === 0 ? " ax" : ""}" x1="${X(x)}" y1="${Y(o.y0)}" x2="${X(x)}" y2="${Y(o.y1)}"/>`;
+    for (let y = Math.ceil(o.y0); y <= o.y1; y++) g += `<line class="pg${y === 0 ? " ax" : ""}" x1="${X(o.x0)}" y1="${Y(y)}" x2="${X(o.x1)}" y2="${Y(y)}"/>`;
+    if (o.labels !== false) {
+      const st = o.step || (o.x1 - o.x0 > 12 ? 2 : 1);
+      for (let x = Math.ceil(o.x0 / st) * st; x <= o.x1; x += st) if (x) g += `<text class="pn" x="${X(x)}" y="${Math.min(Y(0) + 12, H - 2)}" text-anchor="middle">${ng(x)}</text>`;
+      for (let y = Math.ceil(o.y0 / st) * st; y <= o.y1; y += st) if (y) g += `<text class="pn" x="${Math.max(X(0) - 4, 9)}" y="${Y(y) + 3.5}" text-anchor="end">${ng(y)}</text>`;
+    }
+    const IX = p => o.x0 + (p - pad) / sx, IY = p => o.y0 + (H - pad - p) / sy;
+    return { W, H, X, Y, IX, IY, o, grid: g, svg: (inner, label) => `<svg class="plane" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || "Graph"}"><defs><clipPath id="clp${W}${H}"><rect x="${pad}" y="${pad}" width="${W - 2 * pad}" height="${H - 2 * pad}"/></clipPath></defs>${g}<g clip-path="url(#clp${W}${H})">${inner}</g></svg>` };
+  }
+  const path = (P, f, a, b, n = 160) => { let d = ""; for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x); if (!isFinite(y)) continue; d += (d ? "L" : "M") + P.X(x).toFixed(1) + " " + P.Y(y).toFixed(1); } return d; };
+  const dot = (P, x, y, cls = "") => `<circle class="pdot ${cls}" cx="${P.X(x)}" cy="${P.Y(y)}" r="4.2"/>`;
+  function at(svgEl, Q, ev) { const r = svgEl.getBoundingClientRect(); return [Q.IX((ev.clientX - r.left) * Q.W / r.width), Q.IY((ev.clientY - r.top) * Q.H / r.height)]; }
+  return { plane, path, dot, ng, at };
+})();
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const say = (el, cls, html) => { el.className = "msg " + cls; el.innerHTML = html; el.hidden = false; };
+  const P = window.Plot, ng = P.ng;
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const R = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; };
+  const rmul = (a, b) => R(a.n * b.n, a.d * b.d), rdiv = (a, b) => R(a.n * b.d, a.d * b.n);
+  const rpow = (a, k) => k >= 0 ? R(a.n ** k, a.d ** k) : R(a.d ** -k, a.n ** -k);
+  const req = (a, b) => a && b && a.n * b.d === b.n * a.d;
+  function parseRat(s) {
+    s = String(s).trim().replace(/[−–]/g, "-").replace(/[,\s]/g, "");
+    let m;
+    if ((m = /^([+-]?\d+)\/([+-]?\d+)$/.exec(s))) return +m[2] === 0 ? null : R(+m[1], +m[2]);
+    if ((m = /^([+-]?)(\d*)\.(\d+)$/.exec(s))) return R((m[1] === "-" ? -1 : 1) * +((m[2] || "0") + m[3]), 10 ** m[3].length);
+    if (/^[+-]?\d+$/.test(s)) return R(+s);
+    return null;
+  }
+  const parseInt2 = s => { s = String(s).trim().replace(/[−–]/g, "-"); return /^[+-]?\d+$/.test(s) ? +s : null; };
+  const fracH = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+  const rH = r => (r.n < 0 ? "−" : "") + (r.d === 1 ? Math.abs(r.n) : fracH(Math.abs(r.n), r.d));
+  const X = "<i>x</i>";
+  const sup = e => e === 1 ? "" : `<sup>${ng(e)}</sup>`;
+  const xp = (c, e) => (c === 1 ? "" : c === -1 ? "−" : ng(c)) + X + sup(e);
+  const scoreTxt = (r, t) => `${r} of ${t} right`;
+
+  /* ---------- see why ---------- */
+  let why = "prod";
+  const xs = (c, cross = 0) => Array.from({ length: c }, (_, i) => i < cross ? `<s class="cx">${X}</s>` : X).join(" · ");
+  function whyDraw() {
+    const mEl = $("why-m"), nEl = $("why-n");
+    $("why-m").parentElement.hidden = why === "zero";
+    if (why === "quot" && +nEl.value >= +mEl.value) mEl.value = Math.min(6, +nEl.value + 1), nEl.value = Math.min(+nEl.value, +mEl.value - 1);
+    if (why === "neg" && +mEl.value >= +nEl.value) nEl.value = Math.min(5, +mEl.value + 1), mEl.value = Math.min(+mEl.value, +nEl.value - 1);
+    const m = +mEl.value, n = +nEl.value;
+    $("why-mv").textContent = m; $("why-nv").textContent = n;
+    let eq, note;
+    if (why === "prod") { eq = `${X}<sup>${m}</sup> · ${X}<sup>${n}</sup> = (${xs(m)}) · (${xs(n)}) = ${X}<sup>${m + n}</sup>`; note = `${m} factors of <i>x</i> and then ${n} more: ${m} + ${n} = ${m + n} in all. Multiplying powers of the same base <b>adds</b> the exponents.`; }
+    else if (why === "quot") { eq = `${fracH(`${X}<sup>${m}</sup>`, `${X}<sup>${n}</sup>`)} = ${fracH(xs(m, n), xs(n, n))} = ${X}${sup(m - n)}`; note = `Each <i>x</i> on the bottom cancels one on the top. ${m} − ${n} = ${m - n} are left. Dividing <b>subtracts</b> the exponents.`; }
+    else if (why === "pow") { eq = `(${X}<sup>${m}</sup>)<sup>${n}</sup> = ${Array.from({ length: n }, () => `(${xs(m)})`).join(" · ")} = ${X}<sup>${m * n}</sup>`; note = `${n} groups of ${m} factors: ${m} × ${n} = ${m * n}. A power of a power <b>multiplies</b> the exponents.`; }
+    else if (why === "zero") { eq = `${fracH(`${X}<sup>${n}</sup>`, `${X}<sup>${n}</sup>`)} = ${fracH(xs(n, n), xs(n, n))} = 1`; note = `Everything cancels, so it equals 1. The quotient rule says it's ${X}<sup>${n} − ${n}</sup> = ${X}<sup>0</sup>. Both are right, so <b>${X}<sup>0</sup> = 1</b>.`; }
+    else { eq = `${fracH(`${X}<sup>${m}</sup>`, `${X}<sup>${n}</sup>`)} = ${fracH(xs(m, m), xs(n, m))} = ${fracH(1, `${X}${sup(n - m)}`)}`; note = `All ${m} on top cancel and ${n - m} are left on the bottom. The quotient rule says it's ${X}<sup>${m} − ${n}</sup> = ${X}<sup>−${n - m}</sup>. So <b>${X}<sup>−${n - m}</sup> = ${fracH(1, `${X}${sup(n - m)}`)}</b>.`; }
+    $("why-out").innerHTML = `<div class="why-eq m">${eq}</div><p class="hint" style="margin:0">${note}</p>`;
+  }
+  document.querySelectorAll("[data-why]").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("[data-why]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); why = b.dataset.why; whyDraw(); }));
+  $("why-m").addEventListener("input", whyDraw); $("why-n").addEventListener("input", whyDraw);
+  whyDraw();
+
+  /* ---------- practice: simplify with the rules ---------- */
+  let rp = null, rpK = "mix", rpR = 0, rpT = 0;
+  const cf = () => pick([1, 1, 2, 3, 4, 5, 6]);
+  const GEN = {
+    prod: () => { const c1 = cf(), c2 = cf(), a = rnd(1, 8), b = rnd(1, 8);
+      if (Math.random() < 0.3) { const e3 = rnd(1, 4); return { q: `${xp(c1, a)} · ${xp(c2, b)} · ${xp(1, e3)}`, c: R(c1 * c2), e: a + b + e3, rule: "prod", wrongE: a * b * e3 }; }
+      return { q: `${xp(c1, a)} · ${xp(c2, b)}`, c: R(c1 * c2), e: a + b, rule: "prod", wrongE: a * b }; },
+    quot: () => { const c2 = pick([1, 2, 3, 4]), k = pick([1, 2, 3, 5]), c1 = Math.random() < 0.7 ? c2 * k : pick([3, 5, 7]), b = rnd(1, 5), a = b + rnd(Math.random() < 0.2 ? -3 : 1, 6);
+      return { q: fracH(xp(c1, a), xp(c2, b)), c: R(c1, c2), e: a - b, rule: "quot", wrongE: a + b }; },
+    pow: () => { const c = pick([1, 2, 3, 4, -2]), a = rnd(1, 5), n = rnd(2, 4);
+      if (Math.random() < 0.3) { const b = rnd(1, 5); return { q: `(${xp(1, a)})<sup>${n}</sup> · ${xp(1, b)}`, c: R(1), e: a * n + b, rule: "pow", wrongE: a + n + b }; }
+      return { q: `(${xp(c, a)})<sup>${n}</sup>`, c: R(c ** n), e: a * n, rule: "pow", wrongE: a + n, wrongC: R(c * n) }; },
+    neg: () => pick([
+      () => { const a = rnd(2, 6), b = rnd(1, 9); return { q: `${xp(1, -a)} · ${xp(1, b)}`, c: R(1), e: b - a, rule: "prod" }; },
+      () => { const a = rnd(1, 4), n = rnd(2, 3); return { q: `(${xp(1, -a)})<sup>${n}</sup>`, c: R(1), e: -a * n, rule: "pow" }; },
+      () => { const c = rnd(2, 9), a = rnd(2, 7); return { q: `${c}${X}<sup>0</sup> · ${xp(1, a)}`, c: R(c), e: a, rule: "zero", wrongE: a, wrongC: R(1) }; },
+      () => { const c = pick([2, 3, 5]), a = rnd(1, 3), n = pick([-1, -2]); return { q: `(${xp(c, a)})<sup>${ng(n)}</sup>`, c: rpow(R(c), n), e: a * n, rule: "pow", wrongC: R(-(c ** -n)) }; },
+      () => { const a = rnd(1, 4), b = rnd(a + 1, 8), c = pick([4, 6, 8]); return { q: fracH(xp(c, a), xp(2, b)), c: R(c, 2), e: a - b, rule: "quot" }; },
+    ])(),
+  };
+  function rpNew() {
+    rp = GEN[rpK === "mix" ? pick(["prod", "quot", "pow", "neg", "pow", "prod"]) : rpK]();
+    $("rp-q").innerHTML = rp.q; $("rp-c").value = $("rp-e").value = ""; $("rp-r").hidden = true;
+  }
+  $("rp-check").addEventListener("click", () => {
+    const r = $("rp-r"), cs = $("rp-c").value.trim(), es = $("rp-e").value.trim();
+    const c = cs === "" ? R(1) : cs === "-" || cs === "−" ? R(-1) : parseRat(cs), e = es === "" ? 1 : parseInt2(es);
+    if (!c || e === null) { say(r, "info", "Type a number (or fraction) in front and a whole number for the exponent."); return; }
+    rpT++;
+    const okC = req(c, rp.c);
+    if (okC && (e === rp.e)) { rpR++; say(r, "ok", `Right: ${rp.e === 0 ? rH(rp.c) : (rp.c.d === 1 ? xp(rp.c.n, rp.e) : rH(rp.c) + X + sup(rp.e))}${rp.e < 0 ? `, which is also ${fracH(rH(rp.c), X + sup(-rp.e))}` : ""}.`); }
+    else if (!okC && rp.wrongC && req(c, rp.wrongC)) say(r, "no", rp.rule === "zero" ? `Only the ${X} is raised to the 0 power. ${X}<sup>0</sup> = 1, so the number in front stays.` : "The number inside the parentheses gets raised to the power too. Raising to a power is repeated multiplying, not multiplying by the exponent.");
+    else if (!okC) say(r, "no", `The exponent part is ${e === rp.e ? "right" : "not right yet either"}. For the number in front, ${rp.rule === "quot" ? "divide the numbers like a fraction and simplify." : "multiply the numbers."}`);
+    else if (rp.wrongE !== undefined && e === rp.wrongE) say(r, "no", rp.rule === "prod" ? "When you multiply powers of the same base, <b>add</b> the exponents. Write out the factors to see why." : rp.rule === "pow" ? "A power of a power <b>multiplies</b> the exponents: (" + X + "<sup>2</sup>)<sup>3</sup> is three groups of two." : "When you divide, <b>subtract</b> the bottom exponent from the top one.");
+    else say(r, "no", rp.rule === "quot" ? "Check the exponent: top minus bottom. It can be negative." : "Check the exponent. Watch the signs on negative exponents.");
+    $("rp-score").textContent = scoreTxt(rpR, rpT);
+  });
+  document.querySelectorAll("[data-rk]").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("[data-rk]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); rpK = b.dataset.rk; rpNew(); }));
+  ["rp-c", "rp-e"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") $("rp-check").click(); }));
+  $("rp-new").addEventListener("click", rpNew);
+  rpNew();
+
+  /* ---------- practice: evaluate ---------- */
+  let ev = null, evR = 0, evT = 0;
+  const EV = [
+    () => { const a = pick([2, 3, 4, 5, 10]), n = a === 10 ? rnd(1, 4) : rnd(1, 3); return { q: `${a}<sup>−${n}</sup>`, a: rpow(R(a), -n), h: `A negative exponent means 1 over the positive power: ${a}<sup>−${n}</sup> = ${fracH(1, `${a}<sup>${n}</sup>`)}.`, w: [R(-(a ** n)), R(-a * n)] }; },
+    () => { const a = rnd(2, 12), s = pick(["(", "-", ""]); return { q: s === "(" ? `(−${a})<sup>0</sup>` : s === "-" ? `−${a}<sup>0</sup>` : `${a}<sup>0</sup>`, a: R(s === "-" ? -1 : 1), h: s === "-" ? `Only the ${a} has the exponent: −${a}<sup>0</sup> = −(${a}<sup>0</sup>).` : "Anything (except 0) to the 0 power is 1.", w: [R(0)] }; },
+    () => { const a = rnd(2, 5), n = rnd(2, 4), paren = Math.random() < 0.5; return { q: paren ? `(−${a})<sup>${n}</sup>` : `−${a}<sup>${n}</sup>`, a: R(paren ? (-a) ** n : -(a ** n)), h: paren ? `The −${a} is inside the parentheses, so it is multiplied ${n} times. Count the negatives.` : `Without parentheses, only ${a} is raised to the power. Then the minus sign.`, w: [R(paren ? -((-a) ** n) : a ** n)] }; },
+    () => { const p = pick([1, 2, 3]), q = pick([2, 3, 4, 5]).valueOf(); if (p >= q || gcd(p, q) > 1) return EV[3](); const n = rnd(1, 3); return { q: `(${fracH(p, q)})<sup>−${n}</sup>`, a: rpow(R(p, q), -n), h: "A negative exponent on a fraction flips it, then the positive power applies.", w: [rpow(R(p, q), n)] }; },
+    () => { const a = pick([2, 3]), m = rnd(2, 6), n = -rnd(m + 1, m + 3); return { q: `${a}<sup>${m}</sup> · ${a}<sup>${ng(n)}</sup>`, a: rpow(R(a), m + n), h: `Same base, so add the exponents first: ${m} + (${ng(n)}) = ${ng(m + n)}.`, w: [] }; },
+    () => { const c = pick([[4, 2, 2], [9, 2, 3], [16, 2, 4], [25, 2, 5], [36, 2, 6], [49, 2, 7], [100, 2, 10], [8, 3, 2], [27, 3, 3], [64, 3, 4], [125, 3, 5], [16, 4, 2], [81, 4, 3]]); return { q: `${c[0]}<sup>1/${c[1]}</sup>`, a: R(c[2]), h: `An exponent of 1/${c[1]} means the ${c[1] === 2 ? "square" : c[1] === 3 ? "cube" : c[1] + "th"} root. What number ${c[1] === 2 ? "squared" : c[1] === 3 ? "cubed" : "to the " + c[1] + "th"} gives ${c[0]}?`, w: [R(c[0] / c[1])] }; },
+  ];
+  function evNew() { ev = pick(EV)(); $("ev-q").innerHTML = ev.q; $("ev-a").value = ""; $("ev-r").hidden = true; }
+  $("ev-check").addEventListener("click", () => {
+    const r = $("ev-r"), g = parseRat($("ev-a").value);
+    if (!g) { say(r, "info", "Type a number or a fraction like 1/8."); return; }
+    evT++;
+    if (req(g, ev.a)) { evR++; say(r, "ok", "Right."); }
+    else say(r, "no", ev.h);
+    $("ev-score").textContent = scoreTxt(evR, evT);
+  });
+  $("ev-a").addEventListener("keydown", e => { if (e.key === "Enter") $("ev-check").click(); });
+  $("ev-new").addEventListener("click", evNew);
+  evNew();
+
+  /* ---------- practice: scientific notation ---------- */
+  // a number is {D: digit string with no leading/trailing zeros, n}: value = D[0].D[1..] × 10^n
+  const withCommas = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  function stdStr(D, n) {
+    const L = D.length;
+    if (n >= L - 1) return withCommas(D + "0".repeat(n - (L - 1)));
+    if (n < 0) return "0." + "0".repeat(-n - 1) + D;
+    return withCommas(D.slice(0, n + 1)) + "." + D.slice(n + 1);
+  }
+  const mant = D => R(+D, 10 ** (D.length - 1));
+  const sciH = (a, n) => `${a} × 10<sup>${ng(n)}</sup>`;
+  const aStr = D => D.length === 1 ? D : D[0] + "." + D.slice(1);
+  const valueOf = (D, n) => n - (D.length - 1) >= 0 ? R(+D * 10 ** (n - (D.length - 1))) : R(+D, 10 ** ((D.length - 1) - n));
+  function randD(maxLen = 3) { let D; do { D = String(rnd(1, 9)) + (maxLen > 1 && Math.random() < 0.8 ? String(rnd(0, 99)).padStart(rnd(1, maxLen - 1), "0").slice(0, maxLen - 1) : ""); D = D.replace(/0+$/, ""); } while (!D); return D; }
+  let sn = null, snR = 0, snT = 0;
+  function snNew() {
+    const k = pick(["toSci", "toSci", "toStd", "mult", "div"]);
+    if (k === "toSci" || k === "toStd") { const D = randD(), n = pick([rnd(3, 9), -rnd(1, 7)]); sn = { k, D, n, val: valueOf(D, n) }; $("sn-q").innerHTML = k === "toSci" ? `Write ${stdStr(D, n)} in scientific notation.` : `Write ${sciH(aStr(D), n)} in standard form.`; }
+    else if (k === "mult") { const d1 = randD(2), d2 = randD(2), n1 = rnd(-6, 8), n2 = rnd(-6, 8); const v = rmul(mant(d1), mant(d2)); sn = { k, val: rmul(v, n1 + n2 >= 0 ? R(10 ** (n1 + n2)) : R(1, 10 ** -(n1 + n2))) }; $("sn-q").innerHTML = `(${sciH(aStr(d1), n1)})(${sciH(aStr(d2), n2)}) = ?`; }
+    else { const d2 = pick(["2", "4", "5", "8", "2.5".replace(".", "")]), d1 = randD(2), n1 = rnd(-4, 9), n2 = rnd(-6, 6); const v = rdiv(mant(d1), mant(d2)); sn = { k, val: rmul(v, n1 - n2 >= 0 ? R(10 ** (n1 - n2)) : R(1, 10 ** -(n1 - n2))) }; $("sn-q").innerHTML = `${fracH(sciH(aStr(d1), n1), sciH(aStr(d2), n2))} = ?`; }
+    if (sn.k !== "toSci" && sn.k !== "toStd") { const t = sn.val.n / sn.val.d; sn.n = Math.floor(Math.log10(Math.abs(t)) + 1e-9); }
+    $("sn-sci").hidden = sn.k === "toStd"; $("sn-std").hidden = sn.k !== "toStd";
+    $("sn-a").value = $("sn-n").value = $("sn-s").value = ""; $("sn-r").hidden = true;
+  }
+  const toPow = (a, n) => rmul(a, n >= 0 ? R(10 ** n) : R(1, 10 ** -n));
+  $("sn-check").addEventListener("click", () => {
+    const r = $("sn-r");
+    if (sn.k === "toStd") {
+      const g = parseRat($("sn-s").value); if (!g) { say(r, "info", "Type the number. Commas are fine."); return; }
+      snT++;
+      if (req(g, sn.val)) { snR++; say(r, "ok", "Right."); } else say(r, "no", sn.n > 0 ? `A positive exponent makes the number bigger: move the decimal point ${sn.n} places to the right, adding zeros as needed.` : `A negative exponent makes the number smaller: move the decimal point ${-sn.n} place${sn.n === -1 ? "" : "s"} to the left.`);
+      $("sn-score").textContent = scoreTxt(snR, snT); return;
+    }
+    const a = parseRat($("sn-a").value), n = parseInt2($("sn-n").value);
+    if (!a || n === null) { say(r, "info", "Type the number in the first box and the power of 10 in the second."); return; }
+    snT++;
+    const val = toPow(a, n), normal = a.n >= a.d && a.n < 10 * a.d;
+    if (req(val, sn.val) && normal) { snR++; say(r, "ok", "Right."); }
+    else if (req(val, sn.val)) say(r, "no", "That's equal, but it isn't scientific notation yet: the first number has to be at least 1 and less than 10. Move the decimal point and change the exponent to match.");
+    else if (n === -sn.n && n !== 0) say(r, "no", "Check the sign of the exponent. Big numbers get a positive exponent; numbers less than 1 get a negative one.");
+    else if (normal && Math.abs(n - sn.n) === 1) say(r, "no", "Close. Count the places the decimal point moves again.");
+    else say(r, "no", sn.k === "toSci" ? "Put the decimal point after the first nonzero digit, then count how many places it moved." : "Multiply (or divide) the first numbers, then the powers of 10: add the exponents to multiply, subtract to divide. Then make sure the first number is between 1 and 10.");
+    $("sn-score").textContent = scoreTxt(snR, snT);
+  });
+  ["sn-a", "sn-n", "sn-s"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") $("sn-check").click(); }));
+  $("sn-new").addEventListener("click", snNew);
+  snNew();
+
+  /* ---------- practice: simplify radicals ---------- */
+  const SQF = [1, 2, 3, 5, 6, 7, 10, 11, 13, 14, 15];
+  const sqFree = k => { for (let s = 2; s * s <= k; s++) if (k % (s * s) === 0) return false; return true; };
+  let sq = null, sqR = 0, sqT = 0;
+  function sqNew() { const k = Math.random() < 0.15 ? 1 : pick(SQF.slice(1)), s = rnd(2, k === 1 ? 15 : 10); sq = { s, k, n: s * s * k }; $("sq-q").innerHTML = `Simplify √${sq.n}`; $("sq-o").value = $("sq-i").value = ""; $("sq-r").hidden = true; }
+  $("sq-check").addEventListener("click", () => {
+    const r = $("sq-r"), os = $("sq-o").value.trim(), is = $("sq-i").value.trim(), o = os === "" ? 1 : parseInt2(os), i = is === "" ? 1 : parseInt2(is);
+    if (o === null || i === null || o < 1 || i < 1) { say(r, "info", "Type whole numbers in both boxes."); return; }
+    sqT++;
+    if (o === sq.s && i === sq.k) { sqR++; say(r, "ok", `Right: √${sq.n} = ${sq.k === 1 ? sq.s : `${sq.s}√${sq.k}`}${sq.k === 1 ? `, because ${sq.s}<sup>2</sup> = ${sq.n}` : ""}.`); }
+    else if (o * o * i === sq.n) say(r, "no", `That's equal to √${sq.n}, but ${i} still has a perfect square factor. Take it out too.`);
+    else if (o * i === sq.n || o * o === sq.n * i) say(r, "no", `The number outside comes out as a square root. Check: (outside)<sup>2</sup> × inside should give ${sq.n}.`);
+    else say(r, "no", `Not quite. Check your answer: (outside)<sup>2</sup> × inside should equal ${sq.n}. Look for the largest perfect square that divides ${sq.n}.`);
+    $("sq-score").textContent = scoreTxt(sqR, sqT);
+  });
+  ["sq-o", "sq-i"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") $("sq-check").click(); }));
+  $("sq-new").addEventListener("click", sqNew);
+  sqNew();
+
+  /* ---------- exponential explorer ---------- */
+  const EQ = P.plane({ x0: -3, x1: 5, y0: -2, y1: 18, w: 320, h: 320, step: 2 });
+  const fmt = v => { const r = Math.round(v * 100) / 100; return ng(r); };
+  function exDraw() {
+    const a = +$("ex-a").value, b = +$("ex-b").value, f = x => a * b ** x;
+    $("ex-av").textContent = a; $("ex-bv").textContent = b;
+    const lin = `<path class="pcurve b dash" d="${P.path(EQ, x => a + (a * b - a) * x, -4, 6, 2)}"/>`;
+    $("ex-plot").innerHTML = EQ.svg(`${lin}<path class="pcurve" d="${P.path(EQ, f, -3.2, 5.2, 200)}"/>${[0, 1, 2, 3].map(x => f(x) < 18.5 ? P.dot(EQ, x, f(x)) : "").join("")}`, `Graph of y = ${a} times ${b} to the x`);
+    const vals = [0, 1, 2, 3, 4].map(f);
+    const kind = b > 1 ? `<b>Growth</b>: each step multiplies by ${b}, an increase of ${Math.round((b - 1) * 100)}%.` : b < 1 ? `<b>Decay</b>: each step multiplies by ${b}, a decrease of ${Math.round((1 - b) * 100)}%. The values get close to 0 but never reach it.` : "<b>b = 1</b>: multiplying by 1 changes nothing, so it's a flat line.";
+    $("ex-read").innerHTML = `<div class="pf-scroll"><table class="vt"><tr><th><i>x</i></th>${vals.map((v, i) => `<td>${i}</td>`).join("")}</tr><tr><th><i>y</i></th>${vals.map(v => `<td>${fmt(v)}</td>`).join("")}</tr></table></div><p class="hint" style="margin:0">Starts at <i>a</i> = ${a} when <i>x</i> = 0. ${kind}</p><p class="hint" style="margin:0">The dashed line is the linear function through the same first two points. It adds ${fmt(a * b - a)} each step instead.</p>`;
+  }
+  $("ex-a").addEventListener("input", exDraw); $("ex-b").addEventListener("input", exDraw);
+  exDraw();
+
+  /* ---------- practice: linear or exponential ---------- */
+  let tb = null, tbR = 0, tbT = 0;
+  function tbNew() {
+    const kind = pick(["lin", "exp", "exp", "neither"]), x0 = pick([0, 1]);
+    let ys;
+    if (kind === "lin") { const m = pick([-6, -4, -3, 2, 3, 5, 7, 10]), c = rnd(-10, 20); ys = [0, 1, 2, 3, 4].map(i => c + m * i); }
+    else if (kind === "exp") { const o = pick([[1, 2], [3, 2], [2, 3], [5, 2], [1, 3], [4, 3], [160, R(1, 2)], [243, R(1, 3)], [1000, R(1, 10)], [256, R(1, 4)], [2, 5]]); ys = [0, 1, 2, 3, 4].map(i => { const b = typeof o[1] === "number" ? R(o[1]) : o[1], v = rmul(R(o[0]), rpow(b, i)); return v.n / v.d; }); }
+    else { const t = pick([() => { const c = rnd(-3, 5); return [0, 1, 2, 3, 4].map(i => i * i + c); }, () => [0, 1, 2, 3, 4].map(i => (i + 1) * (i + 2) / 2), () => { const c = rnd(1, 4); return [0, 1, 2, 3, 4].map(i => c * i * i * i + 1); }]); ys = t(); }
+    tb = { kind, xs: [0, 1, 2, 3, 4].map(i => i + x0), ys, answered: false };
+    $("tb-show").innerHTML = `<div class="pf-scroll"><table class="vt"><tr><th><i>x</i></th>${tb.xs.map(v => `<td>${v}</td>`).join("")}</tr><tr><th><i>y</i></th>${ys.map(v => `<td>${ng(Math.round(v * 1000) / 1000)}</td>`).join("")}</tr></table></div>`;
+    $("tb-r").hidden = true; document.querySelectorAll("[data-tb]").forEach(b => b.setAttribute("aria-pressed", "false"));
+  }
+  document.querySelectorAll("[data-tb]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-tb]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    const g = b.dataset.tb, r = $("tb-r"), right = g === tb.kind;
+    if (!tb.answered) { tb.answered = true; tbT++; if (right) tbR++; $("tb-score").textContent = `${tbR} of ${tbT} right the first time`; }
+    const diffs = tb.ys.slice(1).map((v, i) => ng(Math.round((v - tb.ys[i]) * 1000) / 1000)).join(", ");
+    const ratios = tb.ys.slice(1).map((v, i) => tb.ys[i] === 0 ? "—" : String(Math.round(v / tb.ys[i] * 1000) / 1000)).join(", ");
+    if (right) say(r, "ok", `Right. Differences: ${diffs}. Ratios: ${ratios}. ${tb.kind === "lin" ? "The differences are all the same." : tb.kind === "exp" ? "The ratios are all the same." : "Neither the differences nor the ratios stay the same."}`);
+    else say(r, "no", "Subtract each <i>y</i> from the next one. Are the differences all the same? If not, divide each <i>y</i> by the one before it. Are the ratios the same?");
+  }));
+  $("tb-new").addEventListener("click", tbNew);
+  tbNew();
+
+  /* ---------- practice: growth and decay ---------- */
+  let gd = null, gdR = 0, gdT = 0, gdPick = null;
+  const pctB = (r, up) => (up ? 100 + r : 100 - r) / 100;
+  const bStr = b => String(Math.round(b * 100) / 100);
+  const WTPL = [
+    () => { const a = pick([2400, 5000, 12000, 18500, 850]), r = pick([2, 3, 4, 5, 6]); return { q: `A town has ${withCommas(String(a))} people and grows ${r}% each year. Write a model for the population <i>y</i> after <i>t</i> years.`, a, b: pctB(r, true), r, up: true }; },
+    () => { const a = pick([18000, 24000, 32000]), r = pick([10, 12, 15, 20]); return { q: `A car is bought for $${withCommas(String(a))} and loses ${r}% of its value each year. Write a model for its value <i>y</i> after <i>t</i> years.`, a, b: pctB(r, false), r, up: false }; },
+    () => { const a = pick([50, 100, 250, 400]); return { q: `A culture starts with ${a} bacteria and doubles every hour. Write a model for the count <i>y</i> after <i>t</i> hours.`, a, b: 2, r: 100, up: true }; },
+    () => { const a = pick([200, 400, 500, 800]), r = pick([10, 20, 25, 30]); return { q: `A patient takes ${a} mg of a medicine, and ${r}% of what's left leaves the body each hour. Write a model for the amount <i>y</i> after <i>t</i> hours.`, a, b: pctB(r, false), r, up: false }; },
+    () => { const a = pick([1000, 1500, 3000, 6000]), r = pick([3, 4, 5, 7]); return { q: `$${withCommas(String(a))} is invested and earns ${r}% interest each year. Write a model for the balance <i>y</i> after <i>t</i> years.`, a, b: pctB(r, true), r, up: true }; },
+  ];
+  function gdNew() {
+    gdPick = null; document.querySelectorAll("[data-gd]").forEach(b => b.setAttribute("aria-pressed", "false"));
+    if (Math.random() < 0.5) {
+      const a = pick([500, 1200, 80, 25000, 3500, 60]), r = pick([2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30]), up = Math.random() < 0.5, b = pctB(r, up);
+      gd = { mode: "read", a, r, up, b };
+      $("gd-q").innerHTML = `For <span class="m"><i>y</i> = ${withCommas(String(a))}(${bStr(b)})<sup><i>t</i></sup></span>: is it growth or decay, what is the starting value, and what is the percent rate of change?`;
+    } else { gd = { mode: "write", ...pick(WTPL)() }; $("gd-q").innerHTML = gd.q; }
+    $("gd-read").hidden = gd.mode !== "read"; $("gd-write").hidden = gd.mode !== "write";
+    ["gd-a0", "gd-r0", "gd-a", "gd-b"].forEach(id => $(id).value = ""); $("gd-r").hidden = true;
+  }
+  document.querySelectorAll("[data-gd]").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("[data-gd]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); gdPick = b.dataset.gd; }));
+  const num = s => { const r = parseRat(String(s).replace(/[$%]/g, "")); return r ? r.n / r.d : null; };
+  $("gd-check").addEventListener("click", () => {
+    const r = $("gd-r");
+    if (gd.mode === "read") {
+      const a = num($("gd-a0").value), rt = num($("gd-r0").value);
+      if (!gdPick || a === null || rt === null) { say(r, "info", "Choose growth or decay, and fill in both boxes."); return; }
+      gdT++;
+      const probs = [];
+      if ((gdPick === "growth") !== gd.up) probs.push(gd.up ? `${bStr(gd.b)} is more than 1, so the amount gets bigger each step.` : `${bStr(gd.b)} is less than 1, so the amount gets smaller each step.`);
+      if (a !== gd.a) probs.push("The starting value is <i>a</i>, the number in front: it's what you get when <i>t</i> = 0.");
+      if (Math.abs(rt - gd.r) > 1e-9) probs.push(Math.abs(rt * 100 - gd.r) < 1e-9 ? `Write the rate as a percent: ${rt} is ${gd.r}%.` : `The rate is how far <i>b</i> is from 1: ${gd.up ? `${bStr(gd.b)} − 1` : `1 − ${bStr(gd.b)}`} as a percent.`);
+      if (!probs.length) { gdR++; say(r, "ok", `Right: ${gd.up ? "growth" : "decay"}, starting at ${withCommas(String(gd.a))}, ${gd.r}% per period.`); }
+      else say(r, "no", `<ul style="margin:0;padding-left:1.2em">${probs.map(p => `<li>${p}</li>`).join("")}</ul>`);
+    } else {
+      const a = num($("gd-a").value), b = num($("gd-b").value);
+      if (a === null || b === null) { say(r, "info", "Fill in both boxes. Use a decimal for the factor, like 1.05."); return; }
+      gdT++;
+      if (a === gd.a && Math.abs(b - gd.b) < 1e-9) { gdR++; say(r, "ok", `Right: <span class="m"><i>y</i> = ${withCommas(String(gd.a))}(${bStr(gd.b)})<sup><i>t</i></sup></span>.`); }
+      else if (a !== gd.a) say(r, "no", "<i>a</i> is the starting amount, the value when <i>t</i> = 0.");
+      else if (Math.abs(b - gd.r / 100) < 1e-9 || Math.abs(b - gd.r) < 1e-9) say(r, "no", `The factor isn't the rate itself. It's 1 ${gd.up ? "+" : "−"} the rate as a decimal.`);
+      else if (Math.abs(b - pctB(gd.r, !gd.up)) < 1e-9) say(r, "no", gd.up ? "It's growing, so the factor should be more than 1." : "It's shrinking, so the factor should be less than 1.");
+      else say(r, "no", "The factor is <i>b</i> = 1 + <i>r</i> for growth or 1 − <i>r</i> for decay, with <i>r</i> as a decimal. Doubling means multiplying by 2.");
+    }
+    $("gd-score").textContent = scoreTxt(gdR, gdT);
+  });
+  $("gd-new").addEventListener("click", gdNew);
+  gdNew();
+
+  /* ---------- practice: geometric sequences ---------- */
+  let gq = null, gqR = 0, gqT = 0;
+  function gqNew() {
+    const o = pick([[2, R(2)], [3, R(2)], [1, R(3)], [5, R(2)], [2, R(3)], [4, R(-2)], [3, R(-2)], [1, R(5)], [2, R(10)], [256, R(1, 2)], [729, R(1, 3)], [64, R(1, 2)], [-3, R(2)], [1000, R(1, 10)], [6, R(-1)]]);
+    const a1 = R(o[0]), r = o[1], k = rnd(6, 9);
+    const term = i => rmul(a1, rpow(r, i - 1));
+    gq = { a1, r, k, ans: term(k) };
+    $("gq-q").innerHTML = [1, 2, 3, 4].map(i => rH(term(i))).join(", ") + ", …";
+    $("gq-tl").innerHTML = `<i>a</i><sub>${k}</sub> =`;
+    $("gq-r").value = $("gq-t").value = ""; $("gq-r2").hidden = true;
+  }
+  $("gq-check").addEventListener("click", () => {
+    const r = $("gq-r2"), gr = parseRat($("gq-r").value), gt = parseRat($("gq-t").value);
+    if (!gr || !gt) { say(r, "info", "Fill in both boxes. Fractions like 1/2 are fine."); return; }
+    gqT++;
+    const okR = req(gr, gq.r), okT = req(gt, gq.ans);
+    if (okR && okT) { gqR++; say(r, "ok", `Right: <i>a</i><sub>${gq.k}</sub> = ${rH(gq.a1)} · (${rH(gq.r)})<sup>${gq.k - 1}</sup> = ${rH(gq.ans)}.`); }
+    else if (!okR) say(r, "no", req(gr, rdiv(R(1), gq.r)) ? "Divide the second term by the first, not the first by the second." : "Divide any term by the one before it. That's the ratio. Check the sign too.");
+    else if (req(gt, rmul(gq.a1, rpow(gq.r, gq.k)))) say(r, "no", `Count carefully: <i>a</i><sub>1</sub> is multiplied by <i>r</i> only ${gq.k - 1} times to reach <i>a</i><sub>${gq.k}</sub>.`);
+    else say(r, "no", `The ratio is right. Use <i>a</i><sub><i>n</i></sub> = <i>a</i><sub>1</sub> · <i>r</i><sup><i>n</i>−1</sup>, or keep multiplying by the ratio until you reach term ${gq.k}.`);
+    $("gq-score").textContent = scoreTxt(gqR, gqT);
+  });
+  ["gq-r", "gq-t"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") $("gq-check").click(); }));
+  $("gq-new").addEventListener("click", gqNew);
+  gqNew();
+
+  window.__u7 = { rp: () => rp, setRK: k => { rpK = k; }, ev: () => ev, sn: () => sn, sq: () => sq, tb: () => tb, gd: () => gd, gq: () => gq, valueOf, stdStr };   // used only by automated checks
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+
+<script>
+/* pop the practice out into a floating window that stays on screen while scrolling */
+document.querySelectorAll(".practice").forEach(prac => {
+  const sec = prac.closest("section"), h2 = sec && sec.querySelector("h2"); if (!h2) return;
+  const head = document.createElement("div"); head.className = "pop-head"; h2.before(head); head.append(h2);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "pop-btn";
+  btn.innerHTML = '<span aria-hidden="true">⧉</span> Pop out'; btn.title = "Keep the practice on screen while you scroll through the notes";
+  head.append(btn);
+  const ph = document.createElement("div"); ph.className = "pop-placeholder"; ph.hidden = true;
+  ph.innerHTML = '<p>The practice is in a floating window, so you can scroll up to the notes while you work. Your answers are kept.</p><button type="button" class="pop-btn">Put it back here</button>';
+  prac.after(ph);
+  const t0 = h2.textContent.replace(/^Practice:\s*/, "").trim() || "Practice", title = t0.charAt(0).toUpperCase() + t0.slice(1);
+  const panel = document.createElement("div"); panel.className = "float-panel"; panel.hidden = true;
+  panel.setAttribute("role", "region"); panel.setAttribute("aria-label", title + " (floating)");
+  panel.innerHTML = '<div class="fp-bar"><span class="fp-title"></span><button type="button" class="fp-min" aria-expanded="true">Minimize</button><button type="button" class="fp-dock">Put back</button></div><div class="fp-body"></div>';
+  panel.querySelector(".fp-title").textContent = title;
+  document.body.append(panel);
+  const body = panel.querySelector(".fp-body"), minBtn = panel.querySelector(".fp-min"), dockBtn = panel.querySelector(".fp-dock");
+  function popOut() {
+    body.append(prac); ph.hidden = false; panel.hidden = false; btn.hidden = true;
+    panel.classList.remove("min"); minBtn.textContent = "Minimize"; minBtn.setAttribute("aria-expanded", "true");
+    dockBtn.focus({ preventScroll: true });
+  }
+  function dock() {
+    ph.before(prac); ph.hidden = true; panel.hidden = true; btn.hidden = false;
+    panel.style.left = panel.style.top = ""; panel.style.right = panel.style.bottom = "";
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", popOut);
+  ph.querySelector("button").addEventListener("click", dock);
+  dockBtn.addEventListener("click", dock);
+  minBtn.addEventListener("click", () => {
+    const min = panel.classList.toggle("min");
+    minBtn.textContent = min ? "Expand" : "Minimize"; minBtn.setAttribute("aria-expanded", String(!min));
+  });
+  // drag by the title bar (not on phones, where it sits along the bottom)
+  const bar = panel.querySelector(".fp-bar"), narrow = window.matchMedia("(max-width: 640px)");
+  let drag = null;
+  bar.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || narrow.matches) return;
+    const r = panel.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    panel.style.left = r.left + "px"; panel.style.top = r.top + "px"; panel.style.right = "auto"; panel.style.bottom = "auto";
+    bar.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  bar.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const w = panel.offsetWidth, x = Math.min(Math.max(8 - w + 120, e.clientX - drag.dx), window.innerWidth - 120);
+    const y = Math.min(Math.max(8, e.clientY - drag.dy), window.innerHeight - 48);
+    panel.style.left = x + "px"; panel.style.top = y + "px";
+  });
+  const end = () => { drag = null; };
+  bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+});
+</script>
+
+<script>
+/* build an "On this page" list from the section headings */
+(() => {
+  const heads = [...document.querySelectorAll(".wrap section > h2[id], .wrap section > .pop-head > h2[id]")];
+  if (heads.length < 3) return;
+  const wrap = document.querySelector(".wrap"), nav = document.createElement("nav");
+  const subj = (document.querySelector(".subnav") || {}).className || "";
+  nav.className = "sidenav" + (/subj-algebra1/.test(subj) ? " subj-algebra1" : /subj-algebra/.test(subj) ? " subj-algebra" : /subj-geometry/.test(subj) ? " subj-geometry" : "");
+  nav.setAttribute("aria-label", "On this page");
+  nav.innerHTML = '<button type="button" class="sidenav-btn" aria-expanded="false" aria-controls="sidenav-panel">Contents</button><div class="sidenav-panel" id="sidenav-panel"><p class="sidenav-title">On this page</p><ol></ol></div>';
+  const ol = nav.querySelector("ol"), links = new Map();
+  heads.forEach(h => {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent.trim(); li.append(a); ol.append(li); links.set(h, a);
+  });
+  document.body.append(nav);
+  const btn = nav.querySelector(".sidenav-btn"), panel = nav.querySelector(".sidenav-panel");
+  let mode = "";
+  function layout() {
+    const r = wrap.getBoundingClientRect(), room = r.left, side = room >= 236;
+    const next = side ? "side" : "float";
+    if (next !== mode) {
+      mode = next; nav.classList.toggle("is-side", side); nav.classList.toggle("is-float", !side);
+      panel.hidden = !side; btn.setAttribute("aria-expanded", String(side));
+    }
+    if (side) nav.style.left = Math.max(12, r.left - 226) + "px"; else nav.style.left = "";
+  }
+  function setOpen(o) { if (mode !== "float") return; panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); }
+  btn.addEventListener("click", () => setOpen(panel.hidden));
+  ol.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && mode === "float" && !panel.hidden) { setOpen(false); btn.focus(); } });
+  document.addEventListener("click", e => { if (mode === "float" && !panel.hidden && !nav.contains(e.target)) setOpen(false); });
+  // highlight the section being read
+  let ticking = false;
+  function spy() {
+    ticking = false;
+    let cur = null;
+    for (const h of heads) { if (h.getBoundingClientRect().top <= 140) cur = h; }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6) cur = heads[heads.length - 1];   // at the very bottom
+    links.forEach((a, h) => { if (h === cur) { a.setAttribute("aria-current", "location"); } else a.removeAttribute("aria-current"); });
+    const on = cur && links.get(cur);
+    if (on && mode === "side") { const pr = panel.getBoundingClientRect(), ar = on.getBoundingClientRect(); if (ar.top < pr.top || ar.bottom > pr.bottom) on.scrollIntoView({ block: "nearest" }); }
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener("resize", () => { layout(); spy(); });
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+  layout(); spy();
+})();
+</script>
+
+</body>
+</html>

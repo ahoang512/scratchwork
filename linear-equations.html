@@ -265,6 +265,19 @@ ul.tight { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 6px; }
 .pcurve.thin { stroke-width: 1.4; opacity: 0.7; }
 .pcurve.same { stroke-width: 7; opacity: 0.3; }
 .step-q { margin: 0; font-size: 1rem; line-height: 1.55; }
+/* Unit 7: exponents */
+.why { display: grid; gap: 12px; }
+.why-sliders { gap: 10px 22px; }
+.why-sliders label, .sl-row { display: flex; align-items: center; gap: 10px; font: 1.05rem var(--f-math); }
+.why-sliders input[type=range], .sl-row input[type=range] { accent-color: var(--pen); width: 150px; max-width: 45vw; }
+.why-out { display: grid; gap: 8px; min-width: 0; }
+.why-eq { font-size: 1.3rem; line-height: 2.3; overflow-x: auto; padding-bottom: 4px; }
+s.cx { text-decoration: none; position: relative; color: var(--muted); }
+s.cx::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%; border-top: 2px solid var(--fig-b); transform: rotate(-38deg); }
+.ans-row .sup-in { align-self: flex-start; margin-top: -8px; font-size: 0.9rem; width: 3em; }
+.rad { font-size: 1.5rem; margin-right: -4px; }
+.exp-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.exp-demo .readout { gap: 12px; }
 </style>
 <title>Solving Linear Equations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -511,7 +524,7 @@ html { scroll-behavior: smooth; }
 <div class="wrap">
   <nav class="subnav subj-algebra1" aria-label="Algebra 1 topics">
     <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-1.html">Algebra 1</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
-    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html" aria-current="page">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html">Functions</a><a href="linear-functions.html">Lines</a><a href="systems.html">Systems</a></div>
+    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html" aria-current="page">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html">Functions</a><a href="linear-functions.html">Lines</a><a href="systems.html">Systems</a><a href="exponents.html">Exponents</a></div>
   </nav>
   <header>
     <p class="eyebrow">Unit 2</p>
