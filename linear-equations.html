@@ -314,6 +314,36 @@ s.cx::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%
 .cts-c { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 4; }
 .cts-t { font: 17px var(--f-math); fill: var(--ink); text-anchor: middle; }
 .si:disabled { opacity: 0.75; }
+/* Unit 10: statistics */
+.data-list { font-size: 1.15rem !important; word-spacing: 0.15em; line-height: 1.6; }
+.stat-row { gap: 10px 18px; }
+.stat-row label { display: flex; align-items: center; gap: 6px; }
+.stat-row label span { font: 0.9rem var(--f-ui); color: var(--muted); }
+.bx-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.bx-ax { stroke: var(--muted); stroke-width: 1.4; }
+.bx-n { font: 12px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.bx-w { stroke: var(--ink); stroke-width: 2; }
+.bx-box { fill: var(--pen-soft); stroke: var(--ink); stroke-width: 2; }
+.bx-med { stroke: var(--pen); stroke-width: 3; }
+.hs-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.hs-g { stroke: var(--rule); stroke-width: 0.8; }
+.hs-ax { stroke: var(--muted); stroke-width: 1.4; }
+.hs-n { font: 11px var(--f-math); fill: var(--muted); }
+.hs-bar { fill: color-mix(in srgb, var(--pen) 55%, var(--sheet)); stroke: var(--pen); stroke-width: 1.2; }
+.quad3 .hs-svg { max-width: 240px; }
+.hb-grid { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.hb-cell { display: grid; justify-items: center; gap: 4px; font: 0.85rem var(--f-ui); color: var(--muted); }
+table.vt.tw td.tot { font-weight: 600; }
+table.vt.tw th { font: 500 0.88rem var(--f-ui); }
+.tw-in { width: 3.6em; }
+.tw-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.tw-in.good { border-color: rgb(47, 122, 74); }
+.sc-dot { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 1; }
+.lf-wrap { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 14px 24px; align-items: start; }
+@media (max-width: 760px) { .lf-wrap { grid-template-columns: 1fr; } }
+.lf-side { display: grid; gap: 10px; }
+mark.lt-t { background: var(--pen-soft); color: inherit; padding: 0 4px; border-radius: 4px; box-shadow: inset 0 -2px 0 var(--pen); }
+.lt-tab { min-width: 520px; }
 </style>
 <title>Solving Linear Equations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -565,6 +595,22 @@ html { scroll-behavior: smooth; }
 .unit-pager .up-lbl { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
 .unit-pager .up-name { font: 600 1.08rem var(--f-ui); color: var(--subj); }
 @media (max-width: 520px) { .unit-pager { grid-template-columns: 1fr; } .unit-pager .up-next { grid-column: 1; } }
+.bs { display: grid; align-items: center; justify-content: start; align-content: start; align-self: start; row-gap: 3px; font-family: var(--f-math); font-size: 1.05rem; overflow-x: auto; max-width: 100%; }
+.bs > span { padding: 1px 4px; text-align: center; white-space: nowrap; }
+.bs .bs-rel { padding: 1px 6px; }
+.bs .bs-op { color: var(--pen); }
+.bs .bs-rule { align-self: start; height: 0; padding: 0; margin: 0 2px 3px; border-top: 1.5px solid var(--muted); }
+.bs .bs-note { font: 0.8rem/1.3 var(--f-ui); color: var(--muted); text-align: left; white-space: normal; padding-left: 14px; min-width: 8.5em; }
+.bs .bs-wide, .bs .bs-l { text-align: left; }
+.bs .bs-wide { white-space: normal; }
+.bs .bs-r { text-align: right; }
+.bs-fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.9em; line-height: 1.15; margin: 0 1px; }
+.bs-fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.bs .bs-d { color: var(--pen); }
+.bs-split { display: flex; flex-wrap: wrap; align-items: start; gap: 6px 16px; }
+.bs-split > .bs-or { font: 0.85rem var(--f-ui); color: var(--muted); align-self: center; }
+@media (max-width: 520px) { .bs { --bs-note: 5.5em; font-size: 1rem; } .bs .bs-note { padding-left: 10px; font-size: 0.76rem; } .bs > span { padding: 1px 3px; } .bs .bs-rel { padding: 1px 4px; } .bs-box { padding: 12px; } }
+.bs-box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
 .sidenav.is-side { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 100px); }
 .sidenav.is-side .sidenav-panel { max-height: none; min-height: 120px; flex: 0 1 auto; }
 .sidenav-units { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; align-content: start; gap: 6px; flex: none; }
@@ -598,11 +644,7 @@ html { scroll-behavior: smooth; }
     </table></div>
     <h3 class="sub">Undo in reverse order</h3>
     <p>In <span class="m">3<i>x</i> + 5 = 20</span>, the variable was multiplied by 3 and then 5 was added. Undo the last thing first: subtract 5, then divide by 3. It's like taking off your shoes before your socks.</p>
-    <ol class="work box" style="padding-left:2.2em">
-      <li>3<i>x</i> + 5 = 20</li>
-      <li>3<i>x</i> = 15 <span class="hint">subtract 5 from both sides</span></li>
-      <li><i>x</i> = 5 <span class="hint">divide both sides by 3</span></li>
-    </ol>
+    <div class="bs bs-box" style="grid-template-columns:auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1">3<i>x</i></span><span class="bs-l" style="grid-area:1/3/span 1/span 1">+ 5</span><span class="bs-rel" style="grid-area:1/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/5/span 1/span 1">20</span><span class="bs-op bs-l" style="grid-area:2/3/span 1/span 1">−5</span><span class="bs-op bs-l" style="grid-area:2/5/span 1/span 1">−5</span><span class="bs-note" style="grid-area:2/7/span 1/span 1">subtract 5 from both sides</span><span class="bs-rule" style="grid-area:3/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:3/5/span 1/span 1"></span><span class="bs-r" style="grid-area:4/2/span 1/span 1">3<i>x</i></span><span class="bs-rel" style="grid-area:4/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:4/5/span 1/span 1">15</span><span class="bs-r" style="grid-area:5/1/span 1/span 3"><span class="bs-fr"><span>3<i>x</i></span><span class="bs-d">3</span></span></span><span class="bs-rel" style="grid-area:5/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/5/span 1/span 2"><span class="bs-fr"><span>15</span><span class="bs-d">3</span></span></span><span class="bs-note" style="grid-area:5/7/span 1/span 1">divide both sides by 3</span><span class="bs-r" style="grid-area:6/1/span 1/span 3"><i>x</i></span><span class="bs-rel" style="grid-area:6/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:6/5/span 1/span 2">5</span></div>
     <p class="aside" style="margin-top:12px"><b>Always check.</b> Put the answer back into the <i>original</i> equation: 3(5) + 5 = 20. Both sides match, so <i>x</i> = 5 is right.</p>
   </section>
 
@@ -616,23 +658,11 @@ html { scroll-behavior: smooth; }
       <li><b>Gather the numbers</b><span>Add or subtract so the constants are on the other side.</span></li>
       <li><b>Make the coefficient 1</b><span>Divide (or multiply) both sides.</span></li>
     </ol>
-    <ol class="work box" style="padding-left:2.2em">
-      <li>3(<i>x</i> − 2) + 4 = 5<i>x</i> − 10</li>
-      <li>3<i>x</i> − 6 + 4 = 5<i>x</i> − 10 <span class="hint">distribute</span></li>
-      <li>3<i>x</i> − 2 = 5<i>x</i> − 10 <span class="hint">combine like terms</span></li>
-      <li>−2 = 2<i>x</i> − 10 <span class="hint">subtract 3<i>x</i></span></li>
-      <li>8 = 2<i>x</i> <span class="hint">add 10</span></li>
-      <li>4 = <i>x</i> <span class="hint">divide by 2</span></li>
-    </ol>
+    <div class="bs bs-box" style="grid-template-columns:auto auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/1/span 1/span 3">3(<i>x</i> − 2) + 4</span><span class="bs-rel" style="grid-area:1/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/5/span 1/span 3">5<i>x</i> − 10</span><span class="bs-r" style="grid-area:2/1/span 1/span 3">3<i>x</i> − 6 + 4</span><span class="bs-rel" style="grid-area:2/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/5/span 1/span 3">5<i>x</i> − 10</span><span class="bs-note" style="grid-area:2/8/span 1/span 1">distribute</span><span class="bs-r" style="grid-area:3/2/span 1/span 1">3<i>x</i></span><span class="bs-l" style="grid-area:3/3/span 1/span 1">− 2</span><span class="bs-rel" style="grid-area:3/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:3/5/span 1/span 1">5<i>x</i></span><span class="bs-l" style="grid-area:3/6/span 1/span 1">− 10</span><span class="bs-note" style="grid-area:3/8/span 1/span 1">combine like terms</span><span class="bs-op bs-r" style="grid-area:4/2/span 1/span 1">−3<i>x</i></span><span class="bs-op bs-r" style="grid-area:4/5/span 1/span 1">−3<i>x</i></span><span class="bs-note" style="grid-area:4/8/span 1/span 1">subtract 3<i>x</i> from both sides</span><span class="bs-rule" style="grid-area:5/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:5/5/span 1/span 2"></span><span class="bs-l" style="grid-area:6/3/span 1/span 1">−2</span><span class="bs-rel" style="grid-area:6/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:6/5/span 1/span 1">2<i>x</i></span><span class="bs-l" style="grid-area:6/6/span 1/span 1">− 10</span><span class="bs-op bs-l" style="grid-area:7/3/span 1/span 1">+10</span><span class="bs-op bs-l" style="grid-area:7/6/span 1/span 1">+10</span><span class="bs-note" style="grid-area:7/8/span 1/span 1">add 10 to both sides</span><span class="bs-rule" style="grid-area:8/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:8/5/span 1/span 2"></span><span class="bs-l" style="grid-area:9/3/span 1/span 1">8</span><span class="bs-rel" style="grid-area:9/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:9/5/span 1/span 1">2<i>x</i></span><span class="bs-r" style="grid-area:10/1/span 1/span 3"><span class="bs-fr"><span>8</span><span class="bs-d">2</span></span></span><span class="bs-rel" style="grid-area:10/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:10/5/span 1/span 3"><span class="bs-fr"><span>2<i>x</i></span><span class="bs-d">2</span></span></span><span class="bs-note" style="grid-area:10/8/span 1/span 1">divide both sides by 2</span><span class="bs-r" style="grid-area:11/1/span 1/span 3">4</span><span class="bs-rel" style="grid-area:11/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:11/5/span 1/span 3"><i>x</i></span></div>
     <p class="aside" style="margin-top:12px">Tip: when the variable is on both sides, subtract the <b>smaller</b> variable term. Above, subtracting 3<i>x</i> leaves 2<i>x</i>, a positive coefficient. And <span class="m">4 = <i>x</i></span> means the same as <span class="m"><i>x</i> = 4</span>.</p>
     <h3 class="sub">Fractions</h3>
     <p>Multiply both sides by the least common denominator to clear every fraction at once. Multiply <b>every</b> term.</p>
-    <ol class="work box" style="padding-left:2.2em">
-      <li><span class="fr"><span><i>x</i></span><span>3</span></span> + <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>5</span><span>6</span></span></li>
-      <li>2<i>x</i> + 3 = 5 <span class="hint">multiply both sides by 6</span></li>
-      <li>2<i>x</i> = 2 <span class="hint">subtract 3</span></li>
-      <li><i>x</i> = 1 <span class="hint">divide by 2</span></li>
-    </ol>
+    <div class="bs bs-box" style="grid-template-columns:auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/1/span 1/span 3"><span class="bs-fr"><span><i>x</i></span><span>3</span></span> + <span class="bs-fr"><span>1</span><span>2</span></span></span><span class="bs-rel" style="grid-area:1/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/5/span 1/span 2"><span class="bs-fr"><span>5</span><span>6</span></span></span><span class="bs-r" style="grid-area:2/1/span 1/span 3"><span class="bs-op">6</span> · <span class="bs-fr"><span><i>x</i></span><span>3</span></span> + <span class="bs-op">6</span> · <span class="bs-fr"><span>1</span><span>2</span></span></span><span class="bs-rel" style="grid-area:2/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/5/span 1/span 2"><span class="bs-op">6</span> · <span class="bs-fr"><span>5</span><span>6</span></span></span><span class="bs-note" style="grid-area:2/7/span 1/span 1">multiply every term on both sides by 6</span><span class="bs-r" style="grid-area:3/2/span 1/span 1">2<i>x</i></span><span class="bs-l" style="grid-area:3/3/span 1/span 1">+ 3</span><span class="bs-rel" style="grid-area:3/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:3/5/span 1/span 1">5</span><span class="bs-op bs-l" style="grid-area:4/3/span 1/span 1">−3</span><span class="bs-op bs-l" style="grid-area:4/5/span 1/span 1">−3</span><span class="bs-note" style="grid-area:4/7/span 1/span 1">subtract 3 from both sides</span><span class="bs-rule" style="grid-area:5/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:5/5/span 1/span 1"></span><span class="bs-r" style="grid-area:6/2/span 1/span 1">2<i>x</i></span><span class="bs-rel" style="grid-area:6/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:6/5/span 1/span 1">2</span><span class="bs-r" style="grid-area:7/1/span 1/span 3"><span class="bs-fr"><span>2<i>x</i></span><span class="bs-d">2</span></span></span><span class="bs-rel" style="grid-area:7/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:7/5/span 1/span 2"><span class="bs-fr"><span>2</span><span class="bs-d">2</span></span></span><span class="bs-note" style="grid-area:7/7/span 1/span 1">divide both sides by 2</span><span class="bs-r" style="grid-area:8/1/span 1/span 3"><i>x</i></span><span class="bs-rel" style="grid-area:8/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:8/5/span 1/span 2">1</span></div>
   </section>
 
   <section aria-labelledby="special-h">
@@ -641,12 +671,12 @@ html { scroll-behavior: smooth; }
     <div class="mid-grid">
       <div class="card">
         <h3>Always true: infinitely many</h3>
-        <ol class="work"><li>2(<i>x</i> + 3) = 2<i>x</i> + 6</li><li>2<i>x</i> + 6 = 2<i>x</i> + 6</li><li>6 = 6 <span class="hint">subtract 2<i>x</i></span></li></ol>
+        <div class="bs" style="grid-template-columns:auto auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/1/span 1/span 3">2(<i>x</i> + 3)</span><span class="bs-rel" style="grid-area:1/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/5/span 1/span 3">2<i>x</i> + 6</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">2<i>x</i></span><span class="bs-l" style="grid-area:2/3/span 1/span 1">+ 6</span><span class="bs-rel" style="grid-area:2/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:2/5/span 1/span 1">2<i>x</i></span><span class="bs-l" style="grid-area:2/6/span 1/span 1">+ 6</span><span class="bs-note" style="grid-area:2/8/span 1/span 1">distribute</span><span class="bs-op bs-r" style="grid-area:3/2/span 1/span 1">−2<i>x</i></span><span class="bs-op bs-r" style="grid-area:3/5/span 1/span 1">−2<i>x</i></span><span class="bs-note" style="grid-area:3/8/span 1/span 1">subtract 2<i>x</i> from both sides</span><span class="bs-rule" style="grid-area:4/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:4/5/span 1/span 2"></span><span class="bs-l" style="grid-area:5/3/span 1/span 1">6</span><span class="bs-rel" style="grid-area:5/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/6/span 1/span 1">6</span></div>
         <p style="margin:0">6 = 6 is true whatever <i>x</i> is, so <b>every</b> real number is a solution. The two sides were the same expression all along. This is called an <b>identity</b>.</p>
       </div>
       <div class="card">
         <h3>Never true: no solution</h3>
-        <ol class="work"><li>2<i>x</i> + 5 = 2(<i>x</i> + 1)</li><li>2<i>x</i> + 5 = 2<i>x</i> + 2</li><li>5 = 2 <span class="hint">subtract 2<i>x</i></span></li></ol>
+        <div class="bs" style="grid-template-columns:auto auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/1/span 1/span 3">2<i>x</i> + 5</span><span class="bs-rel" style="grid-area:1/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/5/span 1/span 3">2(<i>x</i> + 1)</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">2<i>x</i></span><span class="bs-l" style="grid-area:2/3/span 1/span 1">+ 5</span><span class="bs-rel" style="grid-area:2/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:2/5/span 1/span 1">2<i>x</i></span><span class="bs-l" style="grid-area:2/6/span 1/span 1">+ 2</span><span class="bs-note" style="grid-area:2/8/span 1/span 1">distribute</span><span class="bs-op bs-r" style="grid-area:3/2/span 1/span 1">−2<i>x</i></span><span class="bs-op bs-r" style="grid-area:3/5/span 1/span 1">−2<i>x</i></span><span class="bs-note" style="grid-area:3/8/span 1/span 1">subtract 2<i>x</i> from both sides</span><span class="bs-rule" style="grid-area:4/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:4/5/span 1/span 2"></span><span class="bs-l" style="grid-area:5/3/span 1/span 1">5</span><span class="bs-rel" style="grid-area:5/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/6/span 1/span 1">2</span></div>
         <p style="margin:0">5 = 2 is false whatever <i>x</i> is, so <b>no</b> value works. The two sides grow at the same rate but start at different places, so they never meet.</p>
       </div>
     </div>
@@ -669,16 +699,8 @@ html { scroll-behavior: smooth; }
     <h2 id="lit-h">Literal equations</h2>
     <p>A literal equation has several letters, like a formula. "Solve for <i>w</i>" means get <i>w</i> alone, treating every other letter as if it were a number. The moves are exactly the same.</p>
     <div class="mid-grid">
-      <ol class="work box" style="padding-left:2.2em">
-        <li><i>P</i> = 2<i>l</i> + 2<i>w</i> <span class="hint">solve for <i>w</i></span></li>
-        <li><i>P</i> − 2<i>l</i> = 2<i>w</i> <span class="hint">subtract 2<i>l</i></span></li>
-        <li><span class="fr"><span><i>P</i> − 2<i>l</i></span><span>2</span></span> = <i>w</i> <span class="hint">divide by 2</span></li>
-      </ol>
-      <ol class="work box" style="padding-left:2.2em">
-        <li><i>y</i> = <i>mx</i> + <i>b</i> <span class="hint">solve for <i>x</i></span></li>
-        <li><i>y</i> − <i>b</i> = <i>mx</i> <span class="hint">subtract <i>b</i></span></li>
-        <li><span class="fr"><span><i>y</i> − <i>b</i></span><span><i>m</i></span></span> = <i>x</i> <span class="hint">divide by <i>m</i></span></li>
-      </ol>
+      <div class="bs bs-box" style="grid-template-columns:auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1"><i>P</i></span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-r" style="grid-area:1/4/span 1/span 1">2<i>l</i></span><span class="bs-l" style="grid-area:1/5/span 1/span 1">+ 2<i>w</i></span><span class="bs-note" style="grid-area:1/7/span 1/span 1">solve for <i>w</i></span><span class="bs-op bs-r" style="grid-area:2/2/span 1/span 1">−2<i>l</i></span><span class="bs-op bs-r" style="grid-area:2/4/span 1/span 1">−2<i>l</i></span><span class="bs-note" style="grid-area:2/7/span 1/span 1">subtract 2<i>l</i> from both sides</span><span class="bs-rule" style="grid-area:3/2/span 1/span 1"></span><span class="bs-rule" style="grid-area:3/4/span 1/span 2"></span><span class="bs-r" style="grid-area:4/1/span 1/span 2"><i>P</i> − 2<i>l</i></span><span class="bs-rel" style="grid-area:4/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:4/5/span 1/span 1">2<i>w</i></span><span class="bs-r" style="grid-area:5/1/span 1/span 2"><span class="bs-fr"><span><i>P</i> − 2<i>l</i></span><span class="bs-d">2</span></span></span><span class="bs-rel" style="grid-area:5/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/4/span 1/span 3"><span class="bs-fr"><span>2<i>w</i></span><span class="bs-d">2</span></span></span><span class="bs-note" style="grid-area:5/7/span 1/span 1">divide both sides by 2</span><span class="bs-r" style="grid-area:6/1/span 1/span 2"><span class="bs-fr"><span><i>P</i> − 2<i>l</i></span><span>2</span></span></span><span class="bs-rel" style="grid-area:6/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:6/4/span 1/span 3"><i>w</i></span></div>
+      <div class="bs bs-box" style="grid-template-columns:auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1"><i>y</i></span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-r" style="grid-area:1/4/span 1/span 1"><i>mx</i></span><span class="bs-l" style="grid-area:1/5/span 1/span 1">+ <i>b</i></span><span class="bs-note" style="grid-area:1/7/span 1/span 1">solve for <i>x</i></span><span class="bs-op bs-r" style="grid-area:2/2/span 1/span 1">−<i>b</i></span><span class="bs-op bs-l" style="grid-area:2/5/span 1/span 1">−<i>b</i></span><span class="bs-note" style="grid-area:2/7/span 1/span 1">subtract <i>b</i> from both sides</span><span class="bs-rule" style="grid-area:3/2/span 1/span 1"></span><span class="bs-rule" style="grid-area:3/4/span 1/span 2"></span><span class="bs-r" style="grid-area:4/1/span 1/span 2"><i>y</i> − <i>b</i></span><span class="bs-rel" style="grid-area:4/3/span 1/span 1">=</span><span class="bs-r" style="grid-area:4/4/span 1/span 1"><i>mx</i></span><span class="bs-r" style="grid-area:5/1/span 1/span 2"><span class="bs-fr"><span><i>y</i> − <i>b</i></span><span class="bs-d"><i>m</i></span></span></span><span class="bs-rel" style="grid-area:5/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/4/span 1/span 3"><span class="bs-fr"><span><i>mx</i></span><span class="bs-d"><i>m</i></span></span></span><span class="bs-note" style="grid-area:5/7/span 1/span 1">divide both sides by <i>m</i></span><span class="bs-r" style="grid-area:6/1/span 1/span 2"><span class="bs-fr"><span><i>y</i> − <i>b</i></span><span><i>m</i></span></span></span><span class="bs-rel" style="grid-area:6/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:6/4/span 1/span 3"><i>x</i></span></div>
     </div>
     <p class="aside" style="margin-top:12px">When you divide, divide the <b>whole</b> side. <span class="m"><span class="fr"><span><i>P</i> − 2<i>l</i></span><span>2</span></span></span> is not the same as <span class="m"><i>P</i> − 2<i>l</i>/2</span>.</p>
   </section>

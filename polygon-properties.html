@@ -271,6 +271,22 @@ html { scroll-behavior: smooth; }
 .unit-pager .up-lbl { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
 .unit-pager .up-name { font: 600 1.08rem var(--f-ui); color: var(--subj); }
 @media (max-width: 520px) { .unit-pager { grid-template-columns: 1fr; } .unit-pager .up-next { grid-column: 1; } }
+.bs { display: grid; align-items: center; justify-content: start; align-content: start; align-self: start; row-gap: 3px; font-family: var(--f-math); font-size: 1.05rem; overflow-x: auto; max-width: 100%; }
+.bs > span { padding: 1px 4px; text-align: center; white-space: nowrap; }
+.bs .bs-rel { padding: 1px 6px; }
+.bs .bs-op { color: var(--pen); }
+.bs .bs-rule { align-self: start; height: 0; padding: 0; margin: 0 2px 3px; border-top: 1.5px solid var(--muted); }
+.bs .bs-note { font: 0.8rem/1.3 var(--f-ui); color: var(--muted); text-align: left; white-space: normal; padding-left: 14px; min-width: 8.5em; }
+.bs .bs-wide, .bs .bs-l { text-align: left; }
+.bs .bs-wide { white-space: normal; }
+.bs .bs-r { text-align: right; }
+.bs-fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.9em; line-height: 1.15; margin: 0 1px; }
+.bs-fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.bs .bs-d { color: var(--pen); }
+.bs-split { display: flex; flex-wrap: wrap; align-items: start; gap: 6px 16px; }
+.bs-split > .bs-or { font: 0.85rem var(--f-ui); color: var(--muted); align-self: center; }
+@media (max-width: 520px) { .bs { --bs-note: 5.5em; font-size: 1rem; } .bs .bs-note { padding-left: 10px; font-size: 0.76rem; } .bs > span { padding: 1px 3px; } .bs .bs-rel { padding: 1px 4px; } .bs-box { padding: 12px; } }
+.bs-box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
 .sidenav.is-side { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 100px); }
 .sidenav.is-side .sidenav-panel { max-height: none; min-height: 120px; flex: 0 1 auto; }
 .sidenav-units { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; align-content: start; gap: 6px; flex: none; }
@@ -392,12 +408,7 @@ html { scroll-behavior: smooth; }
         <p class="statement">A midsegment of a triangle is parallel to the third side and half as long.</p>
         <p class="eyebrow" style="margin:0">Example</p>
         <p style="margin:0"><span class="seg">DE</span> is a midsegment of △ABC with <span class="m"><i>DE</i> = 3<i>x</i> − 1</span> and <span class="m"><i>BC</i> = 5<i>x</i> + 4</span>. Find <span class="m"><i>DE</i></span>.</p>
-        <ol class="work">
-          <li>2(3<i>x</i> − 1) = 5<i>x</i> + 4</li>
-          <li>6<i>x</i> − 2 = 5<i>x</i> + 4</li>
-          <li><i>x</i> = 6</li>
-          <li><i>DE</i> = 3(6) − 1 = 17, and <i>BC</i> = 34</li>
-        </ol>
+        <div class="bs" style="grid-template-columns:auto auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/1/span 1/span 3">2(3<i>x</i> − 1)</span><span class="bs-rel" style="grid-area:1/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/5/span 1/span 3">5<i>x</i> + 4</span><span class="bs-note" style="grid-area:1/8/span 1/span 1">twice the midsegment equals the side</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">6<i>x</i></span><span class="bs-l" style="grid-area:2/3/span 1/span 1">− 2</span><span class="bs-rel" style="grid-area:2/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:2/5/span 1/span 1">5<i>x</i></span><span class="bs-l" style="grid-area:2/6/span 1/span 1">+ 4</span><span class="bs-note" style="grid-area:2/8/span 1/span 1">distribute</span><span class="bs-op bs-r" style="grid-area:3/2/span 1/span 1">−5<i>x</i></span><span class="bs-op bs-r" style="grid-area:3/5/span 1/span 1">−5<i>x</i></span><span class="bs-note" style="grid-area:3/8/span 1/span 1">subtract 5<i>x</i> from both sides</span><span class="bs-rule" style="grid-area:4/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:4/5/span 1/span 2"></span><span class="bs-r" style="grid-area:5/2/span 1/span 1"><i>x</i></span><span class="bs-l" style="grid-area:5/3/span 1/span 1">− 2</span><span class="bs-rel" style="grid-area:5/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/6/span 1/span 1">4</span><span class="bs-op bs-l" style="grid-area:6/3/span 1/span 1">+2</span><span class="bs-op bs-l" style="grid-area:6/6/span 1/span 1">+2</span><span class="bs-note" style="grid-area:6/8/span 1/span 1">add 2 to both sides</span><span class="bs-rule" style="grid-area:7/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:7/5/span 1/span 2"></span><span class="bs-r" style="grid-area:8/2/span 1/span 1"><i>x</i></span><span class="bs-rel" style="grid-area:8/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:8/6/span 1/span 1">6</span><span class="bs-wide" style="grid-area:9/1/span 1/-1"><i>DE</i> = 3(6) − 1 = 17, and <i>BC</i> = 34</span></div>
         <p class="hint">Set it up as "twice the midsegment equals the side" to avoid fractions.</p>
       </article>
 
@@ -421,12 +432,7 @@ html { scroll-behavior: smooth; }
       <article class="card">
         <h3>Trapezoid example</h3>
         <p style="margin:0">A trapezoid has bases <span class="m"><i>x</i> + 3</span> and <span class="m">3<i>x</i> − 5</span>, and its midsegment is 15. Find the bases.</p>
-        <ol class="work">
-          <li>½[(<i>x</i> + 3) + (3<i>x</i> − 5)] = 15</li>
-          <li>½(4<i>x</i> − 2) = 15</li>
-          <li>2<i>x</i> − 1 = 15, so <i>x</i> = 8</li>
-          <li>Bases: 11 and 19. Check: (11 + 19) ÷ 2 = 15 ✓</li>
-        </ol>
+        <div class="bs" style="grid-template-columns:auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/1/span 1/span 3">½[(<i>x</i> + 3) + (3<i>x</i> − 5)]</span><span class="bs-rel" style="grid-area:1/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/5/span 1/span 2">15</span><span class="bs-r" style="grid-area:2/1/span 1/span 3">½(4<i>x</i> − 2)</span><span class="bs-rel" style="grid-area:2/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/5/span 1/span 2">15</span><span class="bs-note" style="grid-area:2/7/span 1/span 1">combine like terms</span><span class="bs-r" style="grid-area:3/2/span 1/span 1">2<i>x</i></span><span class="bs-l" style="grid-area:3/3/span 1/span 1">− 1</span><span class="bs-rel" style="grid-area:3/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:3/5/span 1/span 1">15</span><span class="bs-note" style="grid-area:3/7/span 1/span 1">distribute ½</span><span class="bs-op bs-l" style="grid-area:4/3/span 1/span 1">+1</span><span class="bs-op bs-l" style="grid-area:4/5/span 1/span 1">+1</span><span class="bs-note" style="grid-area:4/7/span 1/span 1">add 1 to both sides</span><span class="bs-rule" style="grid-area:5/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:5/5/span 1/span 1"></span><span class="bs-r" style="grid-area:6/2/span 1/span 1">2<i>x</i></span><span class="bs-rel" style="grid-area:6/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:6/5/span 1/span 1">16</span><span class="bs-r" style="grid-area:7/1/span 1/span 3"><span class="bs-fr"><span>2<i>x</i></span><span class="bs-d">2</span></span></span><span class="bs-rel" style="grid-area:7/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:7/5/span 1/span 2"><span class="bs-fr"><span>16</span><span class="bs-d">2</span></span></span><span class="bs-note" style="grid-area:7/7/span 1/span 1">divide both sides by 2</span><span class="bs-r" style="grid-area:8/1/span 1/span 3"><i>x</i></span><span class="bs-rel" style="grid-area:8/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:8/5/span 1/span 2">8</span><span class="bs-wide" style="grid-area:9/1/span 1/-1">Bases: 11 and 19. Check: (11 + 19) ÷ 2 = 15 ✓</span></div>
         <p class="hint">The midsegment is always between the two bases in length. If your answer isn't, recheck the setup.</p>
       </article>
     </div>
