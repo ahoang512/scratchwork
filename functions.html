@@ -236,6 +236,35 @@ table.vt th { background: var(--pen-soft); font-weight: 400; }
 .quad4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
 @media (max-width: 760px) { .quad4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .quad4 .plane { max-width: 160px; }
+/* Unit 6: systems */
+ul.tight { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 6px; }
+.quad3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 600px) { .quad3 { grid-template-columns: 1fr; } }
+.quad3 .plane { max-width: 170px; }
+.sysbox { display: grid; justify-items: start; gap: 4px; font: 1.25rem var(--f-math); font-variant-numeric: lining-nums; padding: 4px 0 4px 14px; border-left: 3px solid var(--pen); }
+.sysbox .lab, .iq-row .lab { font: 0.8rem var(--f-ui); color: var(--muted); margin-right: 6px; }
+.sw-lines { grid-template-columns: max-content max-content max-content max-content max-content minmax(8em, 1fr); }
+.sw-lines.static { grid-template-columns: repeat(5, max-content); font-size: 1.12rem; justify-content: start; padding: 8px 12px; }
+.wb-lab { color: var(--muted); font: 0.85rem var(--f-ui); align-self: center; }
+.sw { display: grid; gap: 12px; }
+.sw-own .wide-in { font-family: var(--f-mono); font-size: 0.95rem; flex: 1 1 150px; }
+.sb-wb .wb-start { display: none; }
+.choice-col { display: grid; gap: 8px; justify-items: start; }
+.choice-col .choice { border-radius: 10px; padding: 8px 16px; text-align: left; }
+.sysmini { display: inline-block; font: 1.08rem var(--f-math); line-height: 1.5; }
+.iq-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px 24px; align-items: start; }
+@media (max-width: 760px) { .iq-grid { grid-template-columns: 1fr; } }
+.iq-side { display: grid; gap: 10px; align-content: start; }
+.iq-row { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 9px; background: var(--paper); }
+.iq-row .m { font-size: 1.15rem; }
+.iq-lbl.b { fill: var(--fig-b); }
+.iq-lbl { fill: var(--pen); }
+.shade-a { fill: var(--pen); opacity: 0.15; }
+.shade-b { fill: var(--fig-b); opacity: 0.15; }
+.pcurve.dash { stroke-dasharray: 8 6; }
+.pcurve.thin { stroke-width: 1.4; opacity: 0.7; }
+.pcurve.same { stroke-width: 7; opacity: 0.3; }
+.step-q { margin: 0; font-size: 1rem; line-height: 1.55; }
 </style>
 <title>Functions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -482,7 +511,7 @@ html { scroll-behavior: smooth; }
 <div class="wrap">
   <nav class="subnav subj-algebra1" aria-label="Algebra 1 topics">
     <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-1.html">Algebra 1</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
-    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html" aria-current="page">Functions</a><a href="linear-functions.html">Lines</a></div>
+    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html" aria-current="page">Functions</a><a href="linear-functions.html">Lines</a><a href="systems.html">Systems</a></div>
   </nav>
   <header>
     <p class="eyebrow">Unit 4</p>
