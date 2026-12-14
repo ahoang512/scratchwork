@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.btn { font: 500 0.88rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); color: var(--sheet); }
+.step-n { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: center; }
+.ld-scroll { overflow-x: auto; padding: 4px 0; }
+.ld { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; row-gap: 2px; }
+.ld-c { padding: 3px 8px; text-align: center; white-space: nowrap; }
+.ld-c.dv { text-align: right; padding-right: 12px; }
+.ld-c.dd { border-top: 1.8px solid var(--ink); }
+.ld-c.dd.first { border-left: 1.8px solid var(--ink); border-top-left-radius: 10px; }
+.ld-c.q { color: var(--fig-a); font-weight: 600; }
+.ld-c.pr { color: var(--fig-b); border-bottom: 1.4px solid var(--ink); }
+.ld-c.rem { box-shadow: inset 0 0 0 1.5px var(--fig-b); border-radius: 5px; }
+.ld-c.hot { background: var(--mark); border-radius: 4px; }
+.caption { margin: 0; min-height: 3em; font-size: 0.98rem; }
+.pitfalls { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.pitfalls li { display: grid; gap: 2px; }
+.pitfalls b { font-weight: 600; }
+.pitfalls span { color: var(--muted); max-width: 64ch; }
+.syn-wrap { overflow-x: auto; display: grid; justify-content: center; padding: 6px 0; }
+.syn { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; }
+.sc { padding: 6px 8px; text-align: center; min-height: 2.4em; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.sc.cbox { border-right: 1.8px solid var(--ink); border-bottom: 1.8px solid var(--ink); color: var(--pen); font-weight: 600; margin-right: 6px; }
+.sc.mid { border-bottom: 1.8px solid var(--ink); color: var(--muted); }
+.sc.bot { font-weight: 600; }
+.sc.rbox { box-shadow: inset 0 0 0 1.8px var(--fig-b); border-radius: 4px; }
+.sc.good { background: rgba(47, 122, 74, 0.14); border-radius: 4px; }
+.sc.bad { background: rgba(168, 56, 42, 0.14); border-radius: 4px; }
+.si { width: 3.4em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.si:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.9rem; font-weight: 500; }
+.field input { font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; width: 100%; min-width: 0; }
+.tag { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mark); color: var(--ink); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: rgba(47, 122, 74, 0.12); color: var(--ink); }
+.msg.no { background: rgba(168, 56, 42, 0.1); color: var(--ink); }
+.msg.info { background: var(--pen-soft); color: var(--ink); }
+/* subject colors and the subject bar */
+:root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
+:root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+.subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
+.subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
+.subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font: 500 0.85rem var(--f-ui); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--subj); text-decoration: underline; }
+.crumbs .subj-name { font: 600 1.05rem var(--f-math); color: var(--subj); text-transform: uppercase; letter-spacing: 0.08em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtabs a { font: 500 0.85rem var(--f-ui); color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.subtabs a:hover { border-color: var(--subj); color: var(--subj); }
+.subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
+.subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+
+/* pop-out practice window */
+.pop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.pop-head h2 { margin-bottom: 14px; }
+.pop-btn { font: 500 0.85rem var(--f-ui); color: var(--pen); background: var(--sheet); border: 1px solid var(--pen); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pop-btn:hover { background: var(--pen-soft); }
+.pop-btn:focus-visible, .fp-bar button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pop-placeholder { border: 1.5px dashed var(--rule); border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; color: var(--muted); }
+.pop-placeholder p { margin: 0; max-width: 52ch; }
+.float-panel { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  width: min(500px, calc(100vw - 32px)); height: min(72vh, 680px); min-width: 300px; min-height: 160px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); resize: both; overflow: hidden; }
+.fp-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; background: var(--pen-soft); border-bottom: 1px solid var(--rule); cursor: move; user-select: none; touch-action: none; }
+.fp-title { flex: 1; min-width: 0; font: 600 0.95rem var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-bar button { font: 500 0.8rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.fp-bar button:hover { border-color: var(--pen); color: var(--pen); }
+.fp-body { flex: 1; overflow: auto; padding: 14px 16px 18px; overscroll-behavior: contain; }
+.float-panel .practice { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+.float-panel .tf-grid, .float-panel .fields { grid-template-columns: minmax(0, 1fr); }
+.float-panel.min { height: auto !important; min-height: 0; resize: none; }
+.float-panel.min .fp-body { display: none; }
+@media (max-width: 640px) {
+  .float-panel { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: auto !important; height: 55vh !important; min-width: 0; resize: none; top: auto !important; }
+  .fp-bar { cursor: default; }
+}
+.q-label { margin: 0 0 6px; font-weight: 500; font-size: 0.9rem; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { font: 500 0.85rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.choice:hover { border-color: var(--pen); color: var(--pen); }
+.choice[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.choice:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+/* subject: Algebra 1 */
+:root { --a1: #6b4a8a; --a1-soft: rgba(107, 74, 138, 0.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); } }
+:root[data-theme="dark"] { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); }
+.subj-algebra1 { --subj: var(--a1); --subj-soft: var(--a1-soft); }
+
+/* foundations page */
+h3.sub { margin: 22px 0 10px; font-size: 1.15rem; }
+.sets-fig { display: block; width: 100%; max-width: 620px; height: auto; margin: 4px auto 18px; }
+.sets-fig rect { fill: var(--sheet); stroke-width: 1.6; }
+.sets-fig .s-real { fill: var(--paper); stroke: var(--muted); }
+.sets-fig .s-rat { stroke: var(--fig-a); fill: var(--fig-a-soft); }
+.sets-fig .s-int, .sets-fig .s-whole, .sets-fig .s-nat { stroke: var(--fig-a); fill: var(--sheet); }
+.sets-fig .s-irr { stroke: var(--fig-b); fill: var(--fig-b-soft); }
+.sets-fig .nm { font: 600 14px var(--f-ui); fill: var(--ink); }
+.sets-fig .ex { font: 16px var(--f-math); fill: var(--muted); }
+.sets-fig .ex.big { font-size: 19px; fill: var(--ink); }
+.terms.wide div { grid-template-columns: 8.5em minmax(0, 1fr); }
+@media (max-width: 520px) { .terms.wide div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.oo-list { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: oo; display: grid; gap: 8px; }
+.oo-list li { counter-increment: oo; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; align-items: baseline; background: var(--sheet); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; }
+.oo-list li::before { content: counter(oo); grid-row: span 2; font: 600 1.4rem var(--f-math); color: var(--a1); }
+.oo-list b { font-weight: 600; }
+.oo-list span { color: var(--muted); font-size: 0.95rem; }
+.oo-lines { display: grid; gap: 4px; font-family: var(--f-math); font-size: 1.35rem; font-variant-numeric: lining-nums tabular-nums; overflow-x: auto; padding: 4px 0; }
+.oo-line { white-space: nowrap; color: var(--muted); }
+.oo-line.cur { color: var(--ink); }
+.oo-line .eq { display: inline-block; width: 1.3em; color: var(--muted); }
+.opb { font: inherit; color: inherit; background: var(--pen-soft); border: 1px solid var(--rule); border-radius: 6px; padding: 0 6px; margin: 0 1px; cursor: pointer; line-height: 1.35; }
+.opb:hover { border-color: var(--pen); color: var(--pen); }
+.opb:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.opb.ex { font-size: 0.85em; padding: 0 4px; }
+.opb.bad { border-color: var(--fig-b); background: var(--fig-b-soft); }
+.fresh { background: var(--mark); border-radius: 4px; padding: 0 3px; }
+.ptab { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); min-width: 600px; }
+.ptab th, .ptab td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.ptab thead th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.ptab tbody th { font-weight: 600; white-space: nowrap; }
+.ptab td.m { font-size: 1.05rem; white-space: nowrap; }
+.ptab td.w { color: var(--muted); font-size: 0.92rem; }
+.big-q { font-family: var(--f-math); font-size: 1.45rem; margin: 0; text-align: center; padding: 6px 0; }
+.big-q.words { font-family: var(--f-ui); font-size: 1.15rem; font-style: italic; }
+.choice.mathc { font: 1.05rem var(--f-math); padding: 6px 14px; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.86em; line-height: 1.15; margin: 0 2px; }
+.fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.ans-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-math); font-size: 1.25rem; }
+.ans-row .si { width: 4.2em; }
+.pf-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .pf-cards { grid-template-columns: minmax(0, 1fr); } }
+.pf-cards .card .pf-scroll table { min-width: 340px; }
+.pf .rs { font: 0.9rem var(--f-ui); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 6px 8px; width: 100%; max-width: 19em; }
+.pf .rs:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.pf .si { width: 3.6em; font-size: 0.98rem; padding: 3px 4px; }
+.pf tr.good td { background: rgba(47, 122, 74, 0.09); }
+.pf tr.bad td { background: rgba(168, 56, 42, 0.08); }
+.pf .rh { font-size: 0.84rem; color: var(--muted); margin-top: 4px; max-width: 26em; }
+.pf-prac table.pf { min-width: 520px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips-row .lbl-s { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+.sidenav.subj-algebra1 { --subj: var(--a1); }
+</style>
+<title>Algebra Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one textbook column; ruler-drawn figures beside each statement, proofs as ruled two-column charts, the quadrilateral family as a property grid. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --fig-a: #2e5e7e;
+  --fig-b: #a8382a;
+  --fig-a-soft: rgba(46, 94, 126, 0.12);
+  --fig-b-soft: rgba(168, 56, 42, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --fig-a: #86b4ff; --fig-b: #ff8a7e;
+    --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --fig-a: #86b4ff; --fig-b: #ff8a7e;
+  --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 44px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.6rem; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.m { font-family: var(--f-math); font-size: 1.07em; white-space: nowrap; }
+.m i { font-style: italic; }
+.seg { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+section { min-width: 0; }
+
+/* figures */
+svg.fig { display: block; width: 100%; height: auto; max-width: 300px; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+.cc { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb2 { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.arc-hl { stroke: var(--mark-edge); stroke-width: 7; fill: none; stroke-linecap: round; opacity: 0.85; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+
+/* vocabulary */
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+@media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.terms { display: grid; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+
+/* theorem list */
+.thms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.thms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.thms li:last-child { border-bottom: 0; }
+.thms b { font-weight: 600; }
+.thms .what { grid-column: 1; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+.thms .go { grid-column: 2; grid-row: 1; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .thms li { grid-template-columns: minmax(0, 1fr); } .thms .go { grid-column: 1; grid-row: auto; } }
+
+/* demo */
+.demo { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 28px; align-items: center; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.demo svg { max-width: 320px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke-width: 2.5; }
+.handle.a .knob, .handle.b .knob { stroke: var(--ink); }
+.handle.p .knob { stroke: var(--fig-b); }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.big { font-family: var(--f-math); font-size: 1.35rem; display: grid; gap: 2px; }
+.big .r1 { color: var(--fig-b); }
+.big .r2 { color: var(--fig-a); }
+.big .eq { color: var(--muted); font-size: 1.05rem; }
+
+/* theorem + proof blocks */
+.thm { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (max-width: 680px) { .thm { grid-template-columns: minmax(0, 1fr); } .thm svg.fig { margin: 0 auto; } }
+.thm .body { display: grid; gap: 10px; min-width: 0; }
+.statement { font-size: 1.02rem; background: var(--mark); border-radius: 6px; padding: 8px 12px; margin: 0; max-width: none; }
+.given { font-family: var(--f-math); font-size: 1.05rem; margin: 0; }
+.given b { font-family: var(--f-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.proofs { display: grid; gap: 18px; }
+
+table.pf { width: 100%; border-collapse: collapse; }
+.pf-scroll { overflow-x: auto; }
+.pf th { font-family: var(--f-math); font-weight: 600; font-size: 1rem; text-align: left; padding: 4px 10px 6px; border-bottom: 2px solid var(--ink); }
+.pf th:nth-child(2) { border-right: 2px solid var(--ink); }
+.pf td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 0.95rem; }
+.pf td:first-child { color: var(--muted); font-family: var(--f-math); width: 1.8em; padding-right: 2px; text-align: right; }
+.pf td:nth-child(2) { font-family: var(--f-math); font-size: 1.04rem; border-right: 2px solid var(--ink); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.steps li { max-width: 64ch; padding-left: 2px; }
+.aside { font-size: 0.93rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; margin: 0; }
+
+.cta { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cta p { margin: 0; }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 14px; border-radius: 7px; }
+.btn-link:hover { filter: brightness(1.08); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+/* "On this page" sidebar */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.sidenav { --subj: var(--pen); }
+.sidenav.subj-algebra { --subj: var(--alg); } .sidenav.subj-geometry { --subj: var(--geo); }
+.sidenav-panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; gap: 6px; max-height: calc(100vh - 120px); overflow-y: auto; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1); }
+.sidenav-title { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 6px 2px; }
+.sidenav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.sidenav a { display: block; font: 500 0.84rem/1.3 var(--f-ui); color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 7px; border-left: 3px solid transparent; }
+.sidenav a:hover { color: var(--ink); background: var(--paper); }
+.sidenav a[aria-current="location"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+.sidenav a:focus-visible, .sidenav-btn:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.sidenav.is-side { position: fixed; top: 84px; width: 210px; z-index: 20; }
+.sidenav.is-side .sidenav-panel { box-shadow: none; }
+.sidenav.is-float { position: fixed; z-index: 45; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-start; }
+.sidenav.is-float .sidenav-panel { width: min(300px, calc(100vw - 32px)); max-height: min(60vh, 460px); }
+.sidenav-btn { font: 600 0.85rem var(--f-ui); color: var(--sheet); background: var(--subj); border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.sidenav-btn:hover { filter: brightness(1.08); }
+.sidenav:not(.is-float) .sidenav-btn { display: none; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+
+<body>
+<div class="wrap">
+  <nav class="subnav subj-algebra1" aria-label="Algebra 1 topics">
+    <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-1.html">Algebra 1</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
+    <div class="subtabs"><a href="foundations.html" aria-current="page">Foundations</a></div>
+  </nav>
+  <header>
+    <p class="eyebrow">Unit 1</p>
+    <h1>Algebra <em>Foundations</em></h1>
+    <p class="lede">The rules every later unit leans on: kinds of numbers, the order of operations, the properties that let you rearrange an expression, and how to write and simplify expressions. At the end you use those properties as the reasons in short two-column proofs.</p>
+  </header>
+
+  <section aria-labelledby="num-h">
+    <h2 id="num-h">Kinds of numbers</h2>
+    <p>Each set of numbers sits inside a bigger one. Every natural number is also a whole number, an integer, a rational number and a real number.</p>
+    <svg class="sets-fig" viewBox="0 0 560 300" role="img" aria-label="Nested sets: natural numbers inside whole numbers, inside integers, inside rational numbers. Irrational numbers sit beside the rationals. Both are inside the real numbers.">
+      <rect class="s-real" x="3" y="3" width="554" height="294" rx="14"/>
+      <text class="nm" x="18" y="24">Real numbers</text>
+      <rect class="s-rat" x="16" y="36" width="380" height="250" rx="12"/>
+      <text class="nm" x="28" y="57">Rational</text><text class="ex" x="384" y="57" text-anchor="end">½, −0.75, 0.333…</text>
+      <rect class="s-int" x="28" y="68" width="356" height="206" rx="10"/>
+      <text class="nm" x="40" y="89">Integers</text><text class="ex" x="372" y="89" text-anchor="end">−3, −1</text>
+      <rect class="s-whole" x="40" y="100" width="332" height="162" rx="9"/>
+      <text class="nm" x="52" y="121">Whole</text><text class="ex" x="360" y="121" text-anchor="end">0</text>
+      <rect class="s-nat" x="52" y="132" width="308" height="118" rx="8"/>
+      <text class="nm" x="64" y="153">Natural (counting)</text>
+      <text class="ex big" x="206" y="204" text-anchor="middle">1, 2, 3, 4, …</text>
+      <rect class="s-irr" x="408" y="36" width="136" height="250" rx="12"/>
+      <text class="nm" x="476" y="57" text-anchor="middle">Irrational</text>
+      <text class="ex big" x="476" y="140" text-anchor="middle">√2, π</text>
+      <text class="ex big" x="476" y="176" text-anchor="middle">√5, −√3</text>
+    </svg>
+    <dl class="terms wide box">
+      <div><dt>Natural</dt><dd>The counting numbers 1, 2, 3, …</dd></div>
+      <div><dt>Whole</dt><dd>The natural numbers and 0.</dd></div>
+      <div><dt>Integers</dt><dd>Whole numbers and their opposites: …, −2, −1, 0, 1, 2, …</dd></div>
+      <div><dt>Rational</dt><dd>Any number you can write as a fraction <span class="m"><i>a</i>/<i>b</i></span> of integers with <span class="m"><i>b</i> ≠ 0</span>. As decimals they stop (0.75) or repeat (0.333…).</dd></div>
+      <div><dt>Irrational</dt><dd>Decimals that never stop and never repeat, like √2 and π. They can't be written as a fraction of integers.</dd></div>
+      <div><dt>Real</dt><dd>All rational and irrational numbers together: every point on the number line.</dd></div>
+    </dl>
+    <p class="aside" style="margin-top:14px">A number belongs to every set that contains it: −5 is an integer, a rational number and a real number. Simplify before you classify: √9 = 3, so √9 is a natural number, not an irrational one.</p>
+  </section>
+
+  <section aria-labelledby="ord-h">
+    <h2 id="ord-h">Order of operations</h2>
+    <p>When an expression has more than one operation, everyone has to agree on what to do first. Otherwise the same expression would have different values. The agreement is:</p>
+    <ol class="oo-list">
+      <li><b>Grouping</b><span>Work inside parentheses ( ), brackets [ ], absolute value bars | | and above or below a fraction bar first.</span></li>
+      <li><b>Exponents</b><span>Powers and roots.</span></li>
+      <li><b>Multiply and divide</b><span>These tie. Go left to right, doing whichever comes first.</span></li>
+      <li><b>Add and subtract</b><span>These tie too. Go left to right.</span></li>
+    </ol>
+    <p class="aside">PEMDAS (or GEMDAS) is a way to remember the list, but it hides the ties. Multiplication doesn't automatically go before division, and addition doesn't automatically go before subtraction.</p>
+    <h3 class="sub">A worked example</h3>
+    <ol class="work box" style="padding-left:2.2em">
+      <li>18 − 2 · (1 + 3)<sup>2</sup> ÷ 4</li>
+      <li>= 18 − 2 · 4<sup>2</sup> ÷ 4 <span class="hint">grouping</span></li>
+      <li>= 18 − 2 · 16 ÷ 4 <span class="hint">exponent</span></li>
+      <li>= 18 − 32 ÷ 4 <span class="hint">multiply (it comes first, left to right)</span></li>
+      <li>= 18 − 8 <span class="hint">divide</span></li>
+      <li>= 10 <span class="hint">subtract</span></li>
+    </ol>
+    <h3 class="sub">Common slips</h3>
+    <ul class="pitfalls">
+      <li><b>6 ÷ 2 · 3 = 9, not 1.</b><span>Division and multiplication tie, so go left to right: 6 ÷ 2 = 3, then 3 · 3 = 9.</span></li>
+      <li><b>10 − 4 + 2 = 8, not 4.</b><span>Subtraction and addition tie: 10 − 4 = 6, then 6 + 2 = 8.</span></li>
+      <li><b>2 · 3² = 18, not 36.</b><span>The exponent belongs only to the 3. Square first, then multiply: 2 · 9.</span></li>
+      <li><b>−3² = −9, but (−3)² = 9.</b><span>Without parentheses the exponent applies only to the 3, and the negative sign comes after.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="oo-h">
+    <h2 id="oo-h">Practice: order of operations</h2>
+    <div class="practice" id="oo-prac">
+      <p style="margin:0">Click the operation you would do <b>next</b>. To raise to a power, click the exponent. If your choice is allowed, the page does the arithmetic and writes the next line. Keep going until one number is left.</p>
+      <div class="oo-lines" id="oo-lines"></div>
+      <div class="row"><button class="btn" id="oo-undo" type="button">Undo</button><button class="btn" id="oo-new" type="button">New problem</button><span class="hint" id="oo-score" aria-live="polite"></span></div>
+      <p class="msg" id="oo-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="prop-h">
+    <h2 id="prop-h">Properties</h2>
+    <p>These properties are true for every real number <span class="m"><i>a</i></span>, <span class="m"><i>b</i></span> and <span class="m"><i>c</i></span>. They're the reasons you're allowed to rearrange and simplify an expression.</p>
+    <div class="pf-scroll"><table class="ptab">
+      <thead><tr><th>Property</th><th>Addition</th><th>Multiplication</th><th>In words</th></tr></thead>
+      <tbody>
+        <tr><th>Commutative</th><td class="m"><i>a</i> + <i>b</i> = <i>b</i> + <i>a</i></td><td class="m"><i>ab</i> = <i>ba</i></td><td class="w">Swap the order.</td></tr>
+        <tr><th>Associative</th><td class="m">(<i>a</i> + <i>b</i>) + <i>c</i> = <i>a</i> + (<i>b</i> + <i>c</i>)</td><td class="m">(<i>ab</i>)<i>c</i> = <i>a</i>(<i>bc</i>)</td><td class="w">Keep the order, move the parentheses.</td></tr>
+        <tr><th>Identity</th><td class="m"><i>a</i> + 0 = <i>a</i></td><td class="m"><i>a</i> · 1 = <i>a</i></td><td class="w">Adding 0 or multiplying by 1 changes nothing.</td></tr>
+        <tr><th>Inverse</th><td class="m"><i>a</i> + (−<i>a</i>) = 0</td><td class="m"><i>a</i> · <span class="fr"><span>1</span><span><i>a</i></span></span> = 1 &nbsp;(<i>a</i> ≠ 0)</td><td class="w">Opposites add to 0. Reciprocals multiply to 1.</td></tr>
+        <tr><th>Distributive</th><td class="m" colspan="2"><i>a</i>(<i>b</i> + <i>c</i>) = <i>ab</i> + <i>ac</i></td><td class="w">Multiply the outside number by each term inside.</td></tr>
+        <tr><th>Zero</th><td></td><td class="m"><i>a</i> · 0 = 0</td><td class="w">Anything times 0 is 0. (Multiplication Property of Zero)</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="sub">Properties of equality</h3>
+    <p>An equation is a balance. Whatever you do to one side, do to the other. These are the official names for the moves you make when solving.</p>
+    <div class="pf-scroll"><table class="ptab">
+      <thead><tr><th>Property</th><th>Says</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><th>Reflexive</th><td class="m"><i>a</i> = <i>a</i></td><td class="m">3<i>x</i> = 3<i>x</i></td></tr>
+        <tr><th>Symmetric</th><td>If <span class="m"><i>a</i> = <i>b</i></span>, then <span class="m"><i>b</i> = <i>a</i></span>.</td><td>If <span class="m">12 = 4<i>x</i></span>, then <span class="m">4<i>x</i> = 12</span>.</td></tr>
+        <tr><th>Transitive</th><td>If <span class="m"><i>a</i> = <i>b</i></span> and <span class="m"><i>b</i> = <i>c</i></span>, then <span class="m"><i>a</i> = <i>c</i></span>.</td><td>If <span class="m"><i>y</i> = 2<i>x</i></span> and <span class="m">2<i>x</i> = 10</span>, then <span class="m"><i>y</i> = 10</span>.</td></tr>
+        <tr><th>Substitution</th><td>If <span class="m"><i>a</i> = <i>b</i></span>, then <i>b</i> can replace <i>a</i> anywhere.</td><td>If <span class="m"><i>x</i> = 4</span>, then <span class="m">3<i>x</i> + 1 = 3(4) + 1</span>.</td></tr>
+        <tr><th>Addition</th><td>If <span class="m"><i>a</i> = <i>b</i></span>, then <span class="m"><i>a</i> + <i>c</i> = <i>b</i> + <i>c</i></span>.</td><td><span class="m"><i>x</i> − 5 = 2</span>, so <span class="m"><i>x</i> = 7</span> (add 5)</td></tr>
+        <tr><th>Subtraction</th><td>If <span class="m"><i>a</i> = <i>b</i></span>, then <span class="m"><i>a</i> − <i>c</i> = <i>b</i> − <i>c</i></span>.</td><td><span class="m"><i>x</i> + 3 = 10</span>, so <span class="m"><i>x</i> = 7</span> (subtract 3)</td></tr>
+        <tr><th>Multiplication</th><td>If <span class="m"><i>a</i> = <i>b</i></span>, then <span class="m"><i>ac</i> = <i>bc</i></span>.</td><td><span class="m"><i>x</i>/4 = 3</span>, so <span class="m"><i>x</i> = 12</span> (multiply by 4)</td></tr>
+        <tr><th>Division</th><td>If <span class="m"><i>a</i> = <i>b</i></span> and <span class="m"><i>c</i> ≠ 0</span>, then <span class="m"><i>a</i>/<i>c</i> = <i>b</i>/<i>c</i></span>.</td><td><span class="m">5<i>x</i> = 20</span>, so <span class="m"><i>x</i> = 4</span> (divide by 5)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="pp-h">
+    <h2 id="pp-h">Practice: name the property</h2>
+    <div class="practice" id="pp-prac">
+      <p style="margin:0">Which property says this is true?</p>
+      <p class="big-q" id="pp-q"></p>
+      <div class="choice-row" id="pp-choices" role="group" aria-label="Property"></div>
+      <div class="row"><button class="btn primary" id="pp-check" type="button">Check</button><button class="btn" id="pp-new" type="button">New problem</button><span class="hint" id="pp-score" aria-live="polite"></span></div>
+      <p class="msg" id="pp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="expr-h">
+    <h2 id="expr-h">Expressions</h2>
+    <dl class="terms wide box">
+      <div><dt>Variable</dt><dd>A letter that stands for a number, like <span class="m"><i>x</i></span>.</dd></div>
+      <div><dt>Term</dt><dd>The pieces that are added together. In <span class="m">5<i>x</i><sup>2</sup> − 3<i>x</i> + 8</span> the terms are <span class="m">5<i>x</i><sup>2</sup></span>, <span class="m">−3<i>x</i></span> and <span class="m">8</span>. The sign in front belongs to the term.</dd></div>
+      <div><dt>Coefficient</dt><dd>The number multiplying the variable: 5 and −3 above. A plain <span class="m"><i>x</i></span> has coefficient 1.</dd></div>
+      <div><dt>Constant</dt><dd>A term with no variable: the 8 above.</dd></div>
+      <div><dt>Like terms</dt><dd>Same variable raised to the same power. <span class="m">4<i>x</i></span> and <span class="m">−<i>x</i></span> are like terms. <span class="m">4<i>x</i></span> and <span class="m">4<i>x</i><sup>2</sup></span> are not.</dd></div>
+      <div><dt>Expression vs. equation</dt><dd>An expression has no equals sign (<span class="m">2<i>x</i> + 1</span>). You simplify or evaluate it. An equation says two expressions are equal (<span class="m">2<i>x</i> + 1 = 7</span>). You solve it.</dd></div>
+    </dl>
+    <h3 class="sub">Evaluating</h3>
+    <p>To evaluate, replace the variable with its value <b>in parentheses</b>, then follow the order of operations. The parentheses keep a negative value from losing its sign.</p>
+    <ol class="work box" style="padding-left:2.2em">
+      <li>3<i>x</i><sup>2</sup> − 2<i>x</i> + 5 when <i>x</i> = −2</li>
+      <li>= 3(−2)<sup>2</sup> − 2(−2) + 5</li>
+      <li>= 3(4) − 2(−2) + 5</li>
+      <li>= 12 + 4 + 5 = 21</li>
+    </ol>
+    <h3 class="sub">Combining like terms</h3>
+    <p>Add the coefficients of like terms and keep the variable part. This is the distributive property run backward: <span class="m">5<i>x</i> − 2<i>x</i> = (5 − 2)<i>x</i> = 3<i>x</i></span>.</p>
+    <div class="mid-grid">
+      <ol class="work box" style="padding-left:2.2em">
+        <li>5<i>x</i> + 3 − 2<i>x</i> + 4</li>
+        <li>= 5<i>x</i> − 2<i>x</i> + 3 + 4</li>
+        <li>= 3<i>x</i> + 7</li>
+      </ol>
+      <ol class="work box" style="padding-left:2.2em">
+        <li>2(3<i>x</i> − 1) − (<i>x</i> + 4)</li>
+        <li>= 6<i>x</i> − 2 − <i>x</i> − 4</li>
+        <li>= 5<i>x</i> − 6</li>
+      </ol>
+    </div>
+    <p class="aside" style="margin-top:12px">A minus sign in front of parentheses is a −1 being distributed. It changes the sign of <b>every</b> term inside.</p>
+  </section>
+
+  <section aria-labelledby="sx-h">
+    <h2 id="sx-h">Practice: simplify and evaluate</h2>
+    <div class="practice" id="sx-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-mode="simp" aria-pressed="true">Simplify</button><button type="button" class="choice" data-mode="eval" aria-pressed="false">Evaluate</button></div>
+      <p style="margin:0" id="sx-ask"></p>
+      <p class="big-q" id="sx-q"></p>
+      <div class="ans-row" id="sx-ans"></div>
+      <div class="row"><button class="btn primary" id="sx-check" type="button">Check</button><button class="btn" id="sx-new" type="button">New problem</button><span class="hint" id="sx-score" aria-live="polite"></span></div>
+      <p class="msg" id="sx-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="words-h">
+    <h2 id="words-h">Words into math</h2>
+    <div class="pf-scroll"><table class="ptab">
+      <thead><tr><th>Words</th><th>Means</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>sum, plus, more than, increased by, total</td><td class="m">+</td><td>a number increased by 6 → <span class="m"><i>n</i> + 6</span></td></tr>
+        <tr><td>difference, minus, less than, decreased by, fewer than</td><td class="m">−</td><td>9 less than a number → <span class="m"><i>n</i> − 9</span></td></tr>
+        <tr><td>product, times, of, twice, double</td><td class="m">×</td><td>twice a number → <span class="m">2<i>n</i></span></td></tr>
+        <tr><td>quotient, divided by, per, half of</td><td class="m">÷</td><td>a number divided by 4 → <span class="m"><i>n</i>/4</span></td></tr>
+        <tr><td>is, equals, gives, results in</td><td class="m">=</td><td>3 more than a number is 10 → <span class="m"><i>n</i> + 3 = 10</span></td></tr>
+      </tbody>
+    </table></div>
+    <ul class="pitfalls" style="margin-top:14px">
+      <li><b>"Less than" flips the order.</b><span>"9 less than a number" starts with the number and takes 9 away: <span class="m"><i>n</i> − 9</span>, not <span class="m">9 − <i>n</i></span>. "The difference of 9 and a number" does not flip: <span class="m">9 − <i>n</i></span>.</span></li>
+      <li><b>"The sum of" and "the difference of" group.</b><span>"3 times the sum of a number and 4" multiplies the whole sum: <span class="m">3(<i>n</i> + 4)</span>. "The sum of 3 times a number and 4" is <span class="m">3<i>n</i> + 4</span>.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="wd-h">
+    <h2 id="wd-h">Practice: words into math</h2>
+    <div class="practice" id="wd-prac">
+      <p style="margin:0">Which expression matches the words? Let <span class="m"><i>n</i></span> be the number.</p>
+      <p class="big-q words" id="wd-q"></p>
+      <div class="choice-row" id="wd-choices" role="group" aria-label="Expression"></div>
+      <div class="row"><button class="btn primary" id="wd-check" type="button">Check</button><button class="btn" id="wd-new" type="button">New problem</button><span class="hint" id="wd-score" aria-live="polite"></span></div>
+      <p class="msg" id="wd-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="proofs-h">
+    <h2 id="proofs-h">Two-column proofs</h2>
+    <p>A two-column proof lists <b>statements</b> on the left and the <b>reason</b> each one is true on the right. In geometry the reasons are definitions and theorems. In algebra they're the properties on this page. Solving an equation is already a proof: every step is allowed by a property of equality.</p>
+    <ul class="pitfalls box" style="margin-bottom:16px">
+      <li><b>Start with what's given.</b><span>The first lines copy the Given, with the reason "Given".</span></li>
+      <li><b>One step per line.</b><span>Each new statement follows from the lines above it, and the reason names the property that allows the step.</span></li>
+      <li><b>End with the Prove statement.</b><span>The last line is exactly what you were asked to prove.</span></li>
+      <li><b>Two shortcut reasons.</b><span>"Simplify" covers plain arithmetic on numbers, like 3(4) + 1 = 13. "Combine like terms" is short for the distributive property: 4<i>x</i> + 3<i>x</i> = (4 + 3)<i>x</i> = 7<i>x</i>. Ask your teacher which reasons they accept.</span></li>
+    </ul>
+    <div class="pf-cards">
+      <article class="card">
+        <h3>Solving is proving</h3>
+        <p class="given"><b>Given</b>3<i>x</i> + 5 = 20</p>
+        <p class="given"><b>Prove</b><i>x</i> = 5</p>
+        <div class="pf-scroll"><table class="pf">
+          <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+          <tbody>
+            <tr><td>1.</td><td>3<i>x</i> + 5 = 20</td><td>Given</td></tr>
+            <tr><td>2.</td><td>3<i>x</i> = 15</td><td>Subtraction Property of Equality</td></tr>
+            <tr><td>3.</td><td><i>x</i> = 5</td><td>Division Property of Equality</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+      <article class="card">
+        <h3>Distribute first</h3>
+        <p class="given"><b>Given</b>2(<i>x</i> − 3) = 8</p>
+        <p class="given"><b>Prove</b><i>x</i> = 7</p>
+        <div class="pf-scroll"><table class="pf">
+          <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+          <tbody>
+            <tr><td>1.</td><td>2(<i>x</i> − 3) = 8</td><td>Given</td></tr>
+            <tr><td>2.</td><td>2<i>x</i> − 6 = 8</td><td>Distributive Property</td></tr>
+            <tr><td>3.</td><td>2<i>x</i> = 14</td><td>Addition Property of Equality</td></tr>
+            <tr><td>4.</td><td><i>x</i> = 7</td><td>Division Property of Equality</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+      <article class="card">
+        <h3>Substitution</h3>
+        <p class="given"><b>Given</b><i>y</i> = 2<i>x</i> + 1 and <i>x</i> = 4</p>
+        <p class="given"><b>Prove</b><i>y</i> = 9</p>
+        <div class="pf-scroll"><table class="pf">
+          <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+          <tbody>
+            <tr><td>1.</td><td><i>y</i> = 2<i>x</i> + 1</td><td>Given</td></tr>
+            <tr><td>2.</td><td><i>x</i> = 4</td><td>Given</td></tr>
+            <tr><td>3.</td><td><i>y</i> = 2(4) + 1</td><td>Substitution Property of Equality</td></tr>
+            <tr><td>4.</td><td><i>y</i> = 9</td><td>Simplify</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+      <article class="card">
+        <h3>Proving two expressions are equal</h3>
+        <p class="given"><b>Prove</b>4(<i>x</i> + 2) + 3<i>x</i> = 7<i>x</i> + 8</p>
+        <div class="pf-scroll"><table class="pf">
+          <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+          <tbody>
+            <tr><td>1.</td><td>4(<i>x</i> + 2) + 3<i>x</i> = 4<i>x</i> + 8 + 3<i>x</i></td><td>Distributive Property</td></tr>
+            <tr><td>2.</td><td>4<i>x</i> + 8 + 3<i>x</i> = 4<i>x</i> + 3<i>x</i> + 8</td><td>Commutative Property of Addition</td></tr>
+            <tr><td>3.</td><td>4<i>x</i> + 3<i>x</i> + 8 = 7<i>x</i> + 8</td><td>Combine like terms</td></tr>
+            <tr><td>4.</td><td>4(<i>x</i> + 2) + 3<i>x</i> = 7<i>x</i> + 8</td><td>Transitive Property of Equality</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">There's nothing given: this is true for every <i>x</i>. Lines 1 to 3 form a chain, and the Transitive Property joins its two ends.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="pf-h">
+    <h2 id="pf-h">Practice: two-column proofs</h2>
+    <div class="practice pf-prac" id="pf-prac">
+      <div class="chips-row" role="group" aria-label="What to fill in"><span class="lbl-s">Fill in</span><button type="button" class="choice" data-mode="reasons" aria-pressed="true">Reasons</button><button type="button" class="choice" data-mode="blanks" aria-pressed="false">Reasons and blanks</button></div>
+      <div id="pf-gp"></div>
+      <div class="pf-scroll"><table class="pf" id="pf-table">
+        <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+        <tbody id="pf-body"></tbody>
+      </table></div>
+      <div class="row"><button class="btn primary" id="pf-check" type="button">Check</button><button class="btn" id="pf-new" type="button">New proof</button><span class="hint" id="pf-score" aria-live="polite"></span></div>
+      <p class="msg" id="pf-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Proof Builder">
+    <p>Want to write a proof from scratch? The Proof Builder sets up a blank Statements and Reasons chart.</p>
+    <a class="btn-link" href="proof-builder.html">Open the Proof Builder →</a>
+  </section>
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <span class="foot-links"><a href="index.html">All tools</a> · <a href="index.html#contact">Contact</a></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const nz = (a, b) => { let v; do { v = rnd(a, b); } while (v === 0); return v; };
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
+  const V = s => `<i>${s}</i>`;
+  const X = V("x"), Y = V("y"), N = V("n");
+  const frac = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+  const sgn = c => c < 0 ? " − " : " + ";
+  // terms: [[coef, varHTML]] → "3x − 5"
+  function poly(terms) {
+    let s = "";
+    for (const [c, v] of terms) {
+      if (c === 0) continue;
+      const abs = Math.abs(c), body = v ? (abs === 1 ? "" : abs) + v : String(abs);
+      s += s ? sgn(c) + body : (c < 0 ? "−" : "") + body;
+    }
+    return s || "0";
+  }
+  const lin = (a, b, v = X) => poly([[a, v], [b, ""]]);
+  const paren = (b, v = X) => `(${v}${sgn(b)}${Math.abs(b)})`;
+  const toNum = s => { s = String(s).replace(/[−–]/g, "-").replace(/\s+/g, ""); return /^[+-]?\d+$/.test(s) ? parseInt(s, 10) : NaN; };
+  const say = (el, cls, html) => { el.className = "msg " + cls; el.innerHTML = html; el.hidden = false; };
+  function chips(row, items, onPick) {   // single-choice chip row
+    row.innerHTML = items.map((h, i) => `<button type="button" class="choice${/<|[=+−]/.test(h) ? " mathc" : ""}" data-i="${i}" aria-pressed="false">${h}</button>`).join("");
+    row.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => {
+      row.querySelectorAll(".choice").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      onPick(+b.dataset.i);
+    }));
+  }
+  function modeChips(prac, onMode) {
+    const bs = prac.querySelectorAll(".chips-row .choice[data-mode]");
+    bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-pressed", String(x === b))); onMode(b.dataset.mode); }));
+  }
+
+  /* ---------- order of operations: click the next operation ---------- */
+  const PREC = { "+": 1, "−": 1, "×": 2, "÷": 2, "^": 3 };
+  const NAMES = { "+": "add", "−": "subtract", "×": "multiply", "÷": "divide", "^": "exponent" };
+  const num = v => ({ t: "n", v }), opn = (op, l, r) => ({ t: "o", op, l, r });
+  function ev(n) { if (n.t === "n") return n.v; const a = ev(n.l), b = ev(n.r);
+    return n.op === "+" ? a + b : n.op === "−" ? a - b : n.op === "×" ? a * b : n.op === "÷" ? a / b : a ** b; }
+  function okTree(n) {
+    if (n.t === "n") return true;
+    if (!okTree(n.l) || !okTree(n.r)) return false;
+    const b = ev(n.r), v = ev(n);
+    if (n.op === "÷" && (b === 0 || !Number.isInteger(ev(n.l) / b))) return false;
+    if (n.op === "÷" && b === 1) return false;
+    return Number.isInteger(v) && Math.abs(v) <= 120;
+  }
+  function gen(k) {
+    if (k === 0) return num(rnd(1, 9));
+    let op = pick(["+", "−", "×", "÷", "+", "−", "×", "÷", "^"]);
+    if (op === "^" && k > 2) op = "×";
+    if (op === "^") { const base = k === 2 ? gen(1) : num(rnd(2, 5)); return opn("^", base, num(Math.random() < 0.25 ? 3 : 2)); }
+    if (op === "÷") { const kl = rnd(0, k - 1), kr = k - 1 - kl; return opn("÷", gen(kl), kr === 0 ? num(pick([2, 3, 4, 5, 6])) : gen(kr)); }
+    const kl = rnd(0, k - 1); return opn(op, gen(kl), gen(k - 1 - kl));
+  }
+  const inorder = (n, out = []) => { if (n.t === "o") { inorder(n.l, out); out.push(n); inorder(n.r, out); } return out; };
+  const isLeaf = n => n.t === "o" && n.l.t === "n" && n.r.t === "n";
+  function needP(c, p, side) { if (c.t !== "o") return false; if (p.op === "^") return side === "l"; const a = PREC[c.op], b = PREC[p.op]; return a < b || (side === "r" && a === b); }
+  function makeOO() {
+    for (let i = 0; i < 50000; i++) {
+      const t = gen(rnd(3, 5)); if (!okTree(t)) continue;
+      const ops = inorder(t), v = ev(t);
+      if (new Set(ops.map(o => PREC[o.op])).size < 2) continue;
+      if (isLeaf(ops[0]) && Math.random() < 0.8) continue;   // usually the left-most operation is a trap
+      if (v < -40 || v > 150) continue;
+      return t;
+    }
+    return opn("−", num(18), opn("÷", opn("×", num(2), opn("^", opn("+", num(1), num(3)), num(2))), num(4)));
+  }
+  let ooId = 0;
+  const ids = n => { if (n.t === "o") { n.id = ++ooId; ids(n.l); ids(n.r); } return n; };
+  function show(n, top, live) {
+    if (n.t === "n") { const s = n.v < 0 && !top ? `(−${-n.v})` : neg(n.v); return n.fresh && live ? `<span class="fresh">${s}</span>` : s; }
+    const side = (c, sd) => { const h = show(c, false, live); return needP(c, n, sd) ? `(${h})` : h; };
+    if (n.op === "^") return `${side(n.l, "l")}<sup>${live ? `<button type="button" class="opb ex" data-id="${n.id}" aria-label="raise to the power ${n.r.v}">${n.r.v}</button>` : n.r.v}</sup>`;
+    const sym = n.op === "×" ? "·" : n.op;
+    return `${side(n.l, "l")} ${live ? `<button type="button" class="opb" data-id="${n.id}" aria-label="${NAMES[n.op]}">${sym}</button>` : sym} ${side(n.r, "r")}`;
+  }
+  const clone = n => JSON.parse(JSON.stringify(n));
+  const find = (n, id) => n.t !== "o" ? null : n.id === id ? n : find(n.l, id) || find(n.r, id);
+  const clearFresh = n => { delete n.fresh; if (n.t === "o") { clearFresh(n.l); clearFresh(n.r); } };
+  function doOp(t, id) {   // returns a new tree with node id evaluated
+    if (t.t !== "o") return t;
+    if (t.id === id) { const r = num(ev(t)); r.fresh = true; return r; }
+    return Object.assign({}, t, { l: doOp(t.l, id), r: doOp(t.r, id) });
+  }
+  function whyNot(n) {
+    for (const [c, sd] of [[n.l, "l"], [n.r, "r"]]) {
+      if (c.t !== "o") continue;
+      if (needP(c, n, sd)) return n.op === "^" ? "Not yet. The base in parentheses has to be worked out before the exponent." : "Not yet. There's still work inside the parentheses next to that sign. Grouping comes first.";
+      if (c.op === "^") return "Not yet. Exponents come before multiplying, dividing, adding and subtracting.";
+      if (PREC[c.op] > PREC[n.op]) return "Not yet. Multiplication and division come before addition and subtraction.";
+      return "Not yet. Those two operations tie, so go left to right.";
+    }
+    return "Not yet.";
+  }
+  let ooHist = [], ooWrong = 0;
+  function ooRender() {
+    const box = $("oo-lines"), cur = ooHist[ooHist.length - 1];
+    box.innerHTML = ooHist.map((t, i) => {
+      const live = i === ooHist.length - 1;
+      return `<div class="oo-line${live ? " cur" : ""}"><span class="eq">${i ? "=" : ""}</span>${show(t, true, live)}</div>`;
+    }).join("");
+    $("oo-undo").disabled = ooHist.length < 2;
+    if (cur.t === "n") {
+      say($("oo-r"), "ok", `Done. The value is <b>${neg(cur.v)}</b>. ${ooWrong === 0 ? "No wrong picks along the way." : ooWrong === 1 ? "One wrong pick along the way." : ooWrong + " wrong picks along the way."}`);
+    }
+  }
+  $("oo-lines").addEventListener("click", e => {
+    const b = e.target.closest(".opb"); if (!b) return;
+    const cur = ooHist[ooHist.length - 1], n = find(cur, +b.dataset.id); if (!n) return;
+    if (!isLeaf(n)) { ooWrong++; b.classList.add("bad"); say($("oo-r"), "no", whyNot(n)); $("oo-score").textContent = `Wrong picks: ${ooWrong}`; return; }
+    const next = doOp(cur, n.id); ooHist[ooHist.length - 1] = clone(cur); clearFresh(ooHist[ooHist.length - 1]);
+    ooHist.push(next); $("oo-r").hidden = true; ooRender();
+    const nb = $("oo-lines").querySelector(".oo-line.cur .opb"); if (nb) nb.focus({ preventScroll: true });
+  });
+  $("oo-undo").addEventListener("click", () => { if (ooHist.length > 1) { ooHist.pop(); $("oo-r").hidden = true; ooRender(); } });
+  function ooNew() { ooHist = [ids(makeOO())]; ooWrong = 0; $("oo-score").textContent = ""; $("oo-r").hidden = true; ooRender(); }
+  $("oo-new").addEventListener("click", ooNew);
+  ooNew();
+
+  /* ---------- name the property ---------- */
+  const PR = [
+    { n: "Commutative Property of Addition", f: "comm", k: "+" },
+    { n: "Commutative Property of Multiplication", f: "comm", k: "×" },
+    { n: "Associative Property of Addition", f: "assoc", k: "+" },
+    { n: "Associative Property of Multiplication", f: "assoc", k: "×" },
+    { n: "Distributive Property", f: "dist" },
+    { n: "Additive Identity", f: "id", k: "+" },
+    { n: "Multiplicative Identity", f: "id", k: "×" },
+    { n: "Additive Inverse", f: "inv", k: "+" },
+    { n: "Multiplicative Inverse", f: "inv", k: "×" },
+    { n: "Multiplication Property of Zero", f: "zero" },
+  ];
+  const VARS = ["x", "y", "n", "m", "t"];
+  const PGEN = [
+    (v, k, c) => pick([`${k} + ${v} = ${v} + ${k}`, `${c}${v} + ${k} = ${k} + ${c}${v}`, `(${v} + ${k}) + ${c} = (${k} + ${v}) + ${c}`]),
+    (v, k, c) => pick([`${v} · ${k} = ${k} · ${v}`, `(${k})(${c}) = (${c})(${k})`, `${k}(${v} · ${c}) = ${k}(${c} · ${v})`]),
+    (v, k, c) => pick([`(${v} + ${k}) + ${c} = ${v} + (${k} + ${c})`, `${k} + (${c} + ${v}) = (${k} + ${c}) + ${v}`]),
+    (v, k, c) => pick([`${k}(${c}${v}) = (${k} · ${c})${v}`, `(${v} · ${k}) · ${c} = ${v} · (${k} · ${c})`]),
+    (v, k, c) => pick([`${k}(${v} + ${c}) = ${k}${v} + ${k * c}`, `${k}${v} + ${c}${v} = (${k} + ${c})${v}`, `${k}(${v} − ${c}) = ${k}${v} − ${k * c}`]),
+    (v, k, c) => pick([`${v} + 0 = ${v}`, `0 + ${k} = ${k}`, `(${k}${v} + ${c}) + 0 = ${k}${v} + ${c}`]),
+    (v, k, c) => pick([`1 · ${v} = ${v}`, `${k} · 1 = ${k}`, `(${v} + ${k}) · 1 = ${v} + ${k}`]),
+    (v, k, c) => pick([`${k} + (−${k}) = 0`, `−${k}${v} + ${k}${v} = 0`]),
+    (v, k, c) => pick([`${k} · ${frac(1, k)} = 1`, `${frac(c, k)} · ${frac(k, c)} = 1`]),
+    (v, k, c) => pick([`0 · ${v} = 0`, `${k}${v} · 0 = 0`, `(${v} + ${k}) · 0 = 0`]),
+  ];
+  const FAMHINT = {
+    comm: "Look at the order of the terms on each side.",
+    assoc: "The order of the terms didn't change. What did?",
+    dist: "One side multiplies a number by a sum. The other side has that multiplication spread across each term.",
+    id: "Something was combined with a number that changes nothing.",
+    inv: "Two numbers combine to give exactly 0 or exactly 1.",
+    zero: "Something was multiplied by 0.",
+  };
+  let pp = null, ppPick = null, ppRight = 0, ppTries = 0, ppLast = -1;
+  chips($("pp-choices"), PR.map(p => p.n), i => { ppPick = i; });
+  function ppNew() {
+    let i; do { i = rnd(0, PR.length - 1); } while (i === ppLast); ppLast = i;
+    const v = V(pick(VARS)), k = rnd(2, 9); let c; do { c = rnd(2, 9); } while (c === k);
+    pp = { i, q: PGEN[i](v, k, c) }; ppPick = null;
+    $("pp-q").innerHTML = pp.q; $("pp-r").hidden = true;
+    $("pp-choices").querySelectorAll(".choice").forEach(x => x.setAttribute("aria-pressed", "false"));
+  }
+  $("pp-check").addEventListener("click", () => {
+    if (ppPick === null) { say($("pp-r"), "info", "Pick a property first."); return; }
+    ppTries++;
+    const want = PR[pp.i], got = PR[ppPick];
+    if (ppPick === pp.i) { ppRight++; say($("pp-r"), "ok", `Right: ${want.n}.`); }
+    else if (got.f === want.f) say($("pp-r"), "no", "Right idea, wrong version. Is this about adding or multiplying?");
+    else if ((got.f === "comm" && want.f === "assoc") || (got.f === "assoc" && want.f === "comm")) say($("pp-r"), "no", "Compare the order of the terms on each side. Commutative changes the order. Associative keeps the order and moves the parentheses.");
+    else say($("pp-r"), "no", "Not quite. " + FAMHINT[want.f]);
+    $("pp-score").textContent = `${ppRight} of ${ppTries} right`;
+  });
+  $("pp-new").addEventListener("click", ppNew);
+  ppNew();
+
+  /* ---------- simplify / evaluate ---------- */
+  let sxMode = "simp", sx = null, sxRight = 0, sxTries = 0;
+  function sxNew() {
+    $("sx-r").hidden = true;
+    if (sxMode === "simp") {
+      const f = rnd(1, 3); let a, b, c, d, q, A, B;
+      do {
+        a = nz(-7, 9); b = nz(-9, 9); c = nz(-6, 8); d = nz(-9, 9);
+        if (f === 1) { q = poly(shuffle([[a, X], [b, ""], [c, X], [d, ""]])); A = a + c; B = b + d; }
+        else if (f === 2) { a = Math.abs(a) + 1; q = `${a}${paren(b)}${sgn(c)}${Math.abs(c) === 1 ? "" : Math.abs(c)}${X}${sgn(d)}${Math.abs(d)}`; A = a + c; B = a * b + d; }
+        else { a = Math.abs(a) + 1; c = Math.abs(c) + 1; q = `${a}${paren(b)} − ${c}${paren(d)}`; A = a - c; B = a * b - c * d; }
+      } while (A === 0 || B === 0);
+      sx = { f, A, B, a, b, c, d };
+      $("sx-ask").innerHTML = "Simplify. Write the answer as <span class=\"m\">□<i>x</i> + □</span>, using a negative number for a minus.";
+      $("sx-q").innerHTML = q;
+      $("sx-ans").innerHTML = `<input class="si" id="sx-a" inputmode="numeric" aria-label="coefficient of x" autocomplete="off"><span><i>x</i> +</span><input class="si" id="sx-b" inputmode="numeric" aria-label="constant" autocomplete="off">`;
+    } else {
+      const f = rnd(1, 2), x = nz(-3, 4); let q, val, slip = null;
+      if (f === 1) { const a = nz(-3, 4), b = nz(-6, 6), c = nz(-9, 9);
+        q = poly([[a, X + "<sup>2</sup>"], [b, X], [c, ""]]); val = a * x * x + b * x + c; if (x < 0) slip = -a * x * x + b * x + c;
+      } else { const a = rnd(2, 6), b = nz(-6, 6), c = nz(-5, 5);
+        q = `${a}${paren(b)}${sgn(c)}${Math.abs(c) === 1 ? "" : Math.abs(c)}${X}`; val = a * (x + b) + c * x; }
+      sx = { val, slip };
+      $("sx-ask").innerHTML = `Evaluate when <span class="m"><i>x</i> = ${neg(x)}</span>.`;
+      $("sx-q").innerHTML = q;
+      $("sx-ans").innerHTML = `<span>=</span><input class="si" id="sx-v" inputmode="numeric" aria-label="value" autocomplete="off">`;
+    }
+  }
+  $("sx-check").addEventListener("click", () => {
+    const r = $("sx-r");
+    if (sxMode === "simp") {
+      const A = toNum($("sx-a").value), B = toNum($("sx-b").value);
+      if (isNaN(A) || isNaN(B)) { say(r, "info", "Type a whole number in each box. Use a minus sign for a negative."); return; }
+      sxTries++;
+      if (A === sx.A && B === sx.B) { sxRight++; say(r, "ok", "Right. Fully simplified."); }
+      else if (A !== sx.A) say(r, "no", sx.f === 3 && A === sx.a + sx.c ? "Check the <i>x</i> terms. The minus in front of the second parentheses applies to its <i>x</i> term too." : "Check the <i>x</i> terms: collect every <i>x</i> term with its sign and add the coefficients.");
+      else if (sx.f > 1 && B === sx.b + sx.d * (sx.f === 3 ? -1 : 1)) say(r, "no", "The <i>x</i> part is right. Check the constant: distribute to <b>every</b> term in the parentheses, the number too.");
+      else if (sx.f === 3 && B === sx.a * sx.b + sx.c * sx.d) say(r, "no", "The <i>x</i> part is right. The minus in front of the parentheses changes the sign of the constant inside as well.");
+      else say(r, "no", "The <i>x</i> part is right. Add up the constant terms again, with their signs.");
+    } else {
+      const v = toNum($("sx-v").value);
+      if (isNaN(v)) { say(r, "info", "Type a whole number."); return; }
+      sxTries++;
+      if (v === sx.val) { sxRight++; say(r, "ok", "Right."); }
+      else if (sx.slip !== null && v === sx.slip) say(r, "no", "Close. Check the squared term: a negative number squared is positive, like (−3)<sup>2</sup> = 9.");
+      else say(r, "no", "Not quite. Put the value in parentheses everywhere <i>x</i> appears, then follow the order of operations.");
+    }
+    $("sx-score").textContent = `${sxRight} of ${sxTries} right`;
+  });
+  $("sx-new").addEventListener("click", sxNew);
+  $("sx-ans").addEventListener("keydown", e => { if (e.key === "Enter") $("sx-check").click(); });
+  modeChips($("sx-prac"), m => { sxMode = m; sxNew(); });
+  sxNew();
+
+  /* ---------- words into math ---------- */
+  const WT = [
+    () => { const k = rnd(3, 12); return { p: `${k} more than a number`, a: `${N} + ${k}`, w: [`${k}${N}`, `${N} − ${k}`, `${k} − ${N}`], h: "“More than” means add." }; },
+    () => { const k = rnd(3, 12); return { p: `${k} less than a number`, a: `${N} − ${k}`, w: [`${k} − ${N}`, `${N} + ${k}`, `${k}${N}`], h: `“${k} less than a number” starts with the number and takes ${k} away, so the order flips from how it reads.` }; },
+    () => { const k = rnd(2, 9); return { p: `a number decreased by ${k}`, a: `${N} − ${k}`, w: [`${k} − ${N}`, `${N} ÷ ${k}`, `${k}${N}`], h: "“Decreased by” means subtract that amount from the number." }; },
+    () => { const k = rnd(2, 9); return { p: `the quotient of a number and ${k}`, a: frac(N, k), w: [frac(k, N), `${N} − ${k}`, `${k}${N}`], h: "In “the quotient of A and B”, A is divided by B." }; },
+    () => { const k = rnd(2, 9); let m; do { m = rnd(2, 9); } while (m === k); return { p: `${k} times the sum of a number and ${m}`, a: `${k}(${N} + ${m})`, w: [`${k}${N} + ${m}`, `${k} + ${m}${N}`, `${m}(${N} + ${k})`], h: "“The sum of” makes a group, and the whole group is multiplied." }; },
+    () => { const k = rnd(2, 9); let m; do { m = rnd(2, 9); } while (m === k); return { p: `the sum of ${k} times a number and ${m}`, a: `${k}${N} + ${m}`, w: [`${k}(${N} + ${m})`, `${k} + ${m}${N}`, `${m}${N} + ${k}`], h: `The two things being added are “${k} times a number” and ${m}. Nothing is grouped.` }; },
+    () => { const k = rnd(2, 9); return { p: `${k} less than twice a number`, a: `2${N} − ${k}`, w: [`${k} − 2${N}`, `2(${N} − ${k})`, `2${N} + ${k}`], h: "Start with twice the number, then take the amount away. “Less than” flips the order." }; },
+    () => { const k = rnd(2, 9); return { p: `twice the difference of a number and ${k}`, a: `2(${N} − ${k})`, w: [`2${N} − ${k}`, `2(${k} − ${N})`, `${k} − 2${N}`], h: `“The difference of a number and ${k}” is a group, with the number first. Then the whole group is doubled.` }; },
+    () => { const k = rnd(2, 12); return { p: `the difference of ${k} and a number`, a: `${k} − ${N}`, w: [`${N} − ${k}`, `${k} + ${N}`, `${k}${N}`], h: "“The difference of A and B” is A − B, in the order it's read." }; },
+    () => { const k = rnd(2, 9); return { p: `the square of the sum of a number and ${k}`, a: `(${N} + ${k})<sup>2</sup>`, w: [`${N}<sup>2</sup> + ${k}`, `${N} + ${k}<sup>2</sup>`, `2(${N} + ${k})`], h: "The whole sum is squared, so it needs parentheses." }; },
+    () => { const k = rnd(2, 9); return { p: `half of a number, increased by ${k}`, a: `${frac(N, 2)} + ${k}`, w: [frac(`${N} + ${k}`, 2), `2${N} + ${k}`, `${frac(N, 2)} − ${k}`], h: "Take half of the number first, then add. The comma ends the first part." }; },
+    () => { const k = rnd(2, 9), m = rnd(2, 9); return { p: `the product of ${k} and a number, decreased by ${m}`, a: `${k}${N} − ${m}`, w: [`${k}(${N} − ${m})`, `${m} − ${k}${N}`, `${k}${N} + ${m}`], h: "Find the product first, then subtract. The comma ends the product." }; },
+  ];
+  let wd = null, wdPick = null, wdRight = 0, wdTries = 0, wdLast = -1;
+  function wdNew() {
+    let i; do { i = rnd(0, WT.length - 1); } while (i === wdLast); wdLast = i;
+    const t = WT[i](), opts = shuffle([t.a, ...t.w]);
+    wd = { t, opts, ans: opts.indexOf(t.a) }; wdPick = null;
+    $("wd-q").textContent = "“" + t.p + "”"; $("wd-r").hidden = true;
+    chips($("wd-choices"), opts, j => { wdPick = j; });
+  }
+  $("wd-check").addEventListener("click", () => {
+    if (wdPick === null) { say($("wd-r"), "info", "Pick an expression first."); return; }
+    wdTries++;
+    if (wdPick === wd.ans) { wdRight++; say($("wd-r"), "ok", "Right."); } else say($("wd-r"), "no", "Not quite. " + wd.t.h);
+    $("wd-score").textContent = `${wdRight} of ${wdTries} right`;
+  });
+  $("wd-new").addEventListener("click", wdNew);
+  wdNew();
+
+  /* ---------- two-column proofs ---------- */
+  const R = { G: "Given", D: "Distributive Property", CA: "Commutative Property of Addition", CM: "Commutative Property of Multiplication", AA: "Associative Property of Addition",
+    CL: "Combine like terms", AE: "Addition Property of Equality", SE: "Subtraction Property of Equality", ME: "Multiplication Property of Equality", DE: "Division Property of Equality",
+    RE: "Reflexive Property of Equality", SY: "Symmetric Property of Equality", TR: "Transitive Property of Equality", SU: "Substitution Property of Equality", SI: "Simplify" };
+  const BANK = ["G", "D", "CA", "CM", "AA", "CL", "AE", "SE", "ME", "DE", "RE", "SY", "TR", "SU", "SI"].map(k => R[k]);
+  const H = { G: "This line is copied straight from the Given." };
+  const giv = t => ({ t, ok: [R.G], h: H.G });
+  // "ax = c − b" step after "ax + b = c": returns reason and hint
+  const undo = (b, line) => b > 0 ? { ok: [R.SE], h: `Compare with line ${line}: ${b} was subtracted from both sides.` } : { ok: [R.AE], h: `Compare with line ${line}: ${-b} was added to both sides.` };
+  const div = (a, line) => ({ ok: [R.DE], h: `Both sides of line ${line} were divided by ${a}.` });
+  const PT = [
+    () => { const a = rnd(2, 9), k = nz(-6, 9), b = nz(-12, 12), c = a * k + b;
+      return { given: [`${lin(a, b)} = ${neg(c)}`], prove: `${X} = ${neg(k)}`, rows: [
+        giv(`${lin(a, b)} = ${neg(c)}`),
+        Object.assign({ t: `${a}${X} = ${neg(c - b)}`, parts: [`${a}${X} = `, { n: c - b }] }, undo(b, 1)),
+        Object.assign({ t: `${X} = ${neg(k)}` }, div(a, 2)) ] }; },
+    () => { const a = rnd(2, 6), k = nz(-5, 8), b = nz(-9, 9), c = k + b, L = `${frac(X, a)}${sgn(b)}${Math.abs(b)}`;
+      return { given: [`${L} = ${neg(c)}`], prove: `${X} = ${neg(a * k)}`, rows: [
+        giv(`${L} = ${neg(c)}`),
+        Object.assign({ t: `${frac(X, a)} = ${neg(k)}`, parts: [`${frac(X, a)} = `, { n: k }] }, undo(b, 1)),
+        { t: `${X} = ${neg(a * k)}`, ok: [R.ME], h: `Both sides of line 2 were multiplied by ${a}.` } ] }; },
+    () => { const a = rnd(2, 6), b = nz(-7, 7); let k; do { k = nz(-5, 9); } while (k === -b); const c = a * (k + b);
+      return { given: [`${a}${paren(b)} = ${neg(c)}`], prove: `${X} = ${neg(k)}`, rows: [
+        giv(`${a}${paren(b)} = ${neg(c)}`),
+        { t: `${lin(a, a * b)} = ${neg(c)}`, parts: [`${a}${X} + `, { n: a * b }, ` = ${neg(c)}`], ok: [R.D], h: `The ${a} outside the parentheses was multiplied by each term inside.` },
+        Object.assign({ t: `${a}${X} = ${neg(c - a * b)}`, parts: [`${a}${X} = `, { n: c - a * b }] }, undo(a * b, 2)),
+        Object.assign({ t: `${X} = ${neg(k)}` }, div(a, 3)) ] }; },
+    () => { const a = rnd(2, 9), k = nz(-6, 9), b = nz(-12, 12), c = a * k + b;
+      return { given: [`${neg(c)} = ${lin(a, b)}`], prove: `${X} = ${neg(k)}`, rows: [
+        giv(`${neg(c)} = ${lin(a, b)}`),
+        { t: `${lin(a, b)} = ${neg(c)}`, ok: [R.SY], h: "The two sides of line 1 traded places." },
+        Object.assign({ t: `${a}${X} = ${neg(c - b)}`, parts: [`${a}${X} = `, { n: c - b }] }, undo(b, 2)),
+        Object.assign({ t: `${X} = ${neg(k)}` }, div(a, 3)) ] }; },
+    () => { const a = rnd(2, 6), d = rnd(1, 5), b = nz(-9, 9), k = nz(-5, 8), c = (a + d) * k + b, g = `${poly([[a, X], [b, ""], [d, X]])} = ${neg(c)}`;
+      return { given: [g], prove: `${X} = ${neg(k)}`, rows: [
+        giv(g),
+        { t: `${poly([[a, X], [d, X], [b, ""]])} = ${neg(c)}`, ok: [R.CA], h: "The same terms are there, in a different order." },
+        { t: `${lin(a + d, b)} = ${neg(c)}`, parts: [{ n: a + d }, `${X}${sgn(b)}${Math.abs(b)} = ${neg(c)}`], ok: [R.CL, R.D], h: "The two <i>x</i> terms became one." },
+        Object.assign({ t: `${a + d}${X} = ${neg(c - b)}`, parts: [`${a + d}${X} = `, { n: c - b }] }, undo(b, 3)),
+        Object.assign({ t: `${X} = ${neg(k)}` }, div(a + d, 4)) ] }; },
+    () => { const a = rnd(2, 6), b = nz(-9, 9), m = nz(-4, 6), k = a * m + b;
+      return { given: [`${Y} = ${lin(a, b)}`, `${X} = ${neg(m)}`], prove: `${Y} = ${neg(k)}`, rows: [
+        giv(`${Y} = ${lin(a, b)}`), giv(`${X} = ${neg(m)}`),
+        { t: `${Y} = ${a}(${neg(m)})${sgn(b)}${Math.abs(b)}`, ok: [R.SU], h: "The value of <i>x</i> from line 2 replaced <i>x</i> in line 1." },
+        { t: `${Y} = ${neg(k)}`, ok: [R.SI], h: "Only the numbers were worked out." } ] }; },
+    () => { const a = rnd(2, 9), k = nz(-6, 9), b = nz(-12, 12), c = a * k + b;
+      return { given: [`${lin(a, b)} = ${Y}`, `${Y} = ${neg(c)}`], prove: `${X} = ${neg(k)}`, rows: [
+        giv(`${lin(a, b)} = ${Y}`), giv(`${Y} = ${neg(c)}`),
+        { t: `${lin(a, b)} = ${neg(c)}`, ok: [R.TR, R.SU], h: "Lines 1 and 2 share <i>y</i> in the middle, so the two ends are equal." },
+        Object.assign({ t: `${a}${X} = ${neg(c - b)}`, parts: [`${a}${X} = `, { n: c - b }] }, undo(b, 3)),
+        Object.assign({ t: `${X} = ${neg(k)}` }, div(a, 4)) ] }; },
+    () => { const a = rnd(2, 6), b = nz(-7, 7), c = rnd(1, 6), L = `${a}${paren(b)} + ${c === 1 ? "" : c}${X}`;
+      const s1 = poly([[a, X], [a * b, ""], [c, X]]), s2 = poly([[a, X], [c, X], [a * b, ""]]), s3 = lin(a + c, a * b);
+      return { given: [], prove: `${L} = ${s3}`, rows: [
+        { t: `${L} = ${s1}`, parts: [`${L} = ${a}${X} + `, { n: a * b }, ` + ${c === 1 ? "" : c}${X}`], ok: [R.D], h: `The ${a} was multiplied by each term in the parentheses.` },
+        { t: `${s1} = ${s2}`, ok: [R.CA], h: "The same terms are there, in a different order." },
+        { t: `${s2} = ${s3}`, parts: [`${s2} = `, { n: a + c }, `${X}${sgn(a * b)}${Math.abs(a * b)}`], ok: [R.CL, R.D], h: "The two <i>x</i> terms became one." },
+        { t: `${L} = ${s3}`, ok: [R.TR], h: "Lines 1, 2 and 3 form a chain: each right side is the next line's left side. That joins the two ends." } ] }; },
+  ];
+  let pf = null, pfMode = "reasons", pfLast = -1, pfRight = 0, pfTries = 0;
+  function pfRender() {
+    const blanks = pfMode === "blanks";
+    $("pf-gp").innerHTML = `<p class="given"><b>Given</b>${pf.given.length ? pf.given.join(" &nbsp;and&nbsp; ") : "nothing. This statement is true for every <i>x</i>."}</p><p class="given"><b>Prove</b>${pf.prove}</p>`;
+    const opts = `<option value="">Choose a reason…</option>` + BANK.map(b => `<option>${b}</option>`).join("");
+    $("pf-body").innerHTML = pf.rows.map((r, i) => {
+      const st = blanks && r.parts ? r.parts.map((p, j) => typeof p === "string" ? p : `<input class="si" data-k="${j}" inputmode="numeric" aria-label="missing number in line ${i + 1}" autocomplete="off">`).join("") : r.t;
+      return `<tr data-i="${i}"><td>${i + 1}.</td><td>${st}</td><td><select class="rs" aria-label="Reason for line ${i + 1}">${opts}</select><div class="rh" hidden></div></td></tr>`;
+    }).join("");
+    $("pf-r").hidden = true;
+  }
+  function pfNew() { let i; do { i = rnd(0, PT.length - 1); } while (i === pfLast); pfLast = i; pf = PT[i](); pf.kind = i; pfRender(); }
+  $("pf-check").addEventListener("click", () => {
+    let good = 0;
+    $("pf-body").querySelectorAll("tr").forEach(tr => {
+      const r = pf.rows[+tr.dataset.i], sel = tr.querySelector(".rs"), rh = tr.querySelector(".rh");
+      const reasonOk = r.ok.includes(sel.value);
+      let slotMsg = "";
+      tr.querySelectorAll("input.si").forEach(inp => {
+        const got = toNum(inp.value);
+        if (got !== r.parts[+inp.dataset.k].n) slotMsg = isNaN(got) ? "Fill in the missing number." : "Check the missing number: redo the arithmetic for this step.";
+      });
+      const ok = reasonOk && !slotMsg;
+      const why = [slotMsg, !sel.value ? "Choose a reason for this line." : reasonOk ? "" : r.h].filter(Boolean).join(" ");
+      tr.classList.toggle("good", ok); tr.classList.toggle("bad", !ok);
+      rh.hidden = ok; rh.innerHTML = why.trim();
+      if (ok) good++;
+    });
+    const n = pf.rows.length; pfTries++;
+    if (good === n) { pfRight++; say($("pf-r"), "ok", "Every line checks out. That's a complete proof."); }
+    else say($("pf-r"), "no", `${good} of ${n} lines are right. Read the note under each red line.`);
+    $("pf-score").textContent = `${pfRight} of ${pfTries} proofs complete`;
+  });
+  $("pf-body").addEventListener("change", e => { const tr = e.target.closest("tr"); if (tr) { tr.classList.remove("good", "bad"); tr.querySelector(".rh").hidden = true; } });
+  $("pf-new").addEventListener("click", pfNew);
+  modeChips($("pf-prac"), m => { pfMode = m; pfRender(); });
+  pfNew();
+
+  window.__a1 = { oo: () => ooHist[ooHist.length - 1], isLeaf, inorder, pp: () => pp, sx: () => sx, wd: () => wd, pf: () => pf, PT, WT, makeOO, okTree, ev };   // used only by automated checks
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+
+<script>
+/* pop the practice out into a floating window that stays on screen while scrolling */
+document.querySelectorAll(".practice").forEach(prac => {
+  const sec = prac.closest("section"), h2 = sec && sec.querySelector("h2"); if (!h2) return;
+  const head = document.createElement("div"); head.className = "pop-head"; h2.before(head); head.append(h2);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "pop-btn";
+  btn.innerHTML = '<span aria-hidden="true">⧉</span> Pop out'; btn.title = "Keep the practice on screen while you scroll through the notes";
+  head.append(btn);
+  const ph = document.createElement("div"); ph.className = "pop-placeholder"; ph.hidden = true;
+  ph.innerHTML = '<p>The practice is in a floating window, so you can scroll up to the notes while you work. Your answers are kept.</p><button type="button" class="pop-btn">Put it back here</button>';
+  prac.after(ph);
+  const t0 = h2.textContent.replace(/^Practice:\s*/, "").trim() || "Practice", title = t0.charAt(0).toUpperCase() + t0.slice(1);
+  const panel = document.createElement("div"); panel.className = "float-panel"; panel.hidden = true;
+  panel.setAttribute("role", "region"); panel.setAttribute("aria-label", title + " (floating)");
+  panel.innerHTML = '<div class="fp-bar"><span class="fp-title"></span><button type="button" class="fp-min" aria-expanded="true">Minimize</button><button type="button" class="fp-dock">Put back</button></div><div class="fp-body"></div>';
+  panel.querySelector(".fp-title").textContent = title;
+  document.body.append(panel);
+  const body = panel.querySelector(".fp-body"), minBtn = panel.querySelector(".fp-min"), dockBtn = panel.querySelector(".fp-dock");
+  function popOut() {
+    body.append(prac); ph.hidden = false; panel.hidden = false; btn.hidden = true;
+    panel.classList.remove("min"); minBtn.textContent = "Minimize"; minBtn.setAttribute("aria-expanded", "true");
+    dockBtn.focus({ preventScroll: true });
+  }
+  function dock() {
+    ph.before(prac); ph.hidden = true; panel.hidden = true; btn.hidden = false;
+    panel.style.left = panel.style.top = ""; panel.style.right = panel.style.bottom = "";
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", popOut);
+  ph.querySelector("button").addEventListener("click", dock);
+  dockBtn.addEventListener("click", dock);
+  minBtn.addEventListener("click", () => {
+    const min = panel.classList.toggle("min");
+    minBtn.textContent = min ? "Expand" : "Minimize"; minBtn.setAttribute("aria-expanded", String(!min));
+  });
+  // drag by the title bar (not on phones, where it sits along the bottom)
+  const bar = panel.querySelector(".fp-bar"), narrow = window.matchMedia("(max-width: 640px)");
+  let drag = null;
+  bar.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || narrow.matches) return;
+    const r = panel.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    panel.style.left = r.left + "px"; panel.style.top = r.top + "px"; panel.style.right = "auto"; panel.style.bottom = "auto";
+    bar.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  bar.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const w = panel.offsetWidth, x = Math.min(Math.max(8 - w + 120, e.clientX - drag.dx), window.innerWidth - 120);
+    const y = Math.min(Math.max(8, e.clientY - drag.dy), window.innerHeight - 48);
+    panel.style.left = x + "px"; panel.style.top = y + "px";
+  });
+  const end = () => { drag = null; };
+  bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+});
+</script>
+
+<script>
+/* build an "On this page" list from the section headings */
+(() => {
+  const heads = [...document.querySelectorAll(".wrap section > h2[id], .wrap section > .pop-head > h2[id]")];
+  if (heads.length < 3) return;
+  const wrap = document.querySelector(".wrap"), nav = document.createElement("nav");
+  const subj = (document.querySelector(".subnav") || {}).className || "";
+  nav.className = "sidenav" + (/subj-algebra1/.test(subj) ? " subj-algebra1" : /subj-algebra/.test(subj) ? " subj-algebra" : /subj-geometry/.test(subj) ? " subj-geometry" : "");
+  nav.setAttribute("aria-label", "On this page");
+  nav.innerHTML = '<button type="button" class="sidenav-btn" aria-expanded="false" aria-controls="sidenav-panel">Contents</button><div class="sidenav-panel" id="sidenav-panel"><p class="sidenav-title">On this page</p><ol></ol></div>';
+  const ol = nav.querySelector("ol"), links = new Map();
+  heads.forEach(h => {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent.trim(); li.append(a); ol.append(li); links.set(h, a);
+  });
+  document.body.append(nav);
+  const btn = nav.querySelector(".sidenav-btn"), panel = nav.querySelector(".sidenav-panel");
+  let mode = "";
+  function layout() {
+    const r = wrap.getBoundingClientRect(), room = r.left, side = room >= 236;
+    const next = side ? "side" : "float";
+    if (next !== mode) {
+      mode = next; nav.classList.toggle("is-side", side); nav.classList.toggle("is-float", !side);
+      panel.hidden = !side; btn.setAttribute("aria-expanded", String(side));
+    }
+    if (side) nav.style.left = Math.max(12, r.left - 226) + "px"; else nav.style.left = "";
+  }
+  function setOpen(o) { if (mode !== "float") return; panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); }
+  btn.addEventListener("click", () => setOpen(panel.hidden));
+  ol.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && mode === "float" && !panel.hidden) { setOpen(false); btn.focus(); } });
+  document.addEventListener("click", e => { if (mode === "float" && !panel.hidden && !nav.contains(e.target)) setOpen(false); });
+  // highlight the section being read
+  let ticking = false;
+  function spy() {
+    ticking = false;
+    let cur = null;
+    for (const h of heads) { if (h.getBoundingClientRect().top <= 140) cur = h; }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6) cur = heads[heads.length - 1];   // at the very bottom
+    links.forEach((a, h) => { if (h === cur) { a.setAttribute("aria-current", "location"); } else a.removeAttribute("aria-current"); });
+    const on = cur && links.get(cur);
+    if (on && mode === "side") { const pr = panel.getBoundingClientRect(), ar = on.getBoundingClientRect(); if (ar.top < pr.top || ar.bottom > pr.bottom) on.scrollIntoView({ block: "nearest" }); }
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener("resize", () => { layout(); spy(); });
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+  layout(); spy();
+})();
+</script>
+
+</body>
+</html>

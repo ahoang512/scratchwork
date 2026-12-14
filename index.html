@@ -8,6 +8,10 @@
 :root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
 :root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+:root { --a1: #6b4a8a; --a1-soft: rgba(107, 74, 138, 0.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); } }
+:root[data-theme="dark"] { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); }
+.subj-algebra1 { --subj: var(--a1); --subj-soft: var(--a1-soft); }
 .subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
 .subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
 .subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
@@ -21,8 +25,8 @@
 .subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
 .subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
 
-.subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-@media (max-width: 760px) { .subjects { grid-template-columns: minmax(0, 1fr); } }
+.subjects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1000px) { .subjects { grid-template-columns: minmax(0, 1fr); } }
 .subject { background: var(--sheet); border: 1px solid var(--rule); border-top: 6px solid var(--subj); border-radius: 12px; padding: 20px 22px; display: grid; gap: 10px; align-content: start; min-width: 0; }
 .subject-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
 .subject h2 { margin: 0; color: var(--subj); font-size: 2rem; }
@@ -181,7 +185,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
 <div class="wrap">
   <nav>
     <span class="brand">Scratch<em>work</em></span>
-    <span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="algebra-2.html">Algebra 2</a><a href="geometry.html">Geometry</a><a href="#contact">Contact</a><button class="theme-btn" id="theme-toggle" type="button">Dark mode</button></span>
+    <span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="algebra-1.html">Algebra 1</a><a href="geometry.html">Geometry</a><a href="algebra-2.html">Algebra 2</a><a href="#contact">Contact</a><button class="theme-btn" id="theme-toggle" type="button">Dark mode</button></span>
   </nav>
 
   <section class="hero">
@@ -217,17 +221,14 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
   </section>
 
   <div class="subjects" aria-label="Subjects">
-    <section class="subject subj-algebra" id="algebra" aria-labelledby="algebra-h">
+    <section class="subject subj-algebra1" id="algebra1" aria-labelledby="algebra1-h">
       <div class="subject-head">
-        <h2 id="algebra-h">Algebra 2</h2>
-        <a class="subject-open" href="algebra-2.html">All Algebra 2 topics →</a>
+        <h2 id="algebra1-h">Algebra 1</h2>
+        <a class="subject-open" href="algebra-1.html">All Algebra 1 units →</a>
       </div>
-      <p class="subject-blurb">Graphing, polynomials and their roots, and matrices.</p>
-      <ul class="subject-list">
-        <li><a href="graphing-calculator.html"><span class="it-title">Graphing Calculator</span><span class="it-kind">Tool</span><span class="it-desc">Graph equations, points and circles, turn letters into sliders, and trace curves. Pan and zoom like a graphing app.</span></a></li>
-        <li><a href="polynomials.html"><span class="it-title">Polynomials</span><span class="it-kind">Explainer</span><span class="it-desc">Vocabulary like degree, coefficient, and even and odd. Long and synthetic division, the Remainder and Factor Theorems, how a graph looks from its zeros and multiplicity, and asymptotes and holes in rational functions.</span></a></li>
-        <li><a href="rule-of-signs.html"><span class="it-title">Rule of Signs and Rational Roots</span><span class="it-kind">Explainer + practice</span><span class="it-desc">Count sign changes to see how many positive and negative roots a polynomial can have, fill in the table of possibilities, then list and test rational root candidates.</span></a></li>
-        <li><a href="row-reduction-workbench.html"><span class="it-title">Row Reduction Workbench</span><span class="it-kind">Tool</span><span class="it-desc">Enter a matrix and apply one row operation at a time on the way to RREF. Every step stays on the page.</span></a></li>
+      <p class="subject-blurb">The full course, unit by unit: expressions, equations, lines, systems, exponents, factoring, quadratics and data.</p>
+      <ul class="subject-list" id="a1-list">
+        <li><a href="foundations.html"><span class="it-title">Foundations</span><span class="it-kind">Explainer + practice</span><span class="it-desc">Kinds of numbers, order of operations, properties, expressions and words into math, then simple two-column proofs that use the properties as reasons.</span></a></li>
       </ul>
     </section>
     <section class="subject subj-geometry" id="geometry" aria-labelledby="geometry-h">
@@ -244,6 +245,19 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
         <li><a href="polygon-properties.html"><span class="it-title">Polygon Properties</span><span class="it-kind">Explainer</span><span class="it-desc">Angle and diagonal formulas, the quadrilateral family, midsegments and seven proofs.</span></a></li>
         <li><a href="circle-theorems.html"><span class="it-title">Circle Theorems</span><span class="it-kind">Explainer</span><span class="it-desc">Parts of a circle, the main theorems, a draggable inscribed angle demo and five proofs.</span></a></li>
         <li><a href="transformations.html"><span class="it-title">Transformation Notation</span><span class="it-kind">Explainer + practice</span><span class="it-desc">What r, R, H, T and D mean, how to read ∘ as "following", and practice composing transformations.</span></a></li>
+      </ul>
+    </section>
+    <section class="subject subj-algebra" id="algebra" aria-labelledby="algebra-h">
+      <div class="subject-head">
+        <h2 id="algebra-h">Algebra 2</h2>
+        <a class="subject-open" href="algebra-2.html">All Algebra 2 topics →</a>
+      </div>
+      <p class="subject-blurb">Graphing, polynomials and their roots, and matrices.</p>
+      <ul class="subject-list">
+        <li><a href="graphing-calculator.html"><span class="it-title">Graphing Calculator</span><span class="it-kind">Tool</span><span class="it-desc">Graph equations, points and circles, turn letters into sliders, and trace curves. Pan and zoom like a graphing app.</span></a></li>
+        <li><a href="polynomials.html"><span class="it-title">Polynomials</span><span class="it-kind">Explainer</span><span class="it-desc">Vocabulary like degree, coefficient, and even and odd. Long and synthetic division, the Remainder and Factor Theorems, how a graph looks from its zeros and multiplicity, and asymptotes and holes in rational functions.</span></a></li>
+        <li><a href="rule-of-signs.html"><span class="it-title">Rule of Signs and Rational Roots</span><span class="it-kind">Explainer + practice</span><span class="it-desc">Count sign changes to see how many positive and negative roots a polynomial can have, fill in the table of possibilities, then list and test rational root candidates.</span></a></li>
+        <li><a href="row-reduction-workbench.html"><span class="it-title">Row Reduction Workbench</span><span class="it-kind">Tool</span><span class="it-desc">Enter a matrix and apply one row operation at a time on the way to RREF. Every step stays on the page.</span></a></li>
       </ul>
     </section>
   </div>
