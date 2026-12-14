@@ -398,6 +398,18 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
 </style>
 <script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 </head>
+<style id="unitnav-css">
+.unit-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 34px 0 26px; }
+.unit-pager a { display: grid; gap: 3px; padding: 14px 18px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.unit-pager a:hover { border-color: var(--subj); transform: translateY(-1px); }
+.unit-pager a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.unit-pager .up-next { grid-column: 2; text-align: right; }
+.unit-pager .up-lbl { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+.unit-pager .up-name { font: 600 1.08rem var(--f-ui); color: var(--subj); }
+@media (max-width: 520px) { .unit-pager { grid-template-columns: 1fr; } .unit-pager .up-next { grid-column: 1; } }
+.sidenav-next { display: block; margin: 6px 6px 0; padding-top: 10px; border-top: 1px solid var(--rule); font: 600 0.85rem var(--f-ui); color: var(--subj, var(--pen)); text-decoration: none; }
+.sidenav-next:hover { text-decoration: underline; }
+</style>
 <body>
 <div class="wrap graph-wrap">
   <nav class="subnav subj-algebra" aria-label="Algebra 2 topics">
@@ -450,6 +462,8 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
       <p class="plot-hint">Drag to move · scroll or pinch to zoom · point at a curve to trace it</p>
     </div>
   </div>
+
+  <!--unitnav--><nav class="unit-pager subj-algebra" aria-label="More units"><a class="up-prev" href="algebra-2.html" rel="prev"><span class="up-lbl">← Back to</span><span class="up-name">Algebra 2 overview</span></a><a class="up-next" href="polynomials.html" rel="next"><span class="up-lbl">Next →</span><span class="up-name">Polynomials</span></a></nav><!--/unitnav-->
 
   <footer>
     <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
