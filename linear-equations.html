@@ -305,6 +305,15 @@ s.cx::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%
 .x-key { display: grid; font-size: 0.85rem; color: var(--muted); text-align: center; }
 .x-side { display: grid; gap: 10px; }
 .x-lbl { font: 0.95rem var(--f-ui); }
+/* Unit 9: quadratics */
+.par-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.par-demo .readout { gap: 10px; }
+.cts-svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+.cts-a { fill: color-mix(in srgb, var(--pen) 16%, var(--sheet)); stroke: var(--ink); stroke-width: 1.4; }
+.cts-b { fill: color-mix(in srgb, var(--fig-b) 14%, var(--sheet)); stroke: var(--ink); stroke-width: 1.4; }
+.cts-c { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 4; }
+.cts-t { font: 17px var(--f-math); fill: var(--ink); text-anchor: middle; }
+.si:disabled { opacity: 0.75; }
 </style>
 <title>Solving Linear Equations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -551,7 +560,7 @@ html { scroll-behavior: smooth; }
 <div class="wrap">
   <nav class="subnav subj-algebra1" aria-label="Algebra 1 topics">
     <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-1.html">Algebra 1</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
-    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html" aria-current="page">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html">Functions</a><a href="linear-functions.html">Lines</a><a href="systems.html">Systems</a><a href="exponents.html">Exponents</a><a href="factoring.html">Factoring</a></div>
+    <div class="subtabs"><a href="foundations.html">Foundations</a><a href="linear-equations.html" aria-current="page">Equations</a><a href="inequalities.html">Inequalities</a><a href="functions.html">Functions</a><a href="linear-functions.html">Lines</a><a href="systems.html">Systems</a><a href="exponents.html">Exponents</a><a href="factoring.html">Factoring</a><a href="quadratics.html">Quadratics</a></div>
   </nav>
   <header>
     <p class="eyebrow">Unit 2</p>
