@@ -354,6 +354,34 @@ mark.lt-t { background: var(--pen-soft); color: inherit; padding: 0 4px; border-
 .tx-demo .sl-row > span { min-width: 4.4em; }
 .pf-scroll + p { margin-top: 16px; }
 .ptab th .m { text-transform: none; letter-spacing: 0; font-size: 1.05em; }
+.mx { position: relative; display: inline-grid; grid-template-columns: repeat(var(--c), auto); gap: 0 12px; padding: 4px 11px; margin: 0 3px; vertical-align: middle; font-family: var(--f-math); font-variant-numeric: tabular-nums lining-nums; line-height: 1.3; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; border: 1.5px solid currentColor; }
+.mx::before { left: 0; border-right: 0; }
+.mx::after { right: 0; border-left: 0; }
+.mx.det::before, .mx.det::after { width: 0; border-top: 0; border-bottom: 0; }
+.mx > span { text-align: right; min-width: 0.9em; padding: 1px 0; border-radius: 4px; }
+.mx > .ag { border-left: 1.4px solid currentColor; border-radius: 0; padding-left: 10px; margin-left: -4px; }
+.mx + sup { margin-left: 1px; }
+.mx > .hl { background: color-mix(in srgb, var(--pen) 18%, transparent); padding: 1px 4px; margin: 0 -4px; }
+.mx-pick > span { cursor: pointer; }
+.mx-pick > span:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.mx-in { gap: 0 8px; padding: 5px 11px; }
+.mx-in > span { padding: 3px 0; }
+.mx-in .si { width: 3.1em; text-align: center; }
+.mx-in > .ag { padding-left: 8px; }
+.mx-scroll { overflow-x: auto; max-width: 100%; min-width: 0; }
+.card > * { min-width: 0; }
+.mm-line { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; margin: 6px 0; line-height: 2.2; }
+.mm-br { flex-basis: 100%; height: 0; }
+.mm-lbl { white-space: nowrap; }
+.m.mm-read { margin: 4px 0 0; font-size: 1.05rem; white-space: normal; }
+.rr-steps { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 18px; margin: 10px 0 14px; padding: 14px 16px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; }
+.rr-steps > .mx { justify-self: start; }
+.rr-note { font-size: 0.98rem; }
+.rr-note .hint { font: 0.8rem var(--f-ui); }
+.oo-list li::before { color: var(--alg); }
+figure.card { margin: 0; }
+.ptab th.m { text-transform: none; letter-spacing: 0; font-size: 1rem; }
 </style>
 <title>Functions and Transformations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -631,7 +659,7 @@ html { scroll-behavior: smooth; }
 <div class="wrap">
   <nav class="subnav subj-algebra" aria-label="Algebra 2 topics">
     <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="algebra-2.html">Algebra 2</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
-    <div class="subtabs"><a href="a2-functions.html" aria-current="page">Functions</a><a href="systems-matrices.html">Systems</a><a href="row-reduction-workbench.html">Row Reduction</a><a href="polynomials.html">Polynomials</a><a href="rule-of-signs.html">Rule of Signs</a><a href="graphing-calculator.html">Graphing</a></div>
+    <div class="subtabs"><a href="a2-functions.html" aria-current="page">Functions</a><a href="systems-matrices.html">Systems</a><a href="row-reduction-workbench.html">Row Reduction</a><a href="complex-numbers.html">Complex Numbers</a><a href="polynomials.html">Polynomials</a><a href="rule-of-signs.html">Rule of Signs</a><a href="graphing-calculator.html">Graphing</a></div>
   </nav>
   <header>
     <p class="eyebrow">Unit 1</p>
