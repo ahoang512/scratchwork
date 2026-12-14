@@ -382,6 +382,22 @@ mark.lt-t { background: var(--pen-soft); color: inherit; padding: 0 4px; border-
 .oo-list li::before { color: var(--alg); }
 figure.card { margin: 0; }
 .ptab th.m { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.fr-in { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+.fr-in > span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; }
+.fr-in > span:last-child { border-top: 1.5px solid currentColor; padding-top: 6px; }
+.bs .bs-t { display: block; padding-top: 6px; font: 0.95rem/1.5 var(--f-ui); white-space: normal; }
+.nroot { white-space: nowrap; }
+.nroot .idx { font-size: 0.6em; vertical-align: 0.9em; margin-right: -0.35em; }
+.nroot .ov { border-top: 1.2px solid currentColor; padding: 1px 2px 0; margin-left: 1px; }
+.dr-grid { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
+.ri-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ri-row .si { width: 3.4em; }
+.nr-in .ov { display: inline-block; padding: 4px 0 0 3px; }
+.rt-fr { align-items: stretch; }
+.rt-fr > span { justify-content: center; }
+.ans-row > sub { align-self: flex-end; margin-bottom: -12px; }
+.ans-row > sub .si, .ans-row > sup .si { font-size: 0.85rem; }
+.ans-row > sup { align-self: flex-start; margin-top: -10px; }
 </style>
 <title>Solving Polynomial Equations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -703,7 +719,7 @@ html { scroll-behavior: smooth; }
   </section>
 
   <section aria-labelledby="gr-h">
-    <h2 id="gr-h">Grouping and quadratic form</h2>
+    <h2 id="gr-h">Grouping and <i>u</i>-substitution</h2>
     <p>Two more patterns handle many cubic and fourth-degree polynomials.</p>
     <div class="mid-grid">
       <div class="card">
@@ -717,7 +733,7 @@ html { scroll-behavior: smooth; }
         </ol>
       </div>
       <div class="card">
-        <h3 style="margin-top:0">Quadratic form</h3>
+        <h3 style="margin-top:0"><i>u</i>-substitution</h3>
         <p style="margin-top:0">When the powers are <span class="m"><i>x</i><sup>4</sup></span>, <span class="m"><i>x</i><sup>2</sup></span> and a constant, treat <span class="m"><i>x</i><sup>2</sup></span> as one thing, <i>u</i>.</p>
         <ol class="work">
           <li><i>x</i><sup>4</sup> − 13<i>x</i><sup>2</sup> + 36 <span class="hint">let <i>u</i> = <i>x</i><sup>2</sup></span></li>
@@ -736,7 +752,7 @@ html { scroll-behavior: smooth; }
     <div class="card">
       <h3 style="margin-top:0">Solve <span class="m"><i>x</i><sup>4</sup> − 5<i>x</i><sup>2</sup> − 36 = 0</span></h3>
       <ol class="work">
-        <li>(<i>x</i><sup>2</sup> − 9)(<i>x</i><sup>2</sup> + 4) = 0 <span class="hint">quadratic form: (<i>u</i> − 9)(<i>u</i> + 4)</span></li>
+        <li>(<i>x</i><sup>2</sup> − 9)(<i>x</i><sup>2</sup> + 4) = 0 <span class="hint"><i>u</i>-substitution: (<i>u</i> − 9)(<i>u</i> + 4)</span></li>
         <li><i>x</i><sup>2</sup> − 9 = 0 &nbsp;or&nbsp; <i>x</i><sup>2</sup> + 4 = 0 <span class="hint">a product is 0 only if a factor is 0</span></li>
       </ol>
       <div class="mid-grid" style="margin-top:6px">
