@@ -158,6 +158,13 @@ h3.sub { margin: 18px 0 8px; font-size: 1.15rem; }
 .mini { font: 500 0.75rem var(--f-ui); color: var(--pen); background: var(--pen-soft); border: 1px solid transparent; border-radius: 999px; padding: 2px 8px; cursor: pointer; margin: 2px 2px 0 0; }
 .mini:hover { border-color: var(--pen); }
 .slider-ui { display: grid; gap: 4px; padding: 0 8px; }
+.tbl-ui { display: grid; gap: 6px; padding: 2px 8px 4px; }
+.tbl-bounds { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 0.75rem; color: var(--muted); }
+.tbl-bounds input { width: 3.3em; font: 0.8rem var(--f-ui); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 5px; padding: 2px 4px; }
+.tov { border-collapse: collapse; font: 0.9rem var(--f-math); width: 100%; max-width: 260px; }
+.tov th, .tov td { border: 1px solid var(--rule); padding: 3px 8px; text-align: right; }
+.tov th { font-weight: 600; background: var(--paper); text-align: center; }
+.tov td.und { color: var(--muted); font-style: italic; }
 .slider-ui input[type=range] { width: 100%; accent-color: var(--pen); }
 .slider-bounds { display: flex; align-items: center; gap: 4px; font-size: 0.75rem; color: var(--muted); }
 .slider-bounds input { width: 4.2em; font: 0.8rem var(--f-ui); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 5px; padding: 2px 4px; }
@@ -460,11 +467,11 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
           <tr><td><code>x = 3</code></td><td>a vertical line</td></tr>
           <tr><td><code>(2, -1)</code></td><td>a point</td></tr>
           <tr><td><code>a = 2</code></td><td>a slider you can drag</td></tr>
-          <tr><td><code>sqrt(x)</code> <code>|x|</code> <code>abs(x)</code></td><td>square root, absolute value</td></tr>
+          <tr><td><code>sqrt(x)</code> <code>|x|</code> <code>abs(x)</code></td><td>square root (typing <code>sqrt</code> turns into <code>√(</code>), absolute value</td></tr>
           <tr><td><code>sin cos tan</code> <code>ln log exp</code></td><td>trig (radians), logs, e<sup>x</sup></td></tr>
           <tr><td><code>pi</code> <code>e</code> <code>x^(1/3)</code></td><td>constants and powers</td></tr>
         </table>
-        <p class="hint">You can skip the <code>*</code>: <code>2x</code>, <code>3(x+1)</code> and <code>a sin(x)</code> all work.</p>
+        <p class="hint">You can skip the <code>*</code>: <code>2x</code>, <code>3(x+1)</code> and <code>a sin(x)</code> all work. For a <b>table of values</b>, graph a function like <code>y = x^2</code> and press <b>Table</b> under it.</p>
       </div>
       <div class="exprs" id="exprs"></div>
       <label class="kp-toggle"><input type="checkbox" id="show-kp"> Show intercepts, turning points and intersections</label>
@@ -557,7 +564,7 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
       if (t.t === "id") {
         if (FUNCS[t.v] || FUNCS2[t.v] || userFns.includes(t.v)) {
           let args;
-          if (isOp("(")) { next(); args = [expr()]; while (isOp(",")) { next(); args.push(expr()); } if (!isOp(")")) throw new Error(`${t.v}( is missing its “)”.`); next(); }
+          if (isOp("(")) { next(); args = [expr()]; while (isOp(",")) { next(); args.push(expr()); } if (!isOp(")")) throw new Error(`${t.v === "sqrt" && src.includes("√") ? "√" : t.v}( is missing its “)”.`); next(); }
           else if (FUNCS[t.v]) args = [term(true)];             // sin x, sin 2x
           else throw new Error(`Write ${t.v} with parentheses, like ${t.v}(2).`);
           if (isOp("^") && FUNCS[t.v]) { next(); return { k: "b", o: "^", a: { k: "f", n: t.v, args }, b: unary() }; }  // sin(x)^2
@@ -699,6 +706,11 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
         <div class="expr-main">
           <input class="expr-in" type="text" value="${esc(L.text)}" spellcheck="false" autocomplete="off" aria-label="Expression ${i + 1}" data-act="text">
           <div class="expr-msg" aria-live="polite"></div>
+          <div class="tbl-row" hidden><button type="button" class="mini" data-act="table" aria-expanded="${!!L.table}">${L.table ? "Hide table" : "Table"}</button></div>
+          <div class="tbl-ui" hidden>
+            <div class="tbl-bounds"><span><i>x</i> from</span><input type="number" data-act="tstart" aria-label="First x value in the table" value="${L.table ? L.table.start : -3}"><span>step</span><input type="number" data-act="tstep" aria-label="Step between x values" value="${L.table ? L.table.step : 1}"><span>rows</span><input type="number" data-act="trows" aria-label="Number of rows" min="1" max="50" value="${L.table ? L.table.rows : 7}"></div>
+            <table class="tov"><thead><tr><th scope="col"><i>x</i></th><th scope="col" class="tov-y"><i>y</i></th></tr></thead><tbody></tbody></table>
+          </div>
           <div class="slider-ui" hidden>
             <input type="range" data-act="range" aria-label="Slider for expression ${i + 1}">
             <div class="slider-bounds"><input type="number" data-act="min" aria-label="Slider minimum"><span>to</span><input type="number" data-act="max" aria-label="Slider maximum"><span>step</span><input type="number" data-act="step" aria-label="Slider step"></div>
@@ -710,6 +722,7 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
     refresh();
   }
   let state = null;
+  const tablePts = L => { const t = L.table, out = []; for (let i = 0; i < t.rows; i++) out.push(+(t.start + i * t.step).toFixed(10)); return out; };
   function refresh() {
     state = analyze();
     for (const L of lines) {
@@ -723,6 +736,15 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
       else if (r.kind === "point" && (!isFinite(r.px) || !isFinite(r.py))) { msg.classList.add("warn"); msg.textContent = "This point isn't defined."; }
       else if (r.kind === "fdef") msg.textContent = `Defines ${r.name}(${r.param}). Use it like ${r.name}(2).`;
       sl.hidden = r.kind !== "slider";
+      const isF = r.kind === "func";
+      row.querySelector(".tbl-row").hidden = !isF;
+      const tu = row.querySelector(".tbl-ui"); tu.hidden = !(isF && L.table);
+      if (isF && L.table) {
+        const fm = /^\s*([a-zA-Z])\s*\(\s*x\s*\)\s*=/.exec(L.text);
+        tu.querySelector(".tov-y").innerHTML = fm ? `<i>${fm[1]}</i>(<i>x</i>)` : "<i>y</i>";
+        const sc = Object.create(state.vars);
+        tu.querySelector("tbody").innerHTML = tablePts(L).map(x => { sc.x = x; let y; try { y = r.f(sc); } catch (e) { y = NaN; } return `<tr><td>${fmt(x)}</td><td${isFinite(y) ? "" : ' class="und"'}>${fmt(y)}</td></tr>`; }).join("");
+      }
       if (r.kind === "slider") {
         const [range, mn, mx, st] = ["range", "min", "max", "step"].map(a => sl.querySelector(`[data-act="${a}"]`));
         Object.assign(range, { min: L.slider.min, max: L.slider.max, step: L.slider.step });
@@ -736,20 +758,35 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
   exprs.addEventListener("input", e => {
     const row = e.target.closest(".expr"); if (!row) return;
     const L = lines.find(l => l.id === +row.dataset.id), act = e.target.dataset.act;
-    if (act === "text") { L.text = e.target.value; refresh(); }
+    if (act === "text") {
+      const el = e.target, c = el.selectionStart, before = el.value.slice(0, c);
+      if (/sqrt$/i.test(before)) {          // typing sqrt becomes √(
+        el.value = before.slice(0, -4) + "√(" + el.value.slice(c);
+        const nc = c - 2; el.setSelectionRange(nc, nc); justRoot = el;
+      } else justRoot = null;
+      L.text = el.value; refresh();
+    }
+    else if (["tstart", "tstep", "trows"].includes(act)) {
+      const v = parseFloat(e.target.value), k = { tstart: "start", tstep: "step", trows: "rows" }[act];
+      if (isFinite(v) && (act === "tstart" || v > 0)) { L.table[k] = act === "trows" ? Math.min(50, Math.max(1, Math.round(v))) : v; refresh(); }
+    }
     else if (act === "range") { if (!state || state.info[L.id].kind !== "slider") return; const m = /^\s*([a-zA-Zθ])\s*=/.exec(L.text); const v = +e.target.value; L.text = `${m[1]} = ${+v.toFixed(4)}`; row.querySelector(".expr-in").value = L.text; refresh(); }
     else if (["min", "max", "step"].includes(act)) { const v = parseFloat(e.target.value); if (isFinite(v) && (act !== "step" || v > 0)) { L.slider[act] = v; refresh(); } }
   });
+  let justRoot = null;
   exprs.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     const row = b.closest(".expr"), L = lines.find(l => l.id === +row.dataset.id);
     if (b.dataset.act === "toggle") { L.hidden = !L.hidden; renderList(); }
+    else if (b.dataset.act === "table") { L.table = L.table ? null : { start: -3, step: 1, rows: 7 }; renderList(); const nb = document.querySelector(`.expr[data-id="${L.id}"] [data-act="table"]`); if (nb) nb.focus(); }
     else if (b.dataset.act === "del") { const i = lines.indexOf(L); lines.splice(i, 1); if (!lines.length) lines.push(mk("")); renderList(lines[Math.max(0, i - 1)].id); }
     else if (b.dataset.act === "addslider") { const nl = mk(`${b.dataset.v} = 1`, { slider: { min: -10, max: 10, step: 0.1 } }); lines.splice(lines.indexOf(L) + 1, 0, nl); renderList(); }
   });
   exprs.addEventListener("keydown", e => {
     if (!e.target.matches(".expr-in")) return;
     const row = e.target.closest(".expr"), L = lines.find(l => l.id === +row.dataset.id), i = lines.indexOf(L);
+    if (e.key === "(" && justRoot === e.target && e.target.value.slice(0, e.target.selectionStart).endsWith("√(")) { e.preventDefault(); justRoot = null; return; }
+    if (e.key !== "(" && e.key.length === 1) justRoot = null;
     if (e.key === "Enter") { e.preventDefault(); const nl = mk(""); lines.splice(i + 1, 0, nl); renderList(nl.id); }
     else if (e.key === "Backspace" && !e.target.value && lines.length > 1) { e.preventDefault(); lines.splice(i, 1); renderList(lines[Math.max(0, i - 1)].id); }
     else if (e.key === "ArrowDown" && lines[i + 1]) { e.preventDefault(); document.querySelector(`.expr[data-id="${lines[i + 1].id}"] .expr-in`).focus(); }
@@ -814,7 +851,10 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
       const color = css(`--c${L.color + 1}`);
       ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.lineCap = "round";
       try {
-        if (r.kind === "func") { const f = r.f; plotFunc(x => { sc.x = x; return f(sc); }); funcs.push({ f: x => { sc.x = x; return f(sc); } }); }
+        if (r.kind === "func") {
+          const f = r.f; plotFunc(x => { sc.x = x; return f(sc); }); funcs.push({ f: x => { sc.x = x; return f(sc); } });
+          if (L.table) for (const x of tablePts(L)) { sc.x = x; const y = f(sc); if (!isFinite(y)) continue; ctx.beginPath(); ctx.arc(toPx(x), toPy(y), 4.5, 0, Math.PI * 2); ctx.fill(); keyPts.push({ x, y }); }
+        }
         else if (r.kind === "vline") { sc.y = 0; const v = r.f(sc); if (isFinite(v)) { ctx.beginPath(); ctx.moveTo(toPx(v), 0); ctx.lineTo(toPx(v), H); ctx.stroke(); } }
         else if (r.kind === "xofy") plotXofY(y => { sc.y = y; return r.f(sc); });
         else if (r.kind === "implicit") plotImplicit((x, y) => { sc.x = x; sc.y = y; return r.F(sc); });
@@ -993,11 +1033,11 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
   /* save in this browser */
   const KEY = "scratchwork-graph";
   let loadedView = false;
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ lines: lines.map(({ text, color, hidden, slider }) => ({ text, color, hidden, slider })), view, showKP })); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ lines: lines.map(({ text, color, hidden, slider, table }) => ({ text, color, hidden, slider, table })), view, showKP })); } catch (e) {} }
   try {
     const d = JSON.parse(localStorage.getItem(KEY) || "null");
     if (d && Array.isArray(d.lines) && d.lines.length) {
-      lines = d.lines.map(l => ({ id: ++uid, text: String(l.text || ""), color: (l.color | 0) % PALETTE, hidden: !!l.hidden, slider: l.slider || null }));
+      lines = d.lines.map(l => ({ id: ++uid, text: String(l.text || ""), color: (l.color | 0) % PALETTE, hidden: !!l.hidden, slider: l.slider || null, table: l.table && isFinite(l.table.start) && l.table.step > 0 && l.table.rows >= 1 ? { start: +l.table.start, step: +l.table.step, rows: Math.min(50, l.table.rows | 0) } : null }));
       if (d.view && isFinite(d.view.scale) && isFinite(d.view.cx) && isFinite(d.view.cy)) { view = d.view; loadedView = true; }
       showKP = !!d.showKP;
     }
