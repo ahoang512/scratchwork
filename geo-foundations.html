@@ -486,6 +486,24 @@ svg.fig text.gn { font-family: var(--f-math); font-style: normal; font-size: 10.
 .big-read { font: 1.15rem var(--f-math); }
 .big-read b { color: var(--pen); }
 .tf-chips .choice { min-width: 5em; }
+/* answer lists with sentence-length options */
+.opt-list { display: grid; gap: 8px; max-width: 680px; margin: 10px 0 4px; }
+.opt-list .choice { text-align: left; border-radius: 10px; padding: 9px 14px; line-height: 1.45; width: 100%; white-space: normal; font-size: 0.97rem; }
+/* text tables */
+table.lt { width: 100%; border-collapse: collapse; background: var(--sheet); font-size: 0.95rem; min-width: 560px; }
+table.lt th, table.lt td { border: 1px solid var(--rule); padding: 8px 12px; text-align: left; vertical-align: top; }
+table.lt th { background: var(--pen-soft); font: 600 0.84rem var(--f-ui); }
+table.lt td.m { white-space: nowrap; font-family: var(--f-math); }
+.practice .given { margin: 4px 0; }
+.practice .given + .big-q { margin-top: 10px; }
+#cvp-f, #cvp-t { display: contents; }
+.given .gv { white-space: nowrap; }
+.lp.mirror { stroke-dasharray: 7 5; stroke-width: 1.8; }
+.img-ins { display: grid; gap: 8px; margin: 6px 0 10px; }
+.img-ins .ans-row { font-size: 1.15rem; }
+.img-ins .si { width: 3.6em; }
+.tx-ex .readout .chips-row { margin: 0; }
+.tx-ex table.vt td { font-family: var(--f-math); }
 </style>
 <title>Tools of Geometry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -763,7 +781,7 @@ html { scroll-behavior: smooth; }
 <div class="wrap">
   <nav class="subnav subj-geometry" aria-label="Geometry topics">
     <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="geometry.html">Geometry</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
-    <div class="subtabs"><a href="geo-foundations.html" aria-current="page">Foundations</a><a href="constructions.html">Constructions</a><a href="reasoning.html">Reasoning</a><a href="proof-builder.html">Proof Builder</a><a href="transversals.html">Transversals</a><a href="transformations.html">Notation</a><a href="triangle-congruence.html">Congruence</a><a href="polygon-properties.html">Polygons</a><a href="circle-theorems.html">Circles</a></div>
+    <div class="subtabs"><a href="geo-foundations.html" aria-current="page">Foundations</a><a href="constructions.html">Constructions</a><a href="reasoning.html">Reasoning</a><a href="proof-builder.html">Proof Builder</a><a href="transversals.html">Transversals</a><a href="rigid-motions.html">Transformations</a><a href="transformations.html">Notation</a><a href="triangle-congruence.html">Congruence</a><a href="polygon-properties.html">Polygons</a><a href="circle-theorems.html">Circles</a></div>
   </nav>
   <header>
     <p class="eyebrow">Unit 1</p>
