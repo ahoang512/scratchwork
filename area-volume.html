@@ -1,0 +1,1404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.btn { font: 500 0.88rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); color: var(--sheet); }
+.step-n { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: center; }
+.ld-scroll { overflow-x: auto; padding: 4px 0; }
+.ld { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; row-gap: 2px; }
+.ld-c { padding: 3px 8px; text-align: center; white-space: nowrap; }
+.ld-c.dv { text-align: right; padding-right: 12px; }
+.ld-c.dd { border-top: 1.8px solid var(--ink); }
+.ld-c.dd.first { border-left: 1.8px solid var(--ink); border-top-left-radius: 10px; }
+.ld-c.q { color: var(--fig-a); font-weight: 600; }
+.ld-c.pr { color: var(--fig-b); border-bottom: 1.4px solid var(--ink); }
+.ld-c.rem { box-shadow: inset 0 0 0 1.5px var(--fig-b); border-radius: 5px; }
+.ld-c.hot { background: var(--mark); border-radius: 4px; }
+.caption { margin: 0; min-height: 3em; font-size: 0.98rem; }
+.pitfalls { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.pitfalls li { display: grid; gap: 2px; }
+.pitfalls b { font-weight: 600; }
+.pitfalls span { color: var(--muted); max-width: 64ch; }
+.syn-wrap { overflow-x: auto; display: grid; justify-content: center; padding: 6px 0; }
+.syn { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; }
+.sc { padding: 6px 8px; text-align: center; min-height: 2.4em; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.sc.cbox { border-right: 1.8px solid var(--ink); border-bottom: 1.8px solid var(--ink); color: var(--pen); font-weight: 600; margin-right: 6px; }
+.sc.mid { border-bottom: 1.8px solid var(--ink); color: var(--muted); }
+.sc.bot { font-weight: 600; }
+.sc.rbox { box-shadow: inset 0 0 0 1.8px var(--fig-b); border-radius: 4px; }
+.sc.good { background: rgba(47, 122, 74, 0.14); border-radius: 4px; }
+.sc.bad { background: rgba(168, 56, 42, 0.14); border-radius: 4px; }
+.si { width: 3.4em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.si:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.9rem; font-weight: 500; }
+.field input { font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; width: 100%; min-width: 0; }
+.tag { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mark); color: var(--ink); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: rgba(47, 122, 74, 0.12); color: var(--ink); }
+.msg.no { background: rgba(168, 56, 42, 0.1); color: var(--ink); }
+.msg.info { background: var(--pen-soft); color: var(--ink); }
+/* subject colors and the subject bar */
+:root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
+:root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+.subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
+.subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
+.subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font: 500 0.85rem var(--f-ui); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--subj); text-decoration: underline; }
+.crumbs .subj-name { font: 600 1.05rem var(--f-math); color: var(--subj); text-transform: uppercase; letter-spacing: 0.08em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtabs a { font: 500 0.85rem var(--f-ui); color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.subtabs a:hover { border-color: var(--subj); color: var(--subj); }
+.subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
+.subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+
+/* pop-out practice window */
+.pop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.pop-head h2 { margin-bottom: 14px; }
+.pop-btn { font: 500 0.85rem var(--f-ui); color: var(--pen); background: var(--sheet); border: 1px solid var(--pen); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pop-btn:hover { background: var(--pen-soft); }
+.pop-btn:focus-visible, .fp-bar button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pop-placeholder { border: 1.5px dashed var(--rule); border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; color: var(--muted); }
+.pop-placeholder p { margin: 0; max-width: 52ch; }
+.float-panel { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  width: min(500px, calc(100vw - 32px)); height: min(72vh, 680px); min-width: 300px; min-height: 160px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); resize: both; overflow: hidden; }
+.fp-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; background: var(--pen-soft); border-bottom: 1px solid var(--rule); cursor: move; user-select: none; touch-action: none; }
+.fp-title { flex: 1; min-width: 0; font: 600 0.95rem var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-bar button { font: 500 0.8rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.fp-bar button:hover { border-color: var(--pen); color: var(--pen); }
+.fp-body { flex: 1; overflow: auto; padding: 14px 16px 18px; overscroll-behavior: contain; }
+.float-panel .practice { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+.float-panel .tf-grid, .float-panel .fields { grid-template-columns: minmax(0, 1fr); }
+.float-panel.min { height: auto !important; min-height: 0; resize: none; }
+.float-panel.min .fp-body { display: none; }
+@media (max-width: 640px) {
+  .float-panel { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: auto !important; height: 55vh !important; min-width: 0; resize: none; top: auto !important; }
+  .fp-bar { cursor: default; }
+}
+.q-label { margin: 0 0 6px; font-weight: 500; font-size: 0.9rem; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { font: 500 0.85rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.choice:hover { border-color: var(--pen); color: var(--pen); }
+.choice[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.choice:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+/* subject: Algebra 1 */
+:root { --a1: #6b4a8a; --a1-soft: rgba(107, 74, 138, 0.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); } }
+:root[data-theme="dark"] { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); }
+.subj-algebra1 { --subj: var(--a1); --subj-soft: var(--a1-soft); }
+
+/* foundations page */
+h3.sub { margin: 22px 0 10px; font-size: 1.15rem; }
+.sets-fig { display: block; width: 100%; max-width: 620px; height: auto; margin: 4px auto 18px; }
+.sets-fig rect { fill: var(--sheet); stroke-width: 1.6; }
+.sets-fig .s-real { fill: var(--paper); stroke: var(--muted); }
+.sets-fig .s-rat { stroke: var(--fig-a); fill: var(--fig-a-soft); }
+.sets-fig .s-int, .sets-fig .s-whole, .sets-fig .s-nat { stroke: var(--fig-a); fill: var(--sheet); }
+.sets-fig .s-irr { stroke: var(--fig-b); fill: var(--fig-b-soft); }
+.sets-fig .nm { font: 600 14px var(--f-ui); fill: var(--ink); }
+.sets-fig .ex { font: 16px var(--f-math); fill: var(--muted); }
+.sets-fig .ex.big { font-size: 19px; fill: var(--ink); }
+.terms.wide div { grid-template-columns: 8.5em minmax(0, 1fr); }
+@media (max-width: 520px) { .terms.wide div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.oo-list { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: oo; display: grid; gap: 8px; }
+.oo-list li { counter-increment: oo; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; align-items: baseline; background: var(--sheet); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; }
+.oo-list li::before { content: counter(oo); grid-row: span 2; font: 600 1.4rem var(--f-math); color: var(--a1); }
+.oo-list b { font-weight: 600; }
+.oo-list span { color: var(--muted); font-size: 0.95rem; }
+.oo-lines { display: grid; gap: 4px; font-family: var(--f-math); font-size: 1.35rem; font-variant-numeric: lining-nums tabular-nums; overflow-x: auto; padding: 4px 0; }
+.oo-line { white-space: nowrap; color: var(--muted); }
+.oo-line.cur { color: var(--ink); }
+.oo-line .eq { display: inline-block; width: 1.3em; color: var(--muted); }
+.opb { font: inherit; color: inherit; background: var(--pen-soft); border: 1px solid var(--rule); border-radius: 6px; padding: 0 6px; margin: 0 1px; cursor: pointer; line-height: 1.35; }
+.opb:hover { border-color: var(--pen); color: var(--pen); }
+.opb:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.opb.ex { font-size: 0.85em; padding: 0 4px; }
+.opb.bad { border-color: var(--fig-b); background: var(--fig-b-soft); }
+.fresh { background: var(--mark); border-radius: 4px; padding: 0 3px; }
+.ptab { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); min-width: 600px; }
+.ptab th, .ptab td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.ptab thead th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.ptab tbody th { font-weight: 600; white-space: nowrap; }
+.ptab td.m { font-size: 1.05rem; white-space: nowrap; }
+.ptab td.w { color: var(--muted); font-size: 0.92rem; }
+.big-q { font-family: var(--f-math); font-size: 1.45rem; margin: 0; text-align: center; padding: 6px 0; }
+.big-q.words { font-family: var(--f-ui); font-size: 1.15rem; font-style: italic; }
+.choice.mathc { font: 1.05rem var(--f-math); padding: 6px 14px; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.86em; line-height: 1.15; margin: 0 2px; }
+.fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.ans-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-math); font-size: 1.25rem; }
+.ans-row .si { width: 4.2em; }
+.pf-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .pf-cards { grid-template-columns: minmax(0, 1fr); } }
+.pf-cards .card .pf-scroll table { min-width: 340px; }
+.pf .rs { font: 0.9rem var(--f-ui); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 6px 8px; width: 100%; max-width: 19em; }
+.pf .rs:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.pf .si { width: 3.6em; font-size: 0.98rem; padding: 3px 4px; }
+.pf tr.good td { background: rgba(47, 122, 74, 0.09); }
+.pf tr.bad td { background: rgba(168, 56, 42, 0.08); }
+.pf .rh { font-size: 0.84rem; color: var(--muted); margin-top: 4px; max-width: 26em; }
+.pf-prac table.pf { min-width: 520px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips-row .lbl-s { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+.sidenav.subj-algebra1 { --subj: var(--a1); }
+
+/* equation workbench */
+.wb { display: grid; gap: 12px; }
+.wb-own .wb-in { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; }
+.wb-lines { display: grid; grid-template-columns: max-content max-content max-content minmax(8em, 1fr); align-items: center; column-gap: 12px; row-gap: 2px; overflow-x: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; font: 1.3rem var(--f-math); font-variant-numeric: lining-nums; }
+.wb-l { display: contents; }
+.wb-l > span { padding: 5px 0; border-bottom: 1px dashed var(--rule); white-space: nowrap; }
+.wb-l:last-child > span { border-bottom: 0; }
+.wb-L { text-align: right; }
+.wb-rel { text-align: center; color: var(--muted); }
+.wb-note { font: 0.82rem var(--f-ui); color: var(--muted); padding-left: 8px !important; white-space: normal !important; }
+.wb-l:not(.cur) .wb-L, .wb-l:not(.cur) .wb-R { color: var(--muted); }
+.wb-l.cur .wb-note { color: var(--pen); font-weight: 600; }
+.wb-opbar { display: grid; gap: 8px; }
+.wb-oplbl { font-size: 0.9rem; font-weight: 500; }
+.wb-op { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 7px; padding: 8px 12px; }
+.wb-op:focus, .wb-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.wb-ask { background: var(--pen-soft); border-radius: 9px; padding: 12px 14px; }
+@media (max-width: 520px) { .wb-lines { font-size: 1.12rem; column-gap: 8px; } }
+.float-panel .wb-lines { font-size: 1.12rem; }
+.work .hint { font-family: var(--f-ui); font-size: 0.8rem; margin-left: 10px; }
+
+/* number line */
+.nl { display: grid; gap: 10px; }
+.nl-svg { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: manipulation; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; }
+.nl-axis { stroke: var(--ink); stroke-width: 1.6; }
+.nl-tip { fill: var(--ink); }
+.nl-tick { stroke: var(--ink); stroke-width: 1.2; }
+.nl-tick.z { stroke-width: 2.2; }
+.nl-num { font: 12.5px var(--f-math); fill: var(--muted); }
+.nl-sh { stroke: var(--pen); stroke-width: 6; stroke-linecap: butt; opacity: 0.85; }
+.nl-ah { fill: var(--pen); }
+.nl-dot { fill: var(--sheet); stroke: var(--pen); stroke-width: 3; cursor: pointer; }
+.nl-dot.closed { fill: var(--pen); }
+.nl-dot:focus { outline: none; } .nl-dot:focus-visible { stroke-width: 5; }
+.nl-ends { display: grid; gap: 6px; }
+.switch-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.switch-row input { accent-color: var(--pen); width: 18px; height: 18px; }
+.nl-card { margin: 0; display: grid; gap: 8px; }
+.nl-card figcaption { font-size: 0.92rem; color: var(--muted); }
+.nl-svg.static { cursor: default; }
+.nl-dot.sel { stroke: var(--fig-b); }
+/* coordinate planes, mapping diagrams, value tables */
+.plane { display: block; width: 100%; height: auto; max-width: 300px; margin: 0 auto; background: var(--sheet); }
+.pg { stroke: var(--rule); stroke-width: 0.8; }
+.pg.ax { stroke: var(--muted); stroke-width: 1.4; }
+.pn { font: 10.5px var(--f-math); fill: var(--muted); }
+.pcurve { fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pcurve.b { stroke: var(--fig-b); }
+.pcurve.a { stroke: var(--fig-a); }
+.pdot { fill: var(--pen); stroke: var(--pen); stroke-width: 2; }
+.pdot.open { fill: var(--sheet); }
+.pdot.b { fill: var(--fig-b); stroke: var(--fig-b); }
+.pvl { stroke: var(--fig-b); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.map-svg { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
+.moval { fill: var(--pen-soft); stroke: var(--muted); stroke-width: 1.2; }
+.marr { stroke: var(--ink); stroke-width: 1.4; }
+.mah { fill: var(--ink); }
+.mnum { font: 15px var(--f-math); fill: var(--ink); }
+.pcap { font: 600 11px var(--f-ui); fill: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+table.vt { border-collapse: collapse; margin: 0 auto; font: 1.05rem var(--f-math); background: var(--sheet); }
+table.vt th, table.vt td { border: 1px solid var(--rule); padding: 6px 14px; text-align: center; font-variant-numeric: tabular-nums; }
+table.vt th { background: var(--pen-soft); font-weight: 400; }
+.fn-fig { display: grid; justify-items: center; }
+.vlt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .vlt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wide-in { flex: 1 1 160px; min-width: 0; max-width: 18em; font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px; }
+.wide-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.rsel { font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 4px; }
+.dr-ans { display: grid; gap: 8px; }
+.gp-svg { cursor: crosshair; touch-action: manipulation; max-width: 360px; }
+.gp-pt { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 2; }
+.sl-tri { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 3; }
+.sl-lbl { font: 600 12px var(--f-ui); fill: var(--fig-a); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.slope-demo { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+.quad4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 760px) { .quad4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quad4 .plane { max-width: 160px; }
+/* Unit 6: systems */
+ul.tight { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 6px; }
+.quad3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 600px) { .quad3 { grid-template-columns: 1fr; } }
+.quad3 .plane { max-width: 170px; }
+.sysbox { display: grid; justify-items: start; gap: 4px; font: 1.25rem var(--f-math); font-variant-numeric: lining-nums; padding: 4px 0 4px 14px; border-left: 3px solid var(--pen); }
+.sysbox .lab, .iq-row .lab { font: 0.8rem var(--f-ui); color: var(--muted); margin-right: 6px; }
+.sw-lines { grid-template-columns: max-content max-content max-content max-content max-content minmax(8em, 1fr); }
+.sw-lines.static { grid-template-columns: repeat(5, max-content); font-size: 1.12rem; justify-content: start; padding: 8px 12px; }
+.wb-lab { color: var(--muted); font: 0.85rem var(--f-ui); align-self: center; }
+.sw { display: grid; gap: 12px; }
+.sw-own .wide-in { font-family: var(--f-mono); font-size: 0.95rem; flex: 1 1 150px; }
+.sb-wb .wb-start { display: none; }
+.choice-col { display: grid; gap: 8px; justify-items: start; }
+.choice-col .choice { border-radius: 10px; padding: 8px 16px; text-align: left; }
+.sysmini { display: inline-block; font: 1.08rem var(--f-math); line-height: 1.5; }
+.iq-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px 24px; align-items: start; }
+@media (max-width: 760px) { .iq-grid { grid-template-columns: 1fr; } }
+.iq-side { display: grid; gap: 10px; align-content: start; }
+.iq-row { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 9px; background: var(--paper); }
+.iq-row .m { font-size: 1.15rem; }
+.iq-lbl.b { fill: var(--fig-b); }
+.iq-lbl { fill: var(--pen); }
+.shade-a { fill: var(--pen); opacity: 0.15; }
+.shade-b { fill: var(--fig-b); opacity: 0.15; }
+.pcurve.dash { stroke-dasharray: 8 6; }
+.pcurve.thin { stroke-width: 1.4; opacity: 0.7; }
+.pcurve.same { stroke-width: 7; opacity: 0.3; }
+.step-q { margin: 0; font-size: 1rem; line-height: 1.55; }
+/* Unit 7: exponents */
+.why { display: grid; gap: 12px; }
+.why-sliders { gap: 10px 22px; }
+.why-sliders label, .sl-row { display: flex; align-items: center; gap: 10px; font: 1.05rem var(--f-math); }
+.why-sliders input[type=range], .sl-row input[type=range] { accent-color: var(--pen); width: 150px; max-width: 45vw; }
+.why-out { display: grid; gap: 8px; min-width: 0; }
+.why-eq { font-size: 1.3rem; line-height: 2.3; overflow-x: auto; padding-bottom: 4px; }
+s.cx { text-decoration: none; position: relative; color: var(--muted); }
+s.cx::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%; border-top: 2px solid var(--fig-b); transform: rotate(-38deg); }
+.ans-row .sup-in { align-self: flex-start; margin-top: -8px; font-size: 0.9rem; width: 3em; }
+.rad { font-size: 1.5rem; margin-right: -4px; }
+.exp-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.exp-demo .readout { gap: 12px; }
+/* Unit 8: polynomials and factoring */
+.box-tool, .x-tool { display: grid; gap: 12px; }
+#box-a, #box-b, #xt-own, #mp-a, #fp-a, #box-ans, #xt-ans { font-family: var(--f-mono); font-size: 0.95rem; }
+.box-own .wide-in { flex: 1 1 140px; }
+.box-grid { border-collapse: collapse; margin: 0 auto; font: 1.15rem var(--f-math); }
+.box-grid th { padding: 6px 12px; font-weight: 400; color: var(--muted); }
+.box-grid th.corner { color: var(--muted); font-size: 0.9rem; }
+.box-grid td { border: 1.5px solid var(--ink); padding: 8px; min-width: 96px; text-align: center; background: var(--sheet); }
+.box-grid.small td { min-width: 64px; }
+.box-in { width: 6.4em !important; font-family: var(--f-mono) !important; font-size: 0.95rem !important; }
+.box-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.box-in.good { border-color: rgb(47, 122, 74); }
+.box-in.dg0 { background: color-mix(in srgb, var(--fig-a) 16%, var(--sheet)); }
+.box-in.dg1 { background: color-mix(in srgb, var(--fig-b) 16%, var(--sheet)); }
+.box-in.dg2 { background: color-mix(in srgb, var(--pen) 18%, var(--sheet)); }
+.box-in.dg3 { background: color-mix(in srgb, var(--a1) 18%, var(--sheet)); }
+.box-in.dg4 { background: color-mix(in srgb, var(--geo) 18%, var(--sheet)); }
+.box-in.dg5 { background: color-mix(in srgb, var(--alg) 18%, var(--sheet)); }
+.x-wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.x-fig { display: grid; gap: 6px; justify-items: center; }
+.x-svg { width: 200px; height: auto; display: block; }
+.x-svg line { stroke: var(--ink); stroke-width: 2; }
+.x-top, .x-bot { font: 22px var(--f-math); fill: var(--pen); text-anchor: middle; }
+.x-cap { font: 20px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.x-key { display: grid; font-size: 0.85rem; color: var(--muted); text-align: center; }
+.x-side { display: grid; gap: 10px; }
+.x-lbl { font: 0.95rem var(--f-ui); }
+/* Unit 9: quadratics */
+.par-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.par-demo .readout { gap: 10px; }
+.cts-svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+.cts-a { fill: color-mix(in srgb, var(--pen) 16%, var(--sheet)); stroke: var(--ink); stroke-width: 1.4; }
+.cts-b { fill: color-mix(in srgb, var(--fig-b) 14%, var(--sheet)); stroke: var(--ink); stroke-width: 1.4; }
+.cts-c { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 4; }
+.cts-t { font: 17px var(--f-math); fill: var(--ink); text-anchor: middle; }
+.si:disabled { opacity: 0.75; }
+/* Unit 10: statistics */
+.data-list { font-size: 1.15rem !important; word-spacing: 0.15em; line-height: 1.6; }
+.stat-row { gap: 10px 18px; }
+.stat-row label { display: flex; align-items: center; gap: 6px; }
+.stat-row label span { font: 0.9rem var(--f-ui); color: var(--muted); }
+.bx-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.bx-ax { stroke: var(--muted); stroke-width: 1.4; }
+.bx-n { font: 12px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.bx-w { stroke: var(--ink); stroke-width: 2; }
+.bx-box { fill: var(--pen-soft); stroke: var(--ink); stroke-width: 2; }
+.bx-med { stroke: var(--pen); stroke-width: 3; }
+.hs-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.hs-g { stroke: var(--rule); stroke-width: 0.8; }
+.hs-ax { stroke: var(--muted); stroke-width: 1.4; }
+.hs-n { font: 11px var(--f-math); fill: var(--muted); }
+.hs-bar { fill: color-mix(in srgb, var(--pen) 55%, var(--sheet)); stroke: var(--pen); stroke-width: 1.2; }
+.quad3 .hs-svg { max-width: 240px; }
+.hb-grid { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.hb-cell { display: grid; justify-items: center; gap: 4px; font: 0.85rem var(--f-ui); color: var(--muted); }
+table.vt.tw td.tot { font-weight: 600; }
+table.vt.tw th { font: 500 0.88rem var(--f-ui); }
+.tw-in { width: 3.6em; }
+.tw-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.tw-in.good { border-color: rgb(47, 122, 74); }
+.sc-dot { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 1; }
+.lf-wrap { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 14px 24px; align-items: start; }
+@media (max-width: 760px) { .lf-wrap { grid-template-columns: 1fr; } }
+.lf-side { display: grid; gap: 10px; }
+mark.lt-t { background: var(--pen-soft); color: inherit; padding: 0 4px; border-radius: 4px; box-shadow: inset 0 -2px 0 var(--pen); }
+.lt-tab { min-width: 520px; }
+.pw { display: inline-grid; grid-template-columns: auto auto; gap: 3px 16px; vertical-align: middle; padding: 4px 0 4px 14px; border-left: 2px solid currentColor; border-radius: 14px 0 0 14px; text-align: left; font-size: 0.95em; }
+.si.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.pf-card figcaption { font-size: 0.82rem; line-height: 1.45; }
+.tx-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.tx-demo .readout { display: grid; gap: 10px; }
+.tx-demo .chips-row .choice { padding: 4px 10px; font-size: 0.82rem; }
+#dtp-choices .choice, #pfp-choices .choice { font-size: 0.88rem; }
+.tx-demo .sl-row > span { min-width: 4.4em; }
+.pf-scroll + p { margin-top: 16px; }
+.ptab th .m { text-transform: none; letter-spacing: 0; font-size: 1.05em; }
+.mx { position: relative; display: inline-grid; grid-template-columns: repeat(var(--c), auto); gap: 0 12px; padding: 4px 11px; margin: 0 3px; vertical-align: middle; font-family: var(--f-math); font-variant-numeric: tabular-nums lining-nums; line-height: 1.3; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; border: 1.5px solid currentColor; }
+.mx::before { left: 0; border-right: 0; }
+.mx::after { right: 0; border-left: 0; }
+.mx.det::before, .mx.det::after { width: 0; border-top: 0; border-bottom: 0; }
+.mx > span { text-align: right; min-width: 0.9em; padding: 1px 0; border-radius: 4px; }
+.mx > .ag { border-left: 1.4px solid currentColor; border-radius: 0; padding-left: 10px; margin-left: -4px; }
+.mx + sup { margin-left: 1px; }
+.mx > .hl { background: color-mix(in srgb, var(--pen) 18%, transparent); padding: 1px 4px; margin: 0 -4px; }
+.mx-pick > span { cursor: pointer; }
+.mx-pick > span:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.mx-in { gap: 0 8px; padding: 5px 11px; }
+.mx-in > span { padding: 3px 0; }
+.mx-in .si { width: 3.1em; text-align: center; }
+.mx-in > .ag { padding-left: 8px; }
+.mx-scroll { overflow-x: auto; max-width: 100%; min-width: 0; }
+.card > * { min-width: 0; }
+.mm-line { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; margin: 6px 0; line-height: 2.2; }
+.mm-br { flex-basis: 100%; height: 0; }
+.mm-lbl { white-space: nowrap; }
+.m.mm-read { margin: 4px 0 0; font-size: 1.05rem; white-space: normal; }
+.rr-steps { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 18px; margin: 10px 0 14px; padding: 14px 16px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; }
+.rr-steps > .mx { justify-self: start; }
+.rr-note { font-size: 0.98rem; }
+.rr-note .hint { font: 0.8rem var(--f-ui); }
+.oo-list li::before { color: var(--alg); }
+figure.card { margin: 0; }
+.ptab th.m { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.fr-in { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+.fr-in > span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; }
+.fr-in > span:last-child { border-top: 1.5px solid currentColor; padding-top: 6px; }
+.bs .bs-t { display: block; padding-top: 6px; font: 0.95rem/1.5 var(--f-ui); white-space: normal; }
+.nroot { white-space: nowrap; }
+.nroot .idx { font-size: 0.6em; vertical-align: 0.9em; margin-right: -0.35em; }
+.nroot .ov { border-top: 1.2px solid currentColor; padding: 1px 2px 0; margin-left: 1px; }
+.dr-grid { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
+.ri-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ri-row .si { width: 3.4em; }
+.nr-in .ov { display: inline-block; padding: 4px 0 0 3px; }
+.rt-fr { align-items: stretch; }
+.rt-fr > span { justify-content: center; }
+.ans-row > sub { align-self: flex-end; margin-bottom: -12px; }
+.ans-row > sub .si, .ans-row > sup .si { font-size: 0.85rem; }
+.ans-row > sup { align-self: flex-start; margin-top: -10px; }
+.sig { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin-right: 3px; }
+.sig > span:not(.sig-s) { font-size: 0.62em; }
+.sig-s { font-size: 1.55em; line-height: 1; }
+.sq-out { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.sq-pc { fill: var(--alg); stroke: var(--sheet); stroke-width: 1.5; }
+.sq-t { fill: var(--sheet); font-family: var(--f-math); font-weight: 600; }
+.uc-c { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.uc-arc { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.uc-r { stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; }
+.uc-tri { stroke: var(--fig-b); stroke-width: 2; stroke-dasharray: 5 4; }
+.uc-tri.x { stroke: var(--fig-a); }
+.uc-pt { cursor: pointer; outline: none; }
+.uc-hit { fill: transparent; }
+.uc-dot { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.uc-pt.on .uc-dot { fill: var(--pen); stroke: var(--pen); }
+.uc-pt:hover .uc-dot, .uc-pt:focus-visible .uc-dot { stroke: var(--pen); stroke-width: 2.4; }
+.uc-l { font: 10.5px var(--f-math); fill: var(--muted); }
+.uc-pt.on .uc-l { fill: var(--pen); font-weight: 700; }
+#uc-fig svg { max-width: 100%; height: auto; }
+.wv .pn { font-size: 12px; paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+#grp-fig, #sw-fig { grid-template-columns: minmax(0, 1fr); width: 100%; }
+.slots { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+.slots > span { display: grid; justify-items: center; font-family: var(--f-math); }
+.slots > span b { display: block; min-width: 2.6em; text-align: center; font-size: 1.2rem; font-weight: 400; border-bottom: 2px solid var(--ink); padding: 0 4px 2px; }
+.slots > span i { font: 0.75rem var(--f-ui); color: var(--muted); margin-top: 3px; }
+.slots > span.x { font-size: 1.2rem; padding-top: 2px; }
+.ptab.tw { min-width: 0; width: auto; }
+.ptab.tw td { text-align: center; font-family: var(--f-math); font-size: 1.05rem; }
+.ptab.tw thead th { text-align: center; }
+.ptab.tw tr > :last-child, .ptab.tw tbody tr:last-child > * { font-weight: 600; }
+#cpp-tab .ptab.tw { margin: 0 auto 6px; }
+table.dice { border-collapse: collapse; margin: 0 auto; font-family: var(--f-math); }
+table.dice caption { caption-side: top; margin-bottom: 6px; }
+table.dice th, table.dice td { width: 2.3em; height: 2.1em; text-align: center; border: 1px solid var(--rule); }
+table.dice th { color: var(--muted); font: 600 0.8rem var(--f-ui); background: var(--paper); }
+table.dice th.cnr { font-size: 0.62rem; white-space: nowrap; }
+table.dice td.on { background: var(--pen); color: var(--sheet); font-weight: 700; }
+.choice.sm { padding: 3px 9px; min-width: 2.2em; font-size: 0.85rem; }
+#dice-chips { gap: 4px; margin-top: 10px; }
+#cpp-yn[hidden] { display: none; }
+.nd-sh { fill: var(--pen); opacity: 0.22; }
+.nd-p { font-family: var(--f-ui); font-weight: 600; fill: var(--ink); }
+.bl .pn { font-size: 14px; }
+.bl .nd-p { font-size: 13px; }
+svg.fig { display: block; width: 100%; height: auto; max-width: 320px; margin: 0 auto; overflow: visible; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+svg.fig text.vala { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-a); }
+svg.fig text.halo, svg.fig text.val, svg.fig text.vala { paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.ln2 { stroke: var(--ink); stroke-width: 2.4; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.lp { stroke: var(--pen); stroke-width: 2.4; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.dot.a { fill: var(--fig-a); } .dot.b { fill: var(--fig-b); } .dot.p { fill: var(--pen); }
+.dot.open { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tri-p { fill: color-mix(in srgb, var(--pen) 14%, transparent); stroke: none; }
+.plane-f { fill: var(--fig-a-soft); stroke: var(--muted); stroke-width: 1.2; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+.arw { fill: var(--ink); }
+.gg { stroke: var(--rule); stroke-width: 0.8; }
+.gg.ax { stroke: var(--muted); stroke-width: 1.3; }
+svg.fig text.gn { font-family: var(--f-math); font-style: normal; font-size: 10.5px; fill: var(--muted); }
+.fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.fig-row figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.fig-row figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+.nt { position: relative; display: inline-block; font-style: italic; padding-top: 0.42em; line-height: 1.1; }
+.nt.seg { text-decoration: overline; text-decoration-thickness: 1.5px; padding-top: 0; }
+.nt.line::before, .nt.ray::before { position: absolute; left: -0.05em; right: -0.05em; top: -0.2em; text-align: center; font-style: normal; font-size: 0.8em; line-height: 1; }
+.nt.line::before { content: "⟷"; }
+.nt.ray::before { content: "⟶"; }
+.xy-grid { display: grid; grid-template-columns: auto auto; gap: 8px 10px; align-items: center; justify-content: start; }
+.pr-fig { display: grid; justify-items: center; margin: 0 0 4px; }
+.pr-fig svg.fig { max-width: 340px; }
+.demo2 { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 26px; align-items: center; }
+@media (max-width: 680px) { .demo2 { grid-template-columns: minmax(0, 1fr); } }
+.demo2 .readout { display: grid; gap: 10px; }
+.big-read { font: 1.15rem var(--f-math); }
+.big-read b { color: var(--pen); }
+.tf-chips .choice { min-width: 5em; }
+/* answer lists with sentence-length options */
+.opt-list { display: grid; gap: 8px; max-width: 680px; margin: 10px 0 4px; }
+.opt-list .choice { text-align: left; border-radius: 10px; padding: 9px 14px; line-height: 1.45; width: 100%; white-space: normal; font-size: 0.97rem; }
+/* text tables */
+table.lt { width: 100%; border-collapse: collapse; background: var(--sheet); font-size: 0.95rem; min-width: 560px; }
+table.lt th, table.lt td { border: 1px solid var(--rule); padding: 8px 12px; text-align: left; vertical-align: top; }
+table.lt th { background: var(--pen-soft); font: 600 0.84rem var(--f-ui); }
+table.lt td.m { white-space: nowrap; font-family: var(--f-math); }
+.practice .given { margin: 4px 0; }
+.practice .given + .big-q { margin-top: 10px; }
+#cvp-f, #cvp-t { display: contents; }
+.given .gv { white-space: nowrap; }
+.lp.mirror { stroke-dasharray: 7 5; stroke-width: 1.8; }
+.img-ins { display: grid; gap: 8px; margin: 6px 0 10px; }
+.img-ins .ans-row { font-size: 1.15rem; }
+.img-ins .si { width: 3.6em; }
+.tx-ex .readout .chips-row { margin: 0; }
+.tx-ex table.vt td { font-family: var(--f-math); }
+.tx-ex { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+.tx-ex svg.fig, #tfp-fig svg.fig, #idp-fig svg.fig { max-width: 400px; }
+@media (max-width: 680px) { .tx-ex { grid-template-columns: minmax(0, 1fr); } }
+#sy-figs { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.lp.thin { stroke-width: 1.6; }
+.drag-fig svg { overflow: hidden; touch-action: none; max-width: 340px; }
+.hdl .hit { fill: transparent; cursor: grab; }
+.hdl:active .hit { cursor: grabbing; }
+.cg { display: contents; }
+.ctr-demo .readout .chips-row { margin: 0; }
+circle.tree { fill: var(--fig-a-soft); stroke: var(--fig-a); stroke-width: 1.5; }
+#ppp-q .bs-fr { font-size: 1.05em; }
+#ts-figs { grid-template-columns: minmax(0, 1fr); }
+#ts-figs figure { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); justify-items: start; align-items: center; gap: 8px 22px; }
+#ts-figs figcaption { text-align: left; font-size: 0.95rem; }
+#ts-figs figcaption b { font-size: 1.05rem; color: var(--ink); }
+@media (max-width: 640px) { #ts-figs figure { grid-template-columns: minmax(0, 1fr); } }
+.hole { fill: var(--sheet); stroke: var(--fig-a); stroke-width: 2.2; }
+#ap-figs, #so-figs { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+</style>
+<title>Area and Volume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one textbook column; ruler-drawn figures beside each statement, proofs as ruled two-column charts, the quadrilateral family as a property grid. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --fig-a: #2e5e7e;
+  --fig-b: #a8382a;
+  --fig-a-soft: rgba(46, 94, 126, 0.12);
+  --fig-b-soft: rgba(168, 56, 42, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --fig-a: #86b4ff; --fig-b: #ff8a7e;
+    --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --fig-a: #86b4ff; --fig-b: #ff8a7e;
+  --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 44px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.6rem; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.m { font-family: var(--f-math); font-size: 1.07em; white-space: nowrap; }
+.m i { font-style: italic; }
+.seg { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+section { min-width: 0; }
+
+/* figures */
+svg.fig { display: block; width: 100%; height: auto; max-width: 300px; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+.cc { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb2 { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.arc-hl { stroke: var(--mark-edge); stroke-width: 7; fill: none; stroke-linecap: round; opacity: 0.85; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+
+/* vocabulary */
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+@media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.terms { display: grid; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+
+/* theorem list */
+.thms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.thms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.thms li:last-child { border-bottom: 0; }
+.thms b { font-weight: 600; }
+.thms .what { grid-column: 1; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+.thms .go { grid-column: 2; grid-row: 1; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .thms li { grid-template-columns: minmax(0, 1fr); } .thms .go { grid-column: 1; grid-row: auto; } }
+
+/* demo */
+.demo { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 28px; align-items: center; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.demo svg { max-width: 320px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke-width: 2.5; }
+.handle.a .knob, .handle.b .knob { stroke: var(--ink); }
+.handle.p .knob { stroke: var(--fig-b); }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.big { font-family: var(--f-math); font-size: 1.35rem; display: grid; gap: 2px; }
+.big .r1 { color: var(--fig-b); }
+.big .r2 { color: var(--fig-a); }
+.big .eq { color: var(--muted); font-size: 1.05rem; }
+
+/* theorem + proof blocks */
+.thm { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (max-width: 680px) { .thm { grid-template-columns: minmax(0, 1fr); } .thm svg.fig { margin: 0 auto; } }
+.thm .body { display: grid; gap: 10px; min-width: 0; }
+.statement { font-size: 1.02rem; background: var(--mark); border-radius: 6px; padding: 8px 12px; margin: 0; max-width: none; }
+.given { font-family: var(--f-math); font-size: 1.05rem; margin: 0; }
+.given b { font-family: var(--f-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.proofs { display: grid; gap: 18px; }
+
+table.pf { width: 100%; border-collapse: collapse; }
+.pf-scroll { overflow-x: auto; }
+.pf th { font-family: var(--f-math); font-weight: 600; font-size: 1rem; text-align: left; padding: 4px 10px 6px; border-bottom: 2px solid var(--ink); }
+.pf th:nth-child(2) { border-right: 2px solid var(--ink); }
+.pf td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 0.95rem; }
+.pf td:first-child { color: var(--muted); font-family: var(--f-math); width: 1.8em; padding-right: 2px; text-align: right; }
+.pf td:nth-child(2) { font-family: var(--f-math); font-size: 1.04rem; border-right: 2px solid var(--ink); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.steps li { max-width: 64ch; padding-left: 2px; }
+.aside { font-size: 0.93rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; margin: 0; }
+
+.cta { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cta p { margin: 0; }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 14px; border-radius: 7px; }
+.btn-link:hover { filter: brightness(1.08); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* polygon page additions */
+.mid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 680px) { .mid-grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.15rem; }
+.card .statement { font-size: 0.97rem; }
+.card svg.fig { margin: 0 auto; max-width: 280px; }
+.work { margin: 0; padding-left: 1.2em; display: grid; gap: 3px; font-family: var(--f-math); font-size: 1.03rem; }
+.work li::marker { color: var(--muted); font-family: var(--f-ui); font-size: 0.85rem; }
+#mid-demo { max-width: 340px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; stroke: var(--pen); }
+.dash { stroke-dasharray: 5 4; }
+table.names { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 auto; }
+table.names th, table.names td { padding: 4px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.names th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.names td:first-child { font-family: var(--f-math); text-align: right; color: var(--muted); }
+.vocab .terms div { grid-template-columns: 7em minmax(0, 1fr); }
+.pair-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.pair-figs figure, .quads figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.pair-figs figcaption, .quads figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (max-width: 520px) { .pair-figs { grid-template-columns: minmax(0, 1fr); } }
+table.formulas { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; min-width: 460px; }
+table.formulas th, table.formulas td { padding: 9px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.formulas th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.formulas td.m { font-size: 1.08rem; }
+table.formulas td:last-child { font-family: var(--f-math); color: var(--pen); font-variant-numeric: tabular-nums; }
+.stepper { display: inline-flex; align-items: center; gap: 12px; }
+.step-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 1.2rem var(--f-ui); cursor: pointer; }
+.step-btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.step-btn:disabled { opacity: 0.4; cursor: default; }
+.n-show { font-size: 1.05rem; }
+.n-show b { font-family: var(--f-math); font-size: 1.3rem; color: var(--pen); }
+.calc { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.98rem; }
+.calc b { font-family: var(--f-math); font-size: 1.1rem; color: var(--fig-b); }
+.quads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+@media (max-width: 760px) { .quads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+svg.fig.mini { max-width: 120px; }
+table.qtable { border-collapse: collapse; width: 100%; min-width: 720px; background: var(--sheet); border: 1px solid var(--rule); }
+table.qtable th, table.qtable td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: center; font-size: 0.88rem; vertical-align: middle; }
+table.qtable thead th { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+table.qtable tbody th { text-align: left; font-weight: 500; position: sticky; left: 0; background: var(--sheet); min-width: 13em; }
+table.qtable td.yes { color: var(--fig-a); font-size: 1.05rem; font-weight: 600; }
+table.qtable td.no { color: var(--muted); }
+table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--pen-soft); }
+/* "On this page" sidebar */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.sidenav { --subj: var(--pen); }
+.sidenav.subj-algebra { --subj: var(--alg); } .sidenav.subj-geometry { --subj: var(--geo); }
+.sidenav-panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; gap: 6px; max-height: calc(100vh - 120px); overflow-y: auto; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1); }
+.sidenav-title { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 6px 2px; }
+.sidenav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.sidenav a { display: block; font: 500 0.84rem/1.3 var(--f-ui); color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 7px; border-left: 3px solid transparent; }
+.sidenav a:hover { color: var(--ink); background: var(--paper); }
+.sidenav a[aria-current="location"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+.sidenav a:focus-visible, .sidenav-btn:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.sidenav.is-side { position: fixed; top: 84px; width: 210px; z-index: 20; }
+.sidenav.is-side .sidenav-panel { box-shadow: none; }
+.sidenav.is-float { position: fixed; z-index: 45; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-start; }
+.sidenav.is-float .sidenav-panel { width: min(300px, calc(100vw - 32px)); max-height: min(60vh, 460px); }
+.sidenav-btn { font: 600 0.85rem var(--f-ui); color: var(--sheet); background: var(--subj); border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.sidenav-btn:hover { filter: brightness(1.08); }
+.sidenav:not(.is-float) .sidenav-btn { display: none; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+
+<style id="unitnav-css">
+.unit-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 34px 0 26px; }
+.unit-pager a { display: grid; gap: 3px; padding: 14px 18px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.unit-pager a:hover { border-color: var(--subj); transform: translateY(-1px); }
+.unit-pager a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.unit-pager .up-next { grid-column: 2; text-align: right; }
+.unit-pager .up-lbl { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+.unit-pager .up-name { font: 600 1.08rem var(--f-ui); color: var(--subj); }
+@media (max-width: 520px) { .unit-pager { grid-template-columns: 1fr; } .unit-pager .up-next { grid-column: 1; } }
+.bs { display: grid; align-items: center; justify-content: start; align-content: start; align-self: start; row-gap: 3px; font-family: var(--f-math); font-size: 1.05rem; overflow-x: auto; max-width: 100%; }
+.bs > span { padding: 1px 4px; text-align: center; white-space: nowrap; }
+.bs .bs-rel { padding: 1px 6px; }
+.bs .bs-op { color: var(--pen); }
+.bs .bs-rule { align-self: start; height: 0; padding: 0; margin: 0 2px 3px; border-top: 1.5px solid var(--muted); }
+.bs .bs-note { font: 0.8rem/1.3 var(--f-ui); color: var(--muted); text-align: left; white-space: normal; padding-left: 14px; min-width: 8.5em; }
+.bs .bs-wide, .bs .bs-l { text-align: left; }
+.bs .bs-wide { white-space: normal; }
+.bs .bs-r { text-align: right; }
+.bs-fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.9em; line-height: 1.15; margin: 0 1px; }
+.bs-fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.bs .bs-d { color: var(--pen); }
+.bs-split { display: flex; flex-wrap: wrap; align-items: start; gap: 6px 16px; }
+.bs-split > .bs-or { font: 0.85rem var(--f-ui); color: var(--muted); align-self: center; }
+@media (max-width: 520px) { .bs { --bs-note: 5.5em; font-size: 1rem; } .bs .bs-note { padding-left: 10px; font-size: 0.76rem; } .bs > span { padding: 1px 3px; } .bs .bs-rel { padding: 1px 4px; } .bs-box { padding: 12px; } }
+.bs-box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.sidenav.is-side { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 100px); }
+.sidenav.is-side .sidenav-panel { max-height: none; min-height: 120px; flex: 0 1 auto; }
+.sidenav-units { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; align-content: start; gap: 6px; flex: none; }
+.sidenav-panel .sidenav-units { border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0 0; margin-top: 6px; overflow: visible; background: none; }
+.sidenav a[aria-current="page"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+</style>
+<body>
+<div class="wrap">
+  <nav class="subnav subj-geometry" aria-label="Geometry topics">
+    <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="geometry.html">Geometry</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
+    <div class="subtabs"><a href="geo-foundations.html">Foundations</a><a href="constructions.html">Constructions</a><a href="reasoning.html">Reasoning</a><a href="proof-builder.html">Proof Builder</a><a href="transversals.html">Transversals</a><a href="rigid-motions.html">Transformations</a><a href="transformations.html">Notation</a><a href="triangle-congruence.html">Congruence</a><a href="triangle-relationships.html">Triangles</a><a href="polygon-properties.html">Polygons</a><a href="similarity.html">Similarity</a><a href="right-triangles.html">Right Triangles</a><a href="circle-theorems.html">Circles</a><a href="circle-measures.html">Arcs and Sectors</a><a href="area-volume.html" aria-current="page">Area and Volume</a></div>
+  </nav>
+  <header>
+    <p class="eyebrow">Unit 11</p>
+    <h1>Area and <em>volume</em></h1>
+    <p class="lede">Find areas of polygons, circles and composite figures, the volume and surface area of prisms, cylinders, pyramids, cones and spheres, and how area and volume change when a figure is scaled.</p>
+  </header>
+  <section aria-labelledby="ap-h">
+    <h2 id="ap-h">Areas of polygons and circles</h2>
+    <p>Every area formula below comes from the rectangle. A parallelogram rearranges into a rectangle, a triangle is half a parallelogram, and a trapezoid is half of a parallelogram made from two copies of it.</p>
+    <div class="fig-row" id="ap-figs"></div>
+    <ul class="pitfalls box" style="margin-top:16px">
+      <li><b>The height is perpendicular to the base.</b><span>It's the straight-up distance, often drawn dashed with a right-angle mark. A slanted side is not the height.</span></li>
+      <li><b>Regular polygons</b><span>The <b>apothem</b> <i>a</i> runs from the center to the middle of a side, at a right angle. Area = ½<i>aP</i>, where <i>P</i> is the perimeter. The polygon splits into <i>n</i> triangles, each with height <i>a</i>.</span></li>
+      <li><b>Square units</b><span>Area is measured in square units: ft<sup>2</sup>, cm<sup>2</sup>, m<sup>2</sup>.</span></li>
+    </ul>
+    <h3>Working backward to the height</h3>
+    <p>A trapezoid has bases 7 and 13 and an area of 60. Find its height, <i>h</i>.</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1">½(<i>b</i><sub>1</sub> + <i>b</i><sub>2</sub>)<i>h</i></span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/4/span 1/span 1"><i>A</i></span><span class="bs-note" style="grid-area:1/6/span 1/span 1">trapezoid area</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">½(7 + 13)<i>h</i></span><span class="bs-rel" style="grid-area:2/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/4/span 1/span 1">60</span><span class="bs-note" style="grid-area:2/6/span 1/span 1">substitute</span><span class="bs-r" style="grid-area:3/2/span 1/span 1">10<i>h</i></span><span class="bs-rel" style="grid-area:3/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:3/4/span 1/span 1">60</span><span class="bs-note" style="grid-area:3/6/span 1/span 1">½ · 20 = 10</span><span class="bs-r" style="grid-area:4/1/span 1/span 2"><span class="bs-fr"><span>10<i>h</i></span><span class="bs-d">10</span></span></span><span class="bs-rel" style="grid-area:4/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:4/4/span 1/span 2"><span class="bs-fr"><span>60</span><span class="bs-d">10</span></span></span><span class="bs-note" style="grid-area:4/6/span 1/span 1">divide both sides by 10</span><span class="bs-r" style="grid-area:5/2/span 1/span 1"><i>h</i></span><span class="bs-rel" style="grid-area:5/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/4/span 1/span 1">6</span><span class="bs-wide" style="grid-area:6/1/span 1/-1"><span class="bs-t">The height is <b>6</b>. Check: ½(20)(6) = 60 ✓</span></span></div></div>
+  </section>
+
+  <section aria-labelledby="cf-h">
+    <h2 id="cf-h">Composite figures</h2>
+    <p>Break the figure into shapes you know. Add the pieces, or subtract the part that's cut out.</p>
+    <div class="fig-row" id="cf-figs"></div>
+    <p class="aside">For the subtraction, find the whole figure's area first, then subtract the hole. Exact answers can mix numbers and π, like 100 − 25π.</p>
+  </section>
+
+  <section aria-labelledby="arp-h">
+    <h2 id="arp-h">Practice: area</h2>
+    <div class="practice" id="arp-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-rm="one" aria-pressed="true">One shape</button><button type="button" class="choice" data-rm="comp" aria-pressed="false">Composite</button><button type="button" class="choice" data-rm="back" aria-pressed="false">Work backward</button><button type="button" class="choice" data-rm="mx" aria-pressed="false">Mixed</button></div>
+      <p class="big-q words" id="arp-q"></p>
+      <div class="pr-fig" id="arp-fig"></div>
+      <div class="ans-row"><label for="arp-x" id="arp-l"></label><input class="si" id="arp-x" autocomplete="off" style="width:8em"></div>
+      <p class="hint" style="margin:4px 0 0" id="arp-hint"></p>
+      <div class="row"><button class="btn primary" id="arp-check" type="button">Check</button><button class="btn" id="arp-new" type="button">New problem</button><span class="hint" id="arp-score" aria-live="polite"></span></div>
+      <p class="msg" id="arp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="so-h">
+    <h2 id="so-h">Solids: volume and surface area</h2>
+    <p><b>Volume</b> is the space inside a solid, in cubic units. <b>Surface area</b> is the total area of all its faces, in square units. In the formulas, <i>B</i> is the area of the base and <i>P</i> is the perimeter of the base.</p>
+    <div class="fig-row" id="so-figs"></div>
+    <div class="pf-scroll" style="margin-top:14px"><table class="lt">
+      <thead><tr><th>Solid</th><th>Volume</th><th>Surface area</th></tr></thead>
+      <tbody>
+        <tr><td>Prism</td><td class="m"><i>V</i> = <i>Bh</i></td><td class="m">2<i>B</i> + <i>Ph</i></td></tr>
+        <tr><td>Cylinder</td><td class="m"><i>V</i> = π<i>r</i><sup>2</sup><i>h</i></td><td class="m">2π<i>r</i><sup>2</sup> + 2π<i>rh</i></td></tr>
+        <tr><td>Pyramid</td><td class="m"><i>V</i> = ⅓<i>Bh</i></td><td class="m"><i>B</i> + ½<i>Pℓ</i></td></tr>
+        <tr><td>Cone</td><td class="m"><i>V</i> = ⅓π<i>r</i><sup>2</sup><i>h</i></td><td class="m">π<i>r</i><sup>2</sup> + π<i>rℓ</i></td></tr>
+        <tr><td>Sphere</td><td class="m"><i>V</i> = <span class="bs-fr"><span>4</span><span>3</span></span>π<i>r</i><sup>3</sup></td><td class="m">4π<i>r</i><sup>2</sup></td></tr>
+      </tbody>
+    </table></div>
+    <ul class="pitfalls box" style="margin-top:16px">
+      <li><b>Height or slant height?</b><span>The height <i>h</i> goes straight up through the inside, at a right angle to the base. The slant height <i>ℓ</i> runs along the outside face. Volume uses <i>h</i>; the lateral area of a pyramid or cone uses <i>ℓ</i>. They're linked by the Pythagorean Theorem.</span></li>
+      <li><b>Pointed solids get ⅓.</b><span>A pyramid holds exactly a third of the prism with the same base and height. A cone holds a third of the matching cylinder.</span></li>
+      <li><b>Cavalieri's Principle</b><span>Solids with the same height and the same cross-section area at every level have the same volume. That's why a slanted (oblique) prism or cylinder uses the same <i>V</i> = <i>Bh</i>.</span></li>
+    </ul>
+    <h3>A cone</h3>
+    <p>A cone has radius 3, height 4 and slant height 5. Volume: ⅓π(3)<sup>2</sup>(4) = ⅓ · 36π = <b>12π</b>. Surface area: π(3)<sup>2</sup> + π(3)(5) = 9π + 15π = <b>24π</b>.</p>
+    <h3>Working backward: a cylinder's height</h3>
+    <p>A cylinder has radius 3 and volume 72π. Find its height.</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1">π<i>r</i><sup>2</sup><i>h</i></span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/4/span 1/span 1"><i>V</i></span><span class="bs-note" style="grid-area:1/6/span 1/span 1">cylinder volume</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">π(3)<sup>2</sup><i>h</i></span><span class="bs-rel" style="grid-area:2/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/4/span 1/span 1">72π</span><span class="bs-note" style="grid-area:2/6/span 1/span 1">substitute</span><span class="bs-r" style="grid-area:3/2/span 1/span 1">9π<i>h</i></span><span class="bs-rel" style="grid-area:3/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:3/4/span 1/span 1">72π</span><span class="bs-note" style="grid-area:3/6/span 1/span 1">square the radius</span><span class="bs-r" style="grid-area:4/1/span 1/span 2"><span class="bs-fr"><span>9π<i>h</i></span><span class="bs-d">9π</span></span></span><span class="bs-rel" style="grid-area:4/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:4/4/span 1/span 2"><span class="bs-fr"><span>72π</span><span class="bs-d">9π</span></span></span><span class="bs-note" style="grid-area:4/6/span 1/span 1">divide both sides by 9π</span><span class="bs-r" style="grid-area:5/2/span 1/span 1"><i>h</i></span><span class="bs-rel" style="grid-area:5/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/4/span 1/span 1">8</span></div></div>
+    <h3>Working backward: a sphere's radius</h3>
+    <p>A sphere has volume 36π. Find its radius.</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1"><span class="bs-fr"><span>4</span><span>3</span></span>π<i>r</i><sup>3</sup></span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/4/span 1/span 1">36π</span><span class="bs-note" style="grid-area:1/6/span 1/span 1">sphere volume</span><span class="bs-op bs-r" style="grid-area:2/2/span 1/span 1">· <span class="bs-fr"><span>3</span><span>4</span></span></span><span class="bs-op bs-l" style="grid-area:2/4/span 1/span 1">· <span class="bs-fr"><span>3</span><span>4</span></span></span><span class="bs-note" style="grid-area:2/6/span 1/span 1">multiply both sides by ¾</span><span class="bs-rule" style="grid-area:3/2/span 1/span 1"></span><span class="bs-rule" style="grid-area:3/4/span 1/span 1"></span><span class="bs-r" style="grid-area:4/2/span 1/span 1">π<i>r</i><sup>3</sup></span><span class="bs-rel" style="grid-area:4/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:4/4/span 1/span 1">27π</span><span class="bs-r" style="grid-area:5/1/span 1/span 2"><span class="bs-fr"><span>π<i>r</i><sup>3</sup></span><span class="bs-d">π</span></span></span><span class="bs-rel" style="grid-area:5/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/4/span 1/span 2"><span class="bs-fr"><span>27π</span><span class="bs-d">π</span></span></span><span class="bs-note" style="grid-area:5/6/span 1/span 1">divide both sides by π</span><span class="bs-r" style="grid-area:6/2/span 1/span 1"><i>r</i><sup>3</sup></span><span class="bs-rel" style="grid-area:6/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:6/4/span 1/span 1">27</span><span class="bs-r" style="grid-area:7/2/span 1/span 1"><span class="bs-op">∛</span><i>r</i><sup>3</sup></span><span class="bs-rel" style="grid-area:7/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:7/4/span 1/span 1"><span class="bs-op">∛</span>27</span><span class="bs-note" style="grid-area:7/6/span 1/span 1">take the cube root of both sides</span><span class="bs-r" style="grid-area:8/2/span 1/span 1"><i>r</i></span><span class="bs-rel" style="grid-area:8/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:8/4/span 1/span 1">3</span></div></div>
+  </section>
+
+  <section aria-labelledby="vop-h">
+    <h2 id="vop-h">Practice: volume and surface area</h2>
+    <div class="practice" id="vop-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Find the</span><button type="button" class="choice" data-vm="vol" aria-pressed="true">Volume</button><button type="button" class="choice" data-vm="sa" aria-pressed="false">Surface area</button><button type="button" class="choice" data-vm="mx" aria-pressed="false">Mixed</button></div>
+      <p class="big-q words" id="vop-q"></p>
+      <div class="pr-fig" id="vop-fig"></div>
+      <div class="ans-row"><label for="vop-x" id="vop-l"></label><input class="si" id="vop-x" autocomplete="off" style="width:8em"></div>
+      <p class="hint" style="margin:4px 0 0">Give an exact answer (type π as pi), or round to the nearest tenth.</p>
+      <div class="row"><button class="btn primary" id="vop-check" type="button">Check</button><button class="btn" id="vop-new" type="button">New solid</button><span class="hint" id="vop-score" aria-live="polite"></span></div>
+      <p class="msg" id="vop-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sc-h">
+    <h2 id="sc-h">Scaling: similar figures and solids</h2>
+    <p>If two figures are similar with scale factor <i>k</i>, every length is multiplied by <i>k</i>. Areas multiply by <i>k</i><sup>2</sup>, because area has two length dimensions. Volumes multiply by <i>k</i><sup>3</sup>.</p>
+    <div class="pf-scroll"><table class="lt">
+      <thead><tr><th>Measure</th><th>Ratio</th><th>Scale factor 2</th><th>Scale factor 3</th></tr></thead>
+      <tbody>
+        <tr><td>Length (edge, radius, height, perimeter)</td><td class="m"><i>a</i> : <i>b</i></td><td>× 2</td><td>× 3</td></tr>
+        <tr><td>Area (surface area, cross section)</td><td class="m"><i>a</i><sup>2</sup> : <i>b</i><sup>2</sup></td><td>× 4</td><td>× 9</td></tr>
+        <tr><td>Volume</td><td class="m"><i>a</i><sup>3</sup> : <i>b</i><sup>3</sup></td><td>× 8</td><td>× 27</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">Two similar cylinders have surface areas 16 and 25. The smaller one has a volume of 128. Find the larger one's volume, <i>V</i>. The areas are in the ratio 16 : 25 = 4<sup>2</sup> : 5<sup>2</sup>, so lengths are in the ratio 4 : 5 and volumes in the ratio 4<sup>3</sup> : 5<sup>3</sup> = 64 : 125.</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1"><span class="bs-fr"><span><i>V</i></span><span>128</span></span></span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/4/span 1/span 1"><span class="bs-fr"><span>125</span><span>64</span></span></span><span class="bs-note" style="grid-area:1/6/span 1/span 1">large over small, for both ratios</span><span class="bs-op bs-r" style="grid-area:2/2/span 1/span 1">· 128</span><span class="bs-op bs-l" style="grid-area:2/4/span 1/span 1">· 128</span><span class="bs-note" style="grid-area:2/6/span 1/span 1">multiply both sides by 128</span><span class="bs-rule" style="grid-area:3/2/span 1/span 1"></span><span class="bs-rule" style="grid-area:3/4/span 1/span 1"></span><span class="bs-r" style="grid-area:4/2/span 1/span 1"><i>V</i></span><span class="bs-rel" style="grid-area:4/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:4/4/span 1/span 1"><span class="bs-fr"><span>125 · 128</span><span>64</span></span></span><span class="bs-r" style="grid-area:5/2/span 1/span 1"><i>V</i></span><span class="bs-rel" style="grid-area:5/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/4/span 1/span 1">250</span><span class="bs-note" style="grid-area:5/6/span 1/span 1">128 ÷ 64 = 2, and 125 · 2 = 250</span><span class="bs-wide" style="grid-area:6/1/span 1/-1"><span class="bs-t">The larger cylinder has volume <b>250</b>.</span></span></div></div>
+  </section>
+
+  <section aria-labelledby="scp-h">
+    <h2 id="scp-h">Practice: scale factors</h2>
+    <div class="practice" id="scp-prac">
+      <p class="big-q words" id="scp-q" style="text-align:left"></p>
+      <div class="ans-row"><label for="scp-x" id="scp-l"></label><input class="si" id="scp-x" autocomplete="off" style="width:7em"></div>
+      <div class="row"><button class="btn primary" id="scp-check" type="button">Check</button><button class="btn" id="scp-new" type="button">New problem</button><span class="hint" id="scp-score" aria-live="polite"></span></div>
+      <p class="msg" id="scp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!--unitnav--><nav class="unit-pager subj-geometry" aria-label="More units"><a class="up-prev" href="circle-measures.html" rel="prev"><span class="up-lbl">← Previous</span><span class="up-name">Arcs and Sectors</span></a><a class="up-next" href="geometry.html" rel="next"><span class="up-lbl">Back to →</span><span class="up-name">Geometry overview</span></a></nav><!--/unitnav-->
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <span class="foot-links"><a href="index.html">All tools</a> · <a href="index.html#contact">Contact</a></span>
+  </footer>
+</div>
+
+<script>
+window.G = (() => {
+  const f = n => +(+n).toFixed(1);
+  const at = (o, r, deg) => { const t = deg * Math.PI / 180; return [o[0] + r * Math.cos(t), o[1] - r * Math.sin(t)]; };
+  const mathAngle = (from, to) => Math.atan2(-(to[1] - from[1]), to[0] - from[0]) * 180 / Math.PI;
+  const norm = d => ((d % 360) + 360) % 360;
+  const L = (a, b, c = "ln") => `<line class="${c}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`;
+  const D = (a, c = "", r = 3.2) => `<circle class="dot${c ? " " + c : ""}" cx="${f(a[0])}" cy="${f(a[1])}" r="${r}"/>`;
+  const sv = s => String(s).replace(/<i>(.*?)<\/i>/g, '<tspan font-style="italic">$1</tspan>').replace(/<sup>(.*?)<\/sup>/g, '<tspan baseline-shift="super" font-size="70%">$1</tspan>').replace(/<sub>(.*?)<\/sub>/g, '<tspan baseline-shift="sub" font-size="70%">$1</tspan>');
+  const T = (a, s, c = "") => `<text${c ? ` class="${c}"` : ""} x="${f(a[0])}" y="${f(a[1])}" text-anchor="middle" dominant-baseline="central">${sv(s)}</text>`;
+  const Arc = (o, r, d1, d2, c) => { const m = norm(d2 - d1), a = at(o, r, d1), b = at(o, r, d2);
+    return `<path class="${c}" d="M${f(a[0])} ${f(a[1])} A${r} ${r} 0 ${m > 180 ? 1 : 0} 0 ${f(b[0])} ${f(b[1])}"/>`; };
+  const angleSpan = (v, p, q) => { let a1 = mathAngle(v, p), a2 = mathAngle(v, q); if (norm(a2 - a1) > 180) [a1, a2] = [a2, a1]; return [a1, a1 + norm(a2 - a1)]; };
+  const AM = (v, p, q, r = 16, c = "am") => { const [a1, a2] = angleSpan(v, p, q); return Arc(v, r, a1, a2, c); };
+  const mid = (v, p, q, r) => { const [a1, a2] = angleSpan(v, p, q); return at(v, r, (a1 + a2) / 2); };   // point inside the angle, for labels
+  const RM = (v, p, q, s = 9) => { const u = [p[0] - v[0], p[1] - v[1]], w = [q[0] - v[0], q[1] - v[1]], lu = Math.hypot(...u), lw = Math.hypot(...w);
+    const a = [v[0] + u[0] / lu * s, v[1] + u[1] / lu * s], b = [v[0] + w[0] / lw * s, v[1] + w[1] / lw * s];
+    return `<path class="rm" d="M${f(a[0])} ${f(a[1])} L${f(a[0] + b[0] - v[0])} ${f(a[1] + b[1] - v[1])} L${f(b[0])} ${f(b[1])}"/>`; };
+  const TK = (a, b, k = 1) => { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1] * 7, u[0] * 7];
+    let s = ""; for (let i = 0; i < k; i++) { const off = (i - (k - 1) / 2) * 5, c = [m[0] + u[0] * off, m[1] + u[1] * off]; s += L([c[0] - n[0], c[1] - n[1]], [c[0] + n[0], c[1] + n[1]], "tk"); } return s; };
+  const ARW = (from, to, s = 9) => { const d = [to[0] - from[0], to[1] - from[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1], u[0]];
+    const b = [to[0] - u[0] * s, to[1] - u[1] * s]; return `<path class="arw" d="M${f(to[0])} ${f(to[1])} L${f(b[0] + n[0] * s * 0.45)} ${f(b[1] + n[1] * s * 0.45)} L${f(b[0] - n[0] * s * 0.45)} ${f(b[1] - n[1] * s * 0.45)} Z"/>`; };
+  const poly = (pts, c) => `<polygon class="${c}" points="${pts.map(p => f(p[0]) + "," + f(p[1])).join(" ")}"/>`;
+  const svg = (vb, inner, label, cls = "fig") => `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${label}">${inner}</svg>`;
+  const off = (a, b, d) => { const v = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...v); return [(a[0] + b[0]) / 2 - v[1] / l * d, (a[1] + b[1]) / 2 + v[0] / l * d]; };   // label beside a segment
+  // coordinate grid: returns {s, X, Y, P}
+  const grid = (x0, x1, y0, y1, u = 22, opt = {}) => {
+    const pad = 14, W = (x1 - x0) * u + 2 * pad, H = (y1 - y0) * u + 2 * pad, X = x => pad + (x - x0) * u, Y = y => pad + (y1 - y) * u;
+    let s = "";
+    for (let x = x0; x <= x1; x++) s += `<line class="gg${x === 0 ? " ax" : ""}" x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}"/>`;
+    for (let y = y0; y <= y1; y++) s += `<line class="gg${y === 0 ? " ax" : ""}" x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}"/>`;
+    const st = opt.step || 2;
+    if (opt.nums !== false) {
+      for (let x = Math.ceil(x0 / st) * st; x <= x1; x += st) if (x) s += `<text class="gn" x="${X(x)}" y="${Math.min(Math.max(Y(0) + 11, Y(y1) + 8), Y(y0) - 4)}" text-anchor="middle" dominant-baseline="central">${x < 0 ? "−" + -x : x}</text>`;
+      for (let y = Math.ceil(y0 / st) * st; y <= y1; y += st) if (y) s += `<text class="gn" x="${Math.max(Math.min(X(0) - 5, X(x1) - 4), X(x0) + 10)}" y="${Y(y)}" text-anchor="end" dominant-baseline="central">${y < 0 ? "−" + -y : y}</text>`;
+    }
+    return { s, X, Y, P: p => [X(p[0]), Y(p[1])], W, H, vb: `0 0 ${W} ${H}` };
+  };
+  return { sv, f, at, norm, mathAngle, L, D, T, Arc, AM, mid, RM, TK, ARW, poly, svg, off, grid };
+})();
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const say = (el, cls, html) => { el.className = "msg " + cls; el.innerHTML = html; el.hidden = false; };
+  const score = (id, r, t) => { $(id).textContent = `${r} of ${t} right`; };
+  const modeChips = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(sel).forEach(x => x.setAttribute("aria-pressed", String(x === b))); fn(b);
+  }));
+  const val = id => $(id).value.trim();
+  const num = s => { s = String(s).replace(/\s+/g, "").replace(/[−–]/g, "-"); if (/^-?\d*\.?\d+\/\d*\.?\d+$/.test(s)) { const [a, b] = s.split("/"); return +b ? a / b : null; } return /^-?\d*\.?\d+$/.test(s) ? +s : null; };
+  const near = (a, b, t = 1e-6) => Math.abs(a - b) < t;
+  const enterTo = (box, btn) => $(box).addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") $(btn).click(); });
+  const { L, D, T, RM, poly, svg } = G;
+  const PI = Math.PI, X = "<i>x</i>", SQ = "<sup>2</sup>", f1 = n => n.toFixed(1), fm = n => String(+n.toFixed(4));
+  const fracOf = c => { for (let d = 1; d <= 12; d++) if (near(c * d, Math.round(c * d), 1e-9)) return [Math.round(c * d), d]; return null; };
+  const piStr = c => { const [n, d] = fracOf(c); const top = n === 1 ? "π" : `${n}π`; return d === 1 ? top : `${top}/${d}`; };
+  // "60 + 4.5π", "100 - 25pi", "32π/3", "74.1"
+  const term = t => {
+    let sgn = 1; if (t[0] === "+") t = t.slice(1); else if (t[0] === "-") { sgn = -1; t = t.slice(1); }
+    if (!t.includes("π")) { const n = num(t); return n === null ? null : sgn * n; }
+    if ((t.match(/π/g) || []).length > 1) return null;
+    let c = t.replace("π", "").replace(/^\((.*)\)$/, "$1"); if (c === "") c = "1"; if (c.startsWith("/")) c = "1" + c;
+    const n = num(c); return n === null ? null : sgn * n * PI;
+  };
+  const parseExpr = s => {
+    s = String(s).replace(/\s+/g, "").replace(/[−–]/g, "-").replace(/pi/gi, "π").replace(/[*·×]/g, "");
+    const ts = s.match(/[+-]?[^+-]+/g); if (!ts || ts.join("") !== s) return null;
+    let v = 0; for (const t of ts) { const x = term(t); if (x === null) return null; v += x; } return v;
+  };
+  const close = (g, v) => Math.abs(g - v) <= Math.max(0.051, Math.abs(v) * 6e-4);
+  // a transform that fits model points (y down) into W×H
+  const fitTf = (P, W, H, pad = 30) => {
+    const xs = P.map(p => p[0]), ys = P.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
+    const k = Math.min((W - 2 * pad) / (w || 1), (H - 2 * pad) / (h || 1));
+    const tf = p => [(W - w * k) / 2 + (p[0] - x0) * k, (H - h * k) / 2 + (p[1] - y0) * k]; tf.k = k; return tf;
+  };
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const cen = P => [P.reduce((s, p) => s + p[0], 0) / P.length, P.reduce((s, p) => s + p[1], 0) / P.length];
+  // label beside segment pq, pushed away from point c
+  const sideL = (p, q, t, c, d = 13, cls = "val") => { const m = lerp(p, q, 0.5), v = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...v); let n = [-v[1] / l, v[0] / l]; if ((m[0] - c[0]) * n[0] + (m[1] - c[1]) * n[1] < 0) n = [-n[0], -n[1]]; const w = t.replace(/<[^>]+>/g, "").length; const dd = d + Math.abs(n[0]) * w * 2.6; return T([m[0] + n[0] * dd, m[1] + n[1] * dd], t, cls); };
+  const outline = (P, cls = "la") => P.map((p, i) => L(p, P[(i + 1) % P.length], cls)).join("");
+  const TRIP = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 6, 10], [4, 3, 5], [12, 5, 13], [8, 15, 17]];
+
+  /* ---------- 2D shapes ---------- */
+  // s: {kind, ...dims}; lab: labels by key (string or ""), returns svg
+  function shape2(s, lab, W = 300, H = 210, aria = "") {
+    let P, extra = [], labels = [];
+    if (s.kind === "rect") { P = [[0, 0], [s.b, 0], [s.b, -s.h], [0, -s.h]]; labels.push([P[0], P[1], lab.b], [P[3], P[0], lab.h]); }
+    else if (s.kind === "para") { P = [[0, 0], [s.b, 0], [s.b + s.o, -s.h], [s.o, -s.h]]; extra.push(["hgt", [s.o, -s.h], [s.o, 0]]); labels.push([P[0], P[1], lab.b], [P[3], P[0], lab.s]); }
+    else if (s.kind === "tri") { P = [[0, 0], [s.b, 0], [s.o, -s.h]]; extra.push(["hgt", [s.o, -s.h], [s.o, 0]]); if (s.o > s.b) extra.push(["ext", [s.b, 0], [s.o, 0]]); labels.push([P[0], P[1], lab.b], [P[2], P[0], lab.s]); }
+    else if (s.kind === "trap") { P = [[0, 0], [s.b1, 0], [s.o + s.b2, -s.h], [s.o, -s.h]]; extra.push(["hgt", [s.o, -s.h], [s.o, 0]]); labels.push([P[0], P[1], lab.b1], [P[2], P[3], lab.b2], [P[3], P[0], lab.s]); }
+    else if (s.kind === "kite") { P = [[-s.d1 / 2, 0], [0, -s.p], [s.d1 / 2, 0], [0, s.d2 - s.p]]; extra.push(["diag", P[0], P[2]], ["diag", P[1], P[3]]); }
+    else if (s.kind === "reg") { const R = s.s / (2 * Math.sin(PI / s.n)); P = []; for (let i = 0; i < s.n; i++) { const t = PI / 2 + PI / s.n + 2 * PI * i / s.n; P.push([R * Math.cos(t), R * Math.sin(t)]); }
+      const bi = P.reduce((m, p, i) => p[1] + P[(i + 1) % s.n][1] > P[m][1] + P[(m + 1) % s.n][1] ? i : m, 0), mB = lerp(P[bi], P[(bi + 1) % s.n], 0.5);
+      extra.push(["apo", [0, 0], mB]); labels.push([P[bi], P[(bi + 1) % s.n], lab.s]); s._mB = mB; }
+    const all = P.concat(extra.flatMap(e => [e[1], e[2]]));
+    const tf = fitTf(all, W, H, 34), Q = P.map(tf), c = cen(Q);
+    let out = poly(Q, "tri-a") + outline(Q);
+    for (const e of extra) {
+      const a = tf(e[1]), b = tf(e[2]);
+      if (e[0] === "hgt") { out += L(a, b, "soft") + RM(b, a, Q[1][0] > b[0] + 2 ? Q[1] : Q[0], 8); if (lab.h) out += T([a[0] + 12 + lab.h.replace(/<[^>]+>/g, "").length * 2.5, (a[1] + b[1]) / 2], lab.h, "val"); }
+      else if (e[0] === "ext") out += L(a, b, "soft");
+      else if (e[0] === "diag") out += L(a, b, "soft");
+      else if (e[0] === "apo") { out += L(a, b, "soft") + D(a) + RM(b, a, Q[0], 7); if (lab.a) out += T([a[0] + 14 + lab.a.replace(/<[^>]+>/g, "").length * 2.5, (a[1] + b[1]) / 2], lab.a, "val"); }
+    }
+    if (s.kind === "kite") { const [a, b, cc, d] = Q; if (lab.d1) out += T([lerp(a, cc, 0.25)[0], a[1] - 9], lab.d1, "val"); if (lab.d2) out += T([b[0] + 12 + lab.d2.replace(/<[^>]+>/g, "").length * 2.5, lerp(b, d, 0.72)[1]], lab.d2, "val"); }
+    for (const [p, q, t] of labels) if (t) out += sideL(tf(p), tf(q), t, c);
+    return svg(`0 0 ${W} ${H}`, out, aria);
+  }
+  function circle2(r, lab, useD, W = 300, H = 210, aria = "") {
+    const c = [W / 2, H / 2], R = Math.min(W, H) / 2 - 24;
+    let out = `<circle class="tri-a" cx="${c[0]}" cy="${c[1]}" r="${R}"/><circle class="la" cx="${c[0]}" cy="${c[1]}" r="${R}"/>` + D(c);
+    if (useD) out += L([c[0] - R * 0.94, c[1] + R * 0.34], [c[0] + R * 0.94, c[1] - R * 0.34], "lb") + T([c[0] + 6, c[1] - 16], lab, "val");
+    else out += L(c, [c[0] + R * 0.94, c[1] - R * 0.34], "lb") + T([c[0] + R * 0.45, c[1] - R * 0.17 - 12], lab, "val");
+    return svg(`0 0 ${W} ${H}`, out, aria);
+  }
+  // composite figures
+  function comp2(cf, W = 320, H = 220, aria = "") {
+    let pts, out = "";
+    if (cf.kind === "semi") { // rectangle W×H with a semicircle on the right side
+      pts = [[0, 0], [cf.w, 0], [cf.w + cf.h / 2, -cf.h / 2], [cf.w, -cf.h], [0, -cf.h]];
+      const tf = fitTf(pts, W, H, 30), k = tf.k, A = tf([0, 0]), B = tf([cf.w, 0]), C = tf([cf.w, -cf.h]), Dd = tf([0, -cf.h]), r = cf.h / 2 * k;
+      out += `<path class="tri-a" d="M${A} L${B} A${r} ${r} 0 0 0 ${C} L${Dd} Z"/>` + L(A, B, "la") + L(C, Dd, "la") + L(Dd, A, "la") + `<path class="la" d="M${B} A${r} ${r} 0 0 0 ${C}"/>` + L(B, C, "soft");
+      out += T([(A[0] + B[0]) / 2, A[1] + 14], String(cf.w), "val") + T([A[0] - 14, (A[1] + Dd[1]) / 2], String(cf.h), "val");
+    } else if (cf.kind === "hole") { // square minus inscribed circle
+      pts = [[0, 0], [cf.s, 0], [cf.s, -cf.s], [0, -cf.s]];
+      const tf = fitTf(pts, W, H, 30), Q = pts.map(tf), r = cf.s / 2 * tf.k, c = cen(Q);
+      out += poly(Q, "tri-a") + outline(Q) + `<circle class="hole" cx="${c[0]}" cy="${c[1]}" r="${r}"/>` + T([(Q[0][0] + Q[1][0]) / 2, Q[0][1] + 14], String(cf.s), "val") + T([Q[0][0] - 14, c[1]], String(cf.s), "val");
+    } else if (cf.kind === "ell") { // W×H rectangle with a w×h notch cut from the top-right corner
+      pts = [[0, 0], [cf.W, 0], [cf.W, -(cf.H - cf.h)], [cf.W - cf.w, -(cf.H - cf.h)], [cf.W - cf.w, -cf.H], [0, -cf.H]];
+      const tf = fitTf(pts, W, H, 32), Q = pts.map(tf), c = tf([cf.W * 0.3, -cf.H * 0.4]);
+      out += poly(Q, "tri-a") + outline(Q);
+      out += sideL(Q[0], Q[1], String(cf.W), c) + sideL(Q[5], Q[0], String(cf.H), c) + sideL(Q[4], Q[5], String(cf.W - cf.w), c) + sideL(Q[1], Q[2], String(cf.H - cf.h), c);
+    } else { // house: rectangle with a triangle on top
+      pts = [[0, 0], [cf.w, 0], [cf.w, -cf.h], [cf.w / 2, -cf.h - cf.t], [0, -cf.h]];
+      const tf = fitTf(pts, W, H, 30), Q = pts.map(tf), top = Q[3], foot = tf([cf.w / 2, -cf.h]);
+      out += poly(Q, "tri-a") + outline(Q) + L(Q[4], Q[2], "soft") + L(top, foot, "soft") + RM(foot, top, Q[2], 7);
+      out += T([(Q[0][0] + Q[1][0]) / 2, Q[0][1] + 14], String(cf.w), "val") + T([Q[0][0] - 14, (Q[0][1] + Q[4][1]) / 2], String(cf.h), "val") + T([top[0] + 12, (top[1] + foot[1]) / 2], String(cf.t), "val");
+    }
+    return svg(`0 0 ${W} ${H}`, out, aria);
+  }
+
+  /* ---------- 3D solids (oblique drawing) ---------- */
+  const pj = ([x, y, z]) => [x + 0.5 * z, -y - 0.3 * z];
+  function solid(sd, lab, W = 300, H = 220, aria = "") {
+    let out = "";
+    if (sd.kind === "box" || sd.kind === "tri") {
+      const V = sd.kind === "box"
+        ? { a: [0, 0, 0], b: [sd.l, 0, 0], c: [sd.l, sd.h, 0], d: [0, sd.h, 0], e: [0, 0, sd.w], f: [sd.l, 0, sd.w], g: [sd.l, sd.h, sd.w], k: [0, sd.h, sd.w] }
+        : { a: [0, 0, 0], b: [sd.a, 0, 0], d: [0, sd.b, 0], e: [0, 0, sd.L], f: [sd.a, 0, sd.L], k: [0, sd.b, sd.L] };
+      const tf = fitTf(Object.values(V).map(pj), W, H, 34), S = {}; for (const key in V) S[key] = tf(pj(V[key]));
+      const faces = sd.kind === "box" ? [["a", "b", "c", "d"], ["b", "f", "g", "c"], ["d", "c", "g", "k"]] : [["a", "b", "d"], ["b", "f", "k", "d"]];
+      out += faces.map(f => poly(f.map(k => S[k]), "tri-a")).join("");
+      const edges = sd.kind === "box" ? ["ab", "bc", "cd", "da", "bf", "cg", "dk", "fg", "gk"] : ["ab", "bd", "da", "bf", "dk", "fk"];
+      const hidden = sd.kind === "box" ? ["ae", "ef", "ek"] : ["ae", "ef", "ek"];
+      out += edges.map(e => L(S[e[0]], S[e[1]], "la")).join("") + hidden.map(e => L(S[e[0]], S[e[1]], "soft")).join("");
+      const c = tf(pj(sd.kind === "box" ? [sd.l / 2, sd.h / 2, sd.w / 2] : [sd.a / 3, sd.b / 3, sd.L / 2]));
+      if (sd.kind === "box") out += sideL(S.a, S.b, lab.l, c) + sideL(S.a, S.d, lab.h, c) + sideL(S.b, S.f, lab.w, c);
+      else out += sideL(S.a, S.b, lab.a, c) + sideL(S.a, S.d, lab.b, c) + (lab.c ? T(lerp(lerp(S.b, S.d, 0.5), S.a, 0.2), lab.c, "val") : "") + sideL(S.b, S.f, lab.L, c);
+      return svg(`0 0 ${W} ${H}`, out, aria);
+    }
+    if (sd.kind === "pyr") {
+      const s2 = sd.s / 2, V = { a: [-s2, 0, -s2], b: [s2, 0, -s2], c: [s2, 0, s2], d: [-s2, 0, s2], t: [0, sd.h, 0], o: [0, 0, 0], m: [0, 0, -s2] };
+      const tf = fitTf(Object.values(V).map(pj), W, H, 30), S = {}; for (const key in V) S[key] = tf(pj(V[key]));
+      out += poly([S.a, S.b, S.t], "tri-a") + poly([S.b, S.c, S.t], "tri-a");
+      out += ["ab", "bc", "at", "bt", "ct"].map(e => L(S[e[0]], S[e[1]], "la")).join("") + ["cd", "da", "dt"].map(e => L(S[e[0]], S[e[1]], "soft")).join("");
+      if (lab.h) out += L(S.t, S.o, "soft") + RM(S.o, S.t, S.m, 6) + T([S.o[0] + 11, (S.t[1] + S.o[1]) / 2 + 10], lab.h, "val");
+      if (lab.l) out += L(S.t, S.m, "lb") + T(lerp(S.t, S.m, 0.6).map((v, i) => v + [-12, 0][i]), lab.l, "val");
+      out += sideL(S.a, S.b, lab.s, S.o);
+      return svg(`0 0 ${W} ${H}`, out, aria);
+    }
+    // round solids, drawn straight in screen space
+    const cx = W / 2;
+    if (sd.kind === "sph") {
+      const R = Math.min(W, H) / 2 - 22, cy = H / 2, ry = R * 0.28;
+      out += `<circle class="tri-a" cx="${cx}" cy="${cy}" r="${R}"/><circle class="la" cx="${cx}" cy="${cy}" r="${R}"/>` + `<path class="soft" d="M${cx - R} ${cy} A${R} ${ry} 0 0 1 ${cx + R} ${cy}"/>` + `<path class="la" d="M${cx - R} ${cy} A${R} ${ry} 0 0 0 ${cx + R} ${cy}"/>` + D([cx, cy]);
+      out += L([cx, cy], [cx + R, cy], "lb") + T([cx + R / 2, cy - 11], lab.r, "val");
+      return svg(`0 0 ${W} ${H}`, out, aria);
+    }
+    const r = sd.r, h = sd.h, k = Math.min((W - 90) / (2 * r), (H - 50) / (h + 0.6 * r)), rx = r * k, ry = rx * 0.3, by = (H + h * k) / 2 + ry * 0.4, ty = by - h * k;
+    const front = `<path class="la" d="M${cx - rx} ${by} A${rx} ${ry} 0 0 0 ${cx + rx} ${by}"/>`, back = `<path class="soft" d="M${cx - rx} ${by} A${rx} ${ry} 0 0 1 ${cx + rx} ${by}"/>`;
+    if (sd.kind === "cyl") {
+      out += `<path class="tri-a" d="M${cx - rx} ${ty} L${cx - rx} ${by} A${rx} ${ry} 0 0 0 ${cx + rx} ${by} L${cx + rx} ${ty} Z"/>` + `<ellipse class="tri-a" cx="${cx}" cy="${ty}" rx="${rx}" ry="${ry}"/><ellipse class="la" cx="${cx}" cy="${ty}" rx="${rx}" ry="${ry}"/>`;
+      out += L([cx - rx, ty], [cx - rx, by], "la") + L([cx + rx, ty], [cx + rx, by], "la") + front + back + D([cx, ty]);
+      if (sd.useD) out += L([cx - rx, ty], [cx + rx, ty], "lb") + T([cx, ty - 10], lab.d, "val");
+      else out += L([cx, ty], [cx + rx, ty], "lb") + T([cx + rx / 2, ty - 10], lab.r, "val");
+      out += T([cx + rx + 14 + lab.h.replace(/<[^>]+>/g, "").length * 2.5, (ty + by) / 2], lab.h, "val");
+      return svg(`0 0 ${W} ${H}`, out, aria);
+    }
+    // cone
+    const ap = [cx, ty];
+    out += `<path class="tri-a" d="M${cx - rx} ${by} L${ap[0]} ${ap[1]} L${cx + rx} ${by} A${rx} ${ry} 0 0 1 ${cx - rx} ${by} Z"/>` + L([cx - rx, by], ap, "la") + L([cx + rx, by], ap, "la") + front + back + D([cx, by]);
+    if (lab.h) out += L(ap, [cx, by], "soft") + RM([cx, by], ap, [cx + rx, by], 7) + T([cx - 12, (ty + by) / 2], lab.h, "val");
+    out += L([cx, by], [cx + rx, by], "lb") + T([cx + rx * 0.62, by - 9], lab.r, "val");
+    if (lab.l) out += T([cx + rx / 2 + 14 + lab.l.replace(/<[^>]+>/g, "").length * 2.5, (ty + by) / 2 - 4], lab.l, "val");
+    return svg(`0 0 ${W} ${H}`, out, aria);
+  }
+
+  /* ---------- explainer figures ---------- */
+  {
+    const i = s => `<i>${s}</i>`, card = (fig, cap) => `<figure>${fig}<figcaption>${cap}</figcaption></figure>`;
+    $("ap-figs").innerHTML = [
+      card(shape2({ kind: "rect", b: 5, h: 3 }, { b: i("b"), h: i("h") }, 240, 160, "A rectangle with base b and height h."), "<b>Rectangle</b><br><i>A</i> = <i>bh</i>"),
+      card(shape2({ kind: "para", b: 5, h: 3, o: 1.6 }, { b: i("b"), h: i("h") }, 240, 160, "A parallelogram with base b and a dashed perpendicular height h."), "<b>Parallelogram</b><br><i>A</i> = <i>bh</i>"),
+      card(shape2({ kind: "tri", b: 5, h: 3, o: 1.8 }, { b: i("b"), h: i("h") }, 240, 160, "A triangle with base b and a dashed height h."), "<b>Triangle</b><br><i>A</i> = ½<i>bh</i>"),
+      card(shape2({ kind: "trap", b1: 6, b2: 3.4, h: 3, o: 1.2 }, { b1: i("b") + "<sub>1</sub>", b2: i("b") + "<sub>2</sub>", h: i("h") }, 240, 160, "A trapezoid with parallel bases b1 and b2 and height h."), "<b>Trapezoid</b><br><i>A</i> = ½(<i>b</i><sub>1</sub> + <i>b</i><sub>2</sub>)<i>h</i>"),
+      card(shape2({ kind: "kite", d1: 5, d2: 4.2, p: 1.4 }, { d1: i("d") + "<sub>1</sub>", d2: i("d") + "<sub>2</sub>" }, 240, 160, "A kite with diagonals d1 and d2."), "<b>Kite or rhombus</b><br><i>A</i> = ½<i>d</i><sub>1</sub><i>d</i><sub>2</sub>"),
+      card(shape2({ kind: "reg", n: 6, s: 3 }, { s: i("s"), a: i("a") }, 240, 160, "A regular hexagon with side s and apothem a from the center to the middle of a side."), "<b>Regular polygon</b><br><i>A</i> = ½<i>aP</i>, with <i>P</i> = <i>ns</i>"),
+      card(circle2(1, i("r"), false, 240, 160, "A circle with radius r."), "<b>Circle</b><br><i>A</i> = π<i>r</i><sup>2</sup>"),
+    ].join("");
+    $("cf-figs").innerHTML = card(comp2({ kind: "semi", w: 10, h: 6 }, 300, 190, "A 10 by 6 rectangle with a semicircle of diameter 6 on its right side."), "Add: rectangle + half a circle with radius 3.<br>60 + ½π(3)<sup>2</sup> = <b>60 + 4.5π</b> ≈ 74.1")
+      + card(comp2({ kind: "hole", s: 10 }, 300, 190, "A 10 by 10 square with a circle of diameter 10 cut out of it. The shaded region is the corners."), "Subtract: square − circle with radius 5.<br>10<sup>2</sup> − π(5)<sup>2</sup> = <b>100 − 25π</b> ≈ 21.5");
+    $("so-figs").innerHTML = [
+      card(solid({ kind: "box", l: 5, w: 3, h: 3 }, { l: i("l"), w: i("w"), h: i("h") }, 240, 170, "A rectangular prism with length l, width w and height h."), "<b>Prism</b><br>Two matching bases joined by rectangles"),
+      card(solid({ kind: "cyl", r: 2, h: 3.2 }, { r: i("r"), h: i("h") }, 240, 170, "A cylinder with radius r and height h."), "<b>Cylinder</b><br>Two circular bases"),
+      card(solid({ kind: "pyr", s: 4, h: 3.6 }, { s: "", h: i("h"), l: "<i>ℓ</i>" }, 240, 170, "A square pyramid with height h drawn inside and slant height l on a face."), "<b>Pyramid</b><br>Height <i>h</i> inside; slant height <i>ℓ</i> on a face"),
+      card(solid({ kind: "cone", r: 2, h: 3.4 }, { r: i("r"), h: i("h"), l: "<i>ℓ</i>" }, 240, 170, "A cone with radius r, height h and slant height l."), "<b>Cone</b><br>Height <i>h</i> inside; slant height <i>ℓ</i> outside"),
+      card(solid({ kind: "sph" }, { r: i("r") }, 240, 170, "A sphere with radius r."), "<b>Sphere</b><br>Every point is <i>r</i> from the center"),
+    ].join("");
+  }
+
+  /* ---------- practice: area ---------- */
+  let arMode = "one", ar, arR = 0, arT = 0;
+  function arNew() {
+    const mode = arMode === "mx" ? pick(["one", "one", "comp", "back"]) : arMode;
+    let q = "Find the area.", fig, ans, slips = [], lab = "<i>A</i> =", hint = "Exact (like 25π or 60 + 4.5π) or rounded to the nearest tenth.", what;
+    if (mode === "one") {
+      const kind = pick(["rect", "para", "tri", "trap", "kite", "reg", "circ"]); what = kind;
+      if (kind === "rect") { const b = rnd(3, 15), h = rnd(2, 12); ans = b * h; fig = shape2({ kind, b, h }, { b: String(b), h: String(h) }, 320, 210, `A rectangle ${b} by ${h}.`); slips.push({ v: 2 * (b + h), m: "That's the perimeter, the distance around. Area counts the square units inside." }); }
+      else if (kind === "para") { const [o, h, s] = pick(TRIP), b = rnd(o + 2, o + 12); ans = b * h; fig = shape2({ kind, b, h, o }, { b: String(b), h: String(h), s: String(s) }, 320, 210, `A parallelogram with base ${b}, slanted side ${s} and height ${h}.`); slips.push({ v: b * s, m: "That uses the slanted side. The height is the dashed segment, at a right angle to the base." }); }
+      else if (kind === "tri") { const [o, h, s] = pick(TRIP), b = rnd(Math.max(4, o - 3), o + 10); ans = b * h / 2; fig = shape2({ kind, b, h, o }, { b: String(b), h: String(h), s: String(s) }, 320, 210, `A triangle with base ${b}, a side of ${s} and height ${h}.`); slips.push({ v: b * h, m: "That's the area of a whole parallelogram. A triangle is half of it: ½<i>bh</i>." }, { v: b * s / 2, m: "That uses a slanted side. The height is the dashed segment, at a right angle to the base." }); }
+      else if (kind === "trap") { const [o, h, s] = pick(TRIP), b2 = rnd(3, 10), b1 = b2 + o + rnd(1, 6); ans = (b1 + b2) * h / 2; fig = shape2({ kind, b1, b2, h, o }, { b1: String(b1), b2: String(b2), h: String(h), s: String(s) }, 320, 210, `A trapezoid with bases ${b1} and ${b2}, a slanted leg of ${s} and height ${h}.`); slips.push({ v: (b1 + b2) * h, m: "Don't forget the ½: a trapezoid is half of a parallelogram whose base is <i>b</i><sub>1</sub> + <i>b</i><sub>2</sub>." }, { v: (b1 + b2) * s / 2, m: "That uses the slanted leg. The height is the dashed segment." }); }
+      else if (kind === "kite") { const d1 = rnd(4, 16), d2 = rnd(4, 16), p = d2 * (Math.random() < 0.5 ? 0.5 : 0.3); ans = d1 * d2 / 2; q = `The diagonals are ${d1} and ${d2}. Find the area.`; fig = shape2({ kind, d1, d2, p }, {}, 320, 210, `A ${p === d2 / 2 ? "rhombus" : "kite"} with diagonals ${d1} and ${d2}.`); slips.push({ v: d1 * d2, m: "The diagonals make a rectangle around the shape, and the shape is half of it: ½<i>d</i><sub>1</sub><i>d</i><sub>2</sub>." }); }
+      else if (kind === "reg") { const n = pick([5, 6, 8]), s = rnd(4, 12), a = +(s / (2 * Math.tan(PI / n))).toFixed(1), nm = { 5: "pentagon", 6: "hexagon", 8: "octagon" }[n]; ans = a * n * s / 2; q = `Find the area of the regular ${nm}. Its apothem is ${a}.`; fig = shape2({ kind, n, s }, { s: String(s), a: String(a) }, 320, 210, `A regular ${nm} with side ${s} and apothem ${a}.`); slips.push({ v: a * n * s, m: "Area = ½<i>aP</i>. Don't forget the ½." }, { v: a * s / 2, m: `That's one of the ${n} triangles. Use the whole perimeter, <i>P</i> = ${n} · ${s}.` }); }
+      else { const r = rnd(2, 12), useD = Math.random() < 0.4; ans = PI * r * r; fig = circle2(r, String(useD ? 2 * r : r), useD, 320, 210, `A circle with ${useD ? "diameter " + 2 * r : "radius " + r}.`); slips.push({ v: 2 * PI * r, m: "That's the circumference. Area is π<i>r</i><sup>2</sup>." }); if (useD) slips.push({ v: PI * 4 * r * r, m: "That uses the diameter as the radius. The radius is half the diameter." }); }
+    } else if (mode === "comp") {
+      const kind = pick(["semi", "hole", "ell", "house"]); what = kind;
+      if (kind === "semi") { const h = 2 * rnd(2, 6), w = rnd(h, h + 8); ans = w * h + PI * (h / 2) ** 2 / 2; fig = comp2({ kind, w, h }, 320, 210, `A ${w} by ${h} rectangle with a semicircle of diameter ${h} on one end.`); slips.push({ v: w * h + PI * (h / 2) ** 2, m: "The end is half a circle, so take half of π<i>r</i><sup>2</sup>." }, { v: w * h + PI * h * h / 2, m: `The semicircle's radius is half of ${h}.` }); }
+      else if (kind === "hole") { const s = 2 * rnd(2, 9); ans = s * s - PI * (s / 2) ** 2; q = "Find the area of the shaded region."; fig = comp2({ kind, s }, 320, 210, `A ${s} by ${s} square with a circle of diameter ${s} cut out. The shaded region is the four corners.`); slips.push({ v: s * s - PI * s * s, m: `The circle's diameter is ${s}, so its radius is ${s / 2}.` }, { v: PI * (s / 2) ** 2, m: "That's the circle. The shaded region is what's left of the square after the circle is cut out." }); }
+      else if (kind === "ell") { const W = rnd(8, 16), H = rnd(7, 14), w = rnd(2, W - 3), h = rnd(2, H - 3); ans = W * H - w * h; fig = comp2({ kind, W, H, w, h }, 320, 210, `An L-shaped figure: ${W} across the bottom, ${H} up the left side, ${W - w} across the top and ${H - h} up the right side.`); slips.push({ v: W * H, m: "That's the whole rectangle. Subtract the corner that's missing, or split the L into two rectangles." }); }
+      else { const w = rnd(6, 14), h = rnd(4, 10), t = rnd(2, 7); ans = w * h + w * t / 2; fig = comp2({ kind, w, h, t }, 320, 210, `A ${w} by ${h} rectangle with a triangle of height ${t} on top.`); slips.push({ v: w * h + w * t, m: "The top is a triangle: ½<i>bh</i>." }); }
+    } else {
+      const kind = pick(["rect", "tri", "trap", "para", "circ"]); what = "back-" + kind; hint = "";
+      if (kind === "rect") { const b = rnd(3, 15), h = rnd(2, 12); ans = h; q = `The rectangle's area is ${b * h}. Find ${X}.`; lab = `${X} =`; fig = shape2({ kind, b, h }, { b: String(b), h: X }, 320, 210, `A rectangle with base ${b} and height x.`); }
+      else if (kind === "para") { const [o, h, s] = pick(TRIP), b = rnd(o + 2, o + 12); ans = b; q = `The parallelogram's area is ${b * h}. Find ${X}.`; lab = `${X} =`; fig = shape2({ kind, b, h, o }, { b: X, h: String(h), s: String(s) }, 320, 210, `A parallelogram with base x, slanted side ${s} and height ${h}.`); slips.push({ v: b * h / s, m: "Divide by the height, the dashed segment, not the slanted side." }); }
+      else if (kind === "tri") { const [o, h] = pick(TRIP), b = 2 * rnd(2, 8); ans = h; q = `The triangle's area is ${b * h / 2}. Find the height, ${X}.`; lab = `${X} =`; fig = shape2({ kind, b, h, o }, { b: String(b), h: X }, 320, 210, `A triangle with base ${b} and height x.`); slips.push({ v: h / 2, m: "Area = ½<i>bh</i>. Multiply both sides by 2 before you divide by the base." }); }
+      else if (kind === "trap") { const [o, h] = pick(TRIP), b2 = rnd(3, 10), b1 = b2 + o + rnd(1, 6) * (((b2 + o) % 2) ? 1 : 2); const A = (b1 + b2) * h / 2; ans = h; q = `The trapezoid's area is ${fm(A)}. Find the height, ${X}.`; lab = `${X} =`; fig = shape2({ kind, b1, b2, h, o }, { b1: String(b1), b2: String(b2), h: X }, 320, 210, `A trapezoid with bases ${b1} and ${b2} and height x.`); slips.push({ v: h / 2, m: "Don't forget the ½ in ½(<i>b</i><sub>1</sub> + <i>b</i><sub>2</sub>)<i>h</i>." }); }
+      else { const r = rnd(2, 12); ans = r; q = `The circle's area is ${r * r}π. Find its radius, ${X}.`; lab = `${X} =`; fig = circle2(r, X, false, 320, 210, "A circle with radius x."); slips.push({ v: r * r, m: `That's <i>r</i>${SQ}. Take the square root of both sides.` }); }
+    }
+    ar = { what, ans, slips };
+    $("arp-q").innerHTML = q; $("arp-fig").innerHTML = fig; $("arp-l").innerHTML = lab; $("arp-hint").textContent = hint;
+    $("arp-x").value = ""; $("arp-x").classList.remove("bad"); $("arp-r").hidden = true;
+  }
+  enterTo("arp-prac", "arp-check");
+  $("arp-check").addEventListener("click", () => {
+    const r = $("arp-r"), g = parseExpr(val("arp-x"));
+    if (g === null) { say(r, "info", "Enter a number, or an exact answer like 25π or 100 − 25π (type π as pi)."); return; }
+    arT++;
+    const ok = close(g, ar.ans); $("arp-x").classList.toggle("bad", !ok);
+    if (ok) { arR++; say(r, "ok", `Right: ${fm(+ar.ans.toFixed(2))}${Number.isInteger(+ar.ans.toFixed(6)) ? "" : " (rounded)"}.`); }
+    else { const sl = ar.slips.find(s => close(g, s.v)); say(r, "no", sl ? sl.m : ar.what.startsWith("back") ? "Write the area formula, substitute what you know, and solve for <i>x</i>, doing the same thing to both sides." : ["semi", "hole", "ell", "house"].includes(ar.what) ? "Split the figure into shapes you know. Find each area, then add the pieces or subtract the cut-out part." : "Pick the formula for this shape, and use the height that's perpendicular to the base."); }
+    score("arp-score", arR, arT);
+  });
+  modeChips("[data-rm]", b => { arMode = b.dataset.rm; arNew(); });
+  $("arp-new").addEventListener("click", arNew);
+  arNew();
+
+  /* ---------- practice: volume and surface area ---------- */
+  const CONE = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [9, 12, 15], [8, 15, 17]];
+  const PYR = [[6, 4, 5], [10, 12, 13], [16, 6, 10], [16, 15, 17], [24, 5, 13], [12, 8, 10]];
+  let voMode = "vol", vo, voR = 0, voT = 0;
+  function voNew() {
+    const ask = voMode === "mx" ? pick(["vol", "sa"]) : voMode, kind = pick(["box", "tri", "cyl", "pyr", "cone", "sph"]);
+    let fig, ans, slips = [], name, isPi = false;
+    const S = String;
+    if (kind === "box") { const l = rnd(3, 12), w = rnd(2, 9), h = rnd(2, 10); name = "rectangular prism";
+      ans = ask === "vol" ? l * w * h : 2 * (l * w + l * h + w * h); fig = solid({ kind, l, w, h }, { l: S(l), w: S(w), h: S(h) }, 320, 220, `A rectangular prism ${l} by ${w} by ${h}.`);
+      slips.push(ask === "vol" ? { v: 2 * (l * w + l * h + w * h), m: "That's the surface area. Volume is <i>Bh</i> = <i>lwh</i>." } : { v: l * w * h, m: "That's the volume. Surface area adds the areas of all six faces." }); if (ask === "sa") slips.push({ v: l * w + l * h + w * h, m: "Each face has a matching face on the opposite side. Count all six." }); }
+    else if (kind === "tri") { const [a, b, c] = pick(TRIP.slice(0, 6)), Lg = rnd(4, 14); name = "triangular prism";
+      ans = ask === "vol" ? a * b / 2 * Lg : a * b + (a + b + c) * Lg; fig = solid({ kind, a, b, L: Lg }, { a: S(a), b: S(b), c: S(c), L: S(Lg) }, 320, 220, `A triangular prism whose base is a right triangle with legs ${a} and ${b} and hypotenuse ${c}. The prism is ${Lg} long.`);
+      slips.push(ask === "vol" ? { v: a * b * Lg, m: "The base is a triangle, so <i>B</i> = ½ · leg · leg." } : { v: a * b / 2 + (a + b + c) * Lg, m: "There are two triangular bases. Count both." }); if (ask === "sa") slips.push({ v: 2 * a * b + (a + b + c) * Lg, m: "Each triangular base has area ½ · leg · leg." }); }
+    else if (kind === "cyl") { const r = rnd(2, 9), h = rnd(2, 14), useD = Math.random() < 0.35; name = "cylinder"; isPi = true;
+      ans = ask === "vol" ? PI * r * r * h : 2 * PI * r * r + 2 * PI * r * h; fig = solid({ kind, r, h, useD }, { r: S(r), d: S(2 * r), h: S(h) }, 320, 220, `A cylinder with ${useD ? "diameter " + 2 * r : "radius " + r} and height ${h}.`);
+      if (useD) slips.push({ v: ask === "vol" ? PI * 4 * r * r * h : 8 * PI * r * r + 4 * PI * r * h, m: "That uses the diameter as the radius. The radius is half the diameter." });
+      if (ask === "sa") slips.push({ v: 2 * PI * r * h, m: "That's only the curved side. Add the two circular bases." }, { v: PI * r * r + 2 * PI * r * h, m: "A cylinder has two circular bases." });
+      else slips.push({ v: 2 * PI * r * h, m: "Volume uses the area of the base: π<i>r</i><sup>2</sup> times the height." }); }
+    else if (kind === "pyr") { const [s, h, l] = pick(PYR); name = "square pyramid";
+      ans = ask === "vol" ? s * s * h / 3 : s * s + 2 * s * l; fig = solid({ kind, s, h }, { s: S(s), h: S(h), l: S(l) }, 320, 220, `A square pyramid with base edge ${s}, height ${h} and slant height ${l}.`);
+      slips.push(ask === "vol" ? { v: s * s * h, m: "That's the matching prism. A pyramid holds a third of it: ⅓<i>Bh</i>." } : { v: s * s + 2 * s * h, m: "The triangular faces use the slant height ℓ, not the height inside." });
+      if (ask === "vol") slips.push({ v: s * s * l / 3, m: "Volume uses the height <i>h</i> inside the pyramid, not the slant height." }); else slips.push({ v: 2 * s * l, m: "That's the four triangles. Add the square base too." }); }
+    else if (kind === "cone") { const [r, h, l] = pick(CONE); name = "cone"; isPi = true;
+      ans = ask === "vol" ? PI * r * r * h / 3 : PI * r * r + PI * r * l; fig = solid({ kind, r, h }, { r: S(r), h: S(h), l: S(l) }, 320, 220, `A cone with radius ${r}, height ${h} and slant height ${l}.`);
+      slips.push(ask === "vol" ? { v: PI * r * r * h, m: "That's the matching cylinder. A cone holds a third of it: ⅓π<i>r</i><sup>2</sup><i>h</i>." } : { v: PI * r * r + PI * r * h, m: "The curved surface uses the slant height ℓ, not the height inside." });
+      if (ask === "vol") slips.push({ v: PI * r * r * l / 3, m: "Volume uses the height <i>h</i> inside the cone, not the slant height." }); else slips.push({ v: PI * r * l, m: "That's the curved surface. Add the circular base, π<i>r</i><sup>2</sup>." }); }
+    else { const r = rnd(1, 10); name = "sphere"; isPi = true;
+      ans = ask === "vol" ? 4 / 3 * PI * r ** 3 : 4 * PI * r * r; fig = solid({ kind: "sph" }, { r: S(r) }, 320, 220, `A sphere with radius ${r}.`);
+      slips.push(ask === "vol" ? { v: 4 * PI * r * r, m: "That's the surface area. Volume is <sup>4</sup>⁄<sub>3</sub>π<i>r</i><sup>3</sup>." } : { v: 4 / 3 * PI * r ** 3, m: "That's the volume. Surface area is 4π<i>r</i><sup>2</sup>." });
+      if (ask === "vol") slips.push({ v: 4 / 3 * PI * r * r, m: "Cube the radius: <i>r</i><sup>3</sup>." }); }
+    vo = { ask, kind, ans, slips, isPi };
+    $("vop-q").innerHTML = `Find the ${ask === "vol" ? "volume" : "surface area"} of the ${name}.`;
+    $("vop-l").innerHTML = ask === "vol" ? "<i>V</i> =" : "<i>SA</i> ="; $("vop-fig").innerHTML = fig;
+    $("vop-x").value = ""; $("vop-x").classList.remove("bad"); $("vop-r").hidden = true;
+  }
+  enterTo("vop-prac", "vop-check");
+  $("vop-check").addEventListener("click", () => {
+    const r = $("vop-r"), g = parseExpr(val("vop-x"));
+    if (g === null) { say(r, "info", "Enter a number, or an exact answer like 12π (type π as pi)."); return; }
+    voT++;
+    const ok = close(g, vo.ans); $("vop-x").classList.toggle("bad", !ok);
+    if (ok) { voR++; say(r, "ok", `Right: ${vo.isPi ? piStr(vo.ans / PI) + " ≈ " + f1(vo.ans) : fm(vo.ans)}.`); }
+    else { const sl = vo.slips.find(s => close(g, s.v)); say(r, "no", sl ? sl.m : `Check the formula table for the ${vo.ask === "vol" ? "volume" : "surface area"} of this solid, and check which length is the radius, the height and the slant height.`); }
+    score("vop-score", voR, voT);
+  });
+  modeChips("[data-vm]", b => { voMode = b.dataset.vm; voNew(); });
+  $("vop-new").addEventListener("click", voNew);
+  voNew();
+
+  /* ---------- practice: scale factors ---------- */
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const KIND = { len: { p: 1, pair: "heights", one: "height" }, area: { p: 2, pair: "surface areas", one: "surface area" }, vol: { p: 3, pair: "volumes", one: "volume" } };
+  let sc, scR = 0, scT = 0;
+  function scNew() {
+    let a, b; do { a = rnd(1, 5); b = rnd(a + 1, 6); } while (gcd(a, b) !== 1);
+    const solids = pick(["cylinders", "cones", "rectangular prisms", "square pyramids", "spheres"]);
+    const gk = pick(["len", "area", "vol"]), ak = pick(["len", "area", "vol"].filter(k => k !== gk));
+    const m = gk === "vol" ? 1 : rnd(1, 3), gp = KIND[gk].p, ap = KIND[ak].p;
+    const t = rnd(1, 5), small = a ** ap * t, large = b ** ap * t, toLarge = Math.random() < 0.6;
+    const one = solids === "spheres" && ak === "len" ? "radius" : KIND[ak].one, pair = solids === "spheres" && gk === "len" ? "radii" : KIND[gk].pair;
+    sc = { a, b, ap, ans: toLarge ? large : small, given: toLarge ? small : large, toLarge, slips: [1, 2, 3].filter(p => p !== ap).map(p => ({ p, v: (toLarge ? small : large) * (toLarge ? (b / a) ** p : (a / b) ** p) })) };
+    $("scp-q").innerHTML = `Two similar ${solids} have ${pair} ${a ** gp * m} and ${b ** gp * m}. The ${toLarge ? "smaller" : "larger"} one has a ${one} of ${toLarge ? small : large}. Find the ${one} of the ${toLarge ? "larger" : "smaller"} one.`;
+    $("scp-l").textContent = `${one} =`;
+    $("scp-x").value = ""; $("scp-x").classList.remove("bad"); $("scp-r").hidden = true;
+  }
+  enterTo("scp-prac", "scp-check");
+  $("scp-check").addEventListener("click", () => {
+    const r = $("scp-r"), g = num(val("scp-x"));
+    if (g === null) { say(r, "info", "Enter a number."); return; }
+    scT++;
+    const ok = near(g, sc.ans, 1e-3); $("scp-x").classList.toggle("bad", !ok);
+    const word = { 1: "lengths", 2: "areas", 3: "volumes" };
+    if (ok) { scR++; say(r, "ok", `Right: the scale factor is ${sc.toLarge ? `${sc.b}/${sc.a}` : `${sc.a}/${sc.b}`}, and ${word[sc.ap]} scale by its ${{ 1: "first power", 2: "square", 3: "cube" }[sc.ap]}.`); }
+    else { const sl = sc.slips.find(s => near(g, s.v, 1e-3)); say(r, "no", sl ? `That scales the ${word[sc.ap]} as if they were ${word[sl.p]}. ${word[sc.ap][0].toUpperCase() + word[sc.ap].slice(1)} scale by <i>k</i>${sc.ap === 1 ? "" : `<sup>${sc.ap}</sup>`}.` : "First find the scale factor <i>k</i> for lengths from the ratio you're given: take the square root of an area ratio or the cube root of a volume ratio. Then raise <i>k</i> to the power that matches what you're finding."); }
+    score("scp-score", scR, scT);
+  });
+  $("scp-new").addEventListener("click", scNew);
+  scNew();
+
+  window.__g11 = { ar: () => ar, vo: () => vo, sc: () => sc, parseExpr };
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+
+<script>
+/* pop the practice out into a floating window that stays on screen while scrolling */
+document.querySelectorAll(".practice").forEach(prac => {
+  const sec = prac.closest("section"), h2 = sec && sec.querySelector("h2"); if (!h2) return;
+  const head = document.createElement("div"); head.className = "pop-head"; h2.before(head); head.append(h2);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "pop-btn";
+  btn.innerHTML = '<span aria-hidden="true">⧉</span> Pop out'; btn.title = "Keep the practice on screen while you scroll through the notes";
+  head.append(btn);
+  const ph = document.createElement("div"); ph.className = "pop-placeholder"; ph.hidden = true;
+  ph.innerHTML = '<p>The practice is in a floating window, so you can scroll up to the notes while you work. Your answers are kept.</p><button type="button" class="pop-btn">Put it back here</button>';
+  prac.after(ph);
+  const t0 = h2.textContent.replace(/^Practice:\s*/, "").trim() || "Practice", title = t0.charAt(0).toUpperCase() + t0.slice(1);
+  const panel = document.createElement("div"); panel.className = "float-panel"; panel.hidden = true;
+  panel.setAttribute("role", "region"); panel.setAttribute("aria-label", title + " (floating)");
+  panel.innerHTML = '<div class="fp-bar"><span class="fp-title"></span><button type="button" class="fp-min" aria-expanded="true">Minimize</button><button type="button" class="fp-dock">Put back</button></div><div class="fp-body"></div>';
+  panel.querySelector(".fp-title").textContent = title;
+  document.body.append(panel);
+  const body = panel.querySelector(".fp-body"), minBtn = panel.querySelector(".fp-min"), dockBtn = panel.querySelector(".fp-dock");
+  function popOut() {
+    body.append(prac); ph.hidden = false; panel.hidden = false; btn.hidden = true;
+    panel.classList.remove("min"); minBtn.textContent = "Minimize"; minBtn.setAttribute("aria-expanded", "true");
+    dockBtn.focus({ preventScroll: true });
+  }
+  function dock() {
+    ph.before(prac); ph.hidden = true; panel.hidden = true; btn.hidden = false;
+    panel.style.left = panel.style.top = ""; panel.style.right = panel.style.bottom = "";
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", popOut);
+  ph.querySelector("button").addEventListener("click", dock);
+  dockBtn.addEventListener("click", dock);
+  minBtn.addEventListener("click", () => {
+    const min = panel.classList.toggle("min");
+    minBtn.textContent = min ? "Expand" : "Minimize"; minBtn.setAttribute("aria-expanded", String(!min));
+  });
+  // drag by the title bar (not on phones, where it sits along the bottom)
+  const bar = panel.querySelector(".fp-bar"), narrow = window.matchMedia("(max-width: 640px)");
+  let drag = null;
+  bar.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || narrow.matches) return;
+    const r = panel.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    panel.style.left = r.left + "px"; panel.style.top = r.top + "px"; panel.style.right = "auto"; panel.style.bottom = "auto";
+    bar.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  bar.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const w = panel.offsetWidth, x = Math.min(Math.max(8 - w + 120, e.clientX - drag.dx), window.innerWidth - 120);
+    const y = Math.min(Math.max(8, e.clientY - drag.dy), window.innerHeight - 48);
+    panel.style.left = x + "px"; panel.style.top = y + "px";
+  });
+  const end = () => { drag = null; };
+  bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+});
+</script>
+
+<script>
+/* build an "On this page" list from the section headings */
+(() => {
+  const heads = [...document.querySelectorAll(".wrap section > h2[id], .wrap section > .pop-head > h2[id]")];
+  if (heads.length < 3) return;
+  const wrap = document.querySelector(".wrap"), nav = document.createElement("nav");
+  const subj = (document.querySelector(".subnav") || {}).className || "";
+  nav.className = "sidenav" + (/subj-algebra1/.test(subj) ? " subj-algebra1" : /subj-algebra/.test(subj) ? " subj-algebra" : /subj-geometry/.test(subj) ? " subj-geometry" : "");
+  nav.setAttribute("aria-label", "On this page");
+  nav.innerHTML = '<button type="button" class="sidenav-btn" aria-expanded="false" aria-controls="sidenav-panel">Contents</button><div class="sidenav-panel" id="sidenav-panel"><p class="sidenav-title">On this page</p><ol></ol></div>';
+  const ol = nav.querySelector("ol"), links = new Map();
+  heads.forEach(h => {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent.trim(); li.append(a); ol.append(li); links.set(h, a);
+  });
+  document.body.append(nav);
+  /*unitnav*/{ const tabs = [...document.querySelectorAll(".subtabs a")], hub = document.querySelector(".crumbs .subj-name"); if (tabs.length > 1) { const u = document.createElement("div"); u.className = "sidenav-units"; u.innerHTML = '<p class="sidenav-title"></p><ol></ol>'; u.firstChild.textContent = (hub ? hub.textContent.trim() : "Course") + " units"; const uol = u.querySelector("ol"); tabs.forEach(t => { const li = document.createElement("li"), a = document.createElement("a"); a.href = t.getAttribute("href"); a.textContent = t.textContent; if (t.getAttribute("aria-current") === "page") a.setAttribute("aria-current", "page"); li.append(a); uol.append(li); }); const pnl = nav.querySelector(".sidenav-panel"), place = () => { const host = nav.classList.contains("is-float") ? pnl : nav; if (u.parentNode !== host) host.append(u); }; new MutationObserver(place).observe(nav, { attributes: true, attributeFilter: ["class"] }); place(); } }
+  const btn = nav.querySelector(".sidenav-btn"), panel = nav.querySelector(".sidenav-panel");
+  let mode = "";
+  function layout() {
+    const r = wrap.getBoundingClientRect(), room = r.left, side = room >= 236;
+    const next = side ? "side" : "float";
+    if (next !== mode) {
+      mode = next; nav.classList.toggle("is-side", side); nav.classList.toggle("is-float", !side);
+      panel.hidden = !side; btn.setAttribute("aria-expanded", String(side));
+    }
+    if (side) nav.style.left = Math.max(12, r.left - 226) + "px"; else nav.style.left = "";
+  }
+  function setOpen(o) { if (mode !== "float") return; panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); }
+  btn.addEventListener("click", () => setOpen(panel.hidden));
+  ol.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && mode === "float" && !panel.hidden) { setOpen(false); btn.focus(); } });
+  document.addEventListener("click", e => { if (mode === "float" && !panel.hidden && !nav.contains(e.target)) setOpen(false); });
+  // highlight the section being read
+  let ticking = false;
+  function spy() {
+    ticking = false;
+    let cur = null;
+    for (const h of heads) { if (h.getBoundingClientRect().top <= 140) cur = h; }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6) cur = heads[heads.length - 1];   // at the very bottom
+    links.forEach((a, h) => { if (h === cur) { a.setAttribute("aria-current", "location"); } else a.removeAttribute("aria-current"); });
+    const on = cur && links.get(cur);
+    if (on && mode === "side") { const pr = panel.getBoundingClientRect(), ar = on.getBoundingClientRect(); if (ar.top < pr.top || ar.bottom > pr.bottom) on.scrollIntoView({ block: "nearest" }); }
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener("resize", () => { layout(); spy(); });
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+  layout(); spy();
+})();
+</script>
+
+</body>
+</html>
