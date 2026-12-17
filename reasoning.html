@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.btn { font: 500 0.88rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); color: var(--sheet); }
+.step-n { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: center; }
+.ld-scroll { overflow-x: auto; padding: 4px 0; }
+.ld { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; row-gap: 2px; }
+.ld-c { padding: 3px 8px; text-align: center; white-space: nowrap; }
+.ld-c.dv { text-align: right; padding-right: 12px; }
+.ld-c.dd { border-top: 1.8px solid var(--ink); }
+.ld-c.dd.first { border-left: 1.8px solid var(--ink); border-top-left-radius: 10px; }
+.ld-c.q { color: var(--fig-a); font-weight: 600; }
+.ld-c.pr { color: var(--fig-b); border-bottom: 1.4px solid var(--ink); }
+.ld-c.rem { box-shadow: inset 0 0 0 1.5px var(--fig-b); border-radius: 5px; }
+.ld-c.hot { background: var(--mark); border-radius: 4px; }
+.caption { margin: 0; min-height: 3em; font-size: 0.98rem; }
+.pitfalls { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.pitfalls li { display: grid; gap: 2px; }
+.pitfalls b { font-weight: 600; }
+.pitfalls span { color: var(--muted); max-width: 64ch; }
+.syn-wrap { overflow-x: auto; display: grid; justify-content: center; padding: 6px 0; }
+.syn { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; }
+.sc { padding: 6px 8px; text-align: center; min-height: 2.4em; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.sc.cbox { border-right: 1.8px solid var(--ink); border-bottom: 1.8px solid var(--ink); color: var(--pen); font-weight: 600; margin-right: 6px; }
+.sc.mid { border-bottom: 1.8px solid var(--ink); color: var(--muted); }
+.sc.bot { font-weight: 600; }
+.sc.rbox { box-shadow: inset 0 0 0 1.8px var(--fig-b); border-radius: 4px; }
+.sc.good { background: rgba(47, 122, 74, 0.14); border-radius: 4px; }
+.sc.bad { background: rgba(168, 56, 42, 0.14); border-radius: 4px; }
+.si { width: 3.4em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.si:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.9rem; font-weight: 500; }
+.field input { font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; width: 100%; min-width: 0; }
+.tag { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mark); color: var(--ink); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: rgba(47, 122, 74, 0.12); color: var(--ink); }
+.msg.no { background: rgba(168, 56, 42, 0.1); color: var(--ink); }
+.msg.info { background: var(--pen-soft); color: var(--ink); }
+/* subject colors and the subject bar */
+:root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
+:root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+.subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
+.subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
+.subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font: 500 0.85rem var(--f-ui); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--subj); text-decoration: underline; }
+.crumbs .subj-name { font: 600 1.05rem var(--f-math); color: var(--subj); text-transform: uppercase; letter-spacing: 0.08em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtabs a { font: 500 0.85rem var(--f-ui); color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.subtabs a:hover { border-color: var(--subj); color: var(--subj); }
+.subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
+.subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+
+/* pop-out practice window */
+.pop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.pop-head h2 { margin-bottom: 14px; }
+.pop-btn { font: 500 0.85rem var(--f-ui); color: var(--pen); background: var(--sheet); border: 1px solid var(--pen); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pop-btn:hover { background: var(--pen-soft); }
+.pop-btn:focus-visible, .fp-bar button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pop-placeholder { border: 1.5px dashed var(--rule); border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; color: var(--muted); }
+.pop-placeholder p { margin: 0; max-width: 52ch; }
+.float-panel { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  width: min(500px, calc(100vw - 32px)); height: min(72vh, 680px); min-width: 300px; min-height: 160px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); resize: both; overflow: hidden; }
+.fp-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; background: var(--pen-soft); border-bottom: 1px solid var(--rule); cursor: move; user-select: none; touch-action: none; }
+.fp-title { flex: 1; min-width: 0; font: 600 0.95rem var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-bar button { font: 500 0.8rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.fp-bar button:hover { border-color: var(--pen); color: var(--pen); }
+.fp-body { flex: 1; overflow: auto; padding: 14px 16px 18px; overscroll-behavior: contain; }
+.float-panel .practice { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+.float-panel .tf-grid, .float-panel .fields { grid-template-columns: minmax(0, 1fr); }
+.float-panel.min { height: auto !important; min-height: 0; resize: none; }
+.float-panel.min .fp-body { display: none; }
+@media (max-width: 640px) {
+  .float-panel { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: auto !important; height: 55vh !important; min-width: 0; resize: none; top: auto !important; }
+  .fp-bar { cursor: default; }
+}
+.q-label { margin: 0 0 6px; font-weight: 500; font-size: 0.9rem; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { font: 500 0.85rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.choice:hover { border-color: var(--pen); color: var(--pen); }
+.choice[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.choice:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+/* subject: Algebra 1 */
+:root { --a1: #6b4a8a; --a1-soft: rgba(107, 74, 138, 0.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); } }
+:root[data-theme="dark"] { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); }
+.subj-algebra1 { --subj: var(--a1); --subj-soft: var(--a1-soft); }
+
+/* foundations page */
+h3.sub { margin: 22px 0 10px; font-size: 1.15rem; }
+.sets-fig { display: block; width: 100%; max-width: 620px; height: auto; margin: 4px auto 18px; }
+.sets-fig rect { fill: var(--sheet); stroke-width: 1.6; }
+.sets-fig .s-real { fill: var(--paper); stroke: var(--muted); }
+.sets-fig .s-rat { stroke: var(--fig-a); fill: var(--fig-a-soft); }
+.sets-fig .s-int, .sets-fig .s-whole, .sets-fig .s-nat { stroke: var(--fig-a); fill: var(--sheet); }
+.sets-fig .s-irr { stroke: var(--fig-b); fill: var(--fig-b-soft); }
+.sets-fig .nm { font: 600 14px var(--f-ui); fill: var(--ink); }
+.sets-fig .ex { font: 16px var(--f-math); fill: var(--muted); }
+.sets-fig .ex.big { font-size: 19px; fill: var(--ink); }
+.terms.wide div { grid-template-columns: 8.5em minmax(0, 1fr); }
+@media (max-width: 520px) { .terms.wide div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.oo-list { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: oo; display: grid; gap: 8px; }
+.oo-list li { counter-increment: oo; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; align-items: baseline; background: var(--sheet); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; }
+.oo-list li::before { content: counter(oo); grid-row: span 2; font: 600 1.4rem var(--f-math); color: var(--a1); }
+.oo-list b { font-weight: 600; }
+.oo-list span { color: var(--muted); font-size: 0.95rem; }
+.oo-lines { display: grid; gap: 4px; font-family: var(--f-math); font-size: 1.35rem; font-variant-numeric: lining-nums tabular-nums; overflow-x: auto; padding: 4px 0; }
+.oo-line { white-space: nowrap; color: var(--muted); }
+.oo-line.cur { color: var(--ink); }
+.oo-line .eq { display: inline-block; width: 1.3em; color: var(--muted); }
+.opb { font: inherit; color: inherit; background: var(--pen-soft); border: 1px solid var(--rule); border-radius: 6px; padding: 0 6px; margin: 0 1px; cursor: pointer; line-height: 1.35; }
+.opb:hover { border-color: var(--pen); color: var(--pen); }
+.opb:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.opb.ex { font-size: 0.85em; padding: 0 4px; }
+.opb.bad { border-color: var(--fig-b); background: var(--fig-b-soft); }
+.fresh { background: var(--mark); border-radius: 4px; padding: 0 3px; }
+.ptab { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); min-width: 600px; }
+.ptab th, .ptab td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.ptab thead th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.ptab tbody th { font-weight: 600; white-space: nowrap; }
+.ptab td.m { font-size: 1.05rem; white-space: nowrap; }
+.ptab td.w { color: var(--muted); font-size: 0.92rem; }
+.big-q { font-family: var(--f-math); font-size: 1.45rem; margin: 0; text-align: center; padding: 6px 0; }
+.big-q.words { font-family: var(--f-ui); font-size: 1.15rem; font-style: italic; }
+.choice.mathc { font: 1.05rem var(--f-math); padding: 6px 14px; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.86em; line-height: 1.15; margin: 0 2px; }
+.fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.ans-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-math); font-size: 1.25rem; }
+.ans-row .si { width: 4.2em; }
+.pf-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .pf-cards { grid-template-columns: minmax(0, 1fr); } }
+.pf-cards .card .pf-scroll table { min-width: 340px; }
+.pf .rs { font: 0.9rem var(--f-ui); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 6px 8px; width: 100%; max-width: 19em; }
+.pf .rs:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.pf .si { width: 3.6em; font-size: 0.98rem; padding: 3px 4px; }
+.pf tr.good td { background: rgba(47, 122, 74, 0.09); }
+.pf tr.bad td { background: rgba(168, 56, 42, 0.08); }
+.pf .rh { font-size: 0.84rem; color: var(--muted); margin-top: 4px; max-width: 26em; }
+.pf-prac table.pf { min-width: 520px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips-row .lbl-s { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+.sidenav.subj-algebra1 { --subj: var(--a1); }
+
+/* equation workbench */
+.wb { display: grid; gap: 12px; }
+.wb-own .wb-in { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; }
+.wb-lines { display: grid; grid-template-columns: max-content max-content max-content minmax(8em, 1fr); align-items: center; column-gap: 12px; row-gap: 2px; overflow-x: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; font: 1.3rem var(--f-math); font-variant-numeric: lining-nums; }
+.wb-l { display: contents; }
+.wb-l > span { padding: 5px 0; border-bottom: 1px dashed var(--rule); white-space: nowrap; }
+.wb-l:last-child > span { border-bottom: 0; }
+.wb-L { text-align: right; }
+.wb-rel { text-align: center; color: var(--muted); }
+.wb-note { font: 0.82rem var(--f-ui); color: var(--muted); padding-left: 8px !important; white-space: normal !important; }
+.wb-l:not(.cur) .wb-L, .wb-l:not(.cur) .wb-R { color: var(--muted); }
+.wb-l.cur .wb-note { color: var(--pen); font-weight: 600; }
+.wb-opbar { display: grid; gap: 8px; }
+.wb-oplbl { font-size: 0.9rem; font-weight: 500; }
+.wb-op { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 7px; padding: 8px 12px; }
+.wb-op:focus, .wb-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.wb-ask { background: var(--pen-soft); border-radius: 9px; padding: 12px 14px; }
+@media (max-width: 520px) { .wb-lines { font-size: 1.12rem; column-gap: 8px; } }
+.float-panel .wb-lines { font-size: 1.12rem; }
+.work .hint { font-family: var(--f-ui); font-size: 0.8rem; margin-left: 10px; }
+
+/* number line */
+.nl { display: grid; gap: 10px; }
+.nl-svg { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: manipulation; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; }
+.nl-axis { stroke: var(--ink); stroke-width: 1.6; }
+.nl-tip { fill: var(--ink); }
+.nl-tick { stroke: var(--ink); stroke-width: 1.2; }
+.nl-tick.z { stroke-width: 2.2; }
+.nl-num { font: 12.5px var(--f-math); fill: var(--muted); }
+.nl-sh { stroke: var(--pen); stroke-width: 6; stroke-linecap: butt; opacity: 0.85; }
+.nl-ah { fill: var(--pen); }
+.nl-dot { fill: var(--sheet); stroke: var(--pen); stroke-width: 3; cursor: pointer; }
+.nl-dot.closed { fill: var(--pen); }
+.nl-dot:focus { outline: none; } .nl-dot:focus-visible { stroke-width: 5; }
+.nl-ends { display: grid; gap: 6px; }
+.switch-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.switch-row input { accent-color: var(--pen); width: 18px; height: 18px; }
+.nl-card { margin: 0; display: grid; gap: 8px; }
+.nl-card figcaption { font-size: 0.92rem; color: var(--muted); }
+.nl-svg.static { cursor: default; }
+.nl-dot.sel { stroke: var(--fig-b); }
+/* coordinate planes, mapping diagrams, value tables */
+.plane { display: block; width: 100%; height: auto; max-width: 300px; margin: 0 auto; background: var(--sheet); }
+.pg { stroke: var(--rule); stroke-width: 0.8; }
+.pg.ax { stroke: var(--muted); stroke-width: 1.4; }
+.pn { font: 10.5px var(--f-math); fill: var(--muted); }
+.pcurve { fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pcurve.b { stroke: var(--fig-b); }
+.pcurve.a { stroke: var(--fig-a); }
+.pdot { fill: var(--pen); stroke: var(--pen); stroke-width: 2; }
+.pdot.open { fill: var(--sheet); }
+.pdot.b { fill: var(--fig-b); stroke: var(--fig-b); }
+.pvl { stroke: var(--fig-b); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.map-svg { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
+.moval { fill: var(--pen-soft); stroke: var(--muted); stroke-width: 1.2; }
+.marr { stroke: var(--ink); stroke-width: 1.4; }
+.mah { fill: var(--ink); }
+.mnum { font: 15px var(--f-math); fill: var(--ink); }
+.pcap { font: 600 11px var(--f-ui); fill: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+table.vt { border-collapse: collapse; margin: 0 auto; font: 1.05rem var(--f-math); background: var(--sheet); }
+table.vt th, table.vt td { border: 1px solid var(--rule); padding: 6px 14px; text-align: center; font-variant-numeric: tabular-nums; }
+table.vt th { background: var(--pen-soft); font-weight: 400; }
+.fn-fig { display: grid; justify-items: center; }
+.vlt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .vlt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wide-in { flex: 1 1 160px; min-width: 0; max-width: 18em; font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px; }
+.wide-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.rsel { font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 4px; }
+.dr-ans { display: grid; gap: 8px; }
+.gp-svg { cursor: crosshair; touch-action: manipulation; max-width: 360px; }
+.gp-pt { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 2; }
+.sl-tri { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 3; }
+.sl-lbl { font: 600 12px var(--f-ui); fill: var(--fig-a); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.slope-demo { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+.quad4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 760px) { .quad4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quad4 .plane { max-width: 160px; }
+/* Unit 6: systems */
+ul.tight { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 6px; }
+.quad3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 600px) { .quad3 { grid-template-columns: 1fr; } }
+.quad3 .plane { max-width: 170px; }
+.sysbox { display: grid; justify-items: start; gap: 4px; font: 1.25rem var(--f-math); font-variant-numeric: lining-nums; padding: 4px 0 4px 14px; border-left: 3px solid var(--pen); }
+.sysbox .lab, .iq-row .lab { font: 0.8rem var(--f-ui); color: var(--muted); margin-right: 6px; }
+.sw-lines { grid-template-columns: max-content max-content max-content max-content max-content minmax(8em, 1fr); }
+.sw-lines.static { grid-template-columns: repeat(5, max-content); font-size: 1.12rem; justify-content: start; padding: 8px 12px; }
+.wb-lab { color: var(--muted); font: 0.85rem var(--f-ui); align-self: center; }
+.sw { display: grid; gap: 12px; }
+.sw-own .wide-in { font-family: var(--f-mono); font-size: 0.95rem; flex: 1 1 150px; }
+.sb-wb .wb-start { display: none; }
+.choice-col { display: grid; gap: 8px; justify-items: start; }
+.choice-col .choice { border-radius: 10px; padding: 8px 16px; text-align: left; }
+.sysmini { display: inline-block; font: 1.08rem var(--f-math); line-height: 1.5; }
+.iq-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px 24px; align-items: start; }
+@media (max-width: 760px) { .iq-grid { grid-template-columns: 1fr; } }
+.iq-side { display: grid; gap: 10px; align-content: start; }
+.iq-row { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 9px; background: var(--paper); }
+.iq-row .m { font-size: 1.15rem; }
+.iq-lbl.b { fill: var(--fig-b); }
+.iq-lbl { fill: var(--pen); }
+.shade-a { fill: var(--pen); opacity: 0.15; }
+.shade-b { fill: var(--fig-b); opacity: 0.15; }
+.pcurve.dash { stroke-dasharray: 8 6; }
+.pcurve.thin { stroke-width: 1.4; opacity: 0.7; }
+.pcurve.same { stroke-width: 7; opacity: 0.3; }
+.step-q { margin: 0; font-size: 1rem; line-height: 1.55; }
+/* Unit 7: exponents */
+.why { display: grid; gap: 12px; }
+.why-sliders { gap: 10px 22px; }
+.why-sliders label, .sl-row { display: flex; align-items: center; gap: 10px; font: 1.05rem var(--f-math); }
+.why-sliders input[type=range], .sl-row input[type=range] { accent-color: var(--pen); width: 150px; max-width: 45vw; }
+.why-out { display: grid; gap: 8px; min-width: 0; }
+.why-eq { font-size: 1.3rem; line-height: 2.3; overflow-x: auto; padding-bottom: 4px; }
+s.cx { text-decoration: none; position: relative; color: var(--muted); }
+s.cx::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%; border-top: 2px solid var(--fig-b); transform: rotate(-38deg); }
+.ans-row .sup-in { align-self: flex-start; margin-top: -8px; font-size: 0.9rem; width: 3em; }
+.rad { font-size: 1.5rem; margin-right: -4px; }
+.exp-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.exp-demo .readout { gap: 12px; }
+/* Unit 8: polynomials and factoring */
+.box-tool, .x-tool { display: grid; gap: 12px; }
+#box-a, #box-b, #xt-own, #mp-a, #fp-a, #box-ans, #xt-ans { font-family: var(--f-mono); font-size: 0.95rem; }
+.box-own .wide-in { flex: 1 1 140px; }
+.box-grid { border-collapse: collapse; margin: 0 auto; font: 1.15rem var(--f-math); }
+.box-grid th { padding: 6px 12px; font-weight: 400; color: var(--muted); }
+.box-grid th.corner { color: var(--muted); font-size: 0.9rem; }
+.box-grid td { border: 1.5px solid var(--ink); padding: 8px; min-width: 96px; text-align: center; background: var(--sheet); }
+.box-grid.small td { min-width: 64px; }
+.box-in { width: 6.4em !important; font-family: var(--f-mono) !important; font-size: 0.95rem !important; }
+.box-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.box-in.good { border-color: rgb(47, 122, 74); }
+.box-in.dg0 { background: color-mix(in srgb, var(--fig-a) 16%, var(--sheet)); }
+.box-in.dg1 { background: color-mix(in srgb, var(--fig-b) 16%, var(--sheet)); }
+.box-in.dg2 { background: color-mix(in srgb, var(--pen) 18%, var(--sheet)); }
+.box-in.dg3 { background: color-mix(in srgb, var(--a1) 18%, var(--sheet)); }
+.box-in.dg4 { background: color-mix(in srgb, var(--geo) 18%, var(--sheet)); }
+.box-in.dg5 { background: color-mix(in srgb, var(--alg) 18%, var(--sheet)); }
+.x-wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.x-fig { display: grid; gap: 6px; justify-items: center; }
+.x-svg { width: 200px; height: auto; display: block; }
+.x-svg line { stroke: var(--ink); stroke-width: 2; }
+.x-top, .x-bot { font: 22px var(--f-math); fill: var(--pen); text-anchor: middle; }
+.x-cap { font: 20px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.x-key { display: grid; font-size: 0.85rem; color: var(--muted); text-align: center; }
+.x-side { display: grid; gap: 10px; }
+.x-lbl { font: 0.95rem var(--f-ui); }
+/* Unit 9: quadratics */
+.par-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.par-demo .readout { gap: 10px; }
+.cts-svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+.cts-a { fill: color-mix(in srgb, var(--pen) 16%, var(--sheet)); stroke: var(--ink); stroke-width: 1.4; }
+.cts-b { fill: color-mix(in srgb, var(--fig-b) 14%, var(--sheet)); stroke: var(--ink); stroke-width: 1.4; }
+.cts-c { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 4; }
+.cts-t { font: 17px var(--f-math); fill: var(--ink); text-anchor: middle; }
+.si:disabled { opacity: 0.75; }
+/* Unit 10: statistics */
+.data-list { font-size: 1.15rem !important; word-spacing: 0.15em; line-height: 1.6; }
+.stat-row { gap: 10px 18px; }
+.stat-row label { display: flex; align-items: center; gap: 6px; }
+.stat-row label span { font: 0.9rem var(--f-ui); color: var(--muted); }
+.bx-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.bx-ax { stroke: var(--muted); stroke-width: 1.4; }
+.bx-n { font: 12px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.bx-w { stroke: var(--ink); stroke-width: 2; }
+.bx-box { fill: var(--pen-soft); stroke: var(--ink); stroke-width: 2; }
+.bx-med { stroke: var(--pen); stroke-width: 3; }
+.hs-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.hs-g { stroke: var(--rule); stroke-width: 0.8; }
+.hs-ax { stroke: var(--muted); stroke-width: 1.4; }
+.hs-n { font: 11px var(--f-math); fill: var(--muted); }
+.hs-bar { fill: color-mix(in srgb, var(--pen) 55%, var(--sheet)); stroke: var(--pen); stroke-width: 1.2; }
+.quad3 .hs-svg { max-width: 240px; }
+.hb-grid { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.hb-cell { display: grid; justify-items: center; gap: 4px; font: 0.85rem var(--f-ui); color: var(--muted); }
+table.vt.tw td.tot { font-weight: 600; }
+table.vt.tw th { font: 500 0.88rem var(--f-ui); }
+.tw-in { width: 3.6em; }
+.tw-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.tw-in.good { border-color: rgb(47, 122, 74); }
+.sc-dot { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 1; }
+.lf-wrap { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 14px 24px; align-items: start; }
+@media (max-width: 760px) { .lf-wrap { grid-template-columns: 1fr; } }
+.lf-side { display: grid; gap: 10px; }
+mark.lt-t { background: var(--pen-soft); color: inherit; padding: 0 4px; border-radius: 4px; box-shadow: inset 0 -2px 0 var(--pen); }
+.lt-tab { min-width: 520px; }
+.pw { display: inline-grid; grid-template-columns: auto auto; gap: 3px 16px; vertical-align: middle; padding: 4px 0 4px 14px; border-left: 2px solid currentColor; border-radius: 14px 0 0 14px; text-align: left; font-size: 0.95em; }
+.si.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.pf-card figcaption { font-size: 0.82rem; line-height: 1.45; }
+.tx-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.tx-demo .readout { display: grid; gap: 10px; }
+.tx-demo .chips-row .choice { padding: 4px 10px; font-size: 0.82rem; }
+#dtp-choices .choice, #pfp-choices .choice { font-size: 0.88rem; }
+.tx-demo .sl-row > span { min-width: 4.4em; }
+.pf-scroll + p { margin-top: 16px; }
+.ptab th .m { text-transform: none; letter-spacing: 0; font-size: 1.05em; }
+.mx { position: relative; display: inline-grid; grid-template-columns: repeat(var(--c), auto); gap: 0 12px; padding: 4px 11px; margin: 0 3px; vertical-align: middle; font-family: var(--f-math); font-variant-numeric: tabular-nums lining-nums; line-height: 1.3; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; border: 1.5px solid currentColor; }
+.mx::before { left: 0; border-right: 0; }
+.mx::after { right: 0; border-left: 0; }
+.mx.det::before, .mx.det::after { width: 0; border-top: 0; border-bottom: 0; }
+.mx > span { text-align: right; min-width: 0.9em; padding: 1px 0; border-radius: 4px; }
+.mx > .ag { border-left: 1.4px solid currentColor; border-radius: 0; padding-left: 10px; margin-left: -4px; }
+.mx + sup { margin-left: 1px; }
+.mx > .hl { background: color-mix(in srgb, var(--pen) 18%, transparent); padding: 1px 4px; margin: 0 -4px; }
+.mx-pick > span { cursor: pointer; }
+.mx-pick > span:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.mx-in { gap: 0 8px; padding: 5px 11px; }
+.mx-in > span { padding: 3px 0; }
+.mx-in .si { width: 3.1em; text-align: center; }
+.mx-in > .ag { padding-left: 8px; }
+.mx-scroll { overflow-x: auto; max-width: 100%; min-width: 0; }
+.card > * { min-width: 0; }
+.mm-line { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; margin: 6px 0; line-height: 2.2; }
+.mm-br { flex-basis: 100%; height: 0; }
+.mm-lbl { white-space: nowrap; }
+.m.mm-read { margin: 4px 0 0; font-size: 1.05rem; white-space: normal; }
+.rr-steps { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 18px; margin: 10px 0 14px; padding: 14px 16px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; }
+.rr-steps > .mx { justify-self: start; }
+.rr-note { font-size: 0.98rem; }
+.rr-note .hint { font: 0.8rem var(--f-ui); }
+.oo-list li::before { color: var(--alg); }
+figure.card { margin: 0; }
+.ptab th.m { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.fr-in { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+.fr-in > span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; }
+.fr-in > span:last-child { border-top: 1.5px solid currentColor; padding-top: 6px; }
+.bs .bs-t { display: block; padding-top: 6px; font: 0.95rem/1.5 var(--f-ui); white-space: normal; }
+.nroot { white-space: nowrap; }
+.nroot .idx { font-size: 0.6em; vertical-align: 0.9em; margin-right: -0.35em; }
+.nroot .ov { border-top: 1.2px solid currentColor; padding: 1px 2px 0; margin-left: 1px; }
+.dr-grid { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
+.ri-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ri-row .si { width: 3.4em; }
+.nr-in .ov { display: inline-block; padding: 4px 0 0 3px; }
+.rt-fr { align-items: stretch; }
+.rt-fr > span { justify-content: center; }
+.ans-row > sub { align-self: flex-end; margin-bottom: -12px; }
+.ans-row > sub .si, .ans-row > sup .si { font-size: 0.85rem; }
+.ans-row > sup { align-self: flex-start; margin-top: -10px; }
+.sig { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin-right: 3px; }
+.sig > span:not(.sig-s) { font-size: 0.62em; }
+.sig-s { font-size: 1.55em; line-height: 1; }
+.sq-out { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.sq-pc { fill: var(--alg); stroke: var(--sheet); stroke-width: 1.5; }
+.sq-t { fill: var(--sheet); font-family: var(--f-math); font-weight: 600; }
+.uc-c { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.uc-arc { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.uc-r { stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; }
+.uc-tri { stroke: var(--fig-b); stroke-width: 2; stroke-dasharray: 5 4; }
+.uc-tri.x { stroke: var(--fig-a); }
+.uc-pt { cursor: pointer; outline: none; }
+.uc-hit { fill: transparent; }
+.uc-dot { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.uc-pt.on .uc-dot { fill: var(--pen); stroke: var(--pen); }
+.uc-pt:hover .uc-dot, .uc-pt:focus-visible .uc-dot { stroke: var(--pen); stroke-width: 2.4; }
+.uc-l { font: 10.5px var(--f-math); fill: var(--muted); }
+.uc-pt.on .uc-l { fill: var(--pen); font-weight: 700; }
+#uc-fig svg { max-width: 100%; height: auto; }
+.wv .pn { font-size: 12px; paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+#grp-fig, #sw-fig { grid-template-columns: minmax(0, 1fr); width: 100%; }
+.slots { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+.slots > span { display: grid; justify-items: center; font-family: var(--f-math); }
+.slots > span b { display: block; min-width: 2.6em; text-align: center; font-size: 1.2rem; font-weight: 400; border-bottom: 2px solid var(--ink); padding: 0 4px 2px; }
+.slots > span i { font: 0.75rem var(--f-ui); color: var(--muted); margin-top: 3px; }
+.slots > span.x { font-size: 1.2rem; padding-top: 2px; }
+.ptab.tw { min-width: 0; width: auto; }
+.ptab.tw td { text-align: center; font-family: var(--f-math); font-size: 1.05rem; }
+.ptab.tw thead th { text-align: center; }
+.ptab.tw tr > :last-child, .ptab.tw tbody tr:last-child > * { font-weight: 600; }
+#cpp-tab .ptab.tw { margin: 0 auto 6px; }
+table.dice { border-collapse: collapse; margin: 0 auto; font-family: var(--f-math); }
+table.dice caption { caption-side: top; margin-bottom: 6px; }
+table.dice th, table.dice td { width: 2.3em; height: 2.1em; text-align: center; border: 1px solid var(--rule); }
+table.dice th { color: var(--muted); font: 600 0.8rem var(--f-ui); background: var(--paper); }
+table.dice th.cnr { font-size: 0.62rem; white-space: nowrap; }
+table.dice td.on { background: var(--pen); color: var(--sheet); font-weight: 700; }
+.choice.sm { padding: 3px 9px; min-width: 2.2em; font-size: 0.85rem; }
+#dice-chips { gap: 4px; margin-top: 10px; }
+#cpp-yn[hidden] { display: none; }
+.nd-sh { fill: var(--pen); opacity: 0.22; }
+.nd-p { font-family: var(--f-ui); font-weight: 600; fill: var(--ink); }
+.bl .pn { font-size: 14px; }
+.bl .nd-p { font-size: 13px; }
+svg.fig { display: block; width: 100%; height: auto; max-width: 320px; margin: 0 auto; overflow: visible; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+svg.fig text.vala { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-a); }
+svg.fig text.halo, svg.fig text.val, svg.fig text.vala { paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.ln2 { stroke: var(--ink); stroke-width: 2.4; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.lp { stroke: var(--pen); stroke-width: 2.4; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.dot.a { fill: var(--fig-a); } .dot.b { fill: var(--fig-b); } .dot.p { fill: var(--pen); }
+.dot.open { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tri-p { fill: color-mix(in srgb, var(--pen) 14%, transparent); stroke: none; }
+.plane-f { fill: var(--fig-a-soft); stroke: var(--muted); stroke-width: 1.2; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+.arw { fill: var(--ink); }
+.gg { stroke: var(--rule); stroke-width: 0.8; }
+.gg.ax { stroke: var(--muted); stroke-width: 1.3; }
+svg.fig text.gn { font-family: var(--f-math); font-style: normal; font-size: 10.5px; fill: var(--muted); }
+.fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.fig-row figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.fig-row figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+.nt { position: relative; display: inline-block; font-style: italic; padding-top: 0.42em; line-height: 1.1; }
+.nt.seg { text-decoration: overline; text-decoration-thickness: 1.5px; padding-top: 0; }
+.nt.line::before, .nt.ray::before { position: absolute; left: -0.05em; right: -0.05em; top: -0.2em; text-align: center; font-style: normal; font-size: 0.8em; line-height: 1; }
+.nt.line::before { content: "⟷"; }
+.nt.ray::before { content: "⟶"; }
+.xy-grid { display: grid; grid-template-columns: auto auto; gap: 8px 10px; align-items: center; justify-content: start; }
+.pr-fig { display: grid; justify-items: center; margin: 0 0 4px; }
+.pr-fig svg.fig { max-width: 340px; }
+.demo2 { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 26px; align-items: center; }
+@media (max-width: 680px) { .demo2 { grid-template-columns: minmax(0, 1fr); } }
+.demo2 .readout { display: grid; gap: 10px; }
+.big-read { font: 1.15rem var(--f-math); }
+.big-read b { color: var(--pen); }
+.tf-chips .choice { min-width: 5em; }
+/* answer lists with sentence-length options */
+.opt-list { display: grid; gap: 8px; max-width: 680px; margin: 10px 0 4px; }
+.opt-list .choice { text-align: left; border-radius: 10px; padding: 9px 14px; line-height: 1.45; width: 100%; white-space: normal; font-size: 0.97rem; }
+/* text tables */
+table.lt { width: 100%; border-collapse: collapse; background: var(--sheet); font-size: 0.95rem; min-width: 560px; }
+table.lt th, table.lt td { border: 1px solid var(--rule); padding: 8px 12px; text-align: left; vertical-align: top; }
+table.lt th { background: var(--pen-soft); font: 600 0.84rem var(--f-ui); }
+table.lt td.m { white-space: nowrap; font-family: var(--f-math); }
+.practice .given { margin: 4px 0; }
+.practice .given + .big-q { margin-top: 10px; }
+#cvp-f, #cvp-t { display: contents; }
+.given .gv { white-space: nowrap; }
+</style>
+<title>Reasoning and Proof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one textbook column; ruler-drawn figures beside each statement, proofs as ruled two-column charts, the quadrilateral family as a property grid. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --fig-a: #2e5e7e;
+  --fig-b: #a8382a;
+  --fig-a-soft: rgba(46, 94, 126, 0.12);
+  --fig-b-soft: rgba(168, 56, 42, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --fig-a: #86b4ff; --fig-b: #ff8a7e;
+    --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --fig-a: #86b4ff; --fig-b: #ff8a7e;
+  --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 44px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.6rem; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.m { font-family: var(--f-math); font-size: 1.07em; white-space: nowrap; }
+.m i { font-style: italic; }
+.seg { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+section { min-width: 0; }
+
+/* figures */
+svg.fig { display: block; width: 100%; height: auto; max-width: 300px; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+.cc { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb2 { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.arc-hl { stroke: var(--mark-edge); stroke-width: 7; fill: none; stroke-linecap: round; opacity: 0.85; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+
+/* vocabulary */
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+@media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.terms { display: grid; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+
+/* theorem list */
+.thms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.thms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.thms li:last-child { border-bottom: 0; }
+.thms b { font-weight: 600; }
+.thms .what { grid-column: 1; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+.thms .go { grid-column: 2; grid-row: 1; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .thms li { grid-template-columns: minmax(0, 1fr); } .thms .go { grid-column: 1; grid-row: auto; } }
+
+/* demo */
+.demo { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 28px; align-items: center; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.demo svg { max-width: 320px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke-width: 2.5; }
+.handle.a .knob, .handle.b .knob { stroke: var(--ink); }
+.handle.p .knob { stroke: var(--fig-b); }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.big { font-family: var(--f-math); font-size: 1.35rem; display: grid; gap: 2px; }
+.big .r1 { color: var(--fig-b); }
+.big .r2 { color: var(--fig-a); }
+.big .eq { color: var(--muted); font-size: 1.05rem; }
+
+/* theorem + proof blocks */
+.thm { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (max-width: 680px) { .thm { grid-template-columns: minmax(0, 1fr); } .thm svg.fig { margin: 0 auto; } }
+.thm .body { display: grid; gap: 10px; min-width: 0; }
+.statement { font-size: 1.02rem; background: var(--mark); border-radius: 6px; padding: 8px 12px; margin: 0; max-width: none; }
+.given { font-family: var(--f-math); font-size: 1.05rem; margin: 0; }
+.given b { font-family: var(--f-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.proofs { display: grid; gap: 18px; }
+
+table.pf { width: 100%; border-collapse: collapse; }
+.pf-scroll { overflow-x: auto; }
+.pf th { font-family: var(--f-math); font-weight: 600; font-size: 1rem; text-align: left; padding: 4px 10px 6px; border-bottom: 2px solid var(--ink); }
+.pf th:nth-child(2) { border-right: 2px solid var(--ink); }
+.pf td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 0.95rem; }
+.pf td:first-child { color: var(--muted); font-family: var(--f-math); width: 1.8em; padding-right: 2px; text-align: right; }
+.pf td:nth-child(2) { font-family: var(--f-math); font-size: 1.04rem; border-right: 2px solid var(--ink); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.steps li { max-width: 64ch; padding-left: 2px; }
+.aside { font-size: 0.93rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; margin: 0; }
+
+.cta { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cta p { margin: 0; }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 14px; border-radius: 7px; }
+.btn-link:hover { filter: brightness(1.08); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* polygon page additions */
+.mid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 680px) { .mid-grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.15rem; }
+.card .statement { font-size: 0.97rem; }
+.card svg.fig { margin: 0 auto; max-width: 280px; }
+.work { margin: 0; padding-left: 1.2em; display: grid; gap: 3px; font-family: var(--f-math); font-size: 1.03rem; }
+.work li::marker { color: var(--muted); font-family: var(--f-ui); font-size: 0.85rem; }
+#mid-demo { max-width: 340px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; stroke: var(--pen); }
+.dash { stroke-dasharray: 5 4; }
+table.names { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 auto; }
+table.names th, table.names td { padding: 4px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.names th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.names td:first-child { font-family: var(--f-math); text-align: right; color: var(--muted); }
+.vocab .terms div { grid-template-columns: 7em minmax(0, 1fr); }
+.pair-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.pair-figs figure, .quads figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.pair-figs figcaption, .quads figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (max-width: 520px) { .pair-figs { grid-template-columns: minmax(0, 1fr); } }
+table.formulas { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; min-width: 460px; }
+table.formulas th, table.formulas td { padding: 9px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.formulas th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.formulas td.m { font-size: 1.08rem; }
+table.formulas td:last-child { font-family: var(--f-math); color: var(--pen); font-variant-numeric: tabular-nums; }
+.stepper { display: inline-flex; align-items: center; gap: 12px; }
+.step-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 1.2rem var(--f-ui); cursor: pointer; }
+.step-btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.step-btn:disabled { opacity: 0.4; cursor: default; }
+.n-show { font-size: 1.05rem; }
+.n-show b { font-family: var(--f-math); font-size: 1.3rem; color: var(--pen); }
+.calc { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.98rem; }
+.calc b { font-family: var(--f-math); font-size: 1.1rem; color: var(--fig-b); }
+.quads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+@media (max-width: 760px) { .quads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+svg.fig.mini { max-width: 120px; }
+table.qtable { border-collapse: collapse; width: 100%; min-width: 720px; background: var(--sheet); border: 1px solid var(--rule); }
+table.qtable th, table.qtable td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: center; font-size: 0.88rem; vertical-align: middle; }
+table.qtable thead th { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+table.qtable tbody th { text-align: left; font-weight: 500; position: sticky; left: 0; background: var(--sheet); min-width: 13em; }
+table.qtable td.yes { color: var(--fig-a); font-size: 1.05rem; font-weight: 600; }
+table.qtable td.no { color: var(--muted); }
+table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--pen-soft); }
+/* "On this page" sidebar */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.sidenav { --subj: var(--pen); }
+.sidenav.subj-algebra { --subj: var(--alg); } .sidenav.subj-geometry { --subj: var(--geo); }
+.sidenav-panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; gap: 6px; max-height: calc(100vh - 120px); overflow-y: auto; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1); }
+.sidenav-title { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 6px 2px; }
+.sidenav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.sidenav a { display: block; font: 500 0.84rem/1.3 var(--f-ui); color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 7px; border-left: 3px solid transparent; }
+.sidenav a:hover { color: var(--ink); background: var(--paper); }
+.sidenav a[aria-current="location"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+.sidenav a:focus-visible, .sidenav-btn:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.sidenav.is-side { position: fixed; top: 84px; width: 210px; z-index: 20; }
+.sidenav.is-side .sidenav-panel { box-shadow: none; }
+.sidenav.is-float { position: fixed; z-index: 45; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-start; }
+.sidenav.is-float .sidenav-panel { width: min(300px, calc(100vw - 32px)); max-height: min(60vh, 460px); }
+.sidenav-btn { font: 600 0.85rem var(--f-ui); color: var(--sheet); background: var(--subj); border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.sidenav-btn:hover { filter: brightness(1.08); }
+.sidenav:not(.is-float) .sidenav-btn { display: none; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+
+<style id="unitnav-css">
+.unit-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 34px 0 26px; }
+.unit-pager a { display: grid; gap: 3px; padding: 14px 18px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.unit-pager a:hover { border-color: var(--subj); transform: translateY(-1px); }
+.unit-pager a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.unit-pager .up-next { grid-column: 2; text-align: right; }
+.unit-pager .up-lbl { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+.unit-pager .up-name { font: 600 1.08rem var(--f-ui); color: var(--subj); }
+@media (max-width: 520px) { .unit-pager { grid-template-columns: 1fr; } .unit-pager .up-next { grid-column: 1; } }
+.bs { display: grid; align-items: center; justify-content: start; align-content: start; align-self: start; row-gap: 3px; font-family: var(--f-math); font-size: 1.05rem; overflow-x: auto; max-width: 100%; }
+.bs > span { padding: 1px 4px; text-align: center; white-space: nowrap; }
+.bs .bs-rel { padding: 1px 6px; }
+.bs .bs-op { color: var(--pen); }
+.bs .bs-rule { align-self: start; height: 0; padding: 0; margin: 0 2px 3px; border-top: 1.5px solid var(--muted); }
+.bs .bs-note { font: 0.8rem/1.3 var(--f-ui); color: var(--muted); text-align: left; white-space: normal; padding-left: 14px; min-width: 8.5em; }
+.bs .bs-wide, .bs .bs-l { text-align: left; }
+.bs .bs-wide { white-space: normal; }
+.bs .bs-r { text-align: right; }
+.bs-fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.9em; line-height: 1.15; margin: 0 1px; }
+.bs-fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.bs .bs-d { color: var(--pen); }
+.bs-split { display: flex; flex-wrap: wrap; align-items: start; gap: 6px 16px; }
+.bs-split > .bs-or { font: 0.85rem var(--f-ui); color: var(--muted); align-self: center; }
+@media (max-width: 520px) { .bs { --bs-note: 5.5em; font-size: 1rem; } .bs .bs-note { padding-left: 10px; font-size: 0.76rem; } .bs > span { padding: 1px 3px; } .bs .bs-rel { padding: 1px 4px; } .bs-box { padding: 12px; } }
+.bs-box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.sidenav.is-side { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 100px); }
+.sidenav.is-side .sidenav-panel { max-height: none; min-height: 120px; flex: 0 1 auto; }
+.sidenav-units { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; align-content: start; gap: 6px; flex: none; }
+.sidenav-panel .sidenav-units { border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0 0; margin-top: 6px; overflow: visible; background: none; }
+.sidenav a[aria-current="page"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+</style>
+<body>
+<div class="wrap">
+  <nav class="subnav subj-geometry" aria-label="Geometry topics">
+    <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="geometry.html">Geometry</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
+    <div class="subtabs"><a href="geo-foundations.html">Foundations</a><a href="constructions.html">Constructions</a><a href="reasoning.html" aria-current="page">Reasoning</a><a href="proof-builder.html">Proof Builder</a><a href="transversals.html">Transversals</a><a href="transformations.html">Notation</a><a href="triangle-congruence.html">Congruence</a><a href="polygon-properties.html">Polygons</a><a href="circle-theorems.html">Circles</a></div>
+  </nav>
+  <header>
+    <p class="eyebrow">Unit 2</p>
+    <h1>Reasoning and <em>Proof</em></h1>
+    <p class="lede">How a geometry argument works: conjectures and counterexamples, conditional statements and their converse, inverse and contrapositive, the laws of logic, and the definitions, postulates and theorems you cite as reasons in a two-column proof.</p>
+  </header>
+  <section aria-labelledby="ir-h">
+    <h2 id="ir-h">Conjectures and counterexamples</h2>
+    <p><b>Inductive reasoning</b> looks at examples, spots a pattern and makes a guess called a <b>conjecture</b>. Examples can make a conjecture believable, but no number of examples proves it. One <b>counterexample</b> is enough to prove it false.</p>
+    <div class="mid-grid">
+      <div class="card">
+        <h3 style="margin-top:0">A conjecture that holds up</h3>
+        <p style="margin-top:0">1 + 3 = 4, 3 + 5 = 8, 7 + 9 = 16, 11 + 13 = 24.</p>
+        <p><b>Conjecture:</b> the sum of two odd numbers is even. Every example fits, and later in the course you could prove it with algebra: (2<i>a</i> + 1) + (2<i>b</i> + 1) = 2(<i>a</i> + <i>b</i> + 1).</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">A conjecture that breaks</h3>
+        <p style="margin-top:0">2² = 4 &gt; 2, 3² = 9 &gt; 3, 10² = 100 &gt; 10.</p>
+        <p><b>Conjecture:</b> a number's square is always greater than the number. Try <span class="m">½</span>: <span class="m">(½)² = ¼</span>, which is less than ½. That one counterexample sinks the conjecture.</p>
+      </div>
+    </div>
+    <p class="aside">A counterexample has to fit the <b>hypothesis</b> (the "if" part) and break the <b>conclusion</b>. An example that doesn't fit the hypothesis tells you nothing about the statement.</p>
+    <p><b>Deductive reasoning</b> works the other way. It starts from facts already accepted (definitions, postulates and theorems) and uses logic to reach a conclusion that must be true. Proofs are deductive.</p>
+  </section>
+
+  <section aria-labelledby="cxp-h">
+    <h2 id="cxp-h">Practice: counterexamples</h2>
+    <div class="practice" id="cxp-prac">
+      <p class="big-q words" id="cxp-q"></p>
+      <div class="opt-list" role="group" aria-label="Your answer" id="cxp-ch"></div>
+      <div class="row"><button class="btn primary" id="cxp-check" type="button">Check</button><button class="btn" id="cxp-new" type="button">New conjecture</button><span class="hint" id="cxp-score" aria-live="polite"></span></div>
+      <p class="msg" id="cxp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="cd-h">
+    <h2 id="cd-h">Conditional statements</h2>
+    <p>A <b>conditional statement</b> has the form "if <i>p</i>, then <i>q</i>", written <span class="m"><i>p</i> → <i>q</i></span>. The part after "if" is the <b>hypothesis</b>, <i>p</i>. The part after "then" is the <b>conclusion</b>, <i>q</i>. "All right angles are congruent" is a conditional too: <i>if two angles are right angles, then they are congruent.</i></p>
+    <p>A conditional is <b>false</b> only when the hypothesis is true and the conclusion is false. That's exactly what a counterexample shows. The <b>negation</b> of <i>p</i>, written <span class="m">~<i>p</i></span>, means "not <i>p</i>".</p>
+    <h3>Four related statements</h3>
+    <p>Swap the parts, negate them, or both. Here are the four versions of <i>if an angle measures 30°, then it is acute</i>.</p>
+    <div class="pf-scroll"><table class="lt">
+      <thead><tr><th>Name</th><th>Form</th><th>Statement</th><th>True?</th></tr></thead>
+      <tbody>
+        <tr><td><b>Conditional</b></td><td class="m"><i>p</i> → <i>q</i></td><td>If an angle measures 30°, then it is acute.</td><td>True</td></tr>
+        <tr><td><b>Converse</b></td><td class="m"><i>q</i> → <i>p</i></td><td>If an angle is acute, then it measures 30°.</td><td>False: a 50° angle is acute</td></tr>
+        <tr><td><b>Inverse</b></td><td class="m">~<i>p</i> → ~<i>q</i></td><td>If an angle does not measure 30°, then it is not acute.</td><td>False: a 50° angle again</td></tr>
+        <tr><td><b>Contrapositive</b></td><td class="m">~<i>q</i> → ~<i>p</i></td><td>If an angle is not acute, then it does not measure 30°.</td><td>True</td></tr>
+      </tbody>
+    </table></div>
+    <div class="mid-grid" style="margin-top:16px">
+      <div class="card">
+        <h3 style="margin-top:0">Partners that agree</h3>
+        <p style="margin-top:0">A conditional and its <b>contrapositive</b> are always both true or both false. So are the <b>converse</b> and the <b>inverse</b>. Statements that always share a truth value are <b>logically equivalent</b>.</p>
+        <p>So if you know the conditional is true, you know the contrapositive is true. The converse is a separate question you have to check.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Biconditionals</h3>
+        <p style="margin-top:0">When a conditional <i>and</i> its converse are both true, combine them with "if and only if": <span class="m"><i>p</i> ↔ <i>q</i></span>.</p>
+        <p><i>An angle is a right angle if and only if it measures 90°.</i> Every good definition works both ways like this, so a definition can be used as a reason in either direction.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cvp-h">
+    <h2 id="cvp-h">Practice: conditionals</h2>
+    <div class="practice" id="cvp-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-cv="name" aria-pressed="true">Name the form</button><button type="button" class="choice" data-cv="build" aria-pressed="false">Find the form</button><button type="button" class="choice" data-cv="bi" aria-pressed="false">Biconditional?</button></div>
+      <p class="given" id="cvp-given"></p>
+      <p class="big-q words" id="cvp-q"></p>
+      <div id="cvp-a"></div>
+      <div class="row"><button class="btn primary" id="cvp-check" type="button">Check</button><button class="btn" id="cvp-new" type="button">New statement</button><span class="hint" id="cvp-score" aria-live="polite"></span></div>
+      <p class="msg" id="cvp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="lg-h">
+    <h2 id="lg-h">Laws of logic</h2>
+    <p>Two laws let you chain true statements together to reach new ones. Both assume the conditionals you start from are true.</p>
+    <div class="mid-grid">
+      <div class="card">
+        <h3 style="margin-top:0">Law of Detachment</h3>
+        <p style="margin-top:0">If <span class="m"><i>p</i> → <i>q</i></span> is true and <i>p</i> is true, then <i>q</i> is true.</p>
+        <p class="given"><b>True</b>If two angles are vertical angles, then they are congruent.</p>
+        <p class="given"><b>True</b>∠1 and ∠3 are vertical angles.</p>
+        <p class="given"><b>So</b>∠1 ≅ ∠3.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Law of Syllogism</h3>
+        <p style="margin-top:0">If <span class="m"><i>p</i> → <i>q</i></span> and <span class="m"><i>q</i> → <i>r</i></span> are true, then <span class="m"><i>p</i> → <i>r</i></span> is true. The conclusion of one has to be the hypothesis of the other.</p>
+        <p class="given"><b>True</b>If a figure is a square, then it is a rectangle.</p>
+        <p class="given"><b>True</b>If a figure is a rectangle, then its diagonals are congruent.</p>
+        <p class="given"><b>So</b>If a figure is a square, then its diagonals are congruent.</p>
+      </div>
+    </div>
+    <ul class="pitfalls box" style="margin-top:16px">
+      <li><b>Matching the conclusion proves nothing.</b><span>"If it's a square, it has four right angles" and "ABCD has four right angles" don't make ABCD a square. A rectangle has four right angles too. This mistake runs the conditional backwards, as if its converse were true.</span></li>
+      <li><b>Denying the hypothesis proves nothing either.</b><span>"If it snows, school closes" and "it isn't snowing" don't tell you school is open. It could close for another reason.</span></li>
+      <li><b>Syllogism needs a chain, not a shared ending.</b><span><i>p</i> → <i>q</i> and <i>r</i> → <i>q</i> both end at <i>q</i>, so nothing connects <i>p</i> to <i>r</i>.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="lgp-h">
+    <h2 id="lgp-h">Practice: laws of logic</h2>
+    <div class="practice" id="lgp-prac">
+      <p class="hint" style="margin-top:0">Assume both statements are true. What can you conclude?</p>
+      <div id="lgp-st"></div>
+      <div class="opt-list" role="group" aria-label="Your conclusion" id="lgp-ch"></div>
+      <div class="row"><button class="btn primary" id="lgp-check" type="button">Check</button><button class="btn" id="lgp-new" type="button">New pair</button><span class="hint" id="lgp-score" aria-live="polite"></span></div>
+      <p class="msg" id="lgp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pr-h">
+    <h2 id="pr-h">Reasons you can use in a proof</h2>
+    <p>Every line of a proof needs a reason, and a reason is one of four things: something <b>given</b>, a <b>definition</b>, a <b>postulate</b> (a rule accepted without proof), or a <b>theorem</b> (a rule that has already been proved). The algebra properties from Algebra 1 count too.</p>
+    <div class="mid-grid">
+      <div class="card">
+        <h3 style="margin-top:0">Properties of equality</h3>
+        <ul class="oo-list">
+          <li><b>Addition, Subtraction, Multiplication, Division</b><span>Do the same thing to both sides: if <i>a</i> = <i>b</i>, then <i>a</i> + <i>c</i> = <i>b</i> + <i>c</i>, and so on.</span></li>
+          <li><b>Substitution</b><span>If <i>a</i> = <i>b</i>, you can replace <i>a</i> with <i>b</i> in any expression or equation.</span></li>
+          <li><b>Reflexive</b><span><i>a</i> = <i>a</i>. Anything equals itself.</span></li>
+          <li><b>Symmetric</b><span>If <i>a</i> = <i>b</i>, then <i>b</i> = <i>a</i>. Swap the sides.</span></li>
+          <li><b>Transitive</b><span>If <i>a</i> = <i>b</i> and <i>b</i> = <i>c</i>, then <i>a</i> = <i>c</i>. Join a chain.</span></li>
+        </ul>
+        <p class="hint" style="margin-bottom:0">Reflexive, Symmetric and Transitive also hold for congruence: <span class="nt seg">AB</span> ≅ <span class="nt seg">AB</span>; if ∠1 ≅ ∠2, then ∠2 ≅ ∠1; and so on.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Definitions, postulates, theorems</h3>
+        <ul class="oo-list">
+          <li><b>Definition of congruent segments or angles</b><span>Congruent means equal measures. Use it to switch between ≅ (for figures) and = (for numbers).</span></li>
+          <li><b>Definition of midpoint, of angle bisector</b><span>Each makes two congruent pieces.</span></li>
+          <li><b>Definition of complementary, supplementary</b><span>Measures add to 90°, or to 180°.</span></li>
+          <li><b>Segment and Angle Addition Postulates</b><span>Pieces add up to the whole.</span></li>
+          <li><b>Linear Pair Postulate</b><span>Angles that form a linear pair are supplementary.</span></li>
+          <li><b>Vertical Angles Theorem</b><span>Vertical angles are congruent. It's proved on this page.</span></li>
+          <li><b>Congruent Supplements and Complements Theorems</b><span>Two angles supplementary (or complementary) to the same angle are congruent.</span></li>
+          <li><b>Right Angles Congruence Theorem</b><span>All right angles are congruent.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="aside">Segments and angles are <b>congruent</b> (≅); their lengths and measures are <b>equal</b> (=). Write <span class="nt seg">AB</span> ≅ <span class="nt seg">CD</span> or <i>AB</i> = <i>CD</i>, never <span class="nt seg">AB</span> = <span class="nt seg">CD</span>. Moving between the two takes the definition of congruence as the reason.</p>
+  </section>
+
+  <section aria-labelledby="pmp-h">
+    <h2 id="pmp-h">Practice: name the reason</h2>
+    <div class="practice" id="pmp-prac">
+      <p class="hint" style="margin-top:0">Which property, definition, postulate or theorem justifies this statement?</p>
+      <p class="big-q" id="pmp-q"></p>
+      <div class="opt-list" role="group" aria-label="Your reason" id="pmp-ch"></div>
+      <div class="row"><button class="btn primary" id="pmp-check" type="button">Check</button><button class="btn" id="pmp-new" type="button">New statement</button><span class="hint" id="pmp-score" aria-live="polite"></span></div>
+      <p class="msg" id="pmp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="gp-h">
+    <h2 id="gp-h">Two-column proofs in geometry</h2>
+    <p>A geometry proof works like the algebra proofs from Algebra 1: statements on the left, reasons on the right, starting from the Given and ending at the Prove. Mark the figure as you go: tick marks for congruent segments, arcs for congruent angles.</p>
+    <div class="pf-cards">
+      <article class="card">
+        <h3>Adding the same piece</h3>
+        <div class="pr-fig" id="pf1-fig"></div>
+        <p class="given"><b>Given</b><i>AB</i> = <i>CD</i></p>
+        <p class="given"><b>Prove</b><i>AC</i> = <i>BD</i></p>
+        <div class="pf-scroll"><table class="pf">
+          <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+          <tbody>
+            <tr><td>1.</td><td><i>AB</i> = <i>CD</i></td><td>Given</td></tr>
+            <tr><td>2.</td><td><i>BC</i> = <i>BC</i></td><td>Reflexive Property of Equality</td></tr>
+            <tr><td>3.</td><td><i>AB</i> + <i>BC</i> = <i>CD</i> + <i>BC</i></td><td>Addition Property of Equality</td></tr>
+            <tr><td>4.</td><td><i>AB</i> + <i>BC</i> = <i>AC</i> and <i>BC</i> + <i>CD</i> = <i>BD</i></td><td>Segment Addition Postulate</td></tr>
+            <tr><td>5.</td><td><i>AC</i> = <i>BD</i></td><td>Substitution Property of Equality</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">Line 3 adds <i>BC</i> to both sides. Line 4 recognizes each sum as a whole segment, and line 5 swaps those wholes into line 3.</p>
+      </article>
+      <article class="card">
+        <h3>Vertical Angles Theorem</h3>
+        <div class="pr-fig" id="pf2-fig"></div>
+        <p class="given"><b>Given</b>∠1 and ∠3 are vertical angles.</p>
+        <p class="given"><b>Prove</b>∠1 ≅ ∠3</p>
+        <div class="pf-scroll"><table class="pf">
+          <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+          <tbody>
+            <tr><td>1.</td><td>∠1 and ∠3 are vertical angles.</td><td>Given</td></tr>
+            <tr><td>2.</td><td>∠1 and ∠2 form a linear pair, and so do ∠2 and ∠3.</td><td>Definition of linear pair</td></tr>
+            <tr><td>3.</td><td>∠1 and ∠2 are supplementary, and so are ∠2 and ∠3.</td><td>Linear Pair Postulate</td></tr>
+            <tr><td>4.</td><td>m∠1 + m∠2 = 180° and m∠2 + m∠3 = 180°</td><td>Definition of supplementary angles</td></tr>
+            <tr><td>5.</td><td>m∠1 + m∠2 = m∠2 + m∠3</td><td>Substitution Property of Equality</td></tr>
+            <tr><td>6.</td><td>m∠1 = m∠3</td><td>Subtraction Property of Equality</td></tr>
+            <tr><td>7.</td><td>∠1 ≅ ∠3</td><td>Definition of congruent angles</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">Now that it's proved, "Vertical Angles Theorem" can be the reason for one line in later proofs.</p>
+      </article>
+    </div>
+    <h3>Using a theorem to solve for <i>x</i></h3>
+    <p>∠1 and ∠3 are vertical angles with <span class="m">m∠1 = 5<i>x</i> − 12</span> and <span class="m">m∠3 = 3<i>x</i> + 20</span>. The Vertical Angles Theorem makes them congruent, so their measures are equal.</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1">m∠1</span><span class="bs-rel" style="grid-area:1/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:1/5/span 1/span 1">m∠3</span><span class="bs-note" style="grid-area:1/8/span 1/span 1">Vertical Angles Theorem and definition of congruent angles</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">5<i>x</i></span><span class="bs-l" style="grid-area:2/3/span 1/span 1">− 12</span><span class="bs-rel" style="grid-area:2/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:2/5/span 1/span 1">3<i>x</i></span><span class="bs-l" style="grid-area:2/6/span 1/span 1">+ 20</span><span class="bs-note" style="grid-area:2/8/span 1/span 1">substitute the expressions</span><span class="bs-op bs-r" style="grid-area:3/2/span 1/span 1">− 3<i>x</i></span><span class="bs-op bs-r" style="grid-area:3/5/span 1/span 1">− 3<i>x</i></span><span class="bs-note" style="grid-area:3/8/span 1/span 1">subtract 3<i>x</i> from both sides</span><span class="bs-rule" style="grid-area:4/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:4/5/span 1/span 2"></span><span class="bs-r" style="grid-area:5/2/span 1/span 1">2<i>x</i></span><span class="bs-l" style="grid-area:5/3/span 1/span 1">− 12</span><span class="bs-rel" style="grid-area:5/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:5/5/span 1/span 1">20</span><span class="bs-op bs-l" style="grid-area:6/3/span 1/span 1">+ 12</span><span class="bs-op bs-r" style="grid-area:6/5/span 1/span 1">+ 12</span><span class="bs-note" style="grid-area:6/8/span 1/span 1">add 12 to both sides</span><span class="bs-rule" style="grid-area:7/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:7/5/span 1/span 2"></span><span class="bs-r" style="grid-area:8/2/span 1/span 1">2<i>x</i></span><span class="bs-rel" style="grid-area:8/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:8/5/span 1/span 1">32</span><span class="bs-r" style="grid-area:9/1/span 1/span 3"><span class="bs-fr"><span>2<i>x</i></span><span class="bs-d">2</span></span></span><span class="bs-rel" style="grid-area:9/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:9/5/span 1/span 3"><span class="bs-fr"><span>32</span><span class="bs-d">2</span></span></span><span class="bs-note" style="grid-area:9/8/span 1/span 1">divide both sides by 2</span><span class="bs-r" style="grid-area:10/2/span 1/span 1"><i>x</i></span><span class="bs-rel" style="grid-area:10/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:10/5/span 1/span 1">16</span><span class="bs-wide" style="grid-area:11/1/span 1/-1"><span class="bs-t">m∠1 = 5(16) − 12 = <b>68°</b>. Check: m∠3 = 3(16) + 20 = 68° ✓</span></span></div></div>
+  </section>
+
+  <section aria-labelledby="pf-h">
+    <h2 id="pf-h">Practice: two-column proofs</h2>
+    <div class="practice pf-prac" id="pf-prac">
+      <p class="hint" style="margin-top:0">Choose the reason for every line, then check.</p>
+      <div class="pr-fig" id="pf-fig"></div>
+      <div id="pf-gp"></div>
+      <div class="pf-scroll"><table class="pf" id="pf-table">
+        <thead><tr><th></th><th>Statements</th><th>Reasons</th></tr></thead>
+        <tbody id="pf-body"></tbody>
+      </table></div>
+      <div class="row"><button class="btn primary" id="pf-check" type="button">Check</button><button class="btn" id="pf-new" type="button">New proof</button><span class="hint" id="pf-score" aria-live="polite"></span></div>
+      <p class="msg" id="pf-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Proof Builder">
+    <p>Ready to write one from scratch? The Proof Builder sets up a blank Statements and Reasons chart you can fill in and print.</p>
+    <a class="btn-link" href="proof-builder.html">Open the Proof Builder →</a>
+  </section>
+
+  <!--unitnav--><nav class="unit-pager subj-geometry" aria-label="More units"><a class="up-prev" href="constructions.html" rel="prev"><span class="up-lbl">← Previous</span><span class="up-name">Constructions</span></a><a class="up-next" href="proof-builder.html" rel="next"><span class="up-lbl">Next →</span><span class="up-name">Proof Builder</span></a></nav><!--/unitnav-->
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <span class="foot-links"><a href="index.html">All tools</a> · <a href="index.html#contact">Contact</a></span>
+  </footer>
+</div>
+
+<script>
+window.G = (() => {
+  const f = n => +(+n).toFixed(1);
+  const at = (o, r, deg) => { const t = deg * Math.PI / 180; return [o[0] + r * Math.cos(t), o[1] - r * Math.sin(t)]; };
+  const mathAngle = (from, to) => Math.atan2(-(to[1] - from[1]), to[0] - from[0]) * 180 / Math.PI;
+  const norm = d => ((d % 360) + 360) % 360;
+  const L = (a, b, c = "ln") => `<line class="${c}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`;
+  const D = (a, c = "", r = 3.2) => `<circle class="dot${c ? " " + c : ""}" cx="${f(a[0])}" cy="${f(a[1])}" r="${r}"/>`;
+  const sv = s => String(s).replace(/<i>(.*?)<\/i>/g, '<tspan font-style="italic">$1</tspan>').replace(/<sup>(.*?)<\/sup>/g, '<tspan baseline-shift="super" font-size="70%">$1</tspan>').replace(/<sub>(.*?)<\/sub>/g, '<tspan baseline-shift="sub" font-size="70%">$1</tspan>');
+  const T = (a, s, c = "") => `<text${c ? ` class="${c}"` : ""} x="${f(a[0])}" y="${f(a[1])}" text-anchor="middle" dominant-baseline="central">${sv(s)}</text>`;
+  const Arc = (o, r, d1, d2, c) => { const m = norm(d2 - d1), a = at(o, r, d1), b = at(o, r, d2);
+    return `<path class="${c}" d="M${f(a[0])} ${f(a[1])} A${r} ${r} 0 ${m > 180 ? 1 : 0} 0 ${f(b[0])} ${f(b[1])}"/>`; };
+  const angleSpan = (v, p, q) => { let a1 = mathAngle(v, p), a2 = mathAngle(v, q); if (norm(a2 - a1) > 180) [a1, a2] = [a2, a1]; return [a1, a1 + norm(a2 - a1)]; };
+  const AM = (v, p, q, r = 16, c = "am") => { const [a1, a2] = angleSpan(v, p, q); return Arc(v, r, a1, a2, c); };
+  const mid = (v, p, q, r) => { const [a1, a2] = angleSpan(v, p, q); return at(v, r, (a1 + a2) / 2); };   // point inside the angle, for labels
+  const RM = (v, p, q, s = 9) => { const u = [p[0] - v[0], p[1] - v[1]], w = [q[0] - v[0], q[1] - v[1]], lu = Math.hypot(...u), lw = Math.hypot(...w);
+    const a = [v[0] + u[0] / lu * s, v[1] + u[1] / lu * s], b = [v[0] + w[0] / lw * s, v[1] + w[1] / lw * s];
+    return `<path class="rm" d="M${f(a[0])} ${f(a[1])} L${f(a[0] + b[0] - v[0])} ${f(a[1] + b[1] - v[1])} L${f(b[0])} ${f(b[1])}"/>`; };
+  const TK = (a, b, k = 1) => { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1] * 7, u[0] * 7];
+    let s = ""; for (let i = 0; i < k; i++) { const off = (i - (k - 1) / 2) * 5, c = [m[0] + u[0] * off, m[1] + u[1] * off]; s += L([c[0] - n[0], c[1] - n[1]], [c[0] + n[0], c[1] + n[1]], "tk"); } return s; };
+  const ARW = (from, to, s = 9) => { const d = [to[0] - from[0], to[1] - from[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1], u[0]];
+    const b = [to[0] - u[0] * s, to[1] - u[1] * s]; return `<path class="arw" d="M${f(to[0])} ${f(to[1])} L${f(b[0] + n[0] * s * 0.45)} ${f(b[1] + n[1] * s * 0.45)} L${f(b[0] - n[0] * s * 0.45)} ${f(b[1] - n[1] * s * 0.45)} Z"/>`; };
+  const poly = (pts, c) => `<polygon class="${c}" points="${pts.map(p => f(p[0]) + "," + f(p[1])).join(" ")}"/>`;
+  const svg = (vb, inner, label, cls = "fig") => `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${label}">${inner}</svg>`;
+  const off = (a, b, d) => { const v = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...v); return [(a[0] + b[0]) / 2 - v[1] / l * d, (a[1] + b[1]) / 2 + v[0] / l * d]; };   // label beside a segment
+  // coordinate grid: returns {s, X, Y, P}
+  const grid = (x0, x1, y0, y1, u = 22, opt = {}) => {
+    const pad = 14, W = (x1 - x0) * u + 2 * pad, H = (y1 - y0) * u + 2 * pad, X = x => pad + (x - x0) * u, Y = y => pad + (y1 - y) * u;
+    let s = "";
+    for (let x = x0; x <= x1; x++) s += `<line class="gg${x === 0 ? " ax" : ""}" x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}"/>`;
+    for (let y = y0; y <= y1; y++) s += `<line class="gg${y === 0 ? " ax" : ""}" x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}"/>`;
+    const st = opt.step || 2;
+    if (opt.nums !== false) {
+      for (let x = Math.ceil(x0 / st) * st; x <= x1; x += st) if (x) s += `<text class="gn" x="${X(x)}" y="${Math.min(Math.max(Y(0) + 11, Y(y1) + 8), Y(y0) - 4)}" text-anchor="middle" dominant-baseline="central">${x < 0 ? "−" + -x : x}</text>`;
+      for (let y = Math.ceil(y0 / st) * st; y <= y1; y += st) if (y) s += `<text class="gn" x="${Math.max(Math.min(X(0) - 5, X(x1) - 4), X(x0) + 10)}" y="${Y(y)}" text-anchor="end" dominant-baseline="central">${y < 0 ? "−" + -y : y}</text>`;
+    }
+    return { s, X, Y, P: p => [X(p[0]), Y(p[1])], W, H, vb: `0 0 ${W} ${H}` };
+  };
+  return { sv, f, at, norm, mathAngle, L, D, T, Arc, AM, mid, RM, TK, ARW, poly, svg, off, grid };
+})();
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const say = (el, cls, html) => { el.className = "msg " + cls; el.innerHTML = html; el.hidden = false; };
+  const ng = n => n < 0 ? "−" + -n : String(n);
+  const score = (id, r, t) => { $(id).textContent = `${r} of ${t} right`; };
+  const modeChips = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(sel).forEach(x => x.setAttribute("aria-pressed", String(x === b))); fn(b);
+  }));
+  const X = "<i>x</i>";
+  const sg = s => `<span class="nt seg">${s}</span>`, ry = s => `<span class="nt ray">${s}</span>`, it = s => `<i>${s}</i>`;
+  const { L, D, T, AM, TK, ARW, svg, at } = G;
+  // a group of answer buttons; returns a getter for the picked value
+  const choices = (box, items, cls = "") => {
+    let picked = null;
+    $(box).innerHTML = items.map((t, i) => `<button type="button" class="choice${cls}" data-i="${i}" aria-pressed="false">${t}</button>`).join("");
+    $(box).querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => {
+      picked = +b.dataset.i; $(box).querySelectorAll(".choice").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    }));
+    return () => picked;
+  };
+
+  /* ---------- figures ---------- */
+  const segFig = (names, ticks, label) => {
+    const xs = [25, 115, 205, 295].slice(0, names.length), y = 34;
+    if (names.length === 3) xs.splice(0, 3, 25, 160, 295);
+    let s = L([xs[0], y], [xs[xs.length - 1], y], "ln2");
+    ticks.forEach(([i, j, k]) => { s += TK([xs[i], y], [xs[j], y], k); });
+    xs.forEach((x, i) => { s += D([x, y]) + T([x, y + 18], names[i]); });
+    return svg("0 0 320 62", s, label);
+  };
+  const cross = (labels, label, th = 35) => {
+    const O = [160, 95], r = 120, p = [at(O, r, th), at(O, r, 180), at(O, r, 180 + th), at(O, r, 0)];
+    let s = L(p[0], p[2], "ln2") + L(p[1], p[3], "ln2") + ARW(O, p[0]) + ARW(O, p[1]) + ARW(O, p[2]) + ARW(O, p[3]) + D(O);
+    const mids = [th / 2, (th + 180) / 2, 180 + th / 2, (180 + th + 360) / 2];
+    labels.forEach((t, i) => { if (t) s += T(at(O, i % 2 ? 40 : 58, mids[i]), t); });
+    return svg("0 0 320 190", s, label);
+  };
+  const bisFig = () => {
+    const B = [40, 160], A = at(B, 230, 0), C = at(B, 200, 64), Dp = at(B, 220, 32);
+    let s = L(B, A, "ln2") + L(B, C, "ln2") + L(B, Dp, "lb") + ARW(B, A) + ARW(B, C) + ARW(B, Dp);
+    s += AM(B, A, Dp, 42, "am") + AM(B, Dp, C, 42, "am2") + D(B);
+    s += T([B[0] - 4, B[1] + 16], "B") + T([A[0] - 8, A[1] + 16], "A") + T([C[0] - 14, C[1] + 2], "C") + T([Dp[0] + 4, Dp[1] - 14], "D");
+    return svg("0 0 290 185", s, "Angle ABC with ray BD splitting it into two congruent angles, ABD and DBC.");
+  };
+  $("pf1-fig").innerHTML = segFig(["A", "B", "C", "D"], [[0, 1, 1], [2, 3, 1]], "Points A, B, C and D on a segment in that order. AB and CD have matching tick marks.");
+  $("pf2-fig").innerHTML = cross(["1", "2", "3", "4"], "Two lines crossing, making angles 1, 2, 3 and 4 in order around the point. Angles 1 and 3 are vertical angles.");
+
+  /* ---------- practice: counterexamples ---------- */
+  // options: [text, fits hypothesis, conclusion holds, why]
+  const CX = [
+    { c: "The square of any number is greater than the number.", o: [["3", 1, 1, "3² = 9, and 9 &gt; 3"], ["½", 1, 0, "(½)² = ¼, and ¼ is less than ½"], ["5", 1, 1, "5² = 25, and 25 &gt; 5"], ["10", 1, 1, "10² = 100, and 100 &gt; 10"]] },
+    { c: "If a number is divisible by 2, then it is divisible by 4.", o: [["8", 1, 1, "8 is divisible by 2 and by 4"], ["6", 1, 0, "6 is divisible by 2 but not by 4"], ["9", 0, 0, "9 isn't divisible by 2"], ["12", 1, 1, "12 is divisible by 2 and by 4"]] },
+    { c: "Every prime number is odd.", o: [["3", 1, 1, "3 is prime and odd"], ["2", 1, 0, "2 is prime and even"], ["9", 0, 1, "9 isn't prime (9 = 3 · 3)"], ["7", 1, 1, "7 is prime and odd"]] },
+    { c: "The sum of two numbers is always greater than each of the numbers.", o: [["3 and 4", 1, 1, "3 + 4 = 7, greater than both"], ["−2 and 5", 1, 0, "−2 + 5 = 3, which is less than 5"], ["5 and 6", 1, 1, "5 + 6 = 11, greater than both"], ["1 and 1", 1, 1, "1 + 1 = 2, greater than 1"]] },
+    { c: "If two angles are supplementary, then one of them is obtuse.", o: [["120° and 60°", 1, 1, "they add to 180°, and 120° is obtuse"], ["90° and 90°", 1, 0, "they add to 180°, and neither is obtuse"], ["50° and 40°", 0, 0, "50° + 40° = 90°, so they aren't supplementary"], ["100° and 80°", 1, 1, "they add to 180°, and 100° is obtuse"]] },
+    { c: `If ${X}<sup>2</sup> = 25, then ${X} = 5.`, o: [[`${X} = 5`, 1, 1, "5² = 25 and the conclusion holds"], [`${X} = −5`, 1, 0, "(−5)² = 25, but −5 isn't 5"], [`${X} = 25`, 0, 0, "25² = 625, not 25"], [`${X} = 0`, 0, 0, "0² = 0, not 25"]] },
+    { c: "If a quadrilateral has four right angles, then it is a square.", o: [["a square with sides of 4", 1, 1, "it has four right angles and it is a square"], ["a 3-by-5 rectangle", 1, 0, "it has four right angles but its sides aren't all equal"], ["a rhombus with a 60° angle", 0, 0, "its angles aren't right angles"], ["a trapezoid", 0, 0, "a trapezoid doesn't have four right angles"]] },
+    { c: "The product of two numbers is always greater than each of the numbers.", o: [["2 and 3", 1, 1, "2 · 3 = 6, greater than both"], ["3 and ½", 1, 0, "3 · ½ = 1.5, which is less than 3"], ["4 and 5", 1, 1, "4 · 5 = 20, greater than both"], ["6 and 7", 1, 1, "6 · 7 = 42, greater than both"]] },
+    { c: "If two angles are congruent, then they are vertical angles.", o: [["the two angles across from each other where two lines cross", 1, 1, "they're congruent and they are vertical angles"], ["two right angles in different corners of a page", 1, 0, "they're congruent, but they don't share a vertex"], ["a 30° angle and a 60° angle", 0, 0, "30° and 60° aren't congruent"], ["a 40° angle and a 140° angle that form a linear pair", 0, 0, "40° and 140° aren't congruent"]] },
+    { c: "If two lines do not intersect, then they are parallel.", o: [["two lines in the same plane that never meet", 1, 1, "lines in one plane that never meet are parallel"], ["two edges of a box that point in different directions and never meet", 1, 0, "they never meet, but they aren't in one plane, so they're skew, not parallel"], ["two lines that cross at one point", 0, 0, "those lines do intersect"], ["two lines that meet at a right angle", 0, 0, "those lines do intersect"]] },
+    { c: "If a number is divisible by 3, then it is odd.", o: [["9", 1, 1, "9 is divisible by 3 and odd"], ["12", 1, 0, "12 is divisible by 3 but even"], ["10", 0, 0, "10 isn't divisible by 3"], ["15", 1, 1, "15 is divisible by 3 and odd"]] },
+  ];
+  let cx, cxPick, cxLast = -1, cxR = 0, cxT = 0;
+  function cxNew() {
+    let i; do { i = rnd(0, CX.length - 1); } while (i === cxLast); cxLast = i;
+    cx = { c: CX[i].c, o: shuffle(CX[i].o) };
+    $("cxp-q").innerHTML = `Conjecture: ${cx.c} Which one is a counterexample?`;
+    cxPick = choices("cxp-ch", cx.o.map(o => o[0]));
+    $("cxp-r").hidden = true;
+  }
+  $("cxp-check").addEventListener("click", () => {
+    const r = $("cxp-r"), p = cxPick();
+    if (p === null) { say(r, "info", "Choose an answer first."); return; }
+    cxT++;
+    const [t, h, c, why] = cx.o[p];
+    if (h && !c) { cxR++; say(r, "ok", `Right: ${why}. It fits the hypothesis and breaks the conclusion, so the conjecture is false.`); }
+    else if (!h) say(r, "no", `That one doesn't fit the hypothesis: ${why}. A counterexample has to make the "if" part true, or it says nothing about the statement.`);
+    else say(r, "no", `That example agrees with the conjecture: ${why}. A counterexample has to make the conclusion false.`);
+    score("cxp-score", cxR, cxT);
+  });
+  $("cxp-new").addEventListener("click", cxNew);
+  cxNew();
+
+  /* ---------- practice: conditionals ---------- */
+  const FORMS = ["Conditional", "Converse", "Inverse", "Contrapositive"];
+  // f: [conditional, converse, inverse, contrapositive]; cT/vT: conditional and converse true?; ce: counterexample to whichever is false; b: biconditional
+  const CV = [
+    { f: ["If an angle measures 90°, then it is a right angle.", "If an angle is a right angle, then it measures 90°.", "If an angle does not measure 90°, then it is not a right angle.", "If an angle is not a right angle, then it does not measure 90°."], cT: 1, vT: 1, b: "An angle is a right angle if and only if it measures 90°." },
+    { f: ["If two angles are vertical angles, then they are congruent.", "If two angles are congruent, then they are vertical angles.", "If two angles are not vertical angles, then they are not congruent.", "If two angles are not congruent, then they are not vertical angles."], cT: 1, vT: 0, ce: "two right angles in different corners of a page are congruent but not vertical angles" },
+    { f: ["If a number is divisible by 10, then it is divisible by 5.", "If a number is divisible by 5, then it is divisible by 10.", "If a number is not divisible by 10, then it is not divisible by 5.", "If a number is not divisible by 5, then it is not divisible by 10."], cT: 1, vT: 0, ce: "15 is divisible by 5 but not by 10" },
+    { f: [`If ${X} = 4, then ${X}<sup>2</sup> = 16.`, `If ${X}<sup>2</sup> = 16, then ${X} = 4.`, `If ${X} ≠ 4, then ${X}<sup>2</sup> ≠ 16.`, `If ${X}<sup>2</sup> ≠ 16, then ${X} ≠ 4.`], cT: 1, vT: 0, ce: `${X} = −4 makes ${X}<sup>2</sup> = 16 without ${X} being 4` },
+    { f: ["If two lines are perpendicular, then they intersect to form right angles.", "If two lines intersect to form right angles, then they are perpendicular.", "If two lines are not perpendicular, then they do not intersect to form right angles.", "If two lines do not intersect to form right angles, then they are not perpendicular."], cT: 1, vT: 1, b: "Two lines are perpendicular if and only if they intersect to form right angles." },
+    { f: [`If <i>M</i> is the midpoint of ${sg("AB")}, then <i>AM</i> = <i>MB</i>.`, `If <i>AM</i> = <i>MB</i>, then <i>M</i> is the midpoint of ${sg("AB")}.`, `If <i>M</i> is not the midpoint of ${sg("AB")}, then <i>AM</i> ≠ <i>MB</i>.`, `If <i>AM</i> ≠ <i>MB</i>, then <i>M</i> is not the midpoint of ${sg("AB")}.`], cT: 1, vT: 0, ce: `<i>M</i> could sit above ${sg("AB")}, the same distance from <i>A</i> and <i>B</i>, without being on the segment at all` },
+    { f: ["If a polygon is a triangle, then it has exactly three sides.", "If a polygon has exactly three sides, then it is a triangle.", "If a polygon is not a triangle, then it does not have exactly three sides.", "If a polygon does not have exactly three sides, then it is not a triangle."], cT: 1, vT: 1, b: "A polygon is a triangle if and only if it has exactly three sides." },
+    { f: ["If two angles form a linear pair, then they are supplementary.", "If two angles are supplementary, then they form a linear pair.", "If two angles do not form a linear pair, then they are not supplementary.", "If two angles are not supplementary, then they do not form a linear pair."], cT: 1, vT: 0, ce: "a 120° angle and a 60° angle in different parts of a figure are supplementary but don't form a linear pair" },
+    { f: ["If a quadrilateral is a square, then it is a rectangle.", "If a quadrilateral is a rectangle, then it is a square.", "If a quadrilateral is not a square, then it is not a rectangle.", "If a quadrilateral is not a rectangle, then it is not a square."], cT: 1, vT: 0, ce: "a 3-by-5 rectangle is not a square" },
+    { f: ["If an angle is acute, then it measures 45°.", "If an angle measures 45°, then it is acute.", "If an angle is not acute, then it does not measure 45°.", "If an angle does not measure 45°, then it is not acute."], cT: 0, vT: 1, ce: "a 30° angle is acute but doesn't measure 45°" },
+    { f: [`If ${X} &gt; 5, then ${X} &gt; 3.`, `If ${X} &gt; 3, then ${X} &gt; 5.`, `If ${X} ≤ 5, then ${X} ≤ 3.`, `If ${X} ≤ 3, then ${X} ≤ 5.`], cT: 1, vT: 0, ce: `${X} = 4 is greater than 3 but not greater than 5` },
+    { f: ["If two angles are complementary, then both are acute.", "If two angles are both acute, then they are complementary.", "If two angles are not complementary, then they are not both acute.", "If two angles are not both acute, then they are not complementary."], cT: 1, vT: 0, ce: "40° and 30° are both acute, but they add to 70°, not 90°" },
+    { f: ["If a number is even, then it is divisible by 4.", "If a number is divisible by 4, then it is even.", "If a number is not even, then it is not divisible by 4.", "If a number is not divisible by 4, then it is not even."], cT: 0, vT: 1, ce: "6 is even but not divisible by 4" },
+    { f: ["If a triangle has three congruent sides, then it is equilateral.", "If a triangle is equilateral, then it has three congruent sides.", "If a triangle does not have three congruent sides, then it is not equilateral.", "If a triangle is not equilateral, then it does not have three congruent sides."], cT: 1, vT: 1, b: "A triangle is equilateral if and only if it has three congruent sides." },
+  ];
+  const truth = (e, k) => k === 0 || k === 3 ? e.cT : e.vT;
+  const TF = b => b ? "true" : "false";
+  let cv, cvMode = "name", cvLast = -1, cvR = 0, cvT = 0, cvForm, cvTruth, cvOpt;
+  function cvNew() {
+    let i; do { i = rnd(0, CV.length - 1); } while (i === cvLast || (cvMode === "bi" && i === cvLast)); cvLast = i;
+    const e = CV[i];
+    cv = { e, k: rnd(1, 3) };
+    $("cvp-given").innerHTML = `<b>Conditional</b>${e.f[0]}`;
+    if (cvMode === "name") {
+      $("cvp-q").innerHTML = `“${e.f[cv.k]}”<br>Which form of the conditional is this, and is it true?`;
+      $("cvp-a").innerHTML = `<div class="chips-row" role="group" aria-label="Form"><span class="lbl-s">Form</span><span id="cvp-f"></span></div><div class="chips-row" role="group" aria-label="True or false"><span class="lbl-s">It is</span><span id="cvp-t"></span></div>`;
+      cvForm = choices("cvp-f", FORMS.slice(1)); cvTruth = choices("cvp-t", ["True", "False"]);
+    } else if (cvMode === "build") {
+      cv.order = shuffle([0, 1, 2, 3]);
+      $("cvp-q").innerHTML = `Which statement is the <b>${FORMS[cv.k].toLowerCase()}</b>?`;
+      $("cvp-a").innerHTML = `<div class="opt-list" role="group" aria-label="Statements" id="cvp-o"></div>`;
+      cvOpt = choices("cvp-o", cv.order.map(k => e.f[k]));
+    } else {
+      $("cvp-q").innerHTML = "Can this conditional be written as a true biconditional?";
+      $("cvp-a").innerHTML = `<div class="chips-row" role="group" aria-label="Your answer" id="cvp-b"></div>`;
+      cvOpt = choices("cvp-b", ["Yes", "No"]);
+    }
+    $("cvp-r").hidden = true;
+  }
+  const formHint = k => ({ 1: "A converse swaps the hypothesis and conclusion, with no negating.", 2: "An inverse keeps the order and negates both parts.", 3: "A contrapositive swaps the two parts and negates both." })[k];
+  modeChips("#cvp-prac [data-cv]", b => { cvMode = b.dataset.cv; cvNew(); });
+  $("cvp-check").addEventListener("click", () => {
+    const r = $("cvp-r"), e = cv.e;
+    if (cvMode === "name") {
+      const f = cvForm(), t = cvTruth();
+      if (f === null || t === null) { say(r, "info", "Choose a form and true or false."); return; }
+      cvT++;
+      const okF = f + 1 === cv.k, tv = truth(e, cv.k), okT = (t === 0) === !!tv;
+      if (okF && okT) { cvR++; say(r, "ok", `Right: it's the ${FORMS[cv.k].toLowerCase()}, and it's ${TF(tv)}.${tv ? "" : ` For example, ${e.ce}.`}`); }
+      else if (!okF) say(r, "no", `Not the ${FORMS[f + 1].toLowerCase()}: ${formHint(f + 1).replace(/^An? \w+ /, "that form ")} Compare this statement with the conditional. Are the two parts in the same order or swapped? Are they negated?`);
+      else say(r, "no", `The form is right. For true or false: ${cv.k === 3 ? `a contrapositive always agrees with the conditional. Is the conditional true?` : `the ${FORMS[cv.k].toLowerCase()} doesn't have to agree with the conditional. Look for a counterexample: a case that fits its "if" part but not its "then" part.`}`);
+    } else if (cvMode === "build") {
+      const p = cvOpt();
+      if (p === null) { say(r, "info", "Choose a statement first."); return; }
+      cvT++;
+      const got = cv.order[p];
+      if (got === cv.k) { cvR++; say(r, "ok", `Right. ${formHint(cv.k)}`); }
+      else say(r, "no", `That one is the ${FORMS[got].toLowerCase()}. ${formHint(cv.k)}`);
+    } else {
+      const p = cvOpt();
+      if (p === null) { say(r, "info", "Choose yes or no first."); return; }
+      cvT++;
+      const yes = !!(e.cT && e.vT);
+      if ((p === 0) === yes) { cvR++; say(r, "ok", yes ? `Right: the conditional and its converse are both true, so “${e.b}”` : `Right: ${!e.cT ? "the conditional itself is false" : "the converse is false"}. For example, ${e.ce}.`); }
+      else if (yes) say(r, "no", `Write the converse: “${e.f[1]}” Can you find any case that fits its hypothesis but not its conclusion? If not, both directions are true.`);
+      else say(r, "no", `A biconditional needs the conditional and its converse both to be true. Check each one: “${e.f[0]}” and “${e.f[1]}”`);
+    }
+    score("cvp-score", cvR, cvT);
+  });
+  $("cvp-new").addEventListener("click", cvNew);
+  cvNew();
+
+  /* ---------- practice: laws of logic ---------- */
+  const NONE = "No valid conclusion";
+  // o: [text, correct, hint if picked wrongly]; w: explanation once right
+  const LG = [
+    { s: ["If two angles form a linear pair, then they are supplementary.", "∠1 and ∠2 form a linear pair."], o: [["∠1 and ∠2 are supplementary.", 1], ["∠1 and ∠2 are congruent.", 0, "A linear pair is only congruent when both angles are 90°. The first statement promises something else."], ["∠1 and ∠2 are vertical angles.", 0, "Neither statement mentions vertical angles."], [NONE, 0, "The second statement matches the hypothesis of the first exactly. What does the first statement promise then?"]], w: "The second statement makes the hypothesis true, so the Law of Detachment gives the conclusion." },
+    { s: ["If a quadrilateral is a square, then it has four right angles.", "Quadrilateral <i>ABCD</i> has four right angles."], o: [[NONE, 1], ["<i>ABCD</i> is a square.", 0, "That runs the conditional backwards. The second statement matches the conclusion, not the hypothesis, and a rectangle has four right angles too."], ["<i>ABCD</i> is not a square.", 0, "Nothing rules out a square. A square has four right angles."], ["<i>ABCD</i> has four congruent sides.", 0, "A 3-by-5 rectangle has four right angles without congruent sides."]], w: "The second statement matches the conclusion, not the hypothesis, so detachment doesn't apply. <i>ABCD</i> could be a square or any other rectangle." },
+    { s: ["If a figure is a square, then it is a rhombus.", "If a figure is a rhombus, then its diagonals are perpendicular."], o: [["If a figure is a square, then its diagonals are perpendicular.", 1], ["If a figure's diagonals are perpendicular, then it is a square.", 0, "That's the right chain written backwards. Start from the hypothesis of the first statement."], ["If a figure is a rhombus, then it is a square.", 0, "That's the converse of the first statement, which isn't given (and isn't true)."], [NONE, 0, "The conclusion of the first statement is the hypothesis of the second. That's a chain."]], w: "The conclusion of the first is the hypothesis of the second, so the Law of Syllogism joins the two ends." },
+    { s: ["If an angle is a right angle, then it is not obtuse.", "If an angle is acute, then it is not obtuse."], o: [[NONE, 1], ["If an angle is a right angle, then it is acute.", 0, "Both statements end at “not obtuse”. Syllogism needs the conclusion of one to be the hypothesis of the other."], ["If an angle is acute, then it is a right angle.", 0, "Both statements end at the same place, so nothing connects their hypotheses."], ["If an angle is not obtuse, then it is acute.", 0, "That's the converse of the second statement, which isn't given. A right angle isn't obtuse and isn't acute."]], w: "Both statements share a conclusion, not a link in a chain, so the Law of Syllogism doesn't apply." },
+    { s: ["If it snows, then school is closed.", "It is not snowing today."], o: [[NONE, 1], ["School is open today.", 0, "School could close for some other reason. The second statement denies the hypothesis, and that tells you nothing."], ["School is closed today.", 0, "The hypothesis isn't true today, so the conditional promises nothing."], ["It will snow tomorrow.", 0, "Neither statement says anything about tomorrow."]], w: "The second statement denies the hypothesis. A conditional says nothing about what happens when its hypothesis is false." },
+    { s: [`If <i>M</i> is the midpoint of ${sg("AB")}, then <i>AM</i> = <i>MB</i>.`, `<i>M</i> is the midpoint of ${sg("AB")}.`], o: [["<i>AM</i> = <i>MB</i>", 1], ["<i>AB</i> = <i>AM</i>", 0, "<i>AM</i> is only half of <i>AB</i>."], ["<i>AM</i> = 2 · <i>AB</i>", 0, "That's backwards: the whole is twice a half, <i>AB</i> = 2 · <i>AM</i>. The first statement promises something simpler."], [NONE, 0, "The second statement matches the hypothesis exactly."]], w: "The hypothesis is true, so the Law of Detachment gives the conclusion." },
+    { s: ["If you live in Austin, then you live in Texas.", "If you live in Texas, then you live in the United States."], o: [["If you live in Austin, then you live in the United States.", 1], ["If you live in the United States, then you live in Austin.", 0, "That's the chain backwards. Plenty of people in the United States don't live in Austin."], ["If you live in Texas, then you live in Austin.", 0, "That's the converse of the first statement, which isn't given."], [NONE, 0, "“Texas” is the conclusion of the first statement and the hypothesis of the second. That's a chain."]], w: "The two statements link through Texas, so the Law of Syllogism joins Austin to the United States." },
+    { s: ["If m∠<i>A</i> &gt; 90°, then ∠<i>A</i> is obtuse.", "m∠<i>A</i> = 125°"], o: [["∠<i>A</i> is obtuse.", 1], ["∠<i>A</i> is acute.", 0, "Compare 125° with 90°."], ["∠<i>A</i> is a straight angle.", 0, "A straight angle is exactly 180°."], [NONE, 0, "125° &gt; 90°, so the hypothesis is true for ∠<i>A</i>."]], w: "125° &gt; 90°, so the hypothesis is true and the Law of Detachment applies." },
+    { s: ["If two angles are vertical angles, then they are congruent.", "∠3 ≅ ∠4"], o: [[NONE, 1], ["∠3 and ∠4 are vertical angles.", 0, "That uses the converse. Congruent angles don't have to be vertical angles."], ["∠3 and ∠4 are supplementary.", 0, "Nothing here mentions supplementary angles."], ["∠3 and ∠4 are not vertical angles.", 0, "They might be vertical angles. Nothing rules it out."]], w: "The second statement matches the conclusion, not the hypothesis, so nothing follows." },
+    { s: [`If ${X} &gt; 7, then ${X} &gt; 5.`, `If ${X} &gt; 5, then ${X} &gt; 2.`], o: [[`If ${X} &gt; 7, then ${X} &gt; 2.`, 1], [`If ${X} &gt; 2, then ${X} &gt; 7.`, 0, `That's the chain backwards: ${X} = 3 is greater than 2 but not 7.`], [`If ${X} &gt; 5, then ${X} &gt; 7.`, 0, "That's the converse of the first statement, which isn't given."], [NONE, 0, `“${X} &gt; 5” ends the first statement and starts the second. That's a chain.`]], w: "The statements link through “<i>x</i> &gt; 5”, so the Law of Syllogism applies." },
+  ];
+  let lg, lgPick, lgLast = -1, lgR = 0, lgT = 0;
+  function lgNew() {
+    let i; do { i = rnd(0, LG.length - 1); } while (i === lgLast); lgLast = i;
+    const e = LG[i], rest = shuffle(e.o.filter(o => o[0] !== NONE)), none = e.o.find(o => o[0] === NONE);
+    lg = { e, o: rest.concat([none]) };
+    $("lgp-st").innerHTML = e.s.map((t, k) => `<p class="given"><b>Statement ${k + 1}</b>${t}</p>`).join("");
+    lgPick = choices("lgp-ch", lg.o.map(o => o[0]));
+    $("lgp-r").hidden = true;
+  }
+  $("lgp-check").addEventListener("click", () => {
+    const r = $("lgp-r"), p = lgPick();
+    if (p === null) { say(r, "info", "Choose a conclusion first."); return; }
+    lgT++;
+    const o = lg.o[p];
+    if (o[1]) { lgR++; say(r, "ok", "Right. " + lg.e.w); } else say(r, "no", o[2]);
+    score("lgp-score", lgR, lgT);
+  });
+  $("lgp-new").addEventListener("click", lgNew);
+  lgNew();
+
+  /* ---------- reasons ---------- */
+  const R = {
+    G: "Given", AP: "Addition Property of Equality", SP: "Subtraction Property of Equality", MP: "Multiplication Property of Equality", DP: "Division Property of Equality",
+    SU: "Substitution Property of Equality", DI: "Distributive Property", SI: "Simplify (combine like terms)", RE: "Reflexive Property of Equality", SE: "Symmetric Property of Equality", TE: "Transitive Property of Equality",
+    RC: "Reflexive Property of Congruence", SC: "Symmetric Property of Congruence", TC: "Transitive Property of Congruence",
+    DCS: "Definition of congruent segments", DCA: "Definition of congruent angles", DM: "Definition of midpoint", DB: "Definition of angle bisector",
+    DSA: "Definition of supplementary angles", DCO: "Definition of complementary angles", DR: "Definition of right angle", DLP: "Definition of linear pair",
+    SAP: "Segment Addition Postulate", AAP: "Angle Addition Postulate", LPP: "Linear Pair Postulate",
+    VAT: "Vertical Angles Theorem", RAC: "Right Angles Congruence Theorem", CST: "Congruent Supplements Theorem", CCT: "Congruent Complements Theorem",
+  };
+  const PD = {
+    RE: "anything equals itself", RC: "any figure is congruent to itself", SE: "you can swap the two sides of an equation", SC: "you can swap the two sides of a congruence",
+    TE: "if <i>a</i> = <i>b</i> and <i>b</i> = <i>c</i>, then <i>a</i> = <i>c</i>", TC: "if one figure is congruent to a second, and the second to a third, the first is congruent to the third",
+    SU: "a quantity can be replaced by something equal to it", AP: "you can add the same number to both sides", SP: "you can subtract the same number from both sides",
+    MP: "you can multiply both sides by the same number", DP: "you can divide both sides by the same nonzero number", DI: "<i>a</i>(<i>b</i> + <i>c</i>) = <i>ab</i> + <i>ac</i>",
+    DCS: "congruent segments have equal lengths, and the other way around", DCA: "congruent angles have equal measures, and the other way around",
+    DM: "a midpoint splits a segment into two congruent segments", DB: "an angle bisector splits an angle into two congruent angles",
+    DSA: "supplementary angles have measures that add to 180°", DCO: "complementary angles have measures that add to 90°", DR: "a right angle measures 90°",
+    SAP: "the two pieces of a segment add up to the whole segment", AAP: "the two parts of an angle add up to the whole angle", LPP: "angles that form a linear pair are supplementary",
+    VAT: "vertical angles are congruent", RAC: "all right angles are congruent", CST: "two angles supplementary to the same angle are congruent", CCT: "two angles complementary to the same angle are congruent",
+  };
+  const PM = [
+    ["<i>PQ</i> = <i>PQ</i>", "RE", ["RC", "SE", "TE"]],
+    ["∠<i>K</i> ≅ ∠<i>K</i>", "RC", ["RE", "SC", "TC"]],
+    ["If <i>AB</i> = <i>CD</i>, then <i>CD</i> = <i>AB</i>.", "SE", ["SC", "RE", "TE"]],
+    ["If ∠1 ≅ ∠2, then ∠2 ≅ ∠1.", "SC", ["SE", "RC", "TC"]],
+    [`If ${sg("AB")} ≅ ${sg("CD")} and ${sg("CD")} ≅ ${sg("EF")}, then ${sg("AB")} ≅ ${sg("EF")}.`, "TC", ["TE", "SC", "SAP"]],
+    ["If m∠1 = m∠2 and m∠2 = m∠3, then m∠1 = m∠3.", "TE", ["TC", "SE", "AAP"]],
+    [`If ${X} + 8 = 15, then ${X} = 7.`, "SP", ["AP", "DP", "SU"]],
+    [`If ${X} − 4 = 9, then ${X} = 13.`, "AP", ["SP", "MP", "SU"]],
+    [`If 4${X} = 28, then ${X} = 7.`, "DP", ["MP", "SP", "DI"]],
+    [`If ${X} ÷ 5 = 3, then ${X} = 15.`, "MP", ["DP", "AP", "SU"]],
+    [`3(${X} + 4) = 3${X} + 12`, "DI", ["MP", "SU", "AP"]],
+    ["If <i>AB</i> = 7 and <i>AB</i> + <i>BC</i> = 19, then 7 + <i>BC</i> = 19.", "SU", ["TE", "AP", "SAP"]],
+    [`If ${sg("AB")} ≅ ${sg("CD")}, then <i>AB</i> = <i>CD</i>.`, "DCS", ["DM", "SC", "SAP"]],
+    ["If m∠<i>A</i> = m∠<i>B</i>, then ∠<i>A</i> ≅ ∠<i>B</i>.", "DCA", ["DB", "SE", "VAT"]],
+    [`If <i>M</i> is the midpoint of ${sg("AB")}, then ${sg("AM")} ≅ ${sg("MB")}.`, "DM", ["DB", "DCS", "SAP"]],
+    [`If ${ry("BD")} bisects ∠<i>ABC</i>, then ∠<i>ABD</i> ≅ ∠<i>DBC</i>.`, "DB", ["DM", "AAP", "VAT"]],
+    ["If ∠1 and ∠2 form a linear pair, then they are supplementary.", "LPP", ["DSA", "VAT", "CST"]],
+    ["If ∠1 and ∠3 are vertical angles, then ∠1 ≅ ∠3.", "VAT", ["LPP", "DCA", "RAC"]],
+    ["If m∠<i>P</i> + m∠<i>Q</i> = 90°, then ∠<i>P</i> and ∠<i>Q</i> are complementary.", "DCO", ["DSA", "CCT", "AAP"]],
+    ["If ∠<i>P</i> and ∠<i>Q</i> are supplementary, then m∠<i>P</i> + m∠<i>Q</i> = 180°.", "DSA", ["DCO", "LPP", "CST"]],
+    ["If <i>D</i> is in the interior of ∠<i>ABC</i>, then m∠<i>ABD</i> + m∠<i>DBC</i> = m∠<i>ABC</i>.", "AAP", ["SAP", "DB", "SU"]],
+    ["If <i>B</i> is between <i>A</i> and <i>C</i>, then <i>AB</i> + <i>BC</i> = <i>AC</i>.", "SAP", ["AAP", "DM", "SU"]],
+    ["If ∠<i>A</i> and ∠<i>B</i> are right angles, then ∠<i>A</i> ≅ ∠<i>B</i>.", "RAC", ["DR", "VAT", "CCT"]],
+    ["If ∠1 and ∠2 are both supplementary to ∠3, then ∠1 ≅ ∠2.", "CST", ["CCT", "LPP", "DSA"]],
+    ["If ∠4 and ∠5 are both complementary to ∠6, then ∠4 ≅ ∠5.", "CCT", ["CST", "DCO", "RAC"]],
+    ["If ∠<i>A</i> is a right angle, then m∠<i>A</i> = 90°.", "DR", ["RAC", "DCA", "DCO"]],
+  ];
+  let pm, pmPick, pmLast = -1, pmR = 0, pmT = 0;
+  function pmNew() {
+    let i; do { i = rnd(0, PM.length - 1); } while (i === pmLast); pmLast = i;
+    const [st, a, ds] = PM[i];
+    pm = { a, o: shuffle([a, ...ds]) };
+    $("pmp-q").innerHTML = st;
+    pmPick = choices("pmp-ch", pm.o.map(k => R[k]));
+    $("pmp-r").hidden = true;
+  }
+  $("pmp-check").addEventListener("click", () => {
+    const r = $("pmp-r"), p = pmPick();
+    if (p === null) { say(r, "info", "Choose a reason first."); return; }
+    pmT++;
+    const k = pm.o[p];
+    if (k === pm.a) { pmR++; say(r, "ok", `Right: the ${R[k]} says ${PD[k]}.`); }
+    else say(r, "no", `The ${R[k]} says ${PD[k]}. Is that what this statement does?`);
+    score("pmp-score", pmR, pmT);
+  });
+  $("pmp-new").addEventListener("click", pmNew);
+  pmNew();
+
+  /* ---------- practice: two-column proofs ---------- */
+  const GROUPS = [["", ["G"]], ["Properties of equality", ["AP", "SP", "MP", "DP", "SU", "DI", "SI", "RE", "SE", "TE"]], ["Properties of congruence", ["RC", "SC", "TC"]],
+    ["Definitions", ["DCS", "DCA", "DM", "DB", "DSA", "DCO", "DR", "DLP"]], ["Postulates", ["SAP", "AAP", "LPP"]], ["Theorems", ["VAT", "RAC", "CST", "CCT"]]];
+  const giv = t => ({ t, ok: ["G"], h: "This line is copied straight from the Given." });
+  const m = a => `m∠${a}`;
+  const PT = [
+    () => ({ given: ["<i>AB</i> = <i>CD</i>"], prove: "<i>AC</i> = <i>BD</i>", fig: segFig(["A", "B", "C", "D"], [[0, 1, 1], [2, 3, 1]], "Points A, B, C and D on a segment in that order. AB and CD have matching tick marks."), rows: [
+      giv("<i>AB</i> = <i>CD</i>"),
+      { t: "<i>BC</i> = <i>BC</i>", ok: ["RE"], h: "The same length appears on both sides." },
+      { t: "<i>AB</i> + <i>BC</i> = <i>BC</i> + <i>CD</i>", ok: ["AP"], h: "Compare with line 1: <i>BC</i> was added to both sides." },
+      { t: "<i>AB</i> + <i>BC</i> = <i>AC</i>", ok: ["SAP"], h: "<i>B</i> is between <i>A</i> and <i>C</i>, so the two pieces make the whole." },
+      { t: "<i>BC</i> + <i>CD</i> = <i>BD</i>", ok: ["SAP"], h: "<i>C</i> is between <i>B</i> and <i>D</i>, so the two pieces make the whole." },
+      { t: "<i>AC</i> = <i>BD</i>", ok: ["SU", "TE"], h: "Lines 4 and 5 give simpler names for the two sides of line 3. Swap them in." } ] }),
+    () => ({ given: ["<i>AC</i> = <i>BD</i>"], prove: "<i>AB</i> = <i>CD</i>", fig: segFig(["A", "B", "C", "D"], [], "Points A, B, C and D on a segment in that order."), rows: [
+      giv("<i>AC</i> = <i>BD</i>"),
+      { t: "<i>AB</i> + <i>BC</i> = <i>AC</i>", ok: ["SAP"], h: "<i>B</i> is between <i>A</i> and <i>C</i>, so the two pieces make the whole." },
+      { t: "<i>BC</i> + <i>CD</i> = <i>BD</i>", ok: ["SAP"], h: "<i>C</i> is between <i>B</i> and <i>D</i>, so the two pieces make the whole." },
+      { t: "<i>AB</i> + <i>BC</i> = <i>BC</i> + <i>CD</i>", ok: ["SU"], h: "Line 1 says <i>AC</i> = <i>BD</i>. Lines 2 and 3 give another name for each, swapped in." },
+      { t: "<i>AB</i> = <i>CD</i>", ok: ["SP"], h: "Compare with line 4: <i>BC</i> was subtracted from both sides." } ] }),
+    () => { const [a, b, c] = pick([[1, 2, 3], [2, 3, 4], [3, 4, 1], [4, 1, 2]]);
+      return { given: [`∠${a} and ∠${c} are vertical angles.`], prove: `∠${a} ≅ ∠${c}`, fig: cross(["1", "2", "3", "4"], "Two lines crossing, making angles 1, 2, 3 and 4 in order around the point."), rows: [
+        giv(`∠${a} and ∠${c} are vertical angles.`),
+        { t: `∠${a} and ∠${b} form a linear pair, and so do ∠${b} and ∠${c}.`, ok: ["DLP"], h: "Each pair is adjacent and their outer sides form a line. That's what “linear pair” means." },
+        { t: `∠${a} and ∠${b} are supplementary, and so are ∠${b} and ∠${c}.`, ok: ["LPP"], h: "Line 2 has linear pairs. Which postulate says something about them?" },
+        { t: `${m(a)} + ${m(b)} = 180° and ${m(b)} + ${m(c)} = 180°`, ok: ["DSA"], h: "This line turns the word “supplementary” into an equation." },
+        { t: `${m(a)} + ${m(b)} = ${m(b)} + ${m(c)}`, ok: ["SU", "TE"], h: "Both sums in line 4 equal 180°, so they equal each other." },
+        { t: `${m(a)} = ${m(c)}`, ok: ["SP"], h: `Compare with line 5: ${m(b)} was subtracted from both sides.` },
+        { t: `∠${a} ≅ ∠${c}`, ok: ["DCA"], h: "Equal measures became congruent angles. Which definition connects = and ≅ for angles?" } ] }; },
+    () => { const sup = Math.random() < 0.5, w = sup ? "supplementary" : "complementary", s = sup ? 180 : 90, def = sup ? "DSA" : "DCO";
+      return { given: [`∠1 and ∠2 are ${w}.`, `∠3 and ∠2 are ${w}.`], prove: "∠1 ≅ ∠3", fig: "", rows: [
+        giv(`∠1 and ∠2 are ${w}.`), giv(`∠3 and ∠2 are ${w}.`),
+        { t: `m∠1 + m∠2 = ${s}°`, ok: [def], h: `This line turns the word “${w}” from line 1 into an equation.` },
+        { t: `m∠3 + m∠2 = ${s}°`, ok: [def], h: `This line turns the word “${w}” from line 2 into an equation.` },
+        { t: "m∠1 + m∠2 = m∠3 + m∠2", ok: ["SU", "TE"], h: `Both sums equal ${s}°, so they equal each other.` },
+        { t: "m∠1 = m∠3", ok: ["SP"], h: "Compare with line 5: m∠2 was subtracted from both sides." },
+        { t: "∠1 ≅ ∠3", ok: ["DCA"], h: "Equal measures became congruent angles. Which definition connects = and ≅ for angles?" } ] }; },
+    () => ({ given: [`<i>M</i> is the midpoint of ${sg("AB")}.`], prove: "<i>AM</i> = ½<i>AB</i>", fig: segFig(["A", "M", "B"], [[0, 1, 1], [1, 2, 1]], "Segment AB with midpoint M. AM and MB have matching tick marks."), rows: [
+      giv(`<i>M</i> is the midpoint of ${sg("AB")}.`),
+      { t: `${sg("AM")} ≅ ${sg("MB")}`, ok: ["DM"], h: "What does being a midpoint guarantee about the two halves?" },
+      { t: "<i>AM</i> = <i>MB</i>", ok: ["DCS"], h: "Congruent segments became equal lengths. Which definition connects ≅ and = for segments?" },
+      { t: "<i>AM</i> + <i>MB</i> = <i>AB</i>", ok: ["SAP"], h: "The two halves make the whole segment." },
+      { t: "<i>AM</i> + <i>AM</i> = <i>AB</i>", ok: ["SU"], h: "Line 3 says <i>MB</i> equals <i>AM</i>, so <i>AM</i> replaced <i>MB</i> in line 4." },
+      { t: "2<i>AM</i> = <i>AB</i>", ok: ["SI", "DI"], h: "Two like terms became one." },
+      { t: "<i>AM</i> = ½<i>AB</i>", ok: ["DP", "MP"], h: "Both sides of line 6 were divided by 2." } ] }),
+    () => ({ given: [`${ry("BD")} bisects ∠<i>ABC</i>.`], prove: "m∠<i>ABD</i> = ½ m∠<i>ABC</i>", fig: bisFig(), rows: [
+      giv(`${ry("BD")} bisects ∠<i>ABC</i>.`),
+      { t: "∠<i>ABD</i> ≅ ∠<i>DBC</i>", ok: ["DB"], h: "What does a bisector guarantee about the two parts of the angle?" },
+      { t: "m∠<i>ABD</i> = m∠<i>DBC</i>", ok: ["DCA"], h: "Congruent angles became equal measures. Which definition connects ≅ and = for angles?" },
+      { t: "m∠<i>ABD</i> + m∠<i>DBC</i> = m∠<i>ABC</i>", ok: ["AAP"], h: "The two parts make the whole angle." },
+      { t: "m∠<i>ABD</i> + m∠<i>ABD</i> = m∠<i>ABC</i>", ok: ["SU"], h: "Line 3 says the two parts are equal, so one replaced the other in line 4." },
+      { t: "2 m∠<i>ABD</i> = m∠<i>ABC</i>", ok: ["SI", "DI"], h: "Two like terms became one." },
+      { t: "m∠<i>ABD</i> = ½ m∠<i>ABC</i>", ok: ["DP", "MP"], h: "Both sides of line 6 were divided by 2." } ] }),
+    () => { let a, c, k, v, b, d;
+      do { a = rnd(3, 8); c = rnd(1, a - 2); k = rnd(8, 25); v = rnd(30, 150); b = v - a * k; d = v - c * k; } while (!b || !d || Math.abs(b) > 70 || Math.abs(d) > 90);
+      const ex = (p, q) => `${p === 1 ? "" : p}${X} ${q < 0 ? "−" : "+"} ${Math.abs(q)}`, s = a - c;
+      const rows = [
+        giv("∠1 and ∠3 are vertical angles."), giv(`m∠1 = ${ex(a, b)}`), giv(`m∠3 = ${ex(c, d)}`),
+        { t: "∠1 ≅ ∠3", ok: ["VAT"], h: "Line 1 says they're vertical angles. Which theorem is about vertical angles?" },
+        { t: "m∠1 = m∠3", ok: ["DCA"], h: "Congruent angles became equal measures." },
+        { t: `${ex(a, b)} = ${ex(c, d)}`, ok: ["SU"], h: "The expressions from lines 2 and 3 replaced m∠1 and m∠3." },
+        { t: `${ex(s, b)} = ${ng(d)}`, ok: ["SP"], h: `${c === 1 ? "" : c}<i>x</i> was subtracted from both sides of line 6.` },
+        { t: `${s}${X} = ${ng(d - b)}`, ok: [b > 0 ? "SP" : "AP"], h: b > 0 ? `${b} was subtracted from both sides of line 7.` : `${-b} was added to both sides of line 7.` },
+        { t: `${X} = ${k}`, ok: ["DP"], h: `Both sides of line 8 were divided by ${s}.` } ];
+      return { given: ["∠1 and ∠3 are vertical angles.", `m∠1 = ${ex(a, b)}`, `m∠3 = ${ex(c, d)}`], prove: `${X} = ${k}`, fig: cross(["1", "2", "3", "4"], "Two lines crossing, making angles 1, 2, 3 and 4 in order around the point."), rows }; },
+  ];
+  let pf = null, pfLast = -1, pfRight = 0, pfTries = 0;
+  const opts = `<option value="">Choose a reason…</option>` + GROUPS.map(([g, ks]) => (g ? `<optgroup label="${g}">` : "") + ks.map(k => `<option value="${k}">${R[k]}</option>`).join("") + (g ? "</optgroup>" : "")).join("");
+  function pfNew() {
+    let i; do { i = rnd(0, PT.length - 1); } while (i === pfLast); pfLast = i; pf = PT[i](); pf.kind = i;
+    $("pf-fig").innerHTML = pf.fig;
+    $("pf-gp").innerHTML = `<p class="given"><b>Given</b>${pf.given.map(g => `<span class="gv">${g.replace(/\.$/, "")}</span>`).join("; ")}</p><p class="given"><b>Prove</b>${pf.prove}</p>`;
+    $("pf-body").innerHTML = pf.rows.map((r, i) => `<tr data-i="${i}"><td>${i + 1}.</td><td>${r.t}</td><td><select class="rs" aria-label="Reason for line ${i + 1}">${opts}</select><div class="rh" hidden></div></td></tr>`).join("");
+    $("pf-r").hidden = true;
+  }
+  $("pf-check").addEventListener("click", () => {
+    let good = 0;
+    $("pf-body").querySelectorAll("tr").forEach(tr => {
+      const r = pf.rows[+tr.dataset.i], sel = tr.querySelector(".rs"), rh = tr.querySelector(".rh");
+      const ok = r.ok.includes(sel.value);
+      tr.classList.toggle("good", ok); tr.classList.toggle("bad", !ok);
+      rh.hidden = ok; rh.innerHTML = !sel.value ? "Choose a reason for this line." : r.h;
+      if (ok) good++;
+    });
+    const n = pf.rows.length; pfTries++;
+    if (good === n) { pfRight++; say($("pf-r"), "ok", "Every line checks out. That's a complete proof."); }
+    else say($("pf-r"), "no", `${good} of ${n} lines are right. Read the note under each red line.`);
+    $("pf-score").textContent = `${pfRight} of ${pfTries} proofs complete`;
+  });
+  $("pf-body").addEventListener("change", e => { const tr = e.target.closest("tr"); if (tr) { tr.classList.remove("good", "bad"); tr.querySelector(".rh").hidden = true; } });
+  $("pf-new").addEventListener("click", pfNew);
+  pfNew();
+
+  window.__g2 = { cx: () => cx, cv: () => cv, lg: () => lg, pm: () => pm, pf: () => pf, CX, CV, LG, PM, PT, R };
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+
+<script>
+/* pop the practice out into a floating window that stays on screen while scrolling */
+document.querySelectorAll(".practice").forEach(prac => {
+  const sec = prac.closest("section"), h2 = sec && sec.querySelector("h2"); if (!h2) return;
+  const head = document.createElement("div"); head.className = "pop-head"; h2.before(head); head.append(h2);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "pop-btn";
+  btn.innerHTML = '<span aria-hidden="true">⧉</span> Pop out'; btn.title = "Keep the practice on screen while you scroll through the notes";
+  head.append(btn);
+  const ph = document.createElement("div"); ph.className = "pop-placeholder"; ph.hidden = true;
+  ph.innerHTML = '<p>The practice is in a floating window, so you can scroll up to the notes while you work. Your answers are kept.</p><button type="button" class="pop-btn">Put it back here</button>';
+  prac.after(ph);
+  const t0 = h2.textContent.replace(/^Practice:\s*/, "").trim() || "Practice", title = t0.charAt(0).toUpperCase() + t0.slice(1);
+  const panel = document.createElement("div"); panel.className = "float-panel"; panel.hidden = true;
+  panel.setAttribute("role", "region"); panel.setAttribute("aria-label", title + " (floating)");
+  panel.innerHTML = '<div class="fp-bar"><span class="fp-title"></span><button type="button" class="fp-min" aria-expanded="true">Minimize</button><button type="button" class="fp-dock">Put back</button></div><div class="fp-body"></div>';
+  panel.querySelector(".fp-title").textContent = title;
+  document.body.append(panel);
+  const body = panel.querySelector(".fp-body"), minBtn = panel.querySelector(".fp-min"), dockBtn = panel.querySelector(".fp-dock");
+  function popOut() {
+    body.append(prac); ph.hidden = false; panel.hidden = false; btn.hidden = true;
+    panel.classList.remove("min"); minBtn.textContent = "Minimize"; minBtn.setAttribute("aria-expanded", "true");
+    dockBtn.focus({ preventScroll: true });
+  }
+  function dock() {
+    ph.before(prac); ph.hidden = true; panel.hidden = true; btn.hidden = false;
+    panel.style.left = panel.style.top = ""; panel.style.right = panel.style.bottom = "";
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", popOut);
+  ph.querySelector("button").addEventListener("click", dock);
+  dockBtn.addEventListener("click", dock);
+  minBtn.addEventListener("click", () => {
+    const min = panel.classList.toggle("min");
+    minBtn.textContent = min ? "Expand" : "Minimize"; minBtn.setAttribute("aria-expanded", String(!min));
+  });
+  // drag by the title bar (not on phones, where it sits along the bottom)
+  const bar = panel.querySelector(".fp-bar"), narrow = window.matchMedia("(max-width: 640px)");
+  let drag = null;
+  bar.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || narrow.matches) return;
+    const r = panel.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    panel.style.left = r.left + "px"; panel.style.top = r.top + "px"; panel.style.right = "auto"; panel.style.bottom = "auto";
+    bar.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  bar.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const w = panel.offsetWidth, x = Math.min(Math.max(8 - w + 120, e.clientX - drag.dx), window.innerWidth - 120);
+    const y = Math.min(Math.max(8, e.clientY - drag.dy), window.innerHeight - 48);
+    panel.style.left = x + "px"; panel.style.top = y + "px";
+  });
+  const end = () => { drag = null; };
+  bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+});
+</script>
+
+<script>
+/* build an "On this page" list from the section headings */
+(() => {
+  const heads = [...document.querySelectorAll(".wrap section > h2[id], .wrap section > .pop-head > h2[id]")];
+  if (heads.length < 3) return;
+  const wrap = document.querySelector(".wrap"), nav = document.createElement("nav");
+  const subj = (document.querySelector(".subnav") || {}).className || "";
+  nav.className = "sidenav" + (/subj-algebra1/.test(subj) ? " subj-algebra1" : /subj-algebra/.test(subj) ? " subj-algebra" : /subj-geometry/.test(subj) ? " subj-geometry" : "");
+  nav.setAttribute("aria-label", "On this page");
+  nav.innerHTML = '<button type="button" class="sidenav-btn" aria-expanded="false" aria-controls="sidenav-panel">Contents</button><div class="sidenav-panel" id="sidenav-panel"><p class="sidenav-title">On this page</p><ol></ol></div>';
+  const ol = nav.querySelector("ol"), links = new Map();
+  heads.forEach(h => {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent.trim(); li.append(a); ol.append(li); links.set(h, a);
+  });
+  document.body.append(nav);
+  /*unitnav*/{ const tabs = [...document.querySelectorAll(".subtabs a")], hub = document.querySelector(".crumbs .subj-name"); if (tabs.length > 1) { const u = document.createElement("div"); u.className = "sidenav-units"; u.innerHTML = '<p class="sidenav-title"></p><ol></ol>'; u.firstChild.textContent = (hub ? hub.textContent.trim() : "Course") + " units"; const uol = u.querySelector("ol"); tabs.forEach(t => { const li = document.createElement("li"), a = document.createElement("a"); a.href = t.getAttribute("href"); a.textContent = t.textContent; if (t.getAttribute("aria-current") === "page") a.setAttribute("aria-current", "page"); li.append(a); uol.append(li); }); const pnl = nav.querySelector(".sidenav-panel"), place = () => { const host = nav.classList.contains("is-float") ? pnl : nav; if (u.parentNode !== host) host.append(u); }; new MutationObserver(place).observe(nav, { attributes: true, attributeFilter: ["class"] }); place(); } }
+  const btn = nav.querySelector(".sidenav-btn"), panel = nav.querySelector(".sidenav-panel");
+  let mode = "";
+  function layout() {
+    const r = wrap.getBoundingClientRect(), room = r.left, side = room >= 236;
+    const next = side ? "side" : "float";
+    if (next !== mode) {
+      mode = next; nav.classList.toggle("is-side", side); nav.classList.toggle("is-float", !side);
+      panel.hidden = !side; btn.setAttribute("aria-expanded", String(side));
+    }
+    if (side) nav.style.left = Math.max(12, r.left - 226) + "px"; else nav.style.left = "";
+  }
+  function setOpen(o) { if (mode !== "float") return; panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); }
+  btn.addEventListener("click", () => setOpen(panel.hidden));
+  ol.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && mode === "float" && !panel.hidden) { setOpen(false); btn.focus(); } });
+  document.addEventListener("click", e => { if (mode === "float" && !panel.hidden && !nav.contains(e.target)) setOpen(false); });
+  // highlight the section being read
+  let ticking = false;
+  function spy() {
+    ticking = false;
+    let cur = null;
+    for (const h of heads) { if (h.getBoundingClientRect().top <= 140) cur = h; }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6) cur = heads[heads.length - 1];   // at the very bottom
+    links.forEach((a, h) => { if (h === cur) { a.setAttribute("aria-current", "location"); } else a.removeAttribute("aria-current"); });
+    const on = cur && links.get(cur);
+    if (on && mode === "side") { const pr = panel.getBoundingClientRect(), ar = on.getBoundingClientRect(); if (ar.top < pr.top || ar.bottom > pr.bottom) on.scrollIntoView({ block: "nearest" }); }
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener("resize", () => { layout(); spy(); });
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+  layout(); spy();
+})();
+</script>
+
+</body>
+</html>
