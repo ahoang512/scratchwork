@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.btn { font: 500 0.88rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); color: var(--sheet); }
+.step-n { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: center; }
+.ld-scroll { overflow-x: auto; padding: 4px 0; }
+.ld { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; row-gap: 2px; }
+.ld-c { padding: 3px 8px; text-align: center; white-space: nowrap; }
+.ld-c.dv { text-align: right; padding-right: 12px; }
+.ld-c.dd { border-top: 1.8px solid var(--ink); }
+.ld-c.dd.first { border-left: 1.8px solid var(--ink); border-top-left-radius: 10px; }
+.ld-c.q { color: var(--fig-a); font-weight: 600; }
+.ld-c.pr { color: var(--fig-b); border-bottom: 1.4px solid var(--ink); }
+.ld-c.rem { box-shadow: inset 0 0 0 1.5px var(--fig-b); border-radius: 5px; }
+.ld-c.hot { background: var(--mark); border-radius: 4px; }
+.caption { margin: 0; min-height: 3em; font-size: 0.98rem; }
+.pitfalls { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.pitfalls li { display: grid; gap: 2px; }
+.pitfalls b { font-weight: 600; }
+.pitfalls span { color: var(--muted); max-width: 64ch; }
+.syn-wrap { overflow-x: auto; display: grid; justify-content: center; padding: 6px 0; }
+.syn { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; }
+.sc { padding: 6px 8px; text-align: center; min-height: 2.4em; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.sc.cbox { border-right: 1.8px solid var(--ink); border-bottom: 1.8px solid var(--ink); color: var(--pen); font-weight: 600; margin-right: 6px; }
+.sc.mid { border-bottom: 1.8px solid var(--ink); color: var(--muted); }
+.sc.bot { font-weight: 600; }
+.sc.rbox { box-shadow: inset 0 0 0 1.8px var(--fig-b); border-radius: 4px; }
+.sc.good { background: rgba(47, 122, 74, 0.14); border-radius: 4px; }
+.sc.bad { background: rgba(168, 56, 42, 0.14); border-radius: 4px; }
+.si { width: 3.4em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.si:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.9rem; font-weight: 500; }
+.field input { font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; width: 100%; min-width: 0; }
+.tag { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mark); color: var(--ink); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: rgba(47, 122, 74, 0.12); color: var(--ink); }
+.msg.no { background: rgba(168, 56, 42, 0.1); color: var(--ink); }
+.msg.info { background: var(--pen-soft); color: var(--ink); }
+/* subject colors and the subject bar */
+:root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
+:root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+.subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
+.subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
+.subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font: 500 0.85rem var(--f-ui); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--subj); text-decoration: underline; }
+.crumbs .subj-name { font: 600 1.05rem var(--f-math); color: var(--subj); text-transform: uppercase; letter-spacing: 0.08em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtabs a { font: 500 0.85rem var(--f-ui); color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.subtabs a:hover { border-color: var(--subj); color: var(--subj); }
+.subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
+.subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+
+/* pop-out practice window */
+.pop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.pop-head h2 { margin-bottom: 14px; }
+.pop-btn { font: 500 0.85rem var(--f-ui); color: var(--pen); background: var(--sheet); border: 1px solid var(--pen); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pop-btn:hover { background: var(--pen-soft); }
+.pop-btn:focus-visible, .fp-bar button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pop-placeholder { border: 1.5px dashed var(--rule); border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; color: var(--muted); }
+.pop-placeholder p { margin: 0; max-width: 52ch; }
+.float-panel { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  width: min(500px, calc(100vw - 32px)); height: min(72vh, 680px); min-width: 300px; min-height: 160px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); resize: both; overflow: hidden; }
+.fp-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; background: var(--pen-soft); border-bottom: 1px solid var(--rule); cursor: move; user-select: none; touch-action: none; }
+.fp-title { flex: 1; min-width: 0; font: 600 0.95rem var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-bar button { font: 500 0.8rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.fp-bar button:hover { border-color: var(--pen); color: var(--pen); }
+.fp-body { flex: 1; overflow: auto; padding: 14px 16px 18px; overscroll-behavior: contain; }
+.float-panel .practice { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+.float-panel .tf-grid, .float-panel .fields { grid-template-columns: minmax(0, 1fr); }
+.float-panel.min { height: auto !important; min-height: 0; resize: none; }
+.float-panel.min .fp-body { display: none; }
+@media (max-width: 640px) {
+  .float-panel { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: auto !important; height: 55vh !important; min-width: 0; resize: none; top: auto !important; }
+  .fp-bar { cursor: default; }
+}
+.q-label { margin: 0 0 6px; font-weight: 500; font-size: 0.9rem; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { font: 500 0.85rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.choice:hover { border-color: var(--pen); color: var(--pen); }
+.choice[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.choice:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+/* subject: Algebra 1 */
+:root { --a1: #6b4a8a; --a1-soft: rgba(107, 74, 138, 0.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); } }
+:root[data-theme="dark"] { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); }
+.subj-algebra1 { --subj: var(--a1); --subj-soft: var(--a1-soft); }
+
+/* foundations page */
+h3.sub { margin: 22px 0 10px; font-size: 1.15rem; }
+.sets-fig { display: block; width: 100%; max-width: 620px; height: auto; margin: 4px auto 18px; }
+.sets-fig rect { fill: var(--sheet); stroke-width: 1.6; }
+.sets-fig .s-real { fill: var(--paper); stroke: var(--muted); }
+.sets-fig .s-rat { stroke: var(--fig-a); fill: var(--fig-a-soft); }
+.sets-fig .s-int, .sets-fig .s-whole, .sets-fig .s-nat { stroke: var(--fig-a); fill: var(--sheet); }
+.sets-fig .s-irr { stroke: var(--fig-b); fill: var(--fig-b-soft); }
+.sets-fig .nm { font: 600 14px var(--f-ui); fill: var(--ink); }
+.sets-fig .ex { font: 16px var(--f-math); fill: var(--muted); }
+.sets-fig .ex.big { font-size: 19px; fill: var(--ink); }
+.terms.wide div { grid-template-columns: 8.5em minmax(0, 1fr); }
+@media (max-width: 520px) { .terms.wide div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.oo-list { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: oo; display: grid; gap: 8px; }
+.oo-list li { counter-increment: oo; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; align-items: baseline; background: var(--sheet); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; }
+.oo-list li::before { content: counter(oo); grid-row: span 2; font: 600 1.4rem var(--f-math); color: var(--a1); }
+.oo-list b { font-weight: 600; }
+.oo-list span { color: var(--muted); font-size: 0.95rem; }
+.oo-lines { display: grid; gap: 4px; font-family: var(--f-math); font-size: 1.35rem; font-variant-numeric: lining-nums tabular-nums; overflow-x: auto; padding: 4px 0; }
+.oo-line { white-space: nowrap; color: var(--muted); }
+.oo-line.cur { color: var(--ink); }
+.oo-line .eq { display: inline-block; width: 1.3em; color: var(--muted); }
+.opb { font: inherit; color: inherit; background: var(--pen-soft); border: 1px solid var(--rule); border-radius: 6px; padding: 0 6px; margin: 0 1px; cursor: pointer; line-height: 1.35; }
+.opb:hover { border-color: var(--pen); color: var(--pen); }
+.opb:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.opb.ex { font-size: 0.85em; padding: 0 4px; }
+.opb.bad { border-color: var(--fig-b); background: var(--fig-b-soft); }
+.fresh { background: var(--mark); border-radius: 4px; padding: 0 3px; }
+.ptab { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); min-width: 600px; }
+.ptab th, .ptab td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.ptab thead th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.ptab tbody th { font-weight: 600; white-space: nowrap; }
+.ptab td.m { font-size: 1.05rem; white-space: nowrap; }
+.ptab td.w { color: var(--muted); font-size: 0.92rem; }
+.big-q { font-family: var(--f-math); font-size: 1.45rem; margin: 0; text-align: center; padding: 6px 0; }
+.big-q.words { font-family: var(--f-ui); font-size: 1.15rem; font-style: italic; }
+.choice.mathc { font: 1.05rem var(--f-math); padding: 6px 14px; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.86em; line-height: 1.15; margin: 0 2px; }
+.fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.ans-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-math); font-size: 1.25rem; }
+.ans-row .si { width: 4.2em; }
+.pf-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .pf-cards { grid-template-columns: minmax(0, 1fr); } }
+.pf-cards .card .pf-scroll table { min-width: 340px; }
+.pf .rs { font: 0.9rem var(--f-ui); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 6px 8px; width: 100%; max-width: 19em; }
+.pf .rs:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.pf .si { width: 3.6em; font-size: 0.98rem; padding: 3px 4px; }
+.pf tr.good td { background: rgba(47, 122, 74, 0.09); }
+.pf tr.bad td { background: rgba(168, 56, 42, 0.08); }
+.pf .rh { font-size: 0.84rem; color: var(--muted); margin-top: 4px; max-width: 26em; }
+.pf-prac table.pf { min-width: 520px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips-row .lbl-s { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+.sidenav.subj-algebra1 { --subj: var(--a1); }
+
+/* equation workbench */
+.wb { display: grid; gap: 12px; }
+.wb-own .wb-in { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; }
+.wb-lines { display: grid; grid-template-columns: max-content max-content max-content minmax(8em, 1fr); align-items: center; column-gap: 12px; row-gap: 2px; overflow-x: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; font: 1.3rem var(--f-math); font-variant-numeric: lining-nums; }
+.wb-l { display: contents; }
+.wb-l > span { padding: 5px 0; border-bottom: 1px dashed var(--rule); white-space: nowrap; }
+.wb-l:last-child > span { border-bottom: 0; }
+.wb-L { text-align: right; }
+.wb-rel { text-align: center; color: var(--muted); }
+.wb-note { font: 0.82rem var(--f-ui); color: var(--muted); padding-left: 8px !important; white-space: normal !important; }
+.wb-l:not(.cur) .wb-L, .wb-l:not(.cur) .wb-R { color: var(--muted); }
+.wb-l.cur .wb-note { color: var(--pen); font-weight: 600; }
+.wb-opbar { display: grid; gap: 8px; }
+.wb-oplbl { font-size: 0.9rem; font-weight: 500; }
+.wb-op { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 7px; padding: 8px 12px; }
+.wb-op:focus, .wb-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.wb-ask { background: var(--pen-soft); border-radius: 9px; padding: 12px 14px; }
+@media (max-width: 520px) { .wb-lines { font-size: 1.12rem; column-gap: 8px; } }
+.float-panel .wb-lines { font-size: 1.12rem; }
+.work .hint { font-family: var(--f-ui); font-size: 0.8rem; margin-left: 10px; }
+
+/* number line */
+.nl { display: grid; gap: 10px; }
+.nl-svg { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: manipulation; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; }
+.nl-axis { stroke: var(--ink); stroke-width: 1.6; }
+.nl-tip { fill: var(--ink); }
+.nl-tick { stroke: var(--ink); stroke-width: 1.2; }
+.nl-tick.z { stroke-width: 2.2; }
+.nl-num { font: 12.5px var(--f-math); fill: var(--muted); }
+.nl-sh { stroke: var(--pen); stroke-width: 6; stroke-linecap: butt; opacity: 0.85; }
+.nl-ah { fill: var(--pen); }
+.nl-dot { fill: var(--sheet); stroke: var(--pen); stroke-width: 3; cursor: pointer; }
+.nl-dot.closed { fill: var(--pen); }
+.nl-dot:focus { outline: none; } .nl-dot:focus-visible { stroke-width: 5; }
+.nl-ends { display: grid; gap: 6px; }
+.switch-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.switch-row input { accent-color: var(--pen); width: 18px; height: 18px; }
+.nl-card { margin: 0; display: grid; gap: 8px; }
+.nl-card figcaption { font-size: 0.92rem; color: var(--muted); }
+.nl-svg.static { cursor: default; }
+.nl-dot.sel { stroke: var(--fig-b); }
+/* coordinate planes, mapping diagrams, value tables */
+.plane { display: block; width: 100%; height: auto; max-width: 300px; margin: 0 auto; background: var(--sheet); }
+.pg { stroke: var(--rule); stroke-width: 0.8; }
+.pg.ax { stroke: var(--muted); stroke-width: 1.4; }
+.pn { font: 10.5px var(--f-math); fill: var(--muted); }
+.pcurve { fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pcurve.b { stroke: var(--fig-b); }
+.pcurve.a { stroke: var(--fig-a); }
+.pdot { fill: var(--pen); stroke: var(--pen); stroke-width: 2; }
+.pdot.open { fill: var(--sheet); }
+.pdot.b { fill: var(--fig-b); stroke: var(--fig-b); }
+.pvl { stroke: var(--fig-b); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.map-svg { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
+.moval { fill: var(--pen-soft); stroke: var(--muted); stroke-width: 1.2; }
+.marr { stroke: var(--ink); stroke-width: 1.4; }
+.mah { fill: var(--ink); }
+.mnum { font: 15px var(--f-math); fill: var(--ink); }
+.pcap { font: 600 11px var(--f-ui); fill: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+table.vt { border-collapse: collapse; margin: 0 auto; font: 1.05rem var(--f-math); background: var(--sheet); }
+table.vt th, table.vt td { border: 1px solid var(--rule); padding: 6px 14px; text-align: center; font-variant-numeric: tabular-nums; }
+table.vt th { background: var(--pen-soft); font-weight: 400; }
+.fn-fig { display: grid; justify-items: center; }
+.vlt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .vlt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wide-in { flex: 1 1 160px; min-width: 0; max-width: 18em; font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px; }
+.wide-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.rsel { font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 4px; }
+.dr-ans { display: grid; gap: 8px; }
+.gp-svg { cursor: crosshair; touch-action: manipulation; max-width: 360px; }
+.gp-pt { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 2; }
+.sl-tri { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 3; }
+.sl-lbl { font: 600 12px var(--f-ui); fill: var(--fig-a); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.slope-demo { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+.quad4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 760px) { .quad4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quad4 .plane { max-width: 160px; }
+/* Unit 6: systems */
+ul.tight { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 6px; }
+.quad3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 600px) { .quad3 { grid-template-columns: 1fr; } }
+.quad3 .plane { max-width: 170px; }
+.sysbox { display: grid; justify-items: start; gap: 4px; font: 1.25rem var(--f-math); font-variant-numeric: lining-nums; padding: 4px 0 4px 14px; border-left: 3px solid var(--pen); }
+.sysbox .lab, .iq-row .lab { font: 0.8rem var(--f-ui); color: var(--muted); margin-right: 6px; }
+.sw-lines { grid-template-columns: max-content max-content max-content max-content max-content minmax(8em, 1fr); }
+.sw-lines.static { grid-template-columns: repeat(5, max-content); font-size: 1.12rem; justify-content: start; padding: 8px 12px; }
+.wb-lab { color: var(--muted); font: 0.85rem var(--f-ui); align-self: center; }
+.sw { display: grid; gap: 12px; }
+.sw-own .wide-in { font-family: var(--f-mono); font-size: 0.95rem; flex: 1 1 150px; }
+.sb-wb .wb-start { display: none; }
+.choice-col { display: grid; gap: 8px; justify-items: start; }
+.choice-col .choice { border-radius: 10px; padding: 8px 16px; text-align: left; }
+.sysmini { display: inline-block; font: 1.08rem var(--f-math); line-height: 1.5; }
+.iq-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px 24px; align-items: start; }
+@media (max-width: 760px) { .iq-grid { grid-template-columns: 1fr; } }
+.iq-side { display: grid; gap: 10px; align-content: start; }
+.iq-row { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 9px; background: var(--paper); }
+.iq-row .m { font-size: 1.15rem; }
+.iq-lbl.b { fill: var(--fig-b); }
+.iq-lbl { fill: var(--pen); }
+.shade-a { fill: var(--pen); opacity: 0.15; }
+.shade-b { fill: var(--fig-b); opacity: 0.15; }
+.pcurve.dash { stroke-dasharray: 8 6; }
+.pcurve.thin { stroke-width: 1.4; opacity: 0.7; }
+.pcurve.same { stroke-width: 7; opacity: 0.3; }
+.step-q { margin: 0; font-size: 1rem; line-height: 1.55; }
+/* Unit 7: exponents */
+.why { display: grid; gap: 12px; }
+.why-sliders { gap: 10px 22px; }
+.why-sliders label, .sl-row { display: flex; align-items: center; gap: 10px; font: 1.05rem var(--f-math); }
+.why-sliders input[type=range], .sl-row input[type=range] { accent-color: var(--pen); width: 150px; max-width: 45vw; }
+.why-out { display: grid; gap: 8px; min-width: 0; }
+.why-eq { font-size: 1.3rem; line-height: 2.3; overflow-x: auto; padding-bottom: 4px; }
+s.cx { text-decoration: none; position: relative; color: var(--muted); }
+s.cx::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%; border-top: 2px solid var(--fig-b); transform: rotate(-38deg); }
+.ans-row .sup-in { align-self: flex-start; margin-top: -8px; font-size: 0.9rem; width: 3em; }
+.rad { font-size: 1.5rem; margin-right: -4px; }
+.exp-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.exp-demo .readout { gap: 12px; }
+/* Unit 8: polynomials and factoring */
+.box-tool, .x-tool { display: grid; gap: 12px; }
+#box-a, #box-b, #xt-own, #mp-a, #fp-a, #box-ans, #xt-ans { font-family: var(--f-mono); font-size: 0.95rem; }
+.box-own .wide-in { flex: 1 1 140px; }
+.box-grid { border-collapse: collapse; margin: 0 auto; font: 1.15rem var(--f-math); }
+.box-grid th { padding: 6px 12px; font-weight: 400; color: var(--muted); }
+.box-grid th.corner { color: var(--muted); font-size: 0.9rem; }
+.box-grid td { border: 1.5px solid var(--ink); padding: 8px; min-width: 96px; text-align: center; background: var(--sheet); }
+.box-grid.small td { min-width: 64px; }
+.box-in { width: 6.4em !important; font-family: var(--f-mono) !important; font-size: 0.95rem !important; }
+.box-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.box-in.good { border-color: rgb(47, 122, 74); }
+.box-in.dg0 { background: color-mix(in srgb, var(--fig-a) 16%, var(--sheet)); }
+.box-in.dg1 { background: color-mix(in srgb, var(--fig-b) 16%, var(--sheet)); }
+.box-in.dg2 { background: color-mix(in srgb, var(--pen) 18%, var(--sheet)); }
+.box-in.dg3 { background: color-mix(in srgb, var(--a1) 18%, var(--sheet)); }
+.box-in.dg4 { background: color-mix(in srgb, var(--geo) 18%, var(--sheet)); }
+.box-in.dg5 { background: color-mix(in srgb, var(--alg) 18%, var(--sheet)); }
+.x-wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.x-fig { display: grid; gap: 6px; justify-items: center; }
+.x-svg { width: 200px; height: auto; display: block; }
+.x-svg line { stroke: var(--ink); stroke-width: 2; }
+.x-top, .x-bot { font: 22px var(--f-math); fill: var(--pen); text-anchor: middle; }
+.x-cap { font: 20px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.x-key { display: grid; font-size: 0.85rem; color: var(--muted); text-align: center; }
+.x-side { display: grid; gap: 10px; }
+.x-lbl { font: 0.95rem var(--f-ui); }
+/* Unit 9: quadratics */
+.par-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.par-demo .readout { gap: 10px; }
+.cts-svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+.cts-a { fill: color-mix(in srgb, var(--pen) 16%, var(--sheet)); stroke: var(--ink); stroke-width: 1.4; }
+.cts-b { fill: color-mix(in srgb, var(--fig-b) 14%, var(--sheet)); stroke: var(--ink); stroke-width: 1.4; }
+.cts-c { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 4; }
+.cts-t { font: 17px var(--f-math); fill: var(--ink); text-anchor: middle; }
+.si:disabled { opacity: 0.75; }
+/* Unit 10: statistics */
+.data-list { font-size: 1.15rem !important; word-spacing: 0.15em; line-height: 1.6; }
+.stat-row { gap: 10px 18px; }
+.stat-row label { display: flex; align-items: center; gap: 6px; }
+.stat-row label span { font: 0.9rem var(--f-ui); color: var(--muted); }
+.bx-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.bx-ax { stroke: var(--muted); stroke-width: 1.4; }
+.bx-n { font: 12px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.bx-w { stroke: var(--ink); stroke-width: 2; }
+.bx-box { fill: var(--pen-soft); stroke: var(--ink); stroke-width: 2; }
+.bx-med { stroke: var(--pen); stroke-width: 3; }
+.hs-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.hs-g { stroke: var(--rule); stroke-width: 0.8; }
+.hs-ax { stroke: var(--muted); stroke-width: 1.4; }
+.hs-n { font: 11px var(--f-math); fill: var(--muted); }
+.hs-bar { fill: color-mix(in srgb, var(--pen) 55%, var(--sheet)); stroke: var(--pen); stroke-width: 1.2; }
+.quad3 .hs-svg { max-width: 240px; }
+.hb-grid { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.hb-cell { display: grid; justify-items: center; gap: 4px; font: 0.85rem var(--f-ui); color: var(--muted); }
+table.vt.tw td.tot { font-weight: 600; }
+table.vt.tw th { font: 500 0.88rem var(--f-ui); }
+.tw-in { width: 3.6em; }
+.tw-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.tw-in.good { border-color: rgb(47, 122, 74); }
+.sc-dot { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 1; }
+.lf-wrap { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 14px 24px; align-items: start; }
+@media (max-width: 760px) { .lf-wrap { grid-template-columns: 1fr; } }
+.lf-side { display: grid; gap: 10px; }
+mark.lt-t { background: var(--pen-soft); color: inherit; padding: 0 4px; border-radius: 4px; box-shadow: inset 0 -2px 0 var(--pen); }
+.lt-tab { min-width: 520px; }
+.pw { display: inline-grid; grid-template-columns: auto auto; gap: 3px 16px; vertical-align: middle; padding: 4px 0 4px 14px; border-left: 2px solid currentColor; border-radius: 14px 0 0 14px; text-align: left; font-size: 0.95em; }
+.si.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.pf-card figcaption { font-size: 0.82rem; line-height: 1.45; }
+.tx-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.tx-demo .readout { display: grid; gap: 10px; }
+.tx-demo .chips-row .choice { padding: 4px 10px; font-size: 0.82rem; }
+#dtp-choices .choice, #pfp-choices .choice { font-size: 0.88rem; }
+.tx-demo .sl-row > span { min-width: 4.4em; }
+.pf-scroll + p { margin-top: 16px; }
+.ptab th .m { text-transform: none; letter-spacing: 0; font-size: 1.05em; }
+.mx { position: relative; display: inline-grid; grid-template-columns: repeat(var(--c), auto); gap: 0 12px; padding: 4px 11px; margin: 0 3px; vertical-align: middle; font-family: var(--f-math); font-variant-numeric: tabular-nums lining-nums; line-height: 1.3; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; border: 1.5px solid currentColor; }
+.mx::before { left: 0; border-right: 0; }
+.mx::after { right: 0; border-left: 0; }
+.mx.det::before, .mx.det::after { width: 0; border-top: 0; border-bottom: 0; }
+.mx > span { text-align: right; min-width: 0.9em; padding: 1px 0; border-radius: 4px; }
+.mx > .ag { border-left: 1.4px solid currentColor; border-radius: 0; padding-left: 10px; margin-left: -4px; }
+.mx + sup { margin-left: 1px; }
+.mx > .hl { background: color-mix(in srgb, var(--pen) 18%, transparent); padding: 1px 4px; margin: 0 -4px; }
+.mx-pick > span { cursor: pointer; }
+.mx-pick > span:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.mx-in { gap: 0 8px; padding: 5px 11px; }
+.mx-in > span { padding: 3px 0; }
+.mx-in .si { width: 3.1em; text-align: center; }
+.mx-in > .ag { padding-left: 8px; }
+.mx-scroll { overflow-x: auto; max-width: 100%; min-width: 0; }
+.card > * { min-width: 0; }
+.mm-line { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; margin: 6px 0; line-height: 2.2; }
+.mm-br { flex-basis: 100%; height: 0; }
+.mm-lbl { white-space: nowrap; }
+.m.mm-read { margin: 4px 0 0; font-size: 1.05rem; white-space: normal; }
+.rr-steps { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 18px; margin: 10px 0 14px; padding: 14px 16px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; }
+.rr-steps > .mx { justify-self: start; }
+.rr-note { font-size: 0.98rem; }
+.rr-note .hint { font: 0.8rem var(--f-ui); }
+.oo-list li::before { color: var(--alg); }
+figure.card { margin: 0; }
+.ptab th.m { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.fr-in { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+.fr-in > span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; }
+.fr-in > span:last-child { border-top: 1.5px solid currentColor; padding-top: 6px; }
+.bs .bs-t { display: block; padding-top: 6px; font: 0.95rem/1.5 var(--f-ui); white-space: normal; }
+.nroot { white-space: nowrap; }
+.nroot .idx { font-size: 0.6em; vertical-align: 0.9em; margin-right: -0.35em; }
+.nroot .ov { border-top: 1.2px solid currentColor; padding: 1px 2px 0; margin-left: 1px; }
+.dr-grid { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
+.ri-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ri-row .si { width: 3.4em; }
+.nr-in .ov { display: inline-block; padding: 4px 0 0 3px; }
+.rt-fr { align-items: stretch; }
+.rt-fr > span { justify-content: center; }
+.ans-row > sub { align-self: flex-end; margin-bottom: -12px; }
+.ans-row > sub .si, .ans-row > sup .si { font-size: 0.85rem; }
+.ans-row > sup { align-self: flex-start; margin-top: -10px; }
+.sig { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin-right: 3px; }
+.sig > span:not(.sig-s) { font-size: 0.62em; }
+.sig-s { font-size: 1.55em; line-height: 1; }
+.sq-out { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.sq-pc { fill: var(--alg); stroke: var(--sheet); stroke-width: 1.5; }
+.sq-t { fill: var(--sheet); font-family: var(--f-math); font-weight: 600; }
+.uc-c { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.uc-arc { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.uc-r { stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; }
+.uc-tri { stroke: var(--fig-b); stroke-width: 2; stroke-dasharray: 5 4; }
+.uc-tri.x { stroke: var(--fig-a); }
+.uc-pt { cursor: pointer; outline: none; }
+.uc-hit { fill: transparent; }
+.uc-dot { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.uc-pt.on .uc-dot { fill: var(--pen); stroke: var(--pen); }
+.uc-pt:hover .uc-dot, .uc-pt:focus-visible .uc-dot { stroke: var(--pen); stroke-width: 2.4; }
+.uc-l { font: 10.5px var(--f-math); fill: var(--muted); }
+.uc-pt.on .uc-l { fill: var(--pen); font-weight: 700; }
+#uc-fig svg { max-width: 100%; height: auto; }
+.wv .pn { font-size: 12px; paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+#grp-fig, #sw-fig { grid-template-columns: minmax(0, 1fr); width: 100%; }
+.slots { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+.slots > span { display: grid; justify-items: center; font-family: var(--f-math); }
+.slots > span b { display: block; min-width: 2.6em; text-align: center; font-size: 1.2rem; font-weight: 400; border-bottom: 2px solid var(--ink); padding: 0 4px 2px; }
+.slots > span i { font: 0.75rem var(--f-ui); color: var(--muted); margin-top: 3px; }
+.slots > span.x { font-size: 1.2rem; padding-top: 2px; }
+.ptab.tw { min-width: 0; width: auto; }
+.ptab.tw td { text-align: center; font-family: var(--f-math); font-size: 1.05rem; }
+.ptab.tw thead th { text-align: center; }
+.ptab.tw tr > :last-child, .ptab.tw tbody tr:last-child > * { font-weight: 600; }
+#cpp-tab .ptab.tw { margin: 0 auto 6px; }
+table.dice { border-collapse: collapse; margin: 0 auto; font-family: var(--f-math); }
+table.dice caption { caption-side: top; margin-bottom: 6px; }
+table.dice th, table.dice td { width: 2.3em; height: 2.1em; text-align: center; border: 1px solid var(--rule); }
+table.dice th { color: var(--muted); font: 600 0.8rem var(--f-ui); background: var(--paper); }
+table.dice th.cnr { font-size: 0.62rem; white-space: nowrap; }
+table.dice td.on { background: var(--pen); color: var(--sheet); font-weight: 700; }
+.choice.sm { padding: 3px 9px; min-width: 2.2em; font-size: 0.85rem; }
+#dice-chips { gap: 4px; margin-top: 10px; }
+#cpp-yn[hidden] { display: none; }
+.nd-sh { fill: var(--pen); opacity: 0.22; }
+.nd-p { font-family: var(--f-ui); font-weight: 600; fill: var(--ink); }
+.bl .pn { font-size: 14px; }
+.bl .nd-p { font-size: 13px; }
+svg.fig { display: block; width: 100%; height: auto; max-width: 320px; margin: 0 auto; overflow: visible; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+svg.fig text.vala { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-a); }
+svg.fig text.halo, svg.fig text.val, svg.fig text.vala { paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.ln2 { stroke: var(--ink); stroke-width: 2.4; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.lp { stroke: var(--pen); stroke-width: 2.4; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.dot.a { fill: var(--fig-a); } .dot.b { fill: var(--fig-b); } .dot.p { fill: var(--pen); }
+.dot.open { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tri-p { fill: color-mix(in srgb, var(--pen) 14%, transparent); stroke: none; }
+.plane-f { fill: var(--fig-a-soft); stroke: var(--muted); stroke-width: 1.2; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+.arw { fill: var(--ink); }
+.gg { stroke: var(--rule); stroke-width: 0.8; }
+.gg.ax { stroke: var(--muted); stroke-width: 1.3; }
+svg.fig text.gn { font-family: var(--f-math); font-style: normal; font-size: 10.5px; fill: var(--muted); }
+.fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.fig-row figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.fig-row figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+.nt { position: relative; display: inline-block; font-style: italic; padding-top: 0.42em; line-height: 1.1; }
+.nt.seg { text-decoration: overline; text-decoration-thickness: 1.5px; padding-top: 0; }
+.nt.line::before, .nt.ray::before { position: absolute; left: -0.05em; right: -0.05em; top: -0.2em; text-align: center; font-style: normal; font-size: 0.8em; line-height: 1; }
+.nt.line::before { content: "⟷"; }
+.nt.ray::before { content: "⟶"; }
+.xy-grid { display: grid; grid-template-columns: auto auto; gap: 8px 10px; align-items: center; justify-content: start; }
+.pr-fig { display: grid; justify-items: center; margin: 0 0 4px; }
+.pr-fig svg.fig { max-width: 340px; }
+.demo2 { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 26px; align-items: center; }
+@media (max-width: 680px) { .demo2 { grid-template-columns: minmax(0, 1fr); } }
+.demo2 .readout { display: grid; gap: 10px; }
+.big-read { font: 1.15rem var(--f-math); }
+.big-read b { color: var(--pen); }
+.tf-chips .choice { min-width: 5em; }
+/* answer lists with sentence-length options */
+.opt-list { display: grid; gap: 8px; max-width: 680px; margin: 10px 0 4px; }
+.opt-list .choice { text-align: left; border-radius: 10px; padding: 9px 14px; line-height: 1.45; width: 100%; white-space: normal; font-size: 0.97rem; }
+/* text tables */
+table.lt { width: 100%; border-collapse: collapse; background: var(--sheet); font-size: 0.95rem; min-width: 560px; }
+table.lt th, table.lt td { border: 1px solid var(--rule); padding: 8px 12px; text-align: left; vertical-align: top; }
+table.lt th { background: var(--pen-soft); font: 600 0.84rem var(--f-ui); }
+table.lt td.m { white-space: nowrap; font-family: var(--f-math); }
+.practice .given { margin: 4px 0; }
+.practice .given + .big-q { margin-top: 10px; }
+#cvp-f, #cvp-t { display: contents; }
+.given .gv { white-space: nowrap; }
+.lp.mirror { stroke-dasharray: 7 5; stroke-width: 1.8; }
+.img-ins { display: grid; gap: 8px; margin: 6px 0 10px; }
+.img-ins .ans-row { font-size: 1.15rem; }
+.img-ins .si { width: 3.6em; }
+.tx-ex .readout .chips-row { margin: 0; }
+.tx-ex table.vt td { font-family: var(--f-math); }
+.tx-ex { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+.tx-ex svg.fig, #tfp-fig svg.fig, #idp-fig svg.fig { max-width: 400px; }
+@media (max-width: 680px) { .tx-ex { grid-template-columns: minmax(0, 1fr); } }
+#sy-figs { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.lp.thin { stroke-width: 1.6; }
+.drag-fig svg { overflow: hidden; touch-action: none; max-width: 340px; }
+.hdl .hit { fill: transparent; cursor: grab; }
+.hdl:active .hit { cursor: grabbing; }
+.cg { display: contents; }
+.ctr-demo .readout .chips-row { margin: 0; }
+</style>
+<title>Triangle Relationships</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one textbook column; ruler-drawn figures beside each statement, proofs as ruled two-column charts, the quadrilateral family as a property grid. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --fig-a: #2e5e7e;
+  --fig-b: #a8382a;
+  --fig-a-soft: rgba(46, 94, 126, 0.12);
+  --fig-b-soft: rgba(168, 56, 42, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --fig-a: #86b4ff; --fig-b: #ff8a7e;
+    --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --fig-a: #86b4ff; --fig-b: #ff8a7e;
+  --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 44px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.6rem; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.m { font-family: var(--f-math); font-size: 1.07em; white-space: nowrap; }
+.m i { font-style: italic; }
+.seg { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+section { min-width: 0; }
+
+/* figures */
+svg.fig { display: block; width: 100%; height: auto; max-width: 300px; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+.cc { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb2 { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.arc-hl { stroke: var(--mark-edge); stroke-width: 7; fill: none; stroke-linecap: round; opacity: 0.85; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+
+/* vocabulary */
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+@media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.terms { display: grid; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+
+/* theorem list */
+.thms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.thms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.thms li:last-child { border-bottom: 0; }
+.thms b { font-weight: 600; }
+.thms .what { grid-column: 1; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+.thms .go { grid-column: 2; grid-row: 1; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .thms li { grid-template-columns: minmax(0, 1fr); } .thms .go { grid-column: 1; grid-row: auto; } }
+
+/* demo */
+.demo { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 28px; align-items: center; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.demo svg { max-width: 320px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke-width: 2.5; }
+.handle.a .knob, .handle.b .knob { stroke: var(--ink); }
+.handle.p .knob { stroke: var(--fig-b); }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.big { font-family: var(--f-math); font-size: 1.35rem; display: grid; gap: 2px; }
+.big .r1 { color: var(--fig-b); }
+.big .r2 { color: var(--fig-a); }
+.big .eq { color: var(--muted); font-size: 1.05rem; }
+
+/* theorem + proof blocks */
+.thm { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (max-width: 680px) { .thm { grid-template-columns: minmax(0, 1fr); } .thm svg.fig { margin: 0 auto; } }
+.thm .body { display: grid; gap: 10px; min-width: 0; }
+.statement { font-size: 1.02rem; background: var(--mark); border-radius: 6px; padding: 8px 12px; margin: 0; max-width: none; }
+.given { font-family: var(--f-math); font-size: 1.05rem; margin: 0; }
+.given b { font-family: var(--f-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.proofs { display: grid; gap: 18px; }
+
+table.pf { width: 100%; border-collapse: collapse; }
+.pf-scroll { overflow-x: auto; }
+.pf th { font-family: var(--f-math); font-weight: 600; font-size: 1rem; text-align: left; padding: 4px 10px 6px; border-bottom: 2px solid var(--ink); }
+.pf th:nth-child(2) { border-right: 2px solid var(--ink); }
+.pf td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 0.95rem; }
+.pf td:first-child { color: var(--muted); font-family: var(--f-math); width: 1.8em; padding-right: 2px; text-align: right; }
+.pf td:nth-child(2) { font-family: var(--f-math); font-size: 1.04rem; border-right: 2px solid var(--ink); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.steps li { max-width: 64ch; padding-left: 2px; }
+.aside { font-size: 0.93rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; margin: 0; }
+
+.cta { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cta p { margin: 0; }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 14px; border-radius: 7px; }
+.btn-link:hover { filter: brightness(1.08); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* polygon page additions */
+.mid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 680px) { .mid-grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.15rem; }
+.card .statement { font-size: 0.97rem; }
+.card svg.fig { margin: 0 auto; max-width: 280px; }
+.work { margin: 0; padding-left: 1.2em; display: grid; gap: 3px; font-family: var(--f-math); font-size: 1.03rem; }
+.work li::marker { color: var(--muted); font-family: var(--f-ui); font-size: 0.85rem; }
+#mid-demo { max-width: 340px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; stroke: var(--pen); }
+.dash { stroke-dasharray: 5 4; }
+table.names { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 auto; }
+table.names th, table.names td { padding: 4px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.names th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.names td:first-child { font-family: var(--f-math); text-align: right; color: var(--muted); }
+.vocab .terms div { grid-template-columns: 7em minmax(0, 1fr); }
+.pair-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.pair-figs figure, .quads figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.pair-figs figcaption, .quads figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (max-width: 520px) { .pair-figs { grid-template-columns: minmax(0, 1fr); } }
+table.formulas { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; min-width: 460px; }
+table.formulas th, table.formulas td { padding: 9px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.formulas th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.formulas td.m { font-size: 1.08rem; }
+table.formulas td:last-child { font-family: var(--f-math); color: var(--pen); font-variant-numeric: tabular-nums; }
+.stepper { display: inline-flex; align-items: center; gap: 12px; }
+.step-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 1.2rem var(--f-ui); cursor: pointer; }
+.step-btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.step-btn:disabled { opacity: 0.4; cursor: default; }
+.n-show { font-size: 1.05rem; }
+.n-show b { font-family: var(--f-math); font-size: 1.3rem; color: var(--pen); }
+.calc { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.98rem; }
+.calc b { font-family: var(--f-math); font-size: 1.1rem; color: var(--fig-b); }
+.quads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+@media (max-width: 760px) { .quads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+svg.fig.mini { max-width: 120px; }
+table.qtable { border-collapse: collapse; width: 100%; min-width: 720px; background: var(--sheet); border: 1px solid var(--rule); }
+table.qtable th, table.qtable td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: center; font-size: 0.88rem; vertical-align: middle; }
+table.qtable thead th { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+table.qtable tbody th { text-align: left; font-weight: 500; position: sticky; left: 0; background: var(--sheet); min-width: 13em; }
+table.qtable td.yes { color: var(--fig-a); font-size: 1.05rem; font-weight: 600; }
+table.qtable td.no { color: var(--muted); }
+table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--pen-soft); }
+/* "On this page" sidebar */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.sidenav { --subj: var(--pen); }
+.sidenav.subj-algebra { --subj: var(--alg); } .sidenav.subj-geometry { --subj: var(--geo); }
+.sidenav-panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; gap: 6px; max-height: calc(100vh - 120px); overflow-y: auto; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1); }
+.sidenav-title { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 6px 2px; }
+.sidenav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.sidenav a { display: block; font: 500 0.84rem/1.3 var(--f-ui); color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 7px; border-left: 3px solid transparent; }
+.sidenav a:hover { color: var(--ink); background: var(--paper); }
+.sidenav a[aria-current="location"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+.sidenav a:focus-visible, .sidenav-btn:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.sidenav.is-side { position: fixed; top: 84px; width: 210px; z-index: 20; }
+.sidenav.is-side .sidenav-panel { box-shadow: none; }
+.sidenav.is-float { position: fixed; z-index: 45; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-start; }
+.sidenav.is-float .sidenav-panel { width: min(300px, calc(100vw - 32px)); max-height: min(60vh, 460px); }
+.sidenav-btn { font: 600 0.85rem var(--f-ui); color: var(--sheet); background: var(--subj); border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.sidenav-btn:hover { filter: brightness(1.08); }
+.sidenav:not(.is-float) .sidenav-btn { display: none; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+
+<style id="unitnav-css">
+.unit-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 34px 0 26px; }
+.unit-pager a { display: grid; gap: 3px; padding: 14px 18px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.unit-pager a:hover { border-color: var(--subj); transform: translateY(-1px); }
+.unit-pager a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.unit-pager .up-next { grid-column: 2; text-align: right; }
+.unit-pager .up-lbl { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+.unit-pager .up-name { font: 600 1.08rem var(--f-ui); color: var(--subj); }
+@media (max-width: 520px) { .unit-pager { grid-template-columns: 1fr; } .unit-pager .up-next { grid-column: 1; } }
+.bs { display: grid; align-items: center; justify-content: start; align-content: start; align-self: start; row-gap: 3px; font-family: var(--f-math); font-size: 1.05rem; overflow-x: auto; max-width: 100%; }
+.bs > span { padding: 1px 4px; text-align: center; white-space: nowrap; }
+.bs .bs-rel { padding: 1px 6px; }
+.bs .bs-op { color: var(--pen); }
+.bs .bs-rule { align-self: start; height: 0; padding: 0; margin: 0 2px 3px; border-top: 1.5px solid var(--muted); }
+.bs .bs-note { font: 0.8rem/1.3 var(--f-ui); color: var(--muted); text-align: left; white-space: normal; padding-left: 14px; min-width: 8.5em; }
+.bs .bs-wide, .bs .bs-l { text-align: left; }
+.bs .bs-wide { white-space: normal; }
+.bs .bs-r { text-align: right; }
+.bs-fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.9em; line-height: 1.15; margin: 0 1px; }
+.bs-fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.bs .bs-d { color: var(--pen); }
+.bs-split { display: flex; flex-wrap: wrap; align-items: start; gap: 6px 16px; }
+.bs-split > .bs-or { font: 0.85rem var(--f-ui); color: var(--muted); align-self: center; }
+@media (max-width: 520px) { .bs { --bs-note: 5.5em; font-size: 1rem; } .bs .bs-note { padding-left: 10px; font-size: 0.76rem; } .bs > span { padding: 1px 3px; } .bs .bs-rel { padding: 1px 4px; } .bs-box { padding: 12px; } }
+.bs-box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.sidenav.is-side { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 100px); }
+.sidenav.is-side .sidenav-panel { max-height: none; min-height: 120px; flex: 0 1 auto; }
+.sidenav-units { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; align-content: start; gap: 6px; flex: none; }
+.sidenav-panel .sidenav-units { border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0 0; margin-top: 6px; overflow: visible; background: none; }
+.sidenav a[aria-current="page"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+</style>
+<body>
+<div class="wrap">
+  <nav class="subnav subj-geometry" aria-label="Geometry topics">
+    <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="geometry.html">Geometry</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
+    <div class="subtabs"><a href="geo-foundations.html">Foundations</a><a href="constructions.html">Constructions</a><a href="reasoning.html">Reasoning</a><a href="proof-builder.html">Proof Builder</a><a href="transversals.html">Transversals</a><a href="rigid-motions.html">Transformations</a><a href="transformations.html">Notation</a><a href="triangle-congruence.html">Congruence</a><a href="triangle-relationships.html" aria-current="page">Triangles</a><a href="polygon-properties.html">Polygons</a><a href="circle-theorems.html">Circles</a></div>
+  </nav>
+  <header>
+    <p class="eyebrow">Unit 6</p>
+    <h1>Triangle <em>Relationships</em></h1>
+    <p class="lede">What has to be true inside every triangle: the angle sum, exterior angles, isosceles and equilateral triangles, which side lengths can form a triangle, and the four centers where special segments meet.</p>
+  </header>
+  <section aria-labelledby="as-h">
+    <h2 id="as-h">Angles in a triangle</h2>
+    <div class="mid-grid">
+      <div class="card">
+        <h3 style="margin-top:0">Triangle Angle Sum Theorem</h3>
+        <p style="margin-top:0">The three interior angles of every triangle add up to 180°.</p>
+        <div id="sum-fig"></div>
+        <p class="hint" style="margin-bottom:0">Why: draw the line through the top vertex parallel to the bottom side. The alternate interior angles match the two bottom angles, and the three angles along the line make a straight angle.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Exterior Angle Theorem</h3>
+        <p style="margin-top:0">Extend one side. The <b>exterior angle</b> equals the sum of the two <b>remote interior angles</b>, the two that aren't next to it.</p>
+        <div id="ext-fig"></div>
+        <p class="hint" style="margin-bottom:0">Why: the exterior angle and its neighbor make a linear pair (180°), and so do the three interior angles. Take the neighbor away from both.</p>
+      </div>
+    </div>
+    <p style="margin-top:14px">The angles of a triangle measure <span class="m"><i>x</i>°</span>, <span class="m">(2<i>x</i> + 10)°</span> and <span class="m">(3<i>x</i> − 40)°</span>. Find each angle.</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1"><i>x</i></span><span style="grid-area:1/3/span 1/span 1">+ (2<i>x</i> + 10)</span><span class="bs-l" style="grid-area:1/4/span 1/span 1">+ (3<i>x</i> − 40)</span><span class="bs-rel" style="grid-area:1/5/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/6/span 1/span 1">180</span><span class="bs-note" style="grid-area:1/8/span 1/span 1">Triangle Angle Sum Theorem</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">6<i>x</i></span><span style="grid-area:2/3/span 1/span 1">− 30</span><span class="bs-rel" style="grid-area:2/5/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/6/span 1/span 1">180</span><span class="bs-note" style="grid-area:2/8/span 1/span 1">combine like terms</span><span class="bs-op" style="grid-area:3/3/span 1/span 1">+ 30</span><span class="bs-op bs-l" style="grid-area:3/6/span 1/span 1">+ 30</span><span class="bs-note" style="grid-area:3/8/span 1/span 1">add 30 to both sides</span><span class="bs-rule" style="grid-area:4/2/span 1/span 3"></span><span class="bs-rule" style="grid-area:4/6/span 1/span 1"></span><span class="bs-r" style="grid-area:5/2/span 1/span 1">6<i>x</i></span><span class="bs-rel" style="grid-area:5/5/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/6/span 1/span 1">210</span><span class="bs-r" style="grid-area:6/1/span 1/span 4"><span class="bs-fr"><span>6<i>x</i></span><span class="bs-d">6</span></span></span><span class="bs-rel" style="grid-area:6/5/span 1/span 1">=</span><span class="bs-l" style="grid-area:6/6/span 1/span 2"><span class="bs-fr"><span>210</span><span class="bs-d">6</span></span></span><span class="bs-note" style="grid-area:6/8/span 1/span 1">divide both sides by 6</span><span class="bs-r" style="grid-area:7/2/span 1/span 1"><i>x</i></span><span class="bs-rel" style="grid-area:7/5/span 1/span 1">=</span><span class="bs-l" style="grid-area:7/6/span 1/span 1">35</span><span class="bs-wide" style="grid-area:8/1/span 1/-1"><span class="bs-t">The angles are <b>35°</b>, 2(35) + 10 = <b>80°</b> and 3(35) − 40 = <b>65°</b>. Check: 35 + 80 + 65 = 180 ✓</span></span></div></div>
+    <p style="margin-top:14px">An exterior angle measures <span class="m">(4<i>x</i> + 5)°</span> and its remote interior angles measure <span class="m">(2<i>x</i> + 15)°</span> and <span class="m">(<i>x</i> + 20)°</span>. Find <i>x</i>.</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1">4<i>x</i></span><span class="bs-l" style="grid-area:1/3/span 1/span 1">+ 5</span><span class="bs-rel" style="grid-area:1/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:1/5/span 1/span 1">(2<i>x</i> + 15)</span><span class="bs-l" style="grid-area:1/6/span 1/span 1">+ (<i>x</i> + 20)</span><span class="bs-note" style="grid-area:1/8/span 1/span 1">Exterior Angle Theorem</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">4<i>x</i></span><span class="bs-l" style="grid-area:2/3/span 1/span 1">+ 5</span><span class="bs-rel" style="grid-area:2/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:2/5/span 1/span 1">3<i>x</i></span><span class="bs-l" style="grid-area:2/6/span 1/span 1">+ 35</span><span class="bs-note" style="grid-area:2/8/span 1/span 1">combine like terms</span><span class="bs-op bs-r" style="grid-area:3/2/span 1/span 1">− 3<i>x</i></span><span class="bs-op bs-r" style="grid-area:3/5/span 1/span 1">− 3<i>x</i></span><span class="bs-note" style="grid-area:3/8/span 1/span 1">subtract 3<i>x</i> from both sides</span><span class="bs-rule" style="grid-area:4/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:4/5/span 1/span 2"></span><span class="bs-r" style="grid-area:5/2/span 1/span 1"><i>x</i></span><span class="bs-l" style="grid-area:5/3/span 1/span 1">+ 5</span><span class="bs-rel" style="grid-area:5/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:5/5/span 1/span 1">35</span><span class="bs-op bs-l" style="grid-area:6/3/span 1/span 1">− 5</span><span class="bs-op bs-r" style="grid-area:6/5/span 1/span 1">− 5</span><span class="bs-note" style="grid-area:6/8/span 1/span 1">subtract 5 from both sides</span><span class="bs-rule" style="grid-area:7/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:7/5/span 1/span 2"></span><span class="bs-r" style="grid-area:8/2/span 1/span 1"><i>x</i></span><span class="bs-rel" style="grid-area:8/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:8/5/span 1/span 1">30</span><span class="bs-wide" style="grid-area:9/1/span 1/-1"><span class="bs-t">The exterior angle is 4(30) + 5 = <b>125°</b>. Check: the remote interior angles are 75° and 50°, and 75 + 50 = 125 ✓</span></span></div></div>
+  </section>
+
+  <section aria-labelledby="is-h">
+    <h2 id="is-h">Isosceles and equilateral triangles</h2>
+    <div class="demo2 card">
+      <div id="iso-fig"></div>
+      <div class="readout">
+        <ul class="oo-list" style="margin:0">
+          <li><b>Base Angles Theorem</b><span>If two sides of a triangle are congruent, the angles opposite them are congruent.</span></li>
+          <li><b>Its converse</b><span>If two angles of a triangle are congruent, the sides opposite them are congruent.</span></li>
+          <li><b>Equilateral triangles</b><span>All three sides congruent means all three angles congruent, so each is 180° ÷ 3 = 60°.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="aside">The two congruent sides are the <b>legs</b>; the angle between them is the <b>vertex angle</b>. The <b>base angles</b> sit at the ends of the third side, the base. If the vertex angle is <i>v</i>, each base angle is <span class="m">(180° − <i>v</i>) ÷ 2</span>.</p>
+  </section>
+
+  <section aria-labelledby="tap-h">
+    <h2 id="tap-h">Practice: triangle angles</h2>
+    <div class="practice" id="tap-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-ta="sum" aria-pressed="true">Angle sum</button><button type="button" class="choice" data-ta="ext" aria-pressed="false">Exterior angle</button><button type="button" class="choice" data-ta="iso" aria-pressed="false">Isosceles</button></div>
+      <p class="big-q words" id="tap-q"></p>
+      <div class="pr-fig" id="tap-fig"></div>
+      <div class="dr-grid">
+        <label for="tap-x" class="m"><i>x</i> =</label><span><input class="si" id="tap-x" autocomplete="off" style="width:5em"></span>
+        <label for="tap-a" class="m" id="tap-al"></label><span><input class="si" id="tap-a" autocomplete="off" style="width:5em"><span class="m"> °</span></span>
+      </div>
+      <div class="row"><button class="btn primary" id="tap-check" type="button">Check</button><button class="btn" id="tap-new" type="button">New problem</button><span class="hint" id="tap-score" aria-live="polite"></span></div>
+      <p class="msg" id="tap-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ti-h">
+    <h2 id="ti-h">Side lengths</h2>
+    <div class="mid-grid">
+      <div class="card">
+        <h3 style="margin-top:0">Triangle Inequality Theorem</h3>
+        <p style="margin-top:0">The sum of any two sides is greater than the third side. Otherwise the two short sides can't reach each other.</p>
+        <div id="ineq-fig"></div>
+        <p style="margin-bottom:0">So if two sides are <i>a</i> and <i>b</i>, the third side <i>c</i> has to be between their difference and their sum: <span class="m">|<i>a</i> − <i>b</i>| &lt; <i>c</i> &lt; <i>a</i> + <i>b</i></span>.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Biggest across from biggest</h3>
+        <p style="margin-top:0">The longest side is opposite the largest angle, and the shortest side is opposite the smallest angle. It works both ways.</p>
+        <div id="order-fig"></div>
+        <p class="hint" style="margin-bottom:0">"Opposite" means the side that doesn't touch the angle.</p>
+      </div>
+    </div>
+    <p class="aside">To test three lengths quickly, add the two shortest. If their sum is greater than the longest, the lengths make a triangle. If the sum equals the longest, the "triangle" collapses into a segment.</p>
+  </section>
+
+  <section aria-labelledby="tip-h">
+    <h2 id="tip-h">Practice: side lengths</h2>
+    <div class="practice" id="tip-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-ti="yn" aria-pressed="true">Triangle or not?</button><button type="button" class="choice" data-ti="rng" aria-pressed="false">Third side</button><button type="button" class="choice" data-ti="ord" aria-pressed="false">Largest and smallest</button></div>
+      <p class="big-q words" id="tip-q"></p>
+      <div class="pr-fig" id="tip-fig"></div>
+      <div id="tip-a"></div>
+      <div class="row"><button class="btn primary" id="tip-check" type="button">Check</button><button class="btn" id="tip-new" type="button">New problem</button><span class="hint" id="tip-score" aria-live="polite"></span></div>
+      <p class="msg" id="tip-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ce-h">
+    <h2 id="ce-h">Special segments and centers</h2>
+    <p>Each kind of special segment comes in threes, one from each side or vertex, and the three always meet at a single point. Drag the vertices to reshape the triangle.</p>
+    <div class="demo2 card ctr-demo">
+      <div id="ce-fig" class="drag-fig"></div>
+      <div class="readout">
+        <div class="chips-row" role="group" aria-label="Segment type"><button type="button" class="choice" data-ce="pb" aria-pressed="true">Perpendicular bisectors</button><button type="button" class="choice" data-ce="ab" aria-pressed="false">Angle bisectors</button><button type="button" class="choice" data-ce="md" aria-pressed="false">Medians</button><button type="button" class="choice" data-ce="al" aria-pressed="false">Altitudes</button></div>
+        <p class="big-read" id="ce-name" aria-live="polite"></p>
+        <p id="ce-say" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="pf-scroll" style="margin-top:16px"><table class="lt">
+      <thead><tr><th>Segments</th><th>Each one…</th><th>They meet at the…</th><th>Special property</th></tr></thead>
+      <tbody>
+        <tr><td><b>Perpendicular bisectors</b></td><td>is perpendicular to a side at its midpoint</td><td><b>circumcenter</b></td><td>The same distance from all three <b>vertices</b>: the center of the circle through them.</td></tr>
+        <tr><td><b>Angle bisectors</b></td><td>splits an angle in half</td><td><b>incenter</b></td><td>The same distance from all three <b>sides</b>: the center of the circle inside that touches them.</td></tr>
+        <tr><td><b>Medians</b></td><td>joins a vertex to the midpoint of the opposite side</td><td><b>centroid</b></td><td>Two-thirds of the way along each median from the vertex. It's the balance point.</td></tr>
+        <tr><td><b>Altitudes</b></td><td>runs from a vertex perpendicular to the line of the opposite side</td><td><b>orthocenter</b></td><td>No distance property. It can be outside the triangle.</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="pitfalls box" style="margin-top:16px">
+      <li><b>Perpendicular Bisector Theorem.</b><span>Any point on the perpendicular bisector of a segment is the same distance from the segment's endpoints. That's why the circumcenter works.</span></li>
+      <li><b>Angle Bisector Theorem.</b><span>Any point on an angle bisector is the same distance from the two sides of the angle, measured along perpendiculars. That's why the incenter works.</span></li>
+      <li><b>Where they land.</b><span>The incenter and centroid are always inside. The circumcenter and orthocenter are inside an acute triangle, on a right triangle (at the hypotenuse's midpoint and the right-angle vertex), and outside an obtuse one.</span></li>
+    </ul>
+    <p>The centroid <i>G</i> splits each median 2 : 1, so the piece from the vertex is twice the piece to the side. If median <span class="nt seg">AD</span> has <span class="m"><i>AG</i> = 3<i>x</i> + 2</span> and <span class="m"><i>GD</i> = <i>x</i> + 4</span>:</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1"><i>AG</i></span><span class="bs-rel" style="grid-area:1/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:1/5/span 1/span 1">2 · <i>GD</i></span><span class="bs-note" style="grid-area:1/8/span 1/span 1">the centroid splits a median 2 : 1</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">3<i>x</i></span><span class="bs-l" style="grid-area:2/3/span 1/span 1">+ 2</span><span class="bs-rel" style="grid-area:2/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:2/5/span 1/span 1">2(<i>x</i> + 4)</span><span class="bs-note" style="grid-area:2/8/span 1/span 1">substitute the expressions</span><span class="bs-r" style="grid-area:3/2/span 1/span 1">3<i>x</i></span><span class="bs-l" style="grid-area:3/3/span 1/span 1">+ 2</span><span class="bs-rel" style="grid-area:3/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:3/5/span 1/span 1">2<i>x</i></span><span class="bs-l" style="grid-area:3/6/span 1/span 1">+ 8</span><span class="bs-note" style="grid-area:3/8/span 1/span 1">distribute</span><span class="bs-op bs-r" style="grid-area:4/2/span 1/span 1">− 2<i>x</i></span><span class="bs-op bs-r" style="grid-area:4/5/span 1/span 1">− 2<i>x</i></span><span class="bs-note" style="grid-area:4/8/span 1/span 1">subtract 2<i>x</i> from both sides</span><span class="bs-rule" style="grid-area:5/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:5/5/span 1/span 2"></span><span class="bs-r" style="grid-area:6/2/span 1/span 1"><i>x</i></span><span class="bs-l" style="grid-area:6/3/span 1/span 1">+ 2</span><span class="bs-rel" style="grid-area:6/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:6/5/span 1/span 1">8</span><span class="bs-op bs-l" style="grid-area:7/3/span 1/span 1">− 2</span><span class="bs-op bs-r" style="grid-area:7/5/span 1/span 1">− 2</span><span class="bs-note" style="grid-area:7/8/span 1/span 1">subtract 2 from both sides</span><span class="bs-rule" style="grid-area:8/2/span 1/span 2"></span><span class="bs-rule" style="grid-area:8/5/span 1/span 2"></span><span class="bs-r" style="grid-area:9/2/span 1/span 1"><i>x</i></span><span class="bs-rel" style="grid-area:9/4/span 1/span 1">=</span><span class="bs-r" style="grid-area:9/5/span 1/span 1">6</span><span class="bs-wide" style="grid-area:10/1/span 1/-1"><span class="bs-t"><i>AG</i> = 3(6) + 2 = <b>20</b> and <i>GD</i> = 6 + 4 = <b>10</b>, so the whole median <i>AD</i> = <b>30</b>. Check: 20 is twice 10 ✓</span></span></div></div>
+  </section>
+
+  <section aria-labelledby="cep-h">
+    <h2 id="cep-h">Practice: centers</h2>
+    <div class="practice" id="cep-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-cm="name" aria-pressed="true">Which center?</button><button type="button" class="choice" data-cm="cen" aria-pressed="false">Centroid</button><button type="button" class="choice" data-cm="eq" aria-pressed="false">Equal distances</button></div>
+      <p class="big-q words" id="cep-q"></p>
+      <div class="pr-fig" id="cep-fig"></div>
+      <div id="cep-a"></div>
+      <div class="row"><button class="btn primary" id="cep-check" type="button">Check</button><button class="btn" id="cep-new" type="button">New problem</button><span class="hint" id="cep-score" aria-live="polite"></span></div>
+      <p class="msg" id="cep-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!--unitnav--><nav class="unit-pager subj-geometry" aria-label="More units"><a class="up-prev" href="triangle-congruence.html" rel="prev"><span class="up-lbl">← Previous</span><span class="up-name">Congruence</span></a><a class="up-next" href="polygon-properties.html" rel="next"><span class="up-lbl">Next →</span><span class="up-name">Polygons</span></a></nav><!--/unitnav-->
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <span class="foot-links"><a href="index.html">All tools</a> · <a href="index.html#contact">Contact</a></span>
+  </footer>
+</div>
+
+<script>
+window.G = (() => {
+  const f = n => +(+n).toFixed(1);
+  const at = (o, r, deg) => { const t = deg * Math.PI / 180; return [o[0] + r * Math.cos(t), o[1] - r * Math.sin(t)]; };
+  const mathAngle = (from, to) => Math.atan2(-(to[1] - from[1]), to[0] - from[0]) * 180 / Math.PI;
+  const norm = d => ((d % 360) + 360) % 360;
+  const L = (a, b, c = "ln") => `<line class="${c}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`;
+  const D = (a, c = "", r = 3.2) => `<circle class="dot${c ? " " + c : ""}" cx="${f(a[0])}" cy="${f(a[1])}" r="${r}"/>`;
+  const sv = s => String(s).replace(/<i>(.*?)<\/i>/g, '<tspan font-style="italic">$1</tspan>').replace(/<sup>(.*?)<\/sup>/g, '<tspan baseline-shift="super" font-size="70%">$1</tspan>').replace(/<sub>(.*?)<\/sub>/g, '<tspan baseline-shift="sub" font-size="70%">$1</tspan>');
+  const T = (a, s, c = "") => `<text${c ? ` class="${c}"` : ""} x="${f(a[0])}" y="${f(a[1])}" text-anchor="middle" dominant-baseline="central">${sv(s)}</text>`;
+  const Arc = (o, r, d1, d2, c) => { const m = norm(d2 - d1), a = at(o, r, d1), b = at(o, r, d2);
+    return `<path class="${c}" d="M${f(a[0])} ${f(a[1])} A${r} ${r} 0 ${m > 180 ? 1 : 0} 0 ${f(b[0])} ${f(b[1])}"/>`; };
+  const angleSpan = (v, p, q) => { let a1 = mathAngle(v, p), a2 = mathAngle(v, q); if (norm(a2 - a1) > 180) [a1, a2] = [a2, a1]; return [a1, a1 + norm(a2 - a1)]; };
+  const AM = (v, p, q, r = 16, c = "am") => { const [a1, a2] = angleSpan(v, p, q); return Arc(v, r, a1, a2, c); };
+  const mid = (v, p, q, r) => { const [a1, a2] = angleSpan(v, p, q); return at(v, r, (a1 + a2) / 2); };   // point inside the angle, for labels
+  const RM = (v, p, q, s = 9) => { const u = [p[0] - v[0], p[1] - v[1]], w = [q[0] - v[0], q[1] - v[1]], lu = Math.hypot(...u), lw = Math.hypot(...w);
+    const a = [v[0] + u[0] / lu * s, v[1] + u[1] / lu * s], b = [v[0] + w[0] / lw * s, v[1] + w[1] / lw * s];
+    return `<path class="rm" d="M${f(a[0])} ${f(a[1])} L${f(a[0] + b[0] - v[0])} ${f(a[1] + b[1] - v[1])} L${f(b[0])} ${f(b[1])}"/>`; };
+  const TK = (a, b, k = 1) => { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1] * 7, u[0] * 7];
+    let s = ""; for (let i = 0; i < k; i++) { const off = (i - (k - 1) / 2) * 5, c = [m[0] + u[0] * off, m[1] + u[1] * off]; s += L([c[0] - n[0], c[1] - n[1]], [c[0] + n[0], c[1] + n[1]], "tk"); } return s; };
+  const ARW = (from, to, s = 9) => { const d = [to[0] - from[0], to[1] - from[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1], u[0]];
+    const b = [to[0] - u[0] * s, to[1] - u[1] * s]; return `<path class="arw" d="M${f(to[0])} ${f(to[1])} L${f(b[0] + n[0] * s * 0.45)} ${f(b[1] + n[1] * s * 0.45)} L${f(b[0] - n[0] * s * 0.45)} ${f(b[1] - n[1] * s * 0.45)} Z"/>`; };
+  const poly = (pts, c) => `<polygon class="${c}" points="${pts.map(p => f(p[0]) + "," + f(p[1])).join(" ")}"/>`;
+  const svg = (vb, inner, label, cls = "fig") => `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${label}">${inner}</svg>`;
+  const off = (a, b, d) => { const v = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...v); return [(a[0] + b[0]) / 2 - v[1] / l * d, (a[1] + b[1]) / 2 + v[0] / l * d]; };   // label beside a segment
+  // coordinate grid: returns {s, X, Y, P}
+  const grid = (x0, x1, y0, y1, u = 22, opt = {}) => {
+    const pad = 14, W = (x1 - x0) * u + 2 * pad, H = (y1 - y0) * u + 2 * pad, X = x => pad + (x - x0) * u, Y = y => pad + (y1 - y) * u;
+    let s = "";
+    for (let x = x0; x <= x1; x++) s += `<line class="gg${x === 0 ? " ax" : ""}" x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}"/>`;
+    for (let y = y0; y <= y1; y++) s += `<line class="gg${y === 0 ? " ax" : ""}" x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}"/>`;
+    const st = opt.step || 2;
+    if (opt.nums !== false) {
+      for (let x = Math.ceil(x0 / st) * st; x <= x1; x += st) if (x) s += `<text class="gn" x="${X(x)}" y="${Math.min(Math.max(Y(0) + 11, Y(y1) + 8), Y(y0) - 4)}" text-anchor="middle" dominant-baseline="central">${x < 0 ? "−" + -x : x}</text>`;
+      for (let y = Math.ceil(y0 / st) * st; y <= y1; y += st) if (y) s += `<text class="gn" x="${Math.max(Math.min(X(0) - 5, X(x1) - 4), X(x0) + 10)}" y="${Y(y)}" text-anchor="end" dominant-baseline="central">${y < 0 ? "−" + -y : y}</text>`;
+    }
+    return { s, X, Y, P: p => [X(p[0]), Y(p[1])], W, H, vb: `0 0 ${W} ${H}` };
+  };
+  return { sv, f, at, norm, mathAngle, L, D, T, Arc, AM, mid, RM, TK, ARW, poly, svg, off, grid };
+})();
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const say = (el, cls, html) => { el.className = "msg " + cls; el.innerHTML = html; el.hidden = false; };
+  const ng = n => n < 0 ? "−" + -n : String(n);
+  const score = (id, r, t) => { $(id).textContent = `${r} of ${t} right`; };
+  const modeChips = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(sel).forEach(x => x.setAttribute("aria-pressed", String(x === b))); fn(b);
+  }));
+  const val = id => $(id).value.trim();
+  const num = s => { s = String(s).replace(/\s+/g, "").replace(/[−–]/g, "-").replace(/°$/, ""); if (/^-?\d*\.?\d+\/\d+$/.test(s)) { const [a, b] = s.split("/"); return +b ? a / b : null; } return /^-?\d*\.?\d+$/.test(s) ? +s : null; };
+  const near = (a, b, t = 1e-9) => Math.abs(a - b) < t;
+  const enterTo = (box, btn) => $(box).addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") $(btn).click(); });
+  const choices = (box, items) => {
+    let picked = null;
+    $(box).innerHTML = items.map((t, i) => `<button type="button" class="choice" data-i="${i}" aria-pressed="false">${t}</button>`).join("");
+    $(box).querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => { picked = +b.dataset.i; $(box).querySelectorAll(".choice").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }));
+    return () => picked;
+  };
+  const { L, D, T, AM, RM, TK, ARW, poly, svg, at, mid, f } = G;
+  const X = "<i>x</i>";
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b) => [a[0] + b[0], a[1] + b[1]], mul = (a, k) => [a[0] * k, a[1] * k], len = v => Math.hypot(v[0], v[1]), dist = (a, b) => len(sub(a, b));
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const angAt = (v, p, q) => { const a = sub(p, v), b = sub(q, v); return Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1]) / (len(a) * len(b))))) * 180 / Math.PI; };
+  // an expression p x + q
+  const ex = (p, q) => `${p === 1 ? "" : p}${X}${q ? ` ${q < 0 ? "−" : "+"} ${Math.abs(q)}` : ""}`;
+  const exD = e => `(${ex(e.p, e.q)})°`;
+  const mk = (x, v, ps = [1, 2, 3, 4]) => { for (let t = 0; t < 60; t++) { const p = pick(ps), q = v - p * x; if (q !== 0 && Math.abs(q) <= 60) return { p, q }; } const p = 1; return { p, q: v - x }; };
+  const solve = (l, r) => (r.q - l.q) / (l.p - r.p); // l.p x + l.q = r.p x + r.q
+  const sumE = es => es.reduce((s, e) => ({ p: s.p + e.p, q: s.q + e.q }), { p: 0, q: 0 });
+
+  // fit points into a box
+  const fit = (pts, W, H, pad = 30) => {
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0 || 1, h = Math.max(...ys) - y0 || 1;
+    const k = Math.min((W - 2 * pad) / w, (H - 2 * pad) / h), ox = (W - w * k) / 2, oy = (H - h * k) / 2;
+    return pts.map(p => [ox + (p[0] - x0) * k, oy + (p[1] - y0) * k]);
+  };
+  // triangle with angles A at P0 and B at P1 (degrees), P0P1 horizontal
+  const triAB = (A, B) => { const C = 180 - A - B, b = Math.sin(B * Math.PI / 180) / Math.sin(C * Math.PI / 180); return [[0, 0], [1, 0], [b * Math.cos(A * Math.PI / 180), -b * Math.sin(A * Math.PI / 180)]]; };
+  const tri = (P, cls = "ln2") => L(P[0], P[1], cls) + L(P[1], P[2], cls) + L(P[2], P[0], cls);
+  const vlab = (P, i, t, d = 14) => { const c = [(P[0][0] + P[1][0] + P[2][0]) / 3, (P[0][1] + P[1][1] + P[2][1]) / 3], v = sub(P[i], c), l = len(v); return T(add(P[i], mul(v, d / l)), t); };
+
+  // angle labels inside each angle when they fit, outside along the bisector when they don't; vertex names step aside
+  const angLabs = (P, labs, names) => {
+    const sa = dist(P[1], P[2]), sb = dist(P[0], P[2]), sc = dist(P[0], P[1]), I = [(sa * P[0][0] + sb * P[1][0] + sc * P[2][0]) / (sa + sb + sc), (sa * P[0][1] + sb * P[1][1] + sc * P[2][1]) / (sa + sb + sc)];
+    return [0, 1, 2].map(i => {
+      const v = P[i], p = P[(i + 1) % 3], q = P[(i + 2) % 3], a = angAt(v, p, q) * Math.PI / 180;
+      const u1 = mul(sub(p, v), 1 / dist(p, v)), u2 = mul(sub(q, v), 1 / dist(q, v)), bi = mul(add(u1, u2), 1 / len(add(u1, u2))), out = mul(bi, -1);
+      const t = labs[i] || "", w = t.replace(/<[^>]+>/g, "").length * 6.6, rIn = (w / 2 + 5) / Math.tan(a / 2) + 9, room = dist(v, I) * 0.72;
+      let s = "";
+      if (t && rIn <= room) { s += T(add(v, mul(bi, Math.max(rIn, 24))), t, "val"); if (names) s += T(add(v, mul(out, 14)), names[i]); }
+      else if (t) { const d = 14 + Math.abs(out[0]) * w / 2 + Math.abs(out[1]) * 8; s += T(add(v, mul(out, d)), t, "val"); if (names) { let pp = [-out[1], out[0]]; if (pp[1] > 0.3) pp = mul(pp, -1); s += T(add(v, mul(pp, 16)), names[i]); } }
+      else if (names) s += T(add(v, mul(out, 14)), names[i]);
+      return s;
+    }).join("");
+  };
+  /* ---------- explainer figures ---------- */
+  {
+    const P = [[40, 165], [280, 165], [120, 50]];
+    let s = tri(P) + L([20, 50], [300, 50], "soft");
+    s += AM(P[0], P[1], P[2], 22, "am") + AM(P[1], P[0], P[2], 22, "am2") + AM(P[2], P[0], P[1], 18, "lp");
+    s += AM(P[2], [20, 50], P[0], 26, "am") + AM(P[2], [300, 50], P[1], 30, "am2");
+    s += T(mid(P[0], P[1], P[2], 38), "<i>a</i>", "val") + T(mid(P[1], P[0], P[2], 38), "<i>b</i>", "vala") + T(mid(P[2], P[0], P[1], 32), "<i>c</i>");
+    s += T(mid(P[2], [20, 50], P[0], 42), "<i>a</i>", "val") + T(mid(P[2], [300, 50], P[1], 46), "<i>b</i>", "vala");
+    $("sum-fig").innerHTML = svg("0 0 320 185", s, "A triangle with angles a, b and c. A line through the top vertex parallel to the base makes angles a and b beside c, so a + b + c = 180 degrees.");
+    const Q = [[30, 160], [200, 160], [120, 40]], E = [300, 160];
+    let t = tri(Q) + L(Q[1], E, "ln2") + ARW(Q[1], [304, 160]);
+    t += AM(Q[0], Q[1], Q[2], 22, "am") + AM(Q[2], Q[0], Q[1], 20, "am2") + AM(Q[1], E, Q[2], 24, "lp");
+    t += T(mid(Q[0], Q[1], Q[2], 40), "<i>a</i>", "val") + T(mid(Q[2], Q[0], Q[1], 36), "<i>c</i>", "vala") + T(mid(Q[1], E, Q[2], 46), "<i>a</i> + <i>c</i>", "halo");
+    $("ext-fig").innerHTML = svg("0 0 320 185", t, "A triangle with one side extended. The exterior angle equals a + c, the sum of the two remote interior angles a and c.");
+    const I = [[50, 170], [270, 170], [160, 30]];
+    let u = poly(I, "tri-a") + tri(I, "la") + TK(I[0], I[2], 1) + TK(I[1], I[2], 1) + AM(I[0], I[1], I[2], 24, "am") + AM(I[1], I[0], I[2], 24, "am") + AM(I[2], I[0], I[1], 22, "lp");
+    u += T([160, 188], "base", "word") + T([78, 92], "leg", "word") + T([242, 92], "leg", "word") + T([160, 82], "vertex angle", "word") + T([80, 148], "base angle", "word") + T([240, 148], "base angle", "word");
+    $("iso-fig").innerHTML = svg("0 0 320 200", u, "An isosceles triangle. The two legs have matching tick marks, and the two base angles have matching arcs.");
+    // two short sides that can't meet
+    const B0 = [30, 120], B1 = [290, 120], a1 = at(B0, 75, 50), b1 = at(B1, 110, 130);
+    let v = L(B0, B1, "ln2") + L(B0, a1, "la") + L(B1, b1, "lb") + D(B0) + D(B1) + D(a1, "a") + D(b1, "b");
+    v += T([160, 138], "7") + T(add(lerp(B0, a1, 0.5), [-12, 2]), "2", "vala") + T(add(lerp(B1, b1, 0.5), [14, 2]), "3", "val") + L(a1, b1, "soft") + T([160, 52], "gap", "word");
+    $("ineq-fig").innerHTML = svg("0 0 320 150", v, "Sides of length 2 and 3 hinged at the ends of a side of length 7. Even laid flat they can't meet, because 2 + 3 is less than 7.");
+    const O = [[30, 160], [290, 160], [100, 40]];
+    let w = tri(O) + AM(O[2], O[0], O[1], 20, "lp") + AM(O[1], O[0], O[2], 30, "am");
+    w += T([160, 178], "26 (longest)", "halo") + T(add(lerp(O[1], O[2], 0.5), [26, -6]), "22", "halo") + T(add(lerp(O[0], O[2], 0.5), [-24, 0]), "14 (shortest)", "halo");
+    w += vlab(O, 0, "A") + vlab(O, 1, "B") + vlab(O, 2, "C") + T(add(O[2], [8, 38]), "largest", "word") + T(add(O[1], [-58, -10]), "smallest", "word");
+    $("order-fig").innerHTML = svg("0 0 320 190", w, "Triangle ABC with sides 26, 22 and 14. The largest angle, C, is across from the longest side. The smallest angle, B, is across from the shortest side.");
+  }
+
+  /* ---------- practice: triangle angles ---------- */
+  let ta, taMode = "sum", taR = 0, taT = 0;
+  function taNew() {
+    const x = rnd(5, 30);
+    if (taMode === "sum") {
+      let a, b, c; do { a = rnd(25, 110); b = rnd(25, 110); c = 180 - a - b; } while (c < 25);
+      const es = [mk(x, a), mk(x, b, [1, 2, 3, 4, 5]), mk(x, c, [1, 2, 3])], ask = rnd(0, 2), P = fit(triAB(a, b), 320, 200, 40);
+      ta = { mode: "sum", x, es, vals: [a, b, c], ask, ans: [a, b, c][ask], wrongX: [solve(sumE(es), { p: 0, q: 90 }), solve(sumE(es), { p: 0, q: 360 })] };
+      $("tap-q").innerHTML = `Find ${X} and m∠${"ABC"[ask]}.`;
+      $("tap-fig").innerHTML = svg("0 0 320 200", tri(P) + [0, 1, 2].map(i => AM(P[i], P[(i + 1) % 3], P[(i + 2) % 3], 16, "am")).join("") + angLabs(P, es.map(exD), "ABC"), "Triangle ABC with each angle labeled by an expression in x.");
+      $("tap-al").innerHTML = `m∠<i>${"ABC"[ask]}</i> =`;
+    } else if (taMode === "ext") {
+      let a, c; do { a = rnd(25, 85); c = rnd(25, 85); } while (a + c > 155);
+      const ea = mk(x, a), ec = mk(x, c, [1, 2, 3, 5]), ee = mk(x, a + c, [ea.p + ec.p + 1, ea.p + ec.p + 2, Math.max(1, ea.p + ec.p - 1)].filter(p => p !== ea.p + ec.p)), askE = Math.random() < 0.6;
+      const P = fit(triAB(a, 180 - a - c).concat([[1.55, 0]]), 320, 190, 36), E = P[3], Q = P.slice(0, 3);
+      ta = { mode: "ext", x, ea, ec, ee, ask: askE ? "ext" : "A", ans: askE ? a + c : a, wrongX: [solve(sumE([ee, ea, ec]), { p: 0, q: 180 })] };
+      let s = tri(Q) + L(Q[1], E, "ln2") + ARW(Q[1], add(E, [4, 0])) + AM(Q[0], Q[1], Q[2], 16, "am") + AM(Q[2], Q[0], Q[1], 16, "am") + AM(Q[1], E, Q[2], 20, "lp");
+      s += angLabs(Q, [exD(ea), "", exD(ec)], ["A", "", "C"]) + T(mid(Q[1], E, Q[2], Math.max(48, (exD(ee).replace(/<[^>]+>/g, "").length * 3.3 + 5) / Math.tan((a + c) * Math.PI / 360) + 12)), exD(ee), "halo");
+      s += T(add(Q[1], [-4, 16]), "B") + T(add(E, [0, 16]), "D");
+      $("tap-q").innerHTML = `∠<i>CBD</i> is an exterior angle of △<i>ABC</i>. Find ${X} and ${askE ? "m∠<i>CBD</i>" : "m∠<i>A</i>"}.`;
+      $("tap-fig").innerHTML = svg("0 0 320 190", s, "Triangle ABC with side AB extended past B to D. Angles A and C and exterior angle CBD are labeled with expressions in x.");
+      $("tap-al").innerHTML = askE ? "m∠<i>CBD</i> =" : "m∠<i>A</i> =";
+    } else {
+      let v; do { v = rnd(20, 140); } while ((180 - v) % 2);
+      const bA = (180 - v) / 2, kind = rnd(0, 2), P = fit(triAB(bA, bA), 320, 200, 40);
+      let es, q, labels;
+      if (kind === 0) { es = [mk(x, bA), mk(x, bA, [1, 2, 3, 4, 5])]; while (es[1].p === es[0].p && es.length) es[1] = mk(x, bA, [1, 2, 3, 4, 5, 6].filter(p => p !== es[0].p)); labels = [exD(es[0]), exD(es[1]), ""]; q = `Find ${X} and the vertex angle, m∠<i>C</i>.`; ta = { mode: "iso", kind, x, es, ans: v, wrongX: [] }; }
+      else if (kind === 1) { const ev = mk(x, v), eb = mk(x, bA, [1, 2, 3].filter(p => p !== ev.p)); labels = [exD(eb), "", exD(ev)]; q = `Find ${X} and the measure of each base angle.`; ta = { mode: "iso", kind, x, es: [eb, ev], ans: bA, wrongX: [solve(ev, eb), solve(sumE([ev, eb]), { p: 0, q: 180 })] }; }
+      else { const e = mk(x, 60, [1, 2, 3, 4]); labels = [exD(e), "", ""]; q = `△<i>ABC</i> is equilateral. Find ${X} and m∠<i>C</i>.`; ta = { mode: "iso", kind, x, es: [e], ans: 60, wrongX: [] }; }
+      let s = poly(P, "tri-a") + tri(P, "la") + (kind === 2 ? TK(P[0], P[1], 1) : "") + TK(P[0], P[2], 1) + TK(P[1], P[2], 1);
+      s += [0, 1, 2].map(i => AM(P[i], P[(i + 1) % 3], P[(i + 2) % 3], 16, i === 2 && kind !== 2 ? "lp" : "am")).join("") + angLabs(P, labels, "ABC");
+      $("tap-q").innerHTML = (kind === 2 ? "" : "△<i>ABC</i> is isosceles with legs <span class=\"nt seg\">CA</span> and <span class=\"nt seg\">CB</span>. ") + q;
+      $("tap-fig").innerHTML = svg("0 0 320 200", s, "Isosceles triangle ABC with tick marks on the congruent sides and expressions on the labeled angles.");
+      $("tap-al").innerHTML = kind === 1 ? "each base angle =" : "m∠<i>C</i> =";
+    }
+    ["tap-x", "tap-a"].forEach(i => { $(i).value = ""; $(i).classList.remove("bad"); }); $("tap-r").hidden = true;
+  }
+  modeChips("#tap-prac [data-ta]", b => { taMode = b.dataset.ta; taNew(); });
+  enterTo("tap-prac", "tap-check");
+  $("tap-check").addEventListener("click", () => {
+    const r = $("tap-r"), e = ta, gx = num(val("tap-x")), ga = num(val("tap-a"));
+    if (gx === null || ga === null) { say(r, "info", "Fill in both boxes with numbers."); return; }
+    taT++;
+    const okX = near(gx, e.x), okA = near(ga, e.ans);
+    $("tap-x").classList.toggle("bad", !okX); $("tap-a").classList.toggle("bad", !okA);
+    if (okX && okA) { taR++; say(r, "ok", `Right: ${X} = ${e.x}, so the angle is ${e.ans}°.`); }
+    else if (!okX) {
+      const w = e.wrongX.findIndex(v => near(gx, v, 1e-6));
+      if (e.mode === "sum") say(r, "no", w === 0 ? "That makes the angles add to 90°. A triangle's angles add to 180°." : w === 1 ? "That makes the angles add to 360°. That's a quadrilateral. A triangle's angles add to 180°." : "Add all three expressions, set the total equal to 180°, and solve. Do the same thing to both sides at each step.");
+      else if (e.mode === "ext") say(r, "no", w === 0 ? "That adds the exterior angle to the two interior angles to get 180°. The exterior angle isn't inside the triangle. It equals the sum of the two remote interior angles." : "The exterior angle equals the sum of the two remote interior angles, the two not touching it. Write that as an equation and solve.");
+      else say(r, "no", e.kind === 0 ? "The base angles of an isosceles triangle are congruent, so set the two expressions equal." : e.kind === 1 ? (w === 0 ? "Only the two base angles are congruent. The vertex angle can be different. Use the angle sum: vertex angle + 2 · base angle = 180°." : w === 1 ? "There are two base angles. Count both: vertex angle + 2 · base angle = 180°." : "Use the angle sum: the vertex angle plus both base angles is 180°, and the base angles are equal.") : "Each angle of an equilateral triangle measures 60°. Set the expression equal to 60.");
+    }
+    else if (e.mode === "iso" && e.kind === 0 && near(ga, (180 - e.ans) / 2)) say(r, "no", "That's a base angle. The question asks for the vertex angle, ∠<i>C</i>: use the angle sum.");
+    else say(r, "no", `${X} is right. Now ${e.mode === "iso" && e.kind === 0 ? "use the base angles to find the third angle: the three add to 180°" : "put it into the expression for the angle you were asked about"}.`);
+    score("tap-score", taR, taT);
+  });
+  $("tap-new").addEventListener("click", taNew);
+  taNew();
+
+  /* ---------- practice: side lengths ---------- */
+  const NS = "Not drawn to scale.";
+  let ti, tiMode = "yn", tiR = 0, tiT = 0, tiPick, tiPick2;
+  function tiNew() {
+    $("tip-fig").innerHTML = "";
+    if (tiMode === "yn") {
+      const yes = Math.random() < 0.5; let s, a, b;
+      do { a = rnd(2, 15); b = rnd(2, 15); } while (a === b && Math.random() < 0.7);
+      s = shuffle([a, b, yes ? rnd(Math.abs(a - b) + 1, a + b - 1) : a + b + (Math.random() < 0.25 ? 0 : rnd(1, 6))]);
+      const t = s.slice().sort((a, b) => a - b);
+      ti = { mode: "yn", s, ans: t[0] + t[1] > t[2], t };
+      $("tip-q").innerHTML = `Can ${s.join(", ").replace(/, (\d+)$/, " and $1")} be the side lengths of a triangle?`;
+      $("tip-a").innerHTML = `<div class="chips-row" role="group" aria-label="Your answer" id="tip-ch"></div>`;
+      tiPick = choices("tip-ch", ["Yes, they make a triangle", "No"]);
+    } else if (tiMode === "rng") {
+      let a, b; do { a = rnd(3, 25); b = rnd(3, 25); } while (a === b);
+      ti = { mode: "rng", a, b, lo: Math.abs(a - b), hi: a + b };
+      $("tip-q").innerHTML = `Two sides of a triangle measure ${a} and ${b}. What lengths are possible for the third side, <i>c</i>?`;
+      $("tip-a").innerHTML = `<div class="ans-row"><input class="si" id="tip-lo" autocomplete="off" aria-label="lower bound"><span>&lt; <i>c</i> &lt;</span><input class="si" id="tip-hi" autocomplete="off" aria-label="upper bound"></div>`;
+    } else {
+      const sidesGiven = Math.random() < 0.5;
+      let v; if (sidesGiven) { do { v = [rnd(4, 25), rnd(4, 25), rnd(4, 25)]; const t = v.slice().sort((a, b) => a - b); if (new Set(v).size === 3 && t[0] + t[1] > t[2]) break; } while (true); }
+      else { do { v = [rnd(20, 120), rnd(20, 120)]; v.push(180 - v[0] - v[1]); } while (v[2] < 15 || new Set(v).size < 3); }
+      // v[i] is the side opposite vertex i (sidesGiven) or the angle at vertex i
+      const P = [[40, 160], [285, 150], [120, 40]], SIDE = ["<i>BC</i>", "<i>AC</i>", "<i>AB</i>"], ANG = ["∠<i>A</i>", "∠<i>B</i>", "∠<i>C</i>"];
+      let s = poly(P, "tri-a") + tri(P, "la") + vlab(P, 0, "A") + vlab(P, 1, "B") + vlab(P, 2, "C");
+      if (sidesGiven) { const opp = i => [P[(i + 1) % 3], P[(i + 2) % 3]]; s += [0, 1, 2].map(i => { const [p, q] = opp(i), m = lerp(p, q, 0.5), c = [(P[0][0] + P[1][0] + P[2][0]) / 3, (P[0][1] + P[1][1] + P[2][1]) / 3], d = sub(m, c); return T(add(m, mul(d, 18 / len(d))), String(v[i]), "val"); }).join(""); }
+      else s += [0, 1, 2].map(i => AM(P[i], P[(i + 1) % 3], P[(i + 2) % 3], 16, "am")).join("") + angLabs(P, v.map(a => a + "°"), null);
+      s += T([160, 190], NS, "word");
+      const big = v.indexOf(Math.max(...v)), sm = v.indexOf(Math.min(...v));
+      ti = { mode: "ord", sidesGiven, v, big, sm };
+      $("tip-q").innerHTML = sidesGiven ? "Which angle of △<i>ABC</i> is the largest, and which is the smallest?" : "Which side of △<i>ABC</i> is the longest, and which is the shortest?";
+      $("tip-fig").innerHTML = svg("0 0 320 200", s, sidesGiven ? `Triangle ABC with BC = ${v[0]}, AC = ${v[1]}, AB = ${v[2]}. Not drawn to scale.` : `Triangle ABC with angle A = ${v[0]}°, angle B = ${v[1]}°, angle C = ${v[2]}°. Not drawn to scale.`);
+      const opts = sidesGiven ? ANG : SIDE;
+      $("tip-a").innerHTML = `<div class="chips-row" role="group" aria-label="Largest"><span class="lbl-s">${sidesGiven ? "Largest" : "Longest"}</span><span id="tip-c1" class="cg"></span></div><div class="chips-row" role="group" aria-label="Smallest"><span class="lbl-s">${sidesGiven ? "Smallest" : "Shortest"}</span><span id="tip-c2" class="cg"></span></div>`;
+      tiPick = choices("tip-c1", opts); tiPick2 = choices("tip-c2", opts);
+    }
+    $("tip-r").hidden = true;
+  }
+  modeChips("#tip-prac [data-ti]", b => { tiMode = b.dataset.ti; tiNew(); });
+  enterTo("tip-prac", "tip-check");
+  $("tip-check").addEventListener("click", () => {
+    const r = $("tip-r"), e = ti;
+    if (e.mode === "yn") {
+      const p = tiPick(); if (p === null) { say(r, "info", "Choose an answer first."); return; }
+      tiT++;
+      if ((p === 0) === e.ans) { tiR++; say(r, "ok", `Right: ${e.t[0]} + ${e.t[1]} = ${e.t[0] + e.t[1]}, which is ${e.ans ? "greater than" : e.t[0] + e.t[1] === e.t[2] ? "only equal to" : "less than"} ${e.t[2]}.${!e.ans && e.t[0] + e.t[1] === e.t[2] ? " The sides would lie flat along a segment." : ""}`); }
+      else say(r, "no", "Add the two shortest sides and compare the sum with the longest side. The sum has to be greater, not equal.");
+    } else if (e.mode === "rng") {
+      const lo = num(val("tip-lo")), hi = num(val("tip-hi"));
+      if (lo === null || hi === null) { say(r, "info", "Fill in both boxes with numbers."); return; }
+      tiT++;
+      const okL = near(lo, e.lo), okH = near(hi, e.hi);
+      $("tip-lo").classList.toggle("bad", !okL); $("tip-hi").classList.toggle("bad", !okH);
+      if (okL && okH) { tiR++; say(r, "ok", `Right: ${e.lo} &lt; <i>c</i> &lt; ${e.hi}.`); }
+      else if (!okH) say(r, "no", "The third side has to be shorter than the other two put end to end. What's their sum?");
+      else say(r, "no", lo === 0 ? "A side can be shorter than both, but not too short: the third side plus the shorter given side still has to beat the longer one. That makes the lower limit the difference of the two sides." : "The third side has to be longer than the difference of the two given sides.");
+    } else {
+      const p1 = tiPick(), p2 = tiPick2();
+      if (p1 === null || p2 === null) { say(r, "info", "Choose one in each row."); return; }
+      tiT++;
+      const ok1 = p1 === e.big, ok2 = p2 === e.sm;
+      if (ok1 && ok2) { tiR++; say(r, "ok", e.sidesGiven ? "Right: each angle is across from the side that matches it in size." : "Right: each side is across from the angle that matches it in size."); }
+      else say(r, "no", e.sidesGiven ? `The largest angle is across from the longest side. Find the longest side, then the vertex it doesn't touch.` : "The longest side is across from the largest angle. Find the largest angle, then the side that doesn't touch its vertex.");
+    }
+    score("tip-score", tiR, tiT);
+  });
+  $("tip-new").addEventListener("click", tiNew);
+  tiNew();
+
+  /* ---------- centers ---------- */
+  const circumcenter = (A, B, C) => { const d = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1])); const a2 = A[0] ** 2 + A[1] ** 2, b2 = B[0] ** 2 + B[1] ** 2, c2 = C[0] ** 2 + C[1] ** 2; return [(a2 * (B[1] - C[1]) + b2 * (C[1] - A[1]) + c2 * (A[1] - B[1])) / d, (a2 * (C[0] - B[0]) + b2 * (A[0] - C[0]) + c2 * (B[0] - A[0])) / d]; };
+  const foot = (p, a, b) => { const d = sub(b, a), t = ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2); return [lerp(a, b, t), t]; };
+  const centers = P => {
+    const [A, B, C] = P, a = dist(B, C), b = dist(A, C), c = dist(A, B), O = circumcenter(A, B, C);
+    const I = [(a * A[0] + b * B[0] + c * C[0]) / (a + b + c), (a * A[1] + b * B[1] + c * C[1]) / (a + b + c)];
+    const s = (a + b + c) / 2, area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c))), r = area / s;
+    const Gc = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], H = [A[0] + B[0] + C[0] - 2 * O[0], A[1] + B[1] + C[1] - 2 * O[1]];
+    return { O, I, r, R: dist(O, A), G: Gc, H };
+  };
+  const NAMES = { pb: "Circumcenter", ab: "Incenter", md: "Centroid", al: "Orthocenter" };
+  let cP = [[40, 215], [285, 225], [150, 45]], cKind = "pb";
+  const U = 30; // px per unit for readouts
+  function ceDraw() {
+    const P = cP, [A, B, C] = P, K = centers(P), NM = ["A", "B", "C"];
+    const angs = [0, 1, 2].map(i => angAt(P[i], P[(i + 1) % 3], P[(i + 2) % 3])), big = Math.max(...angs), shape = big > 90.5 ? "obtuse" : big > 89.5 ? "right" : "acute";
+    let s = poly(P, "tri-a") + tri(P, "la"), say2 = "";
+    const sides = [[1, 2], [2, 0], [0, 1]]; // side opposite vertex i
+    if (cKind === "pb") {
+      s += `<circle class="soft" cx="${f(K.O[0])}" cy="${f(K.O[1])}" r="${f(K.R)}"/>`;
+      sides.forEach(([i, j]) => { const m = lerp(P[i], P[j], 0.5), d = sub(P[j], P[i]), n = mul([-d[1], d[0]], 1 / len(d)), t1 = add(m, mul(n, 400)), t2 = add(m, mul(n, -400)); s += L(t1, t2, "lp thin") + RM(m, P[j], add(m, n), 7) + TK(P[i], m, 1) + TK(m, P[j], 1); });
+      s += [0, 1, 2].map(i => L(K.O, P[i], "soft")).join("") + D(K.O, "p", 4.2) + T(add(K.O, [12, -10]), "P", "halo");
+      say2 = `<i>PA</i> = <i>PB</i> = <i>PC</i> = ${(K.R / U).toFixed(1)}. In this ${shape} triangle the circumcenter is ${shape === "obtuse" ? "outside" : shape === "right" ? "on the hypotenuse" : "inside"}.`;
+    } else if (cKind === "ab") {
+      s += `<circle class="soft" cx="${f(K.I[0])}" cy="${f(K.I[1])}" r="${f(K.r)}"/>`;
+      [0, 1, 2].forEach(i => { const [j, k] = sides[i], bj = dist(P[i], P[k]), bk = dist(P[i], P[j]), Dp = lerp(P[j], P[k], bk / (bj + bk)); s += L(P[i], Dp, "lp thin") + AM(P[i], P[j], Dp, 18 + i * 2, "am") + AM(P[i], Dp, P[k], 22 + i * 2, "am"); });
+      sides.forEach(([i, j]) => { const [F] = foot(K.I, P[i], P[j]); s += L(K.I, F, "soft") + RM(F, P[j], K.I, 6); });
+      s += D(K.I, "p", 4.2) + T(add(K.I, [12, -10]), "I", "halo");
+      say2 = `The distance from <i>I</i> to each side is ${(K.r / U).toFixed(1)}. The incenter is always inside.`;
+    } else if (cKind === "md") {
+      sides.forEach(([i, j], k) => { const m = lerp(P[i], P[j], 0.5); s += L(P[k], m, "lp thin") + TK(P[i], m, k + 1) + TK(m, P[j], k + 1) + D(m, "", 2.6); });
+      const m0 = lerp(B, C, 0.5);
+      s += D(K.G, "p", 4.2) + T(add(K.G, [12, -10]), "G", "halo");
+      say2 = `On the median from <i>A</i>: <i>AG</i> = ${(dist(A, K.G) / U).toFixed(1)} and <i>G</i> to the midpoint = ${(dist(K.G, m0) / U).toFixed(1)}, a 2 : 1 split.`;
+    } else {
+      sides.forEach(([i, j], k) => { const [F, t] = foot(P[k], P[i], P[j]); if (t < 0 || t > 1) s += L(t < 0 ? P[i] : P[j], F, "soft"); s += L(P[k], F, "lp thin") + RM(F, t > 0.5 ? P[i] : P[j], P[k], 7); if (shape === "obtuse") s += L(F, K.H, "soft"); });
+      s += D(K.H, "p", 4.2) + T(add(K.H, [12, -10]), "H", "halo");
+      say2 = `In this ${shape} triangle the orthocenter is ${shape === "obtuse" ? "outside" : shape === "right" ? "at the right-angle vertex" : "inside"}.`;
+    }
+    s += P.map((p, i) => `<g class="hdl" data-i="${i}"><circle class="hit" cx="${f(p[0])}" cy="${f(p[1])}" r="15"/>${D(p, "a", 5)}</g>` + vlab(P, i, NM[i], 17)).join("");
+    $("ce-fig").innerHTML = svg("0 0 320 260", s, `Triangle ABC with its ${({ pb: "perpendicular bisectors", ab: "angle bisectors", md: "medians", al: "altitudes" })[cKind]} meeting at the ${NAMES[cKind].toLowerCase()}. Drag a vertex to reshape the triangle.`);
+    $("ce-name").innerHTML = `<b>${NAMES[cKind]}</b>`;
+    $("ce-say").innerHTML = say2;
+  }
+  {
+    let drag = -1;
+    const box = $("ce-fig");
+    const pt = e => { const sv = box.querySelector("svg"), p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(sv.getScreenCTM().inverse()); return [Math.max(12, Math.min(308, q.x)), Math.max(14, Math.min(248, q.y))]; };
+    box.addEventListener("pointerdown", e => { const g = e.target.closest(".hdl"); if (!g) return; drag = +g.dataset.i; box.setPointerCapture(e.pointerId); e.preventDefault(); });
+    box.addEventListener("pointermove", e => { if (drag < 0) return; const p = pt(e), others = cP.filter((_, i) => i !== drag); if (others.some(o => dist(o, p) < 30)) return; const n = cP.slice(); n[drag] = p; const ar = Math.abs((n[1][0] - n[0][0]) * (n[2][1] - n[0][1]) - (n[2][0] - n[0][0]) * (n[1][1] - n[0][1])); if (ar < 1800) return; cP = n; ceDraw(); });
+    const end = () => { drag = -1; };
+    box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
+  }
+  modeChips("[data-ce]", b => { cKind = b.dataset.ce; ceDraw(); });
+  ceDraw();
+
+  /* ---------- practice: centers ---------- */
+  const CN = ["circumcenter", "incenter", "centroid", "orthocenter"];
+  const CD = { circumcenter: "the circumcenter is where the perpendicular bisectors meet, the same distance from the three vertices", incenter: "the incenter is where the angle bisectors meet, the same distance from the three sides", centroid: "the centroid is where the medians meet, the balance point", orthocenter: "the orthocenter is where the altitudes meet" };
+  const NQ = [
+    ["Three friends live at the vertices of a triangle. Where should they meet so each walks the same distance?", 0],
+    ["A point is the same distance from all three sides of a triangle.", 1],
+    ["The point where the three medians of a triangle meet.", 2],
+    ["The point where the three altitudes of a triangle meet.", 3],
+    ["Where should you hold a flat triangular plate from below so it balances?", 2],
+    ["The center of the largest circle that fits inside a triangle.", 1],
+    ["The center of the circle that passes through all three vertices of a triangle.", 0],
+    ["The point where the perpendicular bisectors of the sides meet.", 0],
+    ["The point where the three angle bisectors meet.", 1],
+    ["A point two-thirds of the way from each vertex to the midpoint of the opposite side.", 2],
+    ["In a right triangle, this center sits exactly at the vertex of the right angle.", 3],
+    ["In a right triangle, this center sits exactly at the midpoint of the hypotenuse.", 0],
+    ["A round fountain must touch all three straight edges of a triangular plaza. Where does its center go?", 1],
+    ["This center can lie outside the triangle, and has no special distance property.", 3],
+  ];
+  let ce, ceMode = "name", ceLast = -1, ceR = 0, ceT = 0, cePick;
+  const ins2 = (l1, l2) => `<div class="dr-grid"><label for="cep-1" class="m">${l1}</label><span><input class="si" id="cep-1" autocomplete="off" style="width:5em"></span><label for="cep-2" class="m">${l2}</label><span><input class="si" id="cep-2" autocomplete="off" style="width:5em"></span></div>`;
+  const medFig = (lab) => {
+    const A = [160, 30], B = [40, 190], C = [290, 175], Dm = lerp(B, C, 0.5), Gp = lerp(A, Dm, 2 / 3);
+    let s = poly([A, B, C], "tri-a") + tri([A, B, C], "la") + L(A, Dm, "lp") + TK(B, Dm, 1) + TK(Dm, C, 1);
+    [[B, lerp(A, C, 0.5)], [C, lerp(A, B, 0.5)]].forEach(([v, m]) => { s += L(v, m, "soft"); });
+    s += D(Dm) + D(Gp, "p", 4) + T(add(A, [0, -14]), "A") + T(add(B, [-12, 6]), "B") + T(add(C, [12, 6]), "C") + T(add(Dm, [4, 16]), "D") + T(add(Gp, [14, 4]), "G");
+    if (lab[0]) s += T(add(lerp(A, Gp, 0.5), [-34, 0]), lab[0], "val"); if (lab[1]) s += T(add(lerp(Gp, Dm, 0.5), [-34, 0]), lab[1], "val");
+    return svg("0 0 320 210", s, "Triangle ABC with median AD and centroid G on it. The other two medians are dashed.");
+  };
+  function ceNew() {
+    $("cep-fig").innerHTML = "";
+    if (ceMode === "name") {
+      let i; do { i = rnd(0, NQ.length - 1); } while (i === ceLast); ceLast = i;
+      ce = { mode: "name", ans: NQ[i][1] };
+      $("cep-q").innerHTML = NQ[i][0] + " Which center is it?";
+      $("cep-a").innerHTML = `<div class="chips-row" role="group" aria-label="Center" id="cep-ch"></div>`;
+      cePick = choices("cep-ch", CN.map(c => c[0].toUpperCase() + c.slice(1)));
+    } else if (ceMode === "cen") {
+      const kind = rnd(0, 2);
+      if (kind === 0) { const m = rnd(2, 15), AD = 3 * m; ce = { mode: "cen", kind, a1: 2 * m, a2: m, AD }; $("cep-q").innerHTML = `<i>G</i> is the centroid of △<i>ABC</i>, and the median <span class="nt seg">AD</span> is ${AD} long. Find <i>AG</i> and <i>GD</i>.`; $("cep-a").innerHTML = ins2("<i>AG</i> =", "<i>GD</i> ="); $("cep-fig").innerHTML = medFig(["", ""]); }
+      else if (kind === 1) { const g = rnd(2, 16); ce = { mode: "cen", kind, a1: 2 * g, a2: 3 * g, g }; $("cep-q").innerHTML = `<i>G</i> is the centroid of △<i>ABC</i> and <i>GD</i> = ${g}. Find <i>AG</i> and the length of the median <i>AD</i>.`; $("cep-a").innerHTML = ins2("<i>AG</i> =", "<i>AD</i> ="); $("cep-fig").innerHTML = medFig(["", String(g)]); }
+      else { const x = rnd(2, 12); let gd, ag; do { gd = rnd(3, 15); ag = 2 * gd; } while (false); const e2 = mk(x, gd, [1, 2]), e1 = mk(x, ag, [3, 4, 5].filter(p => p !== 2 * e2.p)); ce = { mode: "cen", kind, a1: x, a2: ag + gd, e1, e2 }; $("cep-q").innerHTML = `<i>G</i> is the centroid of △<i>ABC</i>, <i>AG</i> = ${ex(e1.p, e1.q)} and <i>GD</i> = ${ex(e2.p, e2.q)}. Find ${X} and the length of the median <i>AD</i>.`; $("cep-a").innerHTML = ins2(`${X} =`, "<i>AD</i> ="); $("cep-fig").innerHTML = medFig([ex(e1.p, e1.q), ex(e2.p, e2.q)]); }
+    } else {
+      const circ = Math.random() < 0.5, x = rnd(2, 12), v = rnd(5, 30), e1 = mk(x, v, [2, 3, 4, 5]), e2 = mk(x, v, [1, 2, 3].filter(p => p !== e1.p));
+      ce = { mode: "eq", circ, a1: x, a2: v, e1, e2 };
+      const A = [40, 190], B = [290, 185], C = [130, 35], P = [A, B, C];
+      let s = poly(P, "tri-a") + tri(P, "la") + T(add(A, [-12, 6]), "A") + T(add(B, [12, 6]), "B") + T(add(C, [0, -14]), "C");
+      if (circ) { const O = circumcenter(A, B, C); s += L(O, A, "lp") + L(O, B, "lp") + L(O, C, "soft") + D(O, "p", 4) + T(add(O, [6, -14]), "P", "halo") + T(add(lerp(O, A, 0.5), [0, -14]), ex(e1.p, e1.q), "val") + T(add(lerp(O, B, 0.5), [6, -14]), ex(e2.p, e2.q), "val");
+        $("cep-q").innerHTML = `<i>P</i> is the circumcenter of △<i>ABC</i>, <i>PA</i> = ${ex(e1.p, e1.q)} and <i>PB</i> = ${ex(e2.p, e2.q)}. Find ${X} and <i>PC</i>.`; $("cep-a").innerHTML = ins2(`${X} =`, "<i>PC</i> ="); }
+      else { const K = centers(P), I = K.I, F1 = foot(I, A, C)[0], F2 = foot(I, A, B)[0], F3 = foot(I, C, B)[0]; s += L(I, F1, "lp") + L(I, F2, "lp") + L(I, F3, "soft") + RM(F1, C, I, 6) + RM(F2, B, I, 6) + RM(F3, B, I, 6) + L(A, I, "soft") + L(B, I, "soft") + L(C, I, "soft") + D(I, "p", 4) + T(add(I, [10, -10]), "I", "halo") + T(add(lerp(I, F1, 0.5), [-30, -4]), ex(e1.p, e1.q), "val") + T(add(lerp(I, F2, 0.5), [26, 4]), ex(e2.p, e2.q), "val");
+        $("cep-q").innerHTML = `<i>I</i> is the incenter of △<i>ABC</i>. Its distance to <span class="nt seg">AC</span> is ${ex(e1.p, e1.q)} and its distance to <span class="nt seg">AB</span> is ${ex(e2.p, e2.q)}. Find ${X} and the distance from <i>I</i> to <span class="nt seg">BC</span>.`; $("cep-a").innerHTML = ins2(`${X} =`, "distance ="); }
+      $("cep-fig").innerHTML = svg("0 0 320 210", s, circ ? "Triangle ABC with circumcenter P joined to each vertex." : "Triangle ABC with incenter I and perpendicular segments from I to each side.");
+    }
+    $("cep-r").hidden = true;
+  }
+  modeChips("#cep-prac [data-cm]", b => { ceMode = b.dataset.cm; ceNew(); });
+  enterTo("cep-prac", "cep-check");
+  $("cep-check").addEventListener("click", () => {
+    const r = $("cep-r"), e = ce;
+    if (e.mode === "name") {
+      const p = cePick(); if (p === null) { say(r, "info", "Choose a center first."); return; }
+      ceT++;
+      if (p === e.ans) { ceR++; say(r, "ok", `Right: ${CD[CN[p]]}.`); } else say(r, "no", `Not quite: ${CD[CN[p]]}. Does that match the description?`);
+      score("cep-score", ceR, ceT); return;
+    }
+    const g1 = num(val("cep-1")), g2 = num(val("cep-2"));
+    if (g1 === null || g2 === null) { say(r, "info", "Fill in both boxes with numbers."); return; }
+    ceT++;
+    const ok1 = near(g1, e.a1), ok2 = near(g2, e.a2);
+    $("cep-1").classList.toggle("bad", !ok1); $("cep-2").classList.toggle("bad", !ok2);
+    if (ok1 && ok2) { ceR++; say(r, "ok", e.mode === "cen" ? "Right: the piece from the vertex is twice the piece to the side, and together they make the median." : `Right: ${e.circ ? "the circumcenter is the same distance from all three vertices" : "the incenter is the same distance from all three sides"}.`); }
+    else if (e.mode === "cen") {
+      if (e.kind === 0 && near(g1, e.AD / 2)) say(r, "no", "The centroid isn't the midpoint of the median. It's two-thirds of the way from the vertex, so <i>AG</i> is 2 parts and <i>GD</i> is 1 part of 3.");
+      else if (e.kind === 0 && near(g1, e.a2) && near(g2, e.a1)) say(r, "no", "Those are swapped. <i>AG</i>, from the vertex, is the longer piece.");
+      else if (e.kind === 1 && near(g1, e.g / 2)) say(r, "no", "<i>AG</i> is the longer piece: twice <i>GD</i>, not half of it.");
+      else if (e.kind === 2 && !ok1) say(r, "no", near(g1, solve(e.e1, e.e2)) ? "Setting <i>AG</i> = <i>GD</i> treats <i>G</i> as a midpoint. The centroid makes <i>AG</i> = 2 · <i>GD</i>." : "Write <i>AG</i> = 2 · <i>GD</i> with the expressions, distribute, and solve.");
+      else say(r, "no", e.kind === 2 ? "<i>x</i> is right. Find <i>AG</i> and <i>GD</i>, then add them for the whole median." : "Split the median into 3 equal parts: <i>AG</i> takes 2 of them and <i>GD</i> takes 1.");
+    } else say(r, "no", ok1 ? `${X} is right. Put it into either expression: the third distance is the same.` : `The ${e.circ ? "circumcenter is the same distance from every vertex" : "incenter is the same distance from every side"}, so set the two expressions equal and solve.`);
+    score("cep-score", ceR, ceT);
+  });
+  $("cep-new").addEventListener("click", ceNew);
+  ceNew();
+
+  window.__g6 = { ta: () => ta, ti: () => ti, ce: () => ce, setP: p => { cP = p; ceDraw(); }, centers };
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+
+<script>
+/* pop the practice out into a floating window that stays on screen while scrolling */
+document.querySelectorAll(".practice").forEach(prac => {
+  const sec = prac.closest("section"), h2 = sec && sec.querySelector("h2"); if (!h2) return;
+  const head = document.createElement("div"); head.className = "pop-head"; h2.before(head); head.append(h2);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "pop-btn";
+  btn.innerHTML = '<span aria-hidden="true">⧉</span> Pop out'; btn.title = "Keep the practice on screen while you scroll through the notes";
+  head.append(btn);
+  const ph = document.createElement("div"); ph.className = "pop-placeholder"; ph.hidden = true;
+  ph.innerHTML = '<p>The practice is in a floating window, so you can scroll up to the notes while you work. Your answers are kept.</p><button type="button" class="pop-btn">Put it back here</button>';
+  prac.after(ph);
+  const t0 = h2.textContent.replace(/^Practice:\s*/, "").trim() || "Practice", title = t0.charAt(0).toUpperCase() + t0.slice(1);
+  const panel = document.createElement("div"); panel.className = "float-panel"; panel.hidden = true;
+  panel.setAttribute("role", "region"); panel.setAttribute("aria-label", title + " (floating)");
+  panel.innerHTML = '<div class="fp-bar"><span class="fp-title"></span><button type="button" class="fp-min" aria-expanded="true">Minimize</button><button type="button" class="fp-dock">Put back</button></div><div class="fp-body"></div>';
+  panel.querySelector(".fp-title").textContent = title;
+  document.body.append(panel);
+  const body = panel.querySelector(".fp-body"), minBtn = panel.querySelector(".fp-min"), dockBtn = panel.querySelector(".fp-dock");
+  function popOut() {
+    body.append(prac); ph.hidden = false; panel.hidden = false; btn.hidden = true;
+    panel.classList.remove("min"); minBtn.textContent = "Minimize"; minBtn.setAttribute("aria-expanded", "true");
+    dockBtn.focus({ preventScroll: true });
+  }
+  function dock() {
+    ph.before(prac); ph.hidden = true; panel.hidden = true; btn.hidden = false;
+    panel.style.left = panel.style.top = ""; panel.style.right = panel.style.bottom = "";
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", popOut);
+  ph.querySelector("button").addEventListener("click", dock);
+  dockBtn.addEventListener("click", dock);
+  minBtn.addEventListener("click", () => {
+    const min = panel.classList.toggle("min");
+    minBtn.textContent = min ? "Expand" : "Minimize"; minBtn.setAttribute("aria-expanded", String(!min));
+  });
+  // drag by the title bar (not on phones, where it sits along the bottom)
+  const bar = panel.querySelector(".fp-bar"), narrow = window.matchMedia("(max-width: 640px)");
+  let drag = null;
+  bar.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || narrow.matches) return;
+    const r = panel.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    panel.style.left = r.left + "px"; panel.style.top = r.top + "px"; panel.style.right = "auto"; panel.style.bottom = "auto";
+    bar.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  bar.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const w = panel.offsetWidth, x = Math.min(Math.max(8 - w + 120, e.clientX - drag.dx), window.innerWidth - 120);
+    const y = Math.min(Math.max(8, e.clientY - drag.dy), window.innerHeight - 48);
+    panel.style.left = x + "px"; panel.style.top = y + "px";
+  });
+  const end = () => { drag = null; };
+  bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+});
+</script>
+
+<script>
+/* build an "On this page" list from the section headings */
+(() => {
+  const heads = [...document.querySelectorAll(".wrap section > h2[id], .wrap section > .pop-head > h2[id]")];
+  if (heads.length < 3) return;
+  const wrap = document.querySelector(".wrap"), nav = document.createElement("nav");
+  const subj = (document.querySelector(".subnav") || {}).className || "";
+  nav.className = "sidenav" + (/subj-algebra1/.test(subj) ? " subj-algebra1" : /subj-algebra/.test(subj) ? " subj-algebra" : /subj-geometry/.test(subj) ? " subj-geometry" : "");
+  nav.setAttribute("aria-label", "On this page");
+  nav.innerHTML = '<button type="button" class="sidenav-btn" aria-expanded="false" aria-controls="sidenav-panel">Contents</button><div class="sidenav-panel" id="sidenav-panel"><p class="sidenav-title">On this page</p><ol></ol></div>';
+  const ol = nav.querySelector("ol"), links = new Map();
+  heads.forEach(h => {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent.trim(); li.append(a); ol.append(li); links.set(h, a);
+  });
+  document.body.append(nav);
+  /*unitnav*/{ const tabs = [...document.querySelectorAll(".subtabs a")], hub = document.querySelector(".crumbs .subj-name"); if (tabs.length > 1) { const u = document.createElement("div"); u.className = "sidenav-units"; u.innerHTML = '<p class="sidenav-title"></p><ol></ol>'; u.firstChild.textContent = (hub ? hub.textContent.trim() : "Course") + " units"; const uol = u.querySelector("ol"); tabs.forEach(t => { const li = document.createElement("li"), a = document.createElement("a"); a.href = t.getAttribute("href"); a.textContent = t.textContent; if (t.getAttribute("aria-current") === "page") a.setAttribute("aria-current", "page"); li.append(a); uol.append(li); }); const pnl = nav.querySelector(".sidenav-panel"), place = () => { const host = nav.classList.contains("is-float") ? pnl : nav; if (u.parentNode !== host) host.append(u); }; new MutationObserver(place).observe(nav, { attributes: true, attributeFilter: ["class"] }); place(); } }
+  const btn = nav.querySelector(".sidenav-btn"), panel = nav.querySelector(".sidenav-panel");
+  let mode = "";
+  function layout() {
+    const r = wrap.getBoundingClientRect(), room = r.left, side = room >= 236;
+    const next = side ? "side" : "float";
+    if (next !== mode) {
+      mode = next; nav.classList.toggle("is-side", side); nav.classList.toggle("is-float", !side);
+      panel.hidden = !side; btn.setAttribute("aria-expanded", String(side));
+    }
+    if (side) nav.style.left = Math.max(12, r.left - 226) + "px"; else nav.style.left = "";
+  }
+  function setOpen(o) { if (mode !== "float") return; panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); }
+  btn.addEventListener("click", () => setOpen(panel.hidden));
+  ol.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && mode === "float" && !panel.hidden) { setOpen(false); btn.focus(); } });
+  document.addEventListener("click", e => { if (mode === "float" && !panel.hidden && !nav.contains(e.target)) setOpen(false); });
+  // highlight the section being read
+  let ticking = false;
+  function spy() {
+    ticking = false;
+    let cur = null;
+    for (const h of heads) { if (h.getBoundingClientRect().top <= 140) cur = h; }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6) cur = heads[heads.length - 1];   // at the very bottom
+    links.forEach((a, h) => { if (h === cur) { a.setAttribute("aria-current", "location"); } else a.removeAttribute("aria-current"); });
+    const on = cur && links.get(cur);
+    if (on && mode === "side") { const pr = panel.getBoundingClientRect(), ar = on.getBoundingClientRect(); if (ar.top < pr.top || ar.bottom > pr.bottom) on.scrollIntoView({ block: "nearest" }); }
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener("resize", () => { layout(); spy(); });
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+  layout(); spy();
+})();
+</script>
+
+</body>
+</html>
