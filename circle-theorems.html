@@ -20,6 +20,91 @@
 .subtabs a:hover { border-color: var(--subj); color: var(--subj); }
 .subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
 .subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+
+/*PRAC-CSS*/
+.si { width: 3.4em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.si:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: rgba(47, 122, 74, 0.12); color: var(--ink); }
+.msg.no { background: rgba(168, 56, 42, 0.1); color: var(--ink); }
+.msg.info { background: var(--pen-soft); color: var(--ink); }
+/* pop-out practice window */
+.pop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.pop-head h2 { margin-bottom: 14px; }
+.pop-btn { font: 500 0.85rem var(--f-ui); color: var(--pen); background: var(--sheet); border: 1px solid var(--pen); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pop-btn:hover { background: var(--pen-soft); }
+.pop-btn:focus-visible, .fp-bar button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pop-placeholder { border: 1.5px dashed var(--rule); border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; color: var(--muted); }
+.pop-placeholder p { margin: 0; max-width: 52ch; }
+.float-panel { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  width: min(500px, calc(100vw - 32px)); height: min(72vh, 680px); min-width: 300px; min-height: 160px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); resize: both; overflow: hidden; }
+.fp-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; background: var(--pen-soft); border-bottom: 1px solid var(--rule); cursor: move; user-select: none; touch-action: none; }
+.fp-title { flex: 1; min-width: 0; font: 600 0.95rem var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-bar button { font: 500 0.8rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.fp-bar button:hover { border-color: var(--pen); color: var(--pen); }
+.fp-body { flex: 1; overflow: auto; padding: 14px 16px 18px; overscroll-behavior: contain; }
+.float-panel .practice { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+.float-panel .tf-grid, .float-panel .fields { grid-template-columns: minmax(0, 1fr); }
+.float-panel.min { height: auto !important; min-height: 0; resize: none; }
+.float-panel.min .fp-body { display: none; }
+@media (max-width: 640px) { .float-panel { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: auto !important; height: 55vh !important; min-width: 0; resize: none; top: auto !important; } .fp-bar { cursor: default; } }
+.choice-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { font: 500 0.85rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.choice:hover { border-color: var(--pen); color: var(--pen); }
+.choice[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.choice:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.big-q { font-family: var(--f-math); font-size: 1.45rem; margin: 0; text-align: center; padding: 6px 0; }
+.big-q.words { font-family: var(--f-ui); font-size: 1.15rem; font-style: italic; }
+.choice.mathc { font: 1.05rem var(--f-math); padding: 6px 14px; }
+.ans-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-math); font-size: 1.25rem; }
+.ans-row .si { width: 4.2em; }
+.pf .si { width: 3.6em; font-size: 0.98rem; padding: 3px 4px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips-row .lbl-s { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+.float-panel .wb-lines { font-size: 1.12rem; }
+.work .hint { font-family: var(--f-ui); font-size: 0.8rem; margin-left: 10px; }
+.choice-col { display: grid; gap: 8px; justify-items: start; }
+.choice-col .choice { border-radius: 10px; padding: 8px 16px; text-align: left; }
+.ans-row .sup-in { align-self: flex-start; margin-top: -8px; font-size: 0.9rem; width: 3em; }
+.si:disabled { opacity: 0.75; }
+.si.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.tx-demo .chips-row .choice { padding: 4px 10px; font-size: 0.82rem; }
+#dtp-choices .choice, #pfp-choices .choice { font-size: 0.88rem; }
+.mx-in .si { width: 3.1em; text-align: center; }
+.rr-note .hint { font: 0.8rem var(--f-ui); }
+.dr-grid { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
+.ri-row .si { width: 3.4em; }
+.ans-row > sub { align-self: flex-end; margin-bottom: -12px; }
+.ans-row > sub .si, .ans-row > sup .si { font-size: 0.85rem; }
+.ans-row > sup { align-self: flex-start; margin-top: -10px; }
+.choice.sm { padding: 3px 9px; min-width: 2.2em; font-size: 0.85rem; }
+svg.fig text.vala { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-a); }
+svg.fig text.halo, svg.fig text.val, svg.fig text.vala { paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.lb { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.lp { stroke: var(--pen); stroke-width: 2.4; fill: none; }
+.arw { fill: var(--ink); }
+.fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.fig-row figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.fig-row figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+.pr-fig { display: grid; justify-items: center; margin: 0 0 4px; }
+.pr-fig svg.fig { max-width: 340px; }
+.tf-chips .choice { min-width: 5em; }
+/* answer lists with sentence-length options */
+.opt-list { display: grid; gap: 8px; max-width: 680px; margin: 10px 0 4px; }
+.opt-list .choice { text-align: left; border-radius: 10px; padding: 9px 14px; line-height: 1.45; width: 100%; white-space: normal; font-size: 0.97rem; }
+.practice .given { margin: 4px 0; }
+.practice .given + .big-q { margin-top: 10px; }
+.lp.mirror { stroke-dasharray: 7 5; stroke-width: 1.8; }
+.img-ins .ans-row { font-size: 1.15rem; }
+.img-ins .si { width: 3.6em; }
+.tx-ex .readout .chips-row { margin: 0; }
+.lp.thin { stroke-width: 1.6; }
+.ctr-demo .readout .chips-row { margin: 0; }
+/*PRAC-CSS-END*/
 </style>
 <title>Circle Theorems</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -404,6 +489,32 @@ html { scroll-behavior: smooth; }
     </div>
   </section>
 
+<!--PRAC-START-->
+  <section aria-labelledby="cap-h">
+    <h2 id="cap-h">Practice: angles in circles</h2>
+    <div class="practice" id="cap-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-ca="ins" aria-pressed="true">Inscribed and central</button><button type="button" class="choice" data-ca="cut" aria-pressed="false">Chords, secants and tangents</button><button type="button" class="choice" data-ca="mx" aria-pressed="false">Mixed</button></div>
+      <p class="big-q words" id="cap-q"></p>
+      <div class="pr-fig" id="cap-fig"></div>
+      <div class="ans-row"><label for="cap-x"><i>x</i> =</label><input class="si" id="cap-x" autocomplete="off" style="width:5em"></div>
+      <div class="row"><button class="btn primary" id="cap-check" type="button">Check</button><button class="btn" id="cap-new" type="button">New problem</button><span class="hint" id="cap-score" aria-live="polite"></span></div>
+      <p class="msg" id="cap-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="clp-h">
+    <h2 id="clp-h">Practice: segment lengths</h2>
+    <div class="practice" id="clp-prac">
+      <p class="big-q words">Find <i>x</i>. The figure isn't drawn to scale.</p>
+      <div class="pr-fig" id="clp-fig"></div>
+      <p class="hint" id="clp-h2" style="margin:0"></p>
+      <div class="ans-row"><label for="clp-x"><i>x</i> =</label><input class="si" id="clp-x" autocomplete="off" style="width:5em"></div>
+      <div class="row"><button class="btn primary" id="clp-check" type="button">Check</button><button class="btn" id="clp-new" type="button">New problem</button><span class="hint" id="clp-score" aria-live="polite"></span></div>
+      <p class="msg" id="clp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+<!--PRAC-END-->
   <section class="cta" aria-label="Practice">
     <p>Want to try one yourself first? Copy the Given and Prove lines into the Proof Builder and write the steps before you look.</p>
     <a class="btn-link" href="proof-builder.html">Open the Proof Builder →</a>
@@ -660,5 +771,250 @@ html { scroll-behavior: smooth; }
   layout(); spy();
 })();
 </script>
+<!--PRAC-START--><script>
+window.G = (() => {
+  const f = n => +(+n).toFixed(1);
+  const at = (o, r, deg) => { const t = deg * Math.PI / 180; return [o[0] + r * Math.cos(t), o[1] - r * Math.sin(t)]; };
+  const mathAngle = (from, to) => Math.atan2(-(to[1] - from[1]), to[0] - from[0]) * 180 / Math.PI;
+  const norm = d => ((d % 360) + 360) % 360;
+  const L = (a, b, c = "ln") => `<line class="${c}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`;
+  const D = (a, c = "", r = 3.2) => `<circle class="dot${c ? " " + c : ""}" cx="${f(a[0])}" cy="${f(a[1])}" r="${r}"/>`;
+  const sv = s => String(s).replace(/<i>(.*?)<\/i>/g, '<tspan font-style="italic">$1</tspan>').replace(/<sup>(.*?)<\/sup>/g, '<tspan baseline-shift="super" font-size="70%">$1</tspan>').replace(/<sub>(.*?)<\/sub>/g, '<tspan baseline-shift="sub" font-size="70%">$1</tspan>');
+  const T = (a, s, c = "") => `<text${c ? ` class="${c}"` : ""} x="${f(a[0])}" y="${f(a[1])}" text-anchor="middle" dominant-baseline="central">${sv(s)}</text>`;
+  const Arc = (o, r, d1, d2, c) => { const m = norm(d2 - d1), a = at(o, r, d1), b = at(o, r, d2);
+    return `<path class="${c}" d="M${f(a[0])} ${f(a[1])} A${r} ${r} 0 ${m > 180 ? 1 : 0} 0 ${f(b[0])} ${f(b[1])}"/>`; };
+  const angleSpan = (v, p, q) => { let a1 = mathAngle(v, p), a2 = mathAngle(v, q); if (norm(a2 - a1) > 180) [a1, a2] = [a2, a1]; return [a1, a1 + norm(a2 - a1)]; };
+  const AM = (v, p, q, r = 16, c = "am") => { const [a1, a2] = angleSpan(v, p, q); return Arc(v, r, a1, a2, c); };
+  const mid = (v, p, q, r) => { const [a1, a2] = angleSpan(v, p, q); return at(v, r, (a1 + a2) / 2); };   // point inside the angle, for labels
+  const RM = (v, p, q, s = 9) => { const u = [p[0] - v[0], p[1] - v[1]], w = [q[0] - v[0], q[1] - v[1]], lu = Math.hypot(...u), lw = Math.hypot(...w);
+    const a = [v[0] + u[0] / lu * s, v[1] + u[1] / lu * s], b = [v[0] + w[0] / lw * s, v[1] + w[1] / lw * s];
+    return `<path class="rm" d="M${f(a[0])} ${f(a[1])} L${f(a[0] + b[0] - v[0])} ${f(a[1] + b[1] - v[1])} L${f(b[0])} ${f(b[1])}"/>`; };
+  const TK = (a, b, k = 1) => { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1] * 7, u[0] * 7];
+    let s = ""; for (let i = 0; i < k; i++) { const off = (i - (k - 1) / 2) * 5, c = [m[0] + u[0] * off, m[1] + u[1] * off]; s += L([c[0] - n[0], c[1] - n[1]], [c[0] + n[0], c[1] + n[1]], "tk"); } return s; };
+  const ARW = (from, to, s = 9) => { const d = [to[0] - from[0], to[1] - from[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1], u[0]];
+    const b = [to[0] - u[0] * s, to[1] - u[1] * s]; return `<path class="arw" d="M${f(to[0])} ${f(to[1])} L${f(b[0] + n[0] * s * 0.45)} ${f(b[1] + n[1] * s * 0.45)} L${f(b[0] - n[0] * s * 0.45)} ${f(b[1] - n[1] * s * 0.45)} Z"/>`; };
+  const poly = (pts, c) => `<polygon class="${c}" points="${pts.map(p => f(p[0]) + "," + f(p[1])).join(" ")}"/>`;
+  const svg = (vb, inner, label, cls = "fig") => `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${label}">${inner}</svg>`;
+  const off = (a, b, d) => { const v = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...v); return [(a[0] + b[0]) / 2 - v[1] / l * d, (a[1] + b[1]) / 2 + v[0] / l * d]; };   // label beside a segment
+  // coordinate grid: returns {s, X, Y, P}
+  const grid = (x0, x1, y0, y1, u = 22, opt = {}) => {
+    const pad = 14, W = (x1 - x0) * u + 2 * pad, H = (y1 - y0) * u + 2 * pad, X = x => pad + (x - x0) * u, Y = y => pad + (y1 - y) * u;
+    let s = "";
+    for (let x = x0; x <= x1; x++) s += `<line class="gg${x === 0 ? " ax" : ""}" x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}"/>`;
+    for (let y = y0; y <= y1; y++) s += `<line class="gg${y === 0 ? " ax" : ""}" x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}"/>`;
+    const st = opt.step || 2;
+    if (opt.nums !== false) {
+      for (let x = Math.ceil(x0 / st) * st; x <= x1; x += st) if (x) s += `<text class="gn" x="${X(x)}" y="${Math.min(Math.max(Y(0) + 11, Y(y1) + 8), Y(y0) - 4)}" text-anchor="middle" dominant-baseline="central">${x < 0 ? "−" + -x : x}</text>`;
+      for (let y = Math.ceil(y0 / st) * st; y <= y1; y += st) if (y) s += `<text class="gn" x="${Math.max(Math.min(X(0) - 5, X(x1) - 4), X(x0) + 10)}" y="${Y(y)}" text-anchor="end" dominant-baseline="central">${y < 0 ? "−" + -y : y}</text>`;
+    }
+    return { s, X, Y, P: p => [X(p[0]), Y(p[1])], W, H, vb: `0 0 ${W} ${H}` };
+  };
+  return { sv, f, at, norm, mathAngle, L, D, T, Arc, AM, mid, RM, TK, ARW, poly, svg, off, grid };
+})();
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const say = (el, cls, html) => { el.className = "msg " + cls; el.innerHTML = html; el.hidden = false; };
+  const score = (id, r, t) => { $(id).textContent = `${r} of ${t} right`; };
+  const modeChips = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(sel).forEach(x => x.setAttribute("aria-pressed", String(x === b))); fn(b);
+  }));
+  const num = s => { s = String(s).replace(/\s+/g, "").replace(/°$/, "").replace(/[−–]/g, "-"); return /^-?\d*\.?\d+$/.test(s) ? +s : null; };
+  const near = (a, b, t = 1e-6) => Math.abs(a - b) < t;
+  const enterTo = (box, btn) => $(box).addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") $(btn).click(); });
+  const { L, D, T, at, Arc, AM, mid, RM, svg } = G;
+  const X = "<i>x</i>", c = [170, 128], R = 86;
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b) => [a[0] + b[0], a[1] + b[1]], mul = (a, k) => [a[0] * k, a[1] * k], len = v => Math.hypot(v[0], v[1]);
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const P = d => at(c, R, d);
+  const circ = () => `<circle class="tri-a" cx="${c[0]}" cy="${c[1]}" r="${R}"/><circle class="la" cx="${c[0]}" cy="${c[1]}" r="${R}"/>`;
+  const name = (d, t) => T(at(c, R + 14, d), t);
+  const arcL = (d1, d2, t) => Arc(c, R, d1, d2, "lp") + T(at(c, R + 18, (d1 + d2) / 2), t, "vala");
+  const ang = (V, A, B, t) => { const u = sub(A, V), w = sub(B, V), th = Math.acos((u[0] * w[0] + u[1] * w[1]) / (len(u) * len(w))); const r = Math.max(30, 13 / Math.sin(th / 2)); return AM(V, A, B, 15) + T(mid(V, A, B, Math.min(r, 70)), t, "val"); };
+  const cross = (p1, p2, p3, p4) => { const d1 = sub(p2, p1), d2 = sub(p4, p3), den = d1[0] * d2[1] - d1[1] * d2[0], t = ((p3[0] - p1[0]) * d2[1] - (p3[1] - p1[1]) * d2[0]) / den; return add(p1, mul(d1, t)); };
+  // label beside segment ab, on the side away from point q
+  const seg = (a, b, t, q, d = 12) => { const m = lerp(a, b, 0.5), v = sub(b, a), l = len(v); let n = [-v[1] / l, v[0] / l]; if ((m[0] - q[0]) * n[0] + (m[1] - q[1]) * n[1] < 0) n = mul(n, -1); const w = t.replace(/<[^>]+>/g, "").length; return T(add(m, mul(n, d + Math.abs(n[0]) * w * 2.6)), t, "val"); };
+  // where the ray from p in direction u meets the circle: [near, far]
+  const hits = (p, u) => { const w = sub(p, c), b = u[0] * w[0] + u[1] * w[1], cc = w[0] * w[0] + w[1] * w[1] - R * R, s = Math.sqrt(b * b - cc); return [add(p, mul(u, -b - s)), add(p, mul(u, -b + s))]; };
+
+  /* ---------- angles ---------- */
+  let caMode = "ins", ca, caR = 0, caT = 0;
+  function caNew() {
+    const kind = caMode === "mx" ? pick(["ia", "ii", "cen", "same", "semi", "quad", "tan", "in", "out"]) : caMode === "ins" ? pick(["ia", "ii", "cen", "same", "semi", "quad"]) : pick(["tan", "in", "out"]);
+    let s = circ(), q = `Find ${X}.`, ans, slips = [], hint, aria;
+    if (kind === "ia" || kind === "ii" || kind === "cen") {
+      const m = 2 * rnd(20, 80), d1 = 270 - m / 2, d2 = 270 + m / 2, bd = 90 + rnd(-45, 45), A = P(d1), C = P(d2), B = P(bd);
+      s += L(B, A, "la") + L(B, C, "la") + D(A) + D(B) + D(C) + name(d1, "A") + name(d2, "C") + name(bd, "B");
+      if (kind === "cen") { s += L(c, A, "lb") + L(c, C, "lb") + D(c) + T(add(c, [0, -12]), "O") + ang(c, A, C, m + "°") + ang(B, A, C, X + "°"); ans = m / 2; slips.push({ v: m, m: "An inscribed angle is half the central angle that cuts off the same arc." }, { v: 2 * m, m: "Halve the central angle; don't double it." }); hint = "The inscribed angle at <i>B</i> and the central angle at <i>O</i> cut off the same arc."; aria = `Circle with center O. Central angle AOC is ${m} degrees and inscribed angle ABC is x degrees.`; }
+      else if (kind === "ia") { s += arcL(d1, d2, m + "°") + ang(B, A, C, X + "°"); ans = m / 2; slips.push({ v: m, m: "An inscribed angle is half of the arc it cuts off, not equal to it." }, { v: 2 * m, m: "Halve the arc; don't double it." }); hint = "Which arc does the angle at <i>B</i> cut off?"; aria = `Inscribed angle ABC is x degrees and arc AC is ${m} degrees.`; }
+      else { s += arcL(d1, d2, X + "°") + ang(B, A, C, m / 2 + "°"); ans = m; slips.push({ v: m / 4, m: "The arc is <i>twice</i> the inscribed angle." }, { v: m / 2, m: "The arc is twice the inscribed angle, not equal to it." }); hint = "The inscribed angle is half its arc, so the arc is ..."; aria = `Inscribed angle ABC is ${m / 2} degrees and arc AC is x degrees.`; }
+    } else if (kind === "same") {
+      const m = 2 * rnd(20, 70), d1 = 270 - m / 2, d2 = 270 + m / 2, b1 = 90 + rnd(15, 55), b2 = 90 - rnd(15, 55), A = P(d1), C = P(d2), B = P(b1), Dd = P(b2);
+      s += L(B, A, "la") + L(B, C, "la") + L(Dd, A, "la") + L(Dd, C, "la") + [A, B, C, Dd].map(p => D(p)).join("") + name(d1, "A") + name(d2, "C") + name(b1, "B") + name(b2, "D") + ang(B, A, C, m / 2 + "°") + ang(Dd, A, C, X + "°");
+      ans = m / 2; slips.push({ v: m, m: "Both angles cut off arc <i>AC</i>, and each is half of it, so they're equal to each other." }); hint = "Both inscribed angles cut off the same arc."; aria = `Inscribed angles ABC and ADC both cut off arc AC. Angle ABC is ${m / 2} degrees and angle ADC is x degrees.`;
+    } else if (kind === "semi") {
+      const a = rnd(20, 70), A = P(180), C = P(0), bd = 2 * a, B = P(bd);
+      s += L(A, C, "la") + L(A, B, "la") + L(B, C, "la") + D(c) + T(add(c, [0, 13]), "O") + [A, B, C].map(p => D(p)).join("") + name(180, "A") + name(0, "C") + name(bd, "B") + ang(A, B, C, a + "°") + ang(C, A, B, X + "°");
+      ans = 90 - a; slips.push({ v: 180 - a, m: "The angles of triangle <i>ABC</i> add up to 180°, and one of them is already known from the circle. Which one?" }, { v: a, m: `<i>AC</i> goes through the center, so it's a diameter. What does that tell you about ∠<i>B</i>?` }); hint = "<i>AC</i> passes through the center <i>O</i>."; aria = `Triangle ABC inscribed in a circle with AC through the center O. Angle A is ${a} degrees and angle C is x degrees.`;
+    } else if (kind === "quad") {
+      const a = rnd(55, 125), bd = 300, dd = (bd + 2 * a) % 360, ad = (dd + (360 - 2 * a) / 2) % 360, cd = (bd + a) % 360, A = P(ad), B = P(bd), C = P(cd), Dd = P(dd);
+      s += L(A, B, "la") + L(B, C, "la") + L(C, Dd, "la") + L(Dd, A, "la") + [A, B, C, Dd].map(p => D(p)).join("") + name(ad, "A") + name(bd, "B") + name(cd, "C") + name(dd, "D") + ang(A, B, Dd, a + "°") + ang(C, B, Dd, X + "°");
+      ans = 180 - a; slips.push({ v: a, m: "Opposite angles of a quadrilateral inscribed in a circle aren't equal. Together they cut off the whole circle." }, { v: 360 - a, m: "The two opposite angles cut off arcs that add up to 360°, and each angle is half its arc." }); hint = "<i>A</i> and <i>C</i> are opposite angles of a quadrilateral with all four vertices on the circle."; aria = `Quadrilateral ABCD inscribed in a circle. Angle A is ${a} degrees and the opposite angle C is x degrees.`;
+    } else if (kind === "tan") {
+      const m = 2 * rnd(30, 85), A = P(270), bd = (270 + m) % 360, B = P(bd), R1 = add(A, [130, 0]), L1 = add(A, [-130, 0]);
+      s += L(L1, R1, "lb") + L(A, B, "la") + D(A) + D(B) + name(270, "A") + name(bd, "B") + arcL(270, 270 + m, m + "°") + ang(A, R1, B, X + "°");
+      ans = m / 2; slips.push({ v: m, m: "An angle formed by a tangent and a chord is half the arc it cuts off, like an inscribed angle." }); hint = "The line is tangent at <i>A</i>. The angle is between the tangent and the chord <i>AB</i>."; aria = `A line tangent to the circle at A and a chord AB. The arc AB is ${m} degrees and the angle between the tangent and the chord is x degrees.`;
+    } else if (kind === "in") {
+      let p, qq; do { p = rnd(30, 140); qq = rnd(30, 140); } while ((p + qq) % 2 || p + qq > 270);
+      const rest = 360 - p - qq, s1 = Math.round(rest * (0.35 + Math.random() * 0.3)), a0 = rnd(60, 120);
+      const da = a0, db = a0 + p, dc = db + s1, dd = dc + qq, A = P(da), B = P(db), C = P(dc), Dd = P(dd), E = cross(A, C, B, Dd);
+      s += L(A, C, "la") + L(B, Dd, "la") + [A, B, C, Dd, E].map(z => D(z)).join("") + name(da, "A") + name(db, "B") + name(dc, "C") + name(dd, "D") + arcL(da, db, p + "°") + arcL(dc, dd, qq + "°") + ang(E, A, B, X + "°");
+      ans = (p + qq) / 2; slips.push({ v: Math.abs(p - qq) / 2, m: "Subtract arcs when the vertex is <i>outside</i> the circle. Here the chords cross inside." }, { v: p + qq, m: "Add the two arcs, then take half." }, { v: p / 2, m: "The angle and its vertical angle cut off two arcs. Use both." }); hint = "The chords cross inside the circle. The angle and its vertical angle each cut off an arc."; aria = `Chords AC and BD cross inside the circle. Arc AB is ${p} degrees, arc CD is ${qq} degrees, and the angle between the chords facing arc AB is x degrees.`;
+    } else {
+      let F, N; do { F = rnd(90, 200); N = rnd(20, 80); } while ((F - N) % 2 || F + N > 330);
+      const Pp = add(c, [-2.15 * R, 0]), ph = 17 * Math.PI / 180, u1 = [Math.cos(ph), -Math.sin(ph)], u2 = [Math.cos(ph), Math.sin(ph)];
+      const [A, B] = hits(Pp, u1), [C2, D2] = hits(Pp, u2);
+      const deg = z => (Math.atan2(-(z[1] - c[1]), z[0] - c[0]) * 180 / Math.PI + 360) % 360;
+      s += L(Pp, B, "la") + L(Pp, D2, "la") + [Pp, A, B, C2, D2].map(z => D(z)).join("") + T(add(Pp, [-12, 0]), "P");
+      const dB = deg(B), dD = deg(D2), dA = deg(A), dC = deg(C2);
+      s += Arc(c, R, dD, dB + (dB < dD ? 360 : 0), "lp") + T(at(c, R + 18, 0), F + "°", "vala") + Arc(c, R, dA, dC + (dC < dA ? 360 : 0), "lp") + T(add(c, [-R + 20, 0]), N + "°", "vala") + ang(Pp, B, D2, X + "°");
+      q = `Find ${X}. The figure isn't drawn to scale.`;
+      ans = (F - N) / 2; slips.push({ v: (F + N) / 2, m: "Add arcs when the vertex is <i>inside</i> the circle. Here the vertex is outside." }, { v: F - N, m: "Subtract the arcs, then take half." }); hint = "Two secants meet at <i>P</i>, outside the circle. They cut off a far arc and a near arc."; aria = `Two secants from an outside point P. The far arc is ${F} degrees, the near arc is ${N} degrees, and the angle at P is x degrees.`;
+    }
+    ca = { kind, ans, slips, hint };
+    $("cap-q").innerHTML = q; $("cap-fig").innerHTML = svg("0 0 340 256", s, aria);
+    $("cap-x").value = ""; $("cap-x").classList.remove("bad"); $("cap-r").hidden = true;
+  }
+  enterTo("cap-prac", "cap-check");
+  $("cap-check").addEventListener("click", () => {
+    const r = $("cap-r"), g = num($("cap-x").value);
+    if (g === null) { say(r, "info", "Enter a number of degrees."); return; }
+    caT++;
+    const ok = near(g, ca.ans, 0.01); $("cap-x").classList.toggle("bad", !ok);
+    if (ok) { caR++; say(r, "ok", `Right: ${ca.ans}°.`); }
+    else { const s = ca.slips.find(s => near(g, s.v, 0.01)); say(r, "no", s ? s.m : ca.hint + " Check the theorems at a glance above."); }
+    score("cap-score", caR, caT);
+  });
+  modeChips("[data-ca]", b => { caMode = b.dataset.ca; caNew(); });
+  $("cap-new").addEventListener("click", caNew);
+  caNew();
+
+  /* ---------- segment lengths ---------- */
+  let cl, clR = 0, clT = 0;
+  function clNew() {
+    const kind = pick(["chord", "chord", "sec", "tan", "tan", "two"]);
+    let s = circ(), ans, slips = [], hint, aria;
+    if (kind === "chord") {
+      let a, b, cc, x; do { a = rnd(2, 12); b = rnd(2, 12); cc = rnd(2, 12); x = a * b / cc; } while (!Number.isInteger(x) || x === cc || x > 20 || cc === a);
+      const A = P(150 + rnd(-10, 10)), B = P(345 + rnd(-10, 10)), C = P(70 + rnd(-10, 10)), Dd = P(235 + rnd(-10, 10)), E = cross(A, B, C, Dd);
+      s += L(A, B, "la") + L(C, Dd, "lb") + [A, B, C, Dd, E].map(z => D(z)).join("") + T(add(E, [10, 12]), "E");
+      s += seg(A, E, String(a), C) + seg(E, B, String(b), Dd) + seg(C, E, String(cc), B) + seg(E, Dd, X, A);
+      ans = x; slips.push({ v: a + b - cc, m: "The pieces don't add up the same way. Multiply the two pieces of each chord: piece · piece = piece · piece." }, { v: b * cc / a, m: "Pair the pieces of the same chord: the two pieces of one chord multiply to the same product as the two pieces of the other." }, { v: a * cc / b, m: "Pair the pieces of the same chord: the two pieces of one chord multiply to the same product as the two pieces of the other." });
+      hint = "Two chords cross inside the circle."; aria = `Two chords cross at E. One chord is split into ${a} and ${b}; the other into ${cc} and x.`;
+    } else if (kind === "sec") {
+      let a, b, cc, x; do { a = rnd(2, 10); b = rnd(2, 12); cc = rnd(2, 10); x = a * (a + b) / cc - cc; } while (!Number.isInteger(x) || x < 2 || x > 20 || cc === a);
+      const Pp = add(c, [2.2 * R, 0]), u1 = [-Math.cos(0.3), -Math.sin(0.3)], u2 = [-Math.cos(0.3), Math.sin(0.3)], [A, B] = hits(Pp, u1), [C2, D2] = hits(Pp, u2);
+      s += L(Pp, B, "la") + L(Pp, D2, "lb") + [Pp, A, B, C2, D2].map(z => D(z)).join("") + T(add(Pp, [12, 0]), "P");
+      s += seg(Pp, A, String(a), c) + seg(A, B, String(b), c) + seg(Pp, C2, String(cc), c) + seg(C2, D2, X, c);
+      ans = x; slips.push({ v: a * b / cc, m: "Use the whole secant, not the piece inside: outside · whole = outside · whole." }, { v: a * (a + b) / cc, m: `${X} is only the part inside the circle. The whole secant is ${cc} + ${X}.` });
+      hint = "Two secants from the point <i>P</i> outside the circle."; aria = `Two secants from P. One has an outside part ${a} and an inside part ${b}; the other has an outside part ${cc} and an inside part x.`;
+    } else if (kind === "tan") {
+      const pairs = []; for (let a = 1; a <= 16; a++) for (let b = 1; b <= 24; b++) { const t = Math.sqrt(a * (a + b)); if (Number.isInteger(t) && t <= 20) pairs.push([a, b, t]); }
+      const [a, b, t] = pick(pairs), askT = Math.random() < 0.6;
+      const Pp = add(c, [2.2 * R, 0]), d = 2.2 * R, al = Math.acos(R / d), T1 = at(c, R, al * 180 / Math.PI), u = [-Math.cos(0.32), Math.sin(0.32)], [A, B] = hits(Pp, u);
+      s += L(Pp, T1, "lb") + L(Pp, B, "la") + RM(T1, c, Pp, 7) + L(c, T1, "soft") + [Pp, A, B, T1, c].map(z => D(z)).join("") + T(add(Pp, [12, 0]), "P");
+      s += seg(Pp, T1, askT ? X : String(t), c) + seg(Pp, A, String(a), c) + seg(A, B, askT ? String(b) : X, c);
+      ans = askT ? t : b;
+      if (askT) slips.push({ v: a * (a + b), m: `That's ${X}<sup>2</sup>. Take the square root of both sides.` }, { v: Math.sqrt(a * b), m: "Use the whole secant: tangent<sup>2</sup> = outside · whole." }, { v: a + b, m: "The tangent squared equals outside · whole, not the sum." });
+      else slips.push({ v: t * t / a, m: `That's the whole secant. ${X} is only the part inside the circle.` }, { v: t * t / a - 2 * a, m: "Subtract the outside piece once." });
+      hint = "From <i>P</i>, one segment is tangent and one is a secant."; aria = askT ? `From P, a tangent of length x and a secant with outside part ${a} and inside part ${b}.` : `From P, a tangent of length ${t} and a secant with outside part ${a} and inside part x.`;
+    } else {
+      let x0, m1, m2, b1, b2; do { x0 = rnd(2, 9); m1 = rnd(1, 5); m2 = rnd(m1 + 1, 8); b1 = rnd(-6, 12); b2 = m1 * x0 + b1 - m2 * x0; } while (b2 === 0 || b1 === 0 || m1 * x0 + b1 < 3);
+      const ex = (m, k) => `${m === 1 ? "" : m}${X} ${k < 0 ? "−" : "+"} ${Math.abs(k)}`;
+      const Pp = add(c, [2.2 * R, 0]), d = 2.2 * R, al = Math.acos(R / d) * 180 / Math.PI, T1 = at(c, R, al), T2 = at(c, R, -al);
+      s += L(Pp, T1, "la") + L(Pp, T2, "la") + RM(T1, c, Pp, 7) + RM(T2, c, Pp, 7) + L(c, T1, "soft") + L(c, T2, "soft") + [Pp, T1, T2, c].map(z => D(z)).join("") + T(add(Pp, [12, 0]), "P");
+      s += seg(Pp, T1, ex(m1, b1), c) + seg(Pp, T2, ex(m2, b2), c);
+      ans = x0; slips.push({ v: m1 * x0 + b1, m: `That's the length of each tangent segment. The question asks for ${X}.` });
+      hint = "Both segments from <i>P</i> are tangent to the circle."; aria = `Two tangent segments from P, labeled ${ex(m1, b1).replace(/<[^>]+>/g, "")} and ${ex(m2, b2).replace(/<[^>]+>/g, "")}.`;
+    }
+    cl = { kind, ans, slips, hint };
+    $("clp-fig").innerHTML = svg("0 0 360 256", s, aria); $("clp-h2").innerHTML = "";
+    $("clp-x").value = ""; $("clp-x").classList.remove("bad"); $("clp-r").hidden = true;
+  }
+  enterTo("clp-prac", "clp-check");
+  $("clp-check").addEventListener("click", () => {
+    const r = $("clp-r"), g = num($("clp-x").value);
+    if (g === null) { say(r, "info", "Enter a number."); return; }
+    clT++;
+    const ok = near(g, cl.ans, 0.01); $("clp-x").classList.toggle("bad", !ok);
+    if (ok) { clR++; say(r, "ok", `Right: ${X} = ${cl.ans}.`); }
+    else { const s = cl.slips.find(s => near(g, s.v, 0.01)); say(r, "no", s ? s.m : cl.hint + " Find the matching theorem above, write the equation, and solve it, doing the same thing to both sides."); }
+    score("clp-score", clR, clT);
+  });
+  $("clp-new").addEventListener("click", clNew);
+  clNew();
+
+  window.__ct = { ca: () => ca, cl: () => cl };
+})();
+</script>
+<script>
+/* pop the practice out into a floating window that stays on screen while scrolling */
+document.querySelectorAll(".practice").forEach(prac => {
+  const sec = prac.closest("section"), h2 = sec && sec.querySelector("h2"); if (!h2) return;
+  const head = document.createElement("div"); head.className = "pop-head"; h2.before(head); head.append(h2);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "pop-btn";
+  btn.innerHTML = '<span aria-hidden="true">⧉</span> Pop out'; btn.title = "Keep the practice on screen while you scroll through the notes";
+  head.append(btn);
+  const ph = document.createElement("div"); ph.className = "pop-placeholder"; ph.hidden = true;
+  ph.innerHTML = '<p>The practice is in a floating window, so you can scroll up to the notes while you work. Your answers are kept.</p><button type="button" class="pop-btn">Put it back here</button>';
+  prac.after(ph);
+  const t0 = h2.textContent.replace(/^Practice:\s*/, "").trim() || "Practice", title = t0.charAt(0).toUpperCase() + t0.slice(1);
+  const panel = document.createElement("div"); panel.className = "float-panel"; panel.hidden = true;
+  panel.setAttribute("role", "region"); panel.setAttribute("aria-label", title + " (floating)");
+  panel.innerHTML = '<div class="fp-bar"><span class="fp-title"></span><button type="button" class="fp-min" aria-expanded="true">Minimize</button><button type="button" class="fp-dock">Put back</button></div><div class="fp-body"></div>';
+  panel.querySelector(".fp-title").textContent = title;
+  document.body.append(panel);
+  const body = panel.querySelector(".fp-body"), minBtn = panel.querySelector(".fp-min"), dockBtn = panel.querySelector(".fp-dock");
+  function popOut() {
+    body.append(prac); ph.hidden = false; panel.hidden = false; btn.hidden = true;
+    panel.classList.remove("min"); minBtn.textContent = "Minimize"; minBtn.setAttribute("aria-expanded", "true");
+    dockBtn.focus({ preventScroll: true });
+  }
+  function dock() {
+    ph.before(prac); ph.hidden = true; panel.hidden = true; btn.hidden = false;
+    panel.style.left = panel.style.top = ""; panel.style.right = panel.style.bottom = "";
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", popOut);
+  ph.querySelector("button").addEventListener("click", dock);
+  dockBtn.addEventListener("click", dock);
+  minBtn.addEventListener("click", () => {
+    const min = panel.classList.toggle("min");
+    minBtn.textContent = min ? "Expand" : "Minimize"; minBtn.setAttribute("aria-expanded", String(!min));
+  });
+  // drag by the title bar (not on phones, where it sits along the bottom)
+  const bar = panel.querySelector(".fp-bar"), narrow = window.matchMedia("(max-width: 640px)");
+  let drag = null;
+  bar.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || narrow.matches) return;
+    const r = panel.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    panel.style.left = r.left + "px"; panel.style.top = r.top + "px"; panel.style.right = "auto"; panel.style.bottom = "auto";
+    bar.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  bar.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const w = panel.offsetWidth, x = Math.min(Math.max(8 - w + 120, e.clientX - drag.dx), window.innerWidth - 120);
+    const y = Math.min(Math.max(8, e.clientY - drag.dy), window.innerHeight - 48);
+    panel.style.left = x + "px"; panel.style.top = y + "px";
+  });
+  const end = () => { drag = null; };
+  bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+});
+</script>
+<!--PRAC-END-->
 </body>
 </html>

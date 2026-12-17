@@ -20,6 +20,90 @@
 .subtabs a:hover { border-color: var(--subj); color: var(--subj); }
 .subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
 .subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+/*PRAC-CSS*/
+.si { width: 3.4em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.si:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: rgba(47, 122, 74, 0.12); color: var(--ink); }
+.msg.no { background: rgba(168, 56, 42, 0.1); color: var(--ink); }
+.msg.info { background: var(--pen-soft); color: var(--ink); }
+/* pop-out practice window */
+.pop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.pop-head h2 { margin-bottom: 14px; }
+.pop-btn { font: 500 0.85rem var(--f-ui); color: var(--pen); background: var(--sheet); border: 1px solid var(--pen); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pop-btn:hover { background: var(--pen-soft); }
+.pop-btn:focus-visible, .fp-bar button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pop-placeholder { border: 1.5px dashed var(--rule); border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; color: var(--muted); }
+.pop-placeholder p { margin: 0; max-width: 52ch; }
+.float-panel { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  width: min(500px, calc(100vw - 32px)); height: min(72vh, 680px); min-width: 300px; min-height: 160px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); resize: both; overflow: hidden; }
+.fp-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; background: var(--pen-soft); border-bottom: 1px solid var(--rule); cursor: move; user-select: none; touch-action: none; }
+.fp-title { flex: 1; min-width: 0; font: 600 0.95rem var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-bar button { font: 500 0.8rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.fp-bar button:hover { border-color: var(--pen); color: var(--pen); }
+.fp-body { flex: 1; overflow: auto; padding: 14px 16px 18px; overscroll-behavior: contain; }
+.float-panel .practice { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+.float-panel .tf-grid, .float-panel .fields { grid-template-columns: minmax(0, 1fr); }
+.float-panel.min { height: auto !important; min-height: 0; resize: none; }
+.float-panel.min .fp-body { display: none; }
+@media (max-width: 640px) { .float-panel { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: auto !important; height: 55vh !important; min-width: 0; resize: none; top: auto !important; } .fp-bar { cursor: default; } }
+.choice-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { font: 500 0.85rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.choice:hover { border-color: var(--pen); color: var(--pen); }
+.choice[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.choice:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.big-q { font-family: var(--f-math); font-size: 1.45rem; margin: 0; text-align: center; padding: 6px 0; }
+.big-q.words { font-family: var(--f-ui); font-size: 1.15rem; font-style: italic; }
+.choice.mathc { font: 1.05rem var(--f-math); padding: 6px 14px; }
+.ans-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-math); font-size: 1.25rem; }
+.ans-row .si { width: 4.2em; }
+.pf .si { width: 3.6em; font-size: 0.98rem; padding: 3px 4px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips-row .lbl-s { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+.float-panel .wb-lines { font-size: 1.12rem; }
+.work .hint { font-family: var(--f-ui); font-size: 0.8rem; margin-left: 10px; }
+.choice-col { display: grid; gap: 8px; justify-items: start; }
+.choice-col .choice { border-radius: 10px; padding: 8px 16px; text-align: left; }
+.ans-row .sup-in { align-self: flex-start; margin-top: -8px; font-size: 0.9rem; width: 3em; }
+.si:disabled { opacity: 0.75; }
+.si.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.tx-demo .chips-row .choice { padding: 4px 10px; font-size: 0.82rem; }
+#dtp-choices .choice, #pfp-choices .choice { font-size: 0.88rem; }
+.mx-in .si { width: 3.1em; text-align: center; }
+.rr-note .hint { font: 0.8rem var(--f-ui); }
+.dr-grid { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
+.ri-row .si { width: 3.4em; }
+.ans-row > sub { align-self: flex-end; margin-bottom: -12px; }
+.ans-row > sub .si, .ans-row > sup .si { font-size: 0.85rem; }
+.ans-row > sup { align-self: flex-start; margin-top: -10px; }
+.choice.sm { padding: 3px 9px; min-width: 2.2em; font-size: 0.85rem; }
+svg.fig text.vala { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-a); }
+svg.fig text.halo, svg.fig text.val, svg.fig text.vala { paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.lb { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.lp { stroke: var(--pen); stroke-width: 2.4; fill: none; }
+.arw { fill: var(--ink); }
+.fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.fig-row figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.fig-row figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+.pr-fig { display: grid; justify-items: center; margin: 0 0 4px; }
+.pr-fig svg.fig { max-width: 340px; }
+.tf-chips .choice { min-width: 5em; }
+/* answer lists with sentence-length options */
+.opt-list { display: grid; gap: 8px; max-width: 680px; margin: 10px 0 4px; }
+.opt-list .choice { text-align: left; border-radius: 10px; padding: 9px 14px; line-height: 1.45; width: 100%; white-space: normal; font-size: 0.97rem; }
+.practice .given { margin: 4px 0; }
+.practice .given + .big-q { margin-top: 10px; }
+.lp.mirror { stroke-dasharray: 7 5; stroke-width: 1.8; }
+.img-ins .ans-row { font-size: 1.15rem; }
+.img-ins .si { width: 3.6em; }
+.tx-ex .readout .chips-row { margin: 0; }
+.lp.thin { stroke-width: 1.6; }
+.ctr-demo .readout .chips-row { margin: 0; }
+/*PRAC-CSS-END*/
 </style>
 <title>Polygon Properties</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -596,6 +680,31 @@ html { scroll-behavior: smooth; }
     </div>
   </section>
 
+<!--PRAC-START-->
+  <section aria-labelledby="pap-h">
+    <h2 id="pap-h">Practice: polygon angles</h2>
+    <div class="practice" id="pap-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-pa="sum" aria-pressed="true">Angle sum</button><button type="button" class="choice" data-pa="reg" aria-pressed="false">Regular polygons</button><button type="button" class="choice" data-pa="n" aria-pressed="false">How many sides?</button><button type="button" class="choice" data-pa="miss" aria-pressed="false">Missing angle</button><button type="button" class="choice" data-pa="mx" aria-pressed="false">Mixed</button></div>
+      <p class="big-q words" id="pap-q"></p>
+      <div class="ans-row"><label for="pap-x" id="pap-l"></label><input class="si" id="pap-x" autocomplete="off" style="width:6em"><span id="pap-u"></span></div>
+      <div class="row"><button class="btn primary" id="pap-check" type="button">Check</button><button class="btn" id="pap-new" type="button">New problem</button><span class="hint" id="pap-score" aria-live="polite"></span></div>
+      <p class="msg" id="pap-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="qpp-h">
+    <h2 id="qpp-h">Practice: quadrilateral properties</h2>
+    <div class="practice" id="qpp-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-qm="has" aria-pressed="true">Which shapes always have it?</button><button type="button" class="choice" data-qm="asn" aria-pressed="false">Always, sometimes or never</button></div>
+      <p class="big-q words" id="qpp-q"></p>
+      <p class="hint" id="qpp-h2" style="margin:0"></p>
+      <div class="chips-row" role="group" aria-label="Your answer" id="qpp-ch"></div>
+      <div class="row"><button class="btn primary" id="qpp-check" type="button">Check</button><button class="btn" id="qpp-new" type="button">New question</button><span class="hint" id="qpp-score" aria-live="polite"></span></div>
+      <p class="msg" id="qpp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+<!--PRAC-END-->
   <section class="cta" aria-label="Practice">
     <p>Try the parallelogram or rhombus proof yourself first. Copy its Given and Prove lines into the Proof Builder and write the steps before you look.</p>
     <a class="btn-link" href="proof-builder.html">Open the Proof Builder →</a>
@@ -951,5 +1060,177 @@ html { scroll-behavior: smooth; }
   layout(); spy();
 })();
 </script>
+<!--PRAC-START--><script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const say = (el, cls, html) => { el.className = "msg " + cls; el.innerHTML = html; el.hidden = false; };
+  const score = (id, r, t) => { $(id).textContent = `${r} of ${t} right`; };
+  const modeChips = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(sel).forEach(x => x.setAttribute("aria-pressed", String(x === b))); fn(b);
+  }));
+  const num = s => { s = String(s).replace(/\s+/g, "").replace(/°$/, "").replace(/[−–]/g, "-"); return /^-?\d*\.?\d+$/.test(s) ? +s : null; };
+  const near = (a, b, t = 1e-6) => Math.abs(a - b) < t;
+  const enterTo = (box, btn) => $(box).addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") $(btn).click(); });
+  const NAME = { 3: "triangle", 4: "quadrilateral", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon", 10: "decagon", 12: "dodecagon" };
+  const nm = n => NAME[n] || `${n}-gon`;
+  const an = n => /^[aeiou]/.test(nm(n)) || n === 8 || n === 11 || n === 18 ? "an" : "a";
+  const REG = [3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36];
+
+  /* ---------- polygon angles ---------- */
+  let paMode = "sum", pa, paR = 0, paT = 0;
+  function paNew() {
+    const mode = paMode === "mx" ? pick(["sum", "reg", "n", "miss"]) : paMode;
+    let q, ans, lab = `<i>x</i> =`, unit = "°", slips = [], kind = mode;
+    if (mode === "sum") { const n = rnd(3, 20); ans = (n - 2) * 180; q = `Find the sum of the interior angles of ${an(n)} ${nm(n)}${NAME[n] ? "" : ` (${n} sides)`}.`; lab = "sum ="; slips.push({ v: n * 180, m: `A polygon with <i>n</i> sides splits into <i>n</i> − 2 triangles from one vertex, not <i>n</i>.` }, { v: 360, m: "360° is the sum of the exterior angles, one at each vertex. The interior sum grows with the number of sides." }); }
+    else if (mode === "reg") { const n = pick(REG), ext = Math.random() < 0.4; kind = ext ? "ext" : "int"; ans = ext ? 360 / n : 180 - 360 / n; q = `Find the measure of one ${ext ? "exterior" : "interior"} angle of a regular ${nm(n)}${NAME[n] ? "" : ` (${n} sides)`}.`; lab = `${ext ? "exterior" : "interior"} angle =`;
+      slips.push(ext ? { v: 180 - 360 / n, m: "That's the interior angle. An exterior angle is its supplement, and the exterior angles add up to 360°." } : { v: 360 / n, m: "That's the exterior angle. An interior angle is its supplement." }, { v: (n - 2) * 180, m: `That's the sum of all ${n} interior angles. A regular polygon's angles are all equal, so divide by ${n}.` }); }
+    else if (mode === "n") { const n = pick(REG.filter(x => x > 4)), ext = Math.random() < 0.5; kind = ext ? "n-ext" : "n-int"; ans = n; unit = ""; lab = "number of sides ="; q = ext ? `Each exterior angle of a regular polygon measures ${360 / n}°. How many sides does it have?` : `Each interior angle of a regular polygon measures ${180 - 360 / n}°. How many sides does it have?`;
+      if (!ext) slips.push({ v: 360 / (180 - 360 / n), m: "That divides 360 by the interior angle. The exterior angles are the ones that add up to 360°: find an exterior angle first." }); }
+    else { const n = rnd(4, 8), sum = (n - 2) * 180; let ang; do { ang = Array.from({ length: n - 1 }, () => rnd(Math.round(sum / n) - 35, Math.round(sum / n) + 35)); } while (sum - ang.reduce((a, b) => a + b, 0) < 45 || sum - ang.reduce((a, b) => a + b, 0) > 175);
+      ans = sum - ang.reduce((a, b) => a + b, 0); q = `${an(n) === "an" ? "An" : "A"} ${nm(n)} has angles of ${ang.map(a => a + "°").join(", ")} and <i>x</i>°. Find <i>x</i>.`;
+      slips.push({ v: 360 - ang.reduce((a, b) => a + b, 0), m: `360° is the sum for a quadrilateral. Find the interior angle sum for ${n} sides first.` }, { v: n * 180 - ang.reduce((a, b) => a + b, 0), m: `The interior angles of ${an(n)} ${nm(n)} add up to (${n} − 2) · 180°.` }); }
+    pa = { kind, ans, slips };
+    $("pap-q").innerHTML = q; $("pap-l").innerHTML = lab; $("pap-u").textContent = unit;
+    $("pap-x").value = ""; $("pap-x").classList.remove("bad"); $("pap-r").hidden = true;
+  }
+  enterTo("pap-prac", "pap-check");
+  $("pap-check").addEventListener("click", () => {
+    const r = $("pap-r"), g = num($("pap-x").value);
+    if (g === null) { say(r, "info", "Enter a number."); return; }
+    paT++;
+    const ok = near(g, pa.ans, 0.01); $("pap-x").classList.toggle("bad", !ok);
+    if (ok) { paR++; say(r, "ok", `Right: ${+pa.ans.toFixed(2)}${pa.kind.startsWith("n-") ? " sides" : "°"}.`); }
+    else { const s = pa.slips.find(s => near(g, s.v, 0.01)); say(r, "no", s ? s.m : { sum: "Use (<i>n</i> − 2) · 180°: draw diagonals from one vertex to split the polygon into triangles.", int: "Find the interior angle sum, then share it equally among the angles. Or find an exterior angle (360° ÷ <i>n</i>) and take its supplement.", ext: "The exterior angles, one at each vertex, always add up to 360°. In a regular polygon they're all equal.", "n-int": "An interior angle and its exterior angle are supplementary. Find the exterior angle, then use the fact that all of them add up to 360°.", "n-ext": "All the exterior angles add up to 360°, and in a regular polygon they're equal. How many fit into 360°?", miss: "Find the interior angle sum with (<i>n</i> − 2) · 180°, then subtract the angles you know." }[pa.kind]); }
+    score("pap-score", paR, paT);
+  });
+  modeChips("[data-pa]", b => { paMode = b.dataset.pa; paNew(); });
+  $("pap-new").addEventListener("click", paNew);
+  paNew();
+
+  /* ---------- quadrilateral properties ---------- */
+  const SH = ["Parallelogram", "Rectangle", "Rhombus", "Square", "Kite", "Isosceles trapezoid"];
+  const PROPS = [
+    ["Both pairs of opposite sides are parallel.", [0, 1, 2, 3]],
+    ["Exactly one pair of opposite sides is parallel.", [5]],
+    ["Both pairs of opposite sides are congruent.", [0, 1, 2, 3]],
+    ["All four sides are congruent.", [2, 3]],
+    ["Both pairs of opposite angles are congruent.", [0, 1, 2, 3]],
+    ["All four angles are right angles.", [1, 3]],
+    ["Consecutive angles are supplementary.", [0, 1, 2, 3]],
+    ["The diagonals bisect each other.", [0, 1, 2, 3]],
+    ["The diagonals are congruent.", [1, 3, 5]],
+    ["The diagonals are perpendicular.", [2, 3, 4]],
+    ["Each diagonal bisects a pair of opposite angles.", [2, 3]],
+    ["The interior angles add up to 360°.", [0, 1, 2, 3, 4, 5]],
+    ["It has at least one line of symmetry.", [1, 2, 3, 4, 5]],
+  ];
+  // "A ___ is a ___" inside the parallelogram family: index sets of what each shape can be
+  const FAM = { 0: [0, 1, 2, 3], 1: [1, 3], 2: [2, 3], 3: [3] };
+  let qMode = "has", qp, qpR = 0, qpT = 0, picked = new Set(), pickOne = null;
+  function qpNew() {
+    $("qpp-r").hidden = true; picked = new Set(); pickOne = null;
+    if (qMode === "has") {
+      const [t, set] = pick(PROPS);
+      qp = { mode: "has", set, t };
+      $("qpp-q").innerHTML = t; $("qpp-h2").textContent = "Pick every shape that always has this property.";
+      $("qpp-ch").innerHTML = SH.map((s, i) => `<button type="button" class="choice" data-i="${i}" aria-pressed="false">${s}</button>`).join("");
+      $("qpp-ch").querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.i; if (picked.has(i)) picked.delete(i); else picked.add(i); b.setAttribute("aria-pressed", String(picked.has(i))); }));
+    } else {
+      let a, b, ans;
+      if (Math.random() < 0.2) { a = pick([4, 5]); b = 0; ans = 2; }   // the page defines kites and trapezoids as not parallelograms
+      else { a = rnd(0, 3); do { b = rnd(0, 3); } while (b === a); ans = FAM[a].every(x => FAM[b].includes(x)) ? 0 : 1; }
+      qp = { mode: "asn", a, b, ans };
+      $("qpp-q").innerHTML = `${/^[AEIOU]/.test(SH[a]) ? "An" : "A"} ${SH[a].toLowerCase()} is ${/^[AEIOU]/.test(SH[b]) ? "an" : "a"} ${SH[b].toLowerCase()}.`; $("qpp-h2").textContent = "Is this always, sometimes or never true?";
+      $("qpp-ch").innerHTML = ["Always", "Sometimes", "Never"].map((s, i) => `<button type="button" class="choice" data-i="${i}" aria-pressed="false">${s}</button>`).join("");
+      $("qpp-ch").querySelectorAll(".choice").forEach(btn => btn.addEventListener("click", () => { pickOne = +btn.dataset.i; $("qpp-ch").querySelectorAll(".choice").forEach(x => x.setAttribute("aria-pressed", String(x === btn))); }));
+    }
+  }
+  $("qpp-check").addEventListener("click", () => {
+    const r = $("qpp-r");
+    if (qp.mode === "has") {
+      if (!picked.size) { say(r, "info", "Pick at least one shape."); return; }
+      qpT++;
+      const miss = qp.set.filter(i => !picked.has(i)), extra = [...picked].filter(i => !qp.set.includes(i));
+      if (!miss.length && !extra.length) { qpR++; say(r, "ok", `Right: ${qp.set.map(i => SH[i].toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}.`); }
+      else if (extra.length && !miss.length) say(r, "no", `${extra.length === 1 ? "One shape you picked doesn't" : `${extra.length} shapes you picked don't`} always have this. Can you draw one that breaks it?`);
+      else if (miss.length && !extra.length) say(r, "no", `You're missing ${miss.length === 1 ? "a shape" : miss.length + " shapes"}. Remember that a shape has every property of the shapes it's a special case of: a square is also a rectangle and a rhombus.`);
+      else say(r, "no", "Some of your picks are off in both directions. Check each shape's card above against the property.");
+    } else {
+      if (pickOne === null) { say(r, "info", "Pick an answer."); return; }
+      qpT++;
+      const A = SH[qp.a].toLowerCase(), B = SH[qp.b].toLowerCase();
+      if (pickOne === qp.ans) { qpR++; say(r, "ok", ["Right: every " + A + " is " + (/^[aeiou]/.test(B) ? "an " : "a ") + B + ".", "Right: a square is both, but not every " + A + " is " + (/^[aeiou]/.test(B) ? "an " : "a ") + B + ".", "Right: " + (/^[aeiou]/.test(A) ? "an " : "a ") + A + " never has both pairs of opposite sides parallel."][qp.ans]); }
+      else if (qp.ans === 2) say(r, "no", `Look at the definition: how many pairs of parallel sides can ${/^[aeiou]/.test(A) ? "an" : "a"} ${A} have?`);
+      else if (qp.ans === 0) say(r, "no", `Check the definitions: what does ${/^[aeiou]/.test(A) ? "an" : "a"} ${A} need, and does every ${A} have it?`);
+      else say(r, "no", `Try to draw ${/^[aeiou]/.test(A) ? "an" : "a"} ${A} that is ${/^[aeiou]/.test(B) ? "an" : "a"} ${B}, and another that isn't.`);
+    }
+    score("qpp-score", qpR, qpT);
+  });
+  modeChips("[data-qm]", b => { qMode = b.dataset.qm; qpNew(); });
+  $("qpp-new").addEventListener("click", qpNew);
+  qpNew();
+
+  window.__pp = { pa: () => pa, qp: () => qp };
+})();
+</script>
+<script>
+/* pop the practice out into a floating window that stays on screen while scrolling */
+document.querySelectorAll(".practice").forEach(prac => {
+  const sec = prac.closest("section"), h2 = sec && sec.querySelector("h2"); if (!h2) return;
+  const head = document.createElement("div"); head.className = "pop-head"; h2.before(head); head.append(h2);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "pop-btn";
+  btn.innerHTML = '<span aria-hidden="true">⧉</span> Pop out'; btn.title = "Keep the practice on screen while you scroll through the notes";
+  head.append(btn);
+  const ph = document.createElement("div"); ph.className = "pop-placeholder"; ph.hidden = true;
+  ph.innerHTML = '<p>The practice is in a floating window, so you can scroll up to the notes while you work. Your answers are kept.</p><button type="button" class="pop-btn">Put it back here</button>';
+  prac.after(ph);
+  const t0 = h2.textContent.replace(/^Practice:\s*/, "").trim() || "Practice", title = t0.charAt(0).toUpperCase() + t0.slice(1);
+  const panel = document.createElement("div"); panel.className = "float-panel"; panel.hidden = true;
+  panel.setAttribute("role", "region"); panel.setAttribute("aria-label", title + " (floating)");
+  panel.innerHTML = '<div class="fp-bar"><span class="fp-title"></span><button type="button" class="fp-min" aria-expanded="true">Minimize</button><button type="button" class="fp-dock">Put back</button></div><div class="fp-body"></div>';
+  panel.querySelector(".fp-title").textContent = title;
+  document.body.append(panel);
+  const body = panel.querySelector(".fp-body"), minBtn = panel.querySelector(".fp-min"), dockBtn = panel.querySelector(".fp-dock");
+  function popOut() {
+    body.append(prac); ph.hidden = false; panel.hidden = false; btn.hidden = true;
+    panel.classList.remove("min"); minBtn.textContent = "Minimize"; minBtn.setAttribute("aria-expanded", "true");
+    dockBtn.focus({ preventScroll: true });
+  }
+  function dock() {
+    ph.before(prac); ph.hidden = true; panel.hidden = true; btn.hidden = false;
+    panel.style.left = panel.style.top = ""; panel.style.right = panel.style.bottom = "";
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", popOut);
+  ph.querySelector("button").addEventListener("click", dock);
+  dockBtn.addEventListener("click", dock);
+  minBtn.addEventListener("click", () => {
+    const min = panel.classList.toggle("min");
+    minBtn.textContent = min ? "Expand" : "Minimize"; minBtn.setAttribute("aria-expanded", String(!min));
+  });
+  // drag by the title bar (not on phones, where it sits along the bottom)
+  const bar = panel.querySelector(".fp-bar"), narrow = window.matchMedia("(max-width: 640px)");
+  let drag = null;
+  bar.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || narrow.matches) return;
+    const r = panel.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    panel.style.left = r.left + "px"; panel.style.top = r.top + "px"; panel.style.right = "auto"; panel.style.bottom = "auto";
+    bar.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  bar.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const w = panel.offsetWidth, x = Math.min(Math.max(8 - w + 120, e.clientX - drag.dx), window.innerWidth - 120);
+    const y = Math.min(Math.max(8, e.clientY - drag.dy), window.innerHeight - 48);
+    panel.style.left = x + "px"; panel.style.top = y + "px";
+  });
+  const end = () => { drag = null; };
+  bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+});
+</script>
+<!--PRAC-END-->
 </body>
 </html>
