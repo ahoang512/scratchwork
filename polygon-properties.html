@@ -132,7 +132,7 @@ svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13
 .tk { stroke: var(--ink); stroke-width: 1.6; }
 
 /* vocabulary */
-.vocab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
 @media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
 .terms { display: grid; gap: 8px; margin: 0; }
 .terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
@@ -208,6 +208,10 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
 .handle:focus { outline: none; }
 .handle:focus-visible .knob { stroke-width: 4; stroke: var(--pen); }
 .dash { stroke-dasharray: 5 4; }
+table.names { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 auto; }
+table.names th, table.names td { padding: 4px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.names th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.names td:first-child { font-family: var(--f-math); text-align: right; color: var(--muted); }
 .vocab .terms div { grid-template-columns: 7em minmax(0, 1fr); }
 .pair-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .pair-figs figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
@@ -331,9 +335,18 @@ html { scroll-behavior: smooth; }
 
   <section aria-labelledby="names-h">
     <h2 id="names-h">Names and vocabulary</h2>
-    <p>A polygon is named for its number of sides. One with <i>n</i> sides is an <i>n</i>-gon. Tap a polygon to see its properties.</p>
-    <div class="pcards" id="ncards"></div>
     <div class="vocab">
+      <div class="pf-scroll">
+        <table class="names">
+          <thead><tr><th>Sides</th><th>Name</th></tr></thead>
+          <tbody>
+            <tr><td>3</td><td>Triangle</td></tr><tr><td>4</td><td>Quadrilateral</td></tr><tr><td>5</td><td>Pentagon</td></tr>
+            <tr><td>6</td><td>Hexagon</td></tr><tr><td>7</td><td>Heptagon</td></tr><tr><td>8</td><td>Octagon</td></tr>
+            <tr><td>9</td><td>Nonagon</td></tr><tr><td>10</td><td>Decagon</td></tr><tr><td>12</td><td>Dodecagon</td></tr>
+            <tr><td><i>n</i></td><td><i>n</i>-gon</td></tr>
+          </tbody>
+        </table>
+      </div>
       <dl class="terms">
         <div><dt>Convex</dt><dd>Every interior angle is less than 180°, and every diagonal stays inside.</dd></div>
         <div><dt>Concave</dt><dd>At least one interior angle is more than 180°, so the shape "caves in" and some diagonal goes outside.</dd></div>
@@ -708,30 +721,6 @@ html { scroll-behavior: smooth; }
     cards.forEach((c, i) => c.querySelector(".pc-head").addEventListener("click", () => show(cur === i ? -1 : i)));
     addEventListener("resize", place);
   };
-
-  /* polygons by number of sides */
-  {
-    const NAMES = [[3, "Triangle"], [4, "Quadrilateral"], [5, "Pentagon"], [6, "Hexagon"], [7, "Heptagon"], [8, "Octagon"], [9, "Nonagon"], [10, "Decagon"], [12, "Dodecagon"]];
-    const nice = x => Number.isInteger(x) ? String(x) : (Math.round(x * 100) / 100).toString();
-    cardGroup("ncards", NAMES.map(([n, name]) => {
-      const st = n % 2 ? 90 : 90 + 180 / n, V = reg([60, 44], 36, n, st), B = reg([120, 112], 96, n, st);
-      let tris = ""; for (let i = 1; i < n - 1; i++) tris += poly([B[0], B[i], B[i + 1]], i % 2 ? "tri-a" : "tri-b");
-      let diag = ""; for (let i = 2; i < n - 1; i++) diag += L(B[0], B[i], "la");
-      const big = svg("0 0 240 224", tris + poly(B, "ln") + diag + B.map(D).join(""), `Regular ${name.toLowerCase()} split into ${n - 2} triangles by diagonals from one vertex.`);
-      const each = (n - 2) * 180 / n, ex = 360 / n, dg = n * (n - 3) / 2;
-      const row = (t, v) => `<div><dt>${t}</dt><dd>${v}</dd></div>`;
-      const body = `<dl class="pc-props">${[
-        row("Sides and vertices", `<b>${n}</b>`),
-        row("Triangles from one vertex", `${n} − 2 = <b>${n - 2}</b>`),
-        row("Interior angle sum", `(${n} − 2) · 180° = <b>${(n - 2) * 180}°</b>`),
-        row("Each interior angle, if regular", `${(n - 2) * 180}° ÷ ${n} = <b>${nice(each)}°</b>`),
-        row("Exterior angle sum", `<b>360°</b>`),
-        row("Each exterior angle, if regular", `360° ÷ ${n} = <b>${nice(ex)}°</b>`),
-        row("Diagonals", `${n}(${n} − 3) ÷ 2 = <b>${dg}</b>`),
-      ].join("")}</dl>${n === 3 ? `<p class="pc-not" style="margin-top:8px">A triangle has no diagonals: every vertex is next to both others.</p>` : n === 4 ? `<p class="pc-not" style="margin-top:8px">The special quadrilaterals are in <a href="#quad-h">the quadrilateral family</a> below.</p>` : ""}`;
-      return { name, sub: `${n} sides`, mini: svg("0 0 120 88", poly(V, "tri-a") + poly(V, "ln"), name, "fig mini"), big, body };
-    }));
-  }
 
   /* quadrilateral family */
   {
