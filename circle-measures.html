@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.btn { font: 500 0.88rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); color: var(--sheet); }
+.step-n { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: center; }
+.ld-scroll { overflow-x: auto; padding: 4px 0; }
+.ld { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; row-gap: 2px; }
+.ld-c { padding: 3px 8px; text-align: center; white-space: nowrap; }
+.ld-c.dv { text-align: right; padding-right: 12px; }
+.ld-c.dd { border-top: 1.8px solid var(--ink); }
+.ld-c.dd.first { border-left: 1.8px solid var(--ink); border-top-left-radius: 10px; }
+.ld-c.q { color: var(--fig-a); font-weight: 600; }
+.ld-c.pr { color: var(--fig-b); border-bottom: 1.4px solid var(--ink); }
+.ld-c.rem { box-shadow: inset 0 0 0 1.5px var(--fig-b); border-radius: 5px; }
+.ld-c.hot { background: var(--mark); border-radius: 4px; }
+.caption { margin: 0; min-height: 3em; font-size: 0.98rem; }
+.pitfalls { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.pitfalls li { display: grid; gap: 2px; }
+.pitfalls b { font-weight: 600; }
+.pitfalls span { color: var(--muted); max-width: 64ch; }
+.syn-wrap { overflow-x: auto; display: grid; justify-content: center; padding: 6px 0; }
+.syn { display: inline-grid; font-family: var(--f-math); font-size: 1.15rem; }
+.sc { padding: 6px 8px; text-align: center; min-height: 2.4em; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.sc.cbox { border-right: 1.8px solid var(--ink); border-bottom: 1.8px solid var(--ink); color: var(--pen); font-weight: 600; margin-right: 6px; }
+.sc.mid { border-bottom: 1.8px solid var(--ink); color: var(--muted); }
+.sc.bot { font-weight: 600; }
+.sc.rbox { box-shadow: inset 0 0 0 1.8px var(--fig-b); border-radius: 4px; }
+.sc.good { background: rgba(47, 122, 74, 0.14); border-radius: 4px; }
+.sc.bad { background: rgba(168, 56, 42, 0.14); border-radius: 4px; }
+.si { width: 3.4em; font: 1.05rem var(--f-math); text-align: center; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 4px; }
+.si:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.practice { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: 0 0 0 3px var(--pen-soft); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.9rem; font-weight: 500; }
+.field input { font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; width: 100%; min-width: 0; }
+.tag { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mark); color: var(--ink); }
+.msg { border-radius: 7px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.msg.ok { background: rgba(47, 122, 74, 0.12); color: var(--ink); }
+.msg.no { background: rgba(168, 56, 42, 0.1); color: var(--ink); }
+.msg.info { background: var(--pen-soft); color: var(--ink); }
+/* subject colors and the subject bar */
+:root { --alg: #2e5e7e; --alg-soft: rgba(46, 94, 126, 0.1); --geo: #3d7a4f; --geo-soft: rgba(61, 122, 79, 0.11); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); } }
+:root[data-theme="dark"] { --alg: #86b4ff; --alg-soft: rgba(134, 180, 255, 0.13); --geo: #7fd1a1; --geo-soft: rgba(127, 209, 161, 0.12); }
+.subj-algebra { --subj: var(--alg); --subj-soft: var(--alg-soft); }
+.subj-geometry { --subj: var(--geo); --subj-soft: var(--geo-soft); }
+.subnav { display: grid; gap: 10px; border-bottom: 2px solid var(--subj); padding-bottom: 12px; margin-bottom: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font: 500 0.85rem var(--f-ui); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--subj); text-decoration: underline; }
+.crumbs .subj-name { font: 600 1.05rem var(--f-math); color: var(--subj); text-transform: uppercase; letter-spacing: 0.08em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.subtabs a { font: 500 0.85rem var(--f-ui); color: var(--ink); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.subtabs a:hover { border-color: var(--subj); color: var(--subj); }
+.subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
+.subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+
+/* pop-out practice window */
+.pop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.pop-head h2 { margin-bottom: 14px; }
+.pop-btn { font: 500 0.85rem var(--f-ui); color: var(--pen); background: var(--sheet); border: 1px solid var(--pen); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pop-btn:hover { background: var(--pen-soft); }
+.pop-btn:focus-visible, .fp-bar button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pop-placeholder { border: 1.5px dashed var(--rule); border-radius: 10px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; color: var(--muted); }
+.pop-placeholder p { margin: 0; max-width: 52ch; }
+.float-panel { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  width: min(500px, calc(100vw - 32px)); height: min(72vh, 680px); min-width: 300px; min-height: 160px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); resize: both; overflow: hidden; }
+.fp-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; background: var(--pen-soft); border-bottom: 1px solid var(--rule); cursor: move; user-select: none; touch-action: none; }
+.fp-title { flex: 1; min-width: 0; font: 600 0.95rem var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-bar button { font: 500 0.8rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.fp-bar button:hover { border-color: var(--pen); color: var(--pen); }
+.fp-body { flex: 1; overflow: auto; padding: 14px 16px 18px; overscroll-behavior: contain; }
+.float-panel .practice { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+.float-panel .tf-grid, .float-panel .fields { grid-template-columns: minmax(0, 1fr); }
+.float-panel.min { height: auto !important; min-height: 0; resize: none; }
+.float-panel.min .fp-body { display: none; }
+@media (max-width: 640px) {
+  .float-panel { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: auto !important; height: 55vh !important; min-width: 0; resize: none; top: auto !important; }
+  .fp-bar { cursor: default; }
+}
+.q-label { margin: 0 0 6px; font-weight: 500; font-size: 0.9rem; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { font: 500 0.85rem var(--f-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.choice:hover { border-color: var(--pen); color: var(--pen); }
+.choice[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.choice:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+/* subject: Algebra 1 */
+:root { --a1: #6b4a8a; --a1-soft: rgba(107, 74, 138, 0.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); } }
+:root[data-theme="dark"] { --a1: #c8a2f5; --a1-soft: rgba(200, 162, 245, 0.13); }
+.subj-algebra1 { --subj: var(--a1); --subj-soft: var(--a1-soft); }
+
+/* foundations page */
+h3.sub { margin: 22px 0 10px; font-size: 1.15rem; }
+.sets-fig { display: block; width: 100%; max-width: 620px; height: auto; margin: 4px auto 18px; }
+.sets-fig rect { fill: var(--sheet); stroke-width: 1.6; }
+.sets-fig .s-real { fill: var(--paper); stroke: var(--muted); }
+.sets-fig .s-rat { stroke: var(--fig-a); fill: var(--fig-a-soft); }
+.sets-fig .s-int, .sets-fig .s-whole, .sets-fig .s-nat { stroke: var(--fig-a); fill: var(--sheet); }
+.sets-fig .s-irr { stroke: var(--fig-b); fill: var(--fig-b-soft); }
+.sets-fig .nm { font: 600 14px var(--f-ui); fill: var(--ink); }
+.sets-fig .ex { font: 16px var(--f-math); fill: var(--muted); }
+.sets-fig .ex.big { font-size: 19px; fill: var(--ink); }
+.terms.wide div { grid-template-columns: 8.5em minmax(0, 1fr); }
+@media (max-width: 520px) { .terms.wide div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.oo-list { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: oo; display: grid; gap: 8px; }
+.oo-list li { counter-increment: oo; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; align-items: baseline; background: var(--sheet); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; }
+.oo-list li::before { content: counter(oo); grid-row: span 2; font: 600 1.4rem var(--f-math); color: var(--a1); }
+.oo-list b { font-weight: 600; }
+.oo-list span { color: var(--muted); font-size: 0.95rem; }
+.oo-lines { display: grid; gap: 4px; font-family: var(--f-math); font-size: 1.35rem; font-variant-numeric: lining-nums tabular-nums; overflow-x: auto; padding: 4px 0; }
+.oo-line { white-space: nowrap; color: var(--muted); }
+.oo-line.cur { color: var(--ink); }
+.oo-line .eq { display: inline-block; width: 1.3em; color: var(--muted); }
+.opb { font: inherit; color: inherit; background: var(--pen-soft); border: 1px solid var(--rule); border-radius: 6px; padding: 0 6px; margin: 0 1px; cursor: pointer; line-height: 1.35; }
+.opb:hover { border-color: var(--pen); color: var(--pen); }
+.opb:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.opb.ex { font-size: 0.85em; padding: 0 4px; }
+.opb.bad { border-color: var(--fig-b); background: var(--fig-b-soft); }
+.fresh { background: var(--mark); border-radius: 4px; padding: 0 3px; }
+.ptab { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); min-width: 600px; }
+.ptab th, .ptab td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.ptab thead th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.ptab tbody th { font-weight: 600; white-space: nowrap; }
+.ptab td.m { font-size: 1.05rem; white-space: nowrap; }
+.ptab td.w { color: var(--muted); font-size: 0.92rem; }
+.big-q { font-family: var(--f-math); font-size: 1.45rem; margin: 0; text-align: center; padding: 6px 0; }
+.big-q.words { font-family: var(--f-ui); font-size: 1.15rem; font-style: italic; }
+.choice.mathc { font: 1.05rem var(--f-math); padding: 6px 14px; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.86em; line-height: 1.15; margin: 0 2px; }
+.fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.ans-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-math); font-size: 1.25rem; }
+.ans-row .si { width: 4.2em; }
+.pf-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .pf-cards { grid-template-columns: minmax(0, 1fr); } }
+.pf-cards .card .pf-scroll table { min-width: 340px; }
+.pf .rs { font: 0.9rem var(--f-ui); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 6px 8px; width: 100%; max-width: 19em; }
+.pf .rs:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+.pf .si { width: 3.6em; font-size: 0.98rem; padding: 3px 4px; }
+.pf tr.good td { background: rgba(47, 122, 74, 0.09); }
+.pf tr.bad td { background: rgba(168, 56, 42, 0.08); }
+.pf .rh { font-size: 0.84rem; color: var(--muted); margin-top: 4px; max-width: 26em; }
+.pf-prac table.pf { min-width: 520px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips-row .lbl-s { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+.sidenav.subj-algebra1 { --subj: var(--a1); }
+
+/* equation workbench */
+.wb { display: grid; gap: 12px; }
+.wb-own .wb-in { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 8px 12px; }
+.wb-lines { display: grid; grid-template-columns: max-content max-content max-content minmax(8em, 1fr); align-items: center; column-gap: 12px; row-gap: 2px; overflow-x: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 14px; font: 1.3rem var(--f-math); font-variant-numeric: lining-nums; }
+.wb-l { display: contents; }
+.wb-l > span { padding: 5px 0; border-bottom: 1px dashed var(--rule); white-space: nowrap; }
+.wb-l:last-child > span { border-bottom: 0; }
+.wb-L { text-align: right; }
+.wb-rel { text-align: center; color: var(--muted); }
+.wb-note { font: 0.82rem var(--f-ui); color: var(--muted); padding-left: 8px !important; white-space: normal !important; }
+.wb-l:not(.cur) .wb-L, .wb-l:not(.cur) .wb-R { color: var(--muted); }
+.wb-l.cur .wb-note { color: var(--pen); font-weight: 600; }
+.wb-opbar { display: grid; gap: 8px; }
+.wb-oplbl { font-size: 0.9rem; font-weight: 500; }
+.wb-op { flex: 1 1 220px; min-width: 0; font: 1rem var(--f-mono); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 7px; padding: 8px 12px; }
+.wb-op:focus, .wb-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.wb-ask { background: var(--pen-soft); border-radius: 9px; padding: 12px 14px; }
+@media (max-width: 520px) { .wb-lines { font-size: 1.12rem; column-gap: 8px; } }
+.float-panel .wb-lines { font-size: 1.12rem; }
+.work .hint { font-family: var(--f-ui); font-size: 0.8rem; margin-left: 10px; }
+
+/* number line */
+.nl { display: grid; gap: 10px; }
+.nl-svg { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: manipulation; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; }
+.nl-axis { stroke: var(--ink); stroke-width: 1.6; }
+.nl-tip { fill: var(--ink); }
+.nl-tick { stroke: var(--ink); stroke-width: 1.2; }
+.nl-tick.z { stroke-width: 2.2; }
+.nl-num { font: 12.5px var(--f-math); fill: var(--muted); }
+.nl-sh { stroke: var(--pen); stroke-width: 6; stroke-linecap: butt; opacity: 0.85; }
+.nl-ah { fill: var(--pen); }
+.nl-dot { fill: var(--sheet); stroke: var(--pen); stroke-width: 3; cursor: pointer; }
+.nl-dot.closed { fill: var(--pen); }
+.nl-dot:focus { outline: none; } .nl-dot:focus-visible { stroke-width: 5; }
+.nl-ends { display: grid; gap: 6px; }
+.switch-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.switch-row input { accent-color: var(--pen); width: 18px; height: 18px; }
+.nl-card { margin: 0; display: grid; gap: 8px; }
+.nl-card figcaption { font-size: 0.92rem; color: var(--muted); }
+.nl-svg.static { cursor: default; }
+.nl-dot.sel { stroke: var(--fig-b); }
+/* coordinate planes, mapping diagrams, value tables */
+.plane { display: block; width: 100%; height: auto; max-width: 300px; margin: 0 auto; background: var(--sheet); }
+.pg { stroke: var(--rule); stroke-width: 0.8; }
+.pg.ax { stroke: var(--muted); stroke-width: 1.4; }
+.pn { font: 10.5px var(--f-math); fill: var(--muted); }
+.pcurve { fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pcurve.b { stroke: var(--fig-b); }
+.pcurve.a { stroke: var(--fig-a); }
+.pdot { fill: var(--pen); stroke: var(--pen); stroke-width: 2; }
+.pdot.open { fill: var(--sheet); }
+.pdot.b { fill: var(--fig-b); stroke: var(--fig-b); }
+.pvl { stroke: var(--fig-b); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.map-svg { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
+.moval { fill: var(--pen-soft); stroke: var(--muted); stroke-width: 1.2; }
+.marr { stroke: var(--ink); stroke-width: 1.4; }
+.mah { fill: var(--ink); }
+.mnum { font: 15px var(--f-math); fill: var(--ink); }
+.pcap { font: 600 11px var(--f-ui); fill: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+table.vt { border-collapse: collapse; margin: 0 auto; font: 1.05rem var(--f-math); background: var(--sheet); }
+table.vt th, table.vt td { border: 1px solid var(--rule); padding: 6px 14px; text-align: center; font-variant-numeric: tabular-nums; }
+table.vt th { background: var(--pen-soft); font-weight: 400; }
+.fn-fig { display: grid; justify-items: center; }
+.vlt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .vlt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wide-in { flex: 1 1 160px; min-width: 0; max-width: 18em; font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px; }
+.wide-in:focus { outline: 2px solid var(--pen); outline-offset: 1px; }
+.rsel { font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 4px; }
+.dr-ans { display: grid; gap: 8px; }
+.gp-svg { cursor: crosshair; touch-action: manipulation; max-width: 360px; }
+.gp-pt { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 2; }
+.sl-tri { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 3; }
+.sl-lbl { font: 600 12px var(--f-ui); fill: var(--fig-a); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.slope-demo { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+.quad4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 760px) { .quad4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quad4 .plane { max-width: 160px; }
+/* Unit 6: systems */
+ul.tight { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 6px; }
+.quad3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 600px) { .quad3 { grid-template-columns: 1fr; } }
+.quad3 .plane { max-width: 170px; }
+.sysbox { display: grid; justify-items: start; gap: 4px; font: 1.25rem var(--f-math); font-variant-numeric: lining-nums; padding: 4px 0 4px 14px; border-left: 3px solid var(--pen); }
+.sysbox .lab, .iq-row .lab { font: 0.8rem var(--f-ui); color: var(--muted); margin-right: 6px; }
+.sw-lines { grid-template-columns: max-content max-content max-content max-content max-content minmax(8em, 1fr); }
+.sw-lines.static { grid-template-columns: repeat(5, max-content); font-size: 1.12rem; justify-content: start; padding: 8px 12px; }
+.wb-lab { color: var(--muted); font: 0.85rem var(--f-ui); align-self: center; }
+.sw { display: grid; gap: 12px; }
+.sw-own .wide-in { font-family: var(--f-mono); font-size: 0.95rem; flex: 1 1 150px; }
+.sb-wb .wb-start { display: none; }
+.choice-col { display: grid; gap: 8px; justify-items: start; }
+.choice-col .choice { border-radius: 10px; padding: 8px 16px; text-align: left; }
+.sysmini { display: inline-block; font: 1.08rem var(--f-math); line-height: 1.5; }
+.iq-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px 24px; align-items: start; }
+@media (max-width: 760px) { .iq-grid { grid-template-columns: 1fr; } }
+.iq-side { display: grid; gap: 10px; align-content: start; }
+.iq-row { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 9px; background: var(--paper); }
+.iq-row .m { font-size: 1.15rem; }
+.iq-lbl.b { fill: var(--fig-b); }
+.iq-lbl { fill: var(--pen); }
+.shade-a { fill: var(--pen); opacity: 0.15; }
+.shade-b { fill: var(--fig-b); opacity: 0.15; }
+.pcurve.dash { stroke-dasharray: 8 6; }
+.pcurve.thin { stroke-width: 1.4; opacity: 0.7; }
+.pcurve.same { stroke-width: 7; opacity: 0.3; }
+.step-q { margin: 0; font-size: 1rem; line-height: 1.55; }
+/* Unit 7: exponents */
+.why { display: grid; gap: 12px; }
+.why-sliders { gap: 10px 22px; }
+.why-sliders label, .sl-row { display: flex; align-items: center; gap: 10px; font: 1.05rem var(--f-math); }
+.why-sliders input[type=range], .sl-row input[type=range] { accent-color: var(--pen); width: 150px; max-width: 45vw; }
+.why-out { display: grid; gap: 8px; min-width: 0; }
+.why-eq { font-size: 1.3rem; line-height: 2.3; overflow-x: auto; padding-bottom: 4px; }
+s.cx { text-decoration: none; position: relative; color: var(--muted); }
+s.cx::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%; border-top: 2px solid var(--fig-b); transform: rotate(-38deg); }
+.ans-row .sup-in { align-self: flex-start; margin-top: -8px; font-size: 0.9rem; width: 3em; }
+.rad { font-size: 1.5rem; margin-right: -4px; }
+.exp-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.exp-demo .readout { gap: 12px; }
+/* Unit 8: polynomials and factoring */
+.box-tool, .x-tool { display: grid; gap: 12px; }
+#box-a, #box-b, #xt-own, #mp-a, #fp-a, #box-ans, #xt-ans { font-family: var(--f-mono); font-size: 0.95rem; }
+.box-own .wide-in { flex: 1 1 140px; }
+.box-grid { border-collapse: collapse; margin: 0 auto; font: 1.15rem var(--f-math); }
+.box-grid th { padding: 6px 12px; font-weight: 400; color: var(--muted); }
+.box-grid th.corner { color: var(--muted); font-size: 0.9rem; }
+.box-grid td { border: 1.5px solid var(--ink); padding: 8px; min-width: 96px; text-align: center; background: var(--sheet); }
+.box-grid.small td { min-width: 64px; }
+.box-in { width: 6.4em !important; font-family: var(--f-mono) !important; font-size: 0.95rem !important; }
+.box-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.box-in.good { border-color: rgb(47, 122, 74); }
+.box-in.dg0 { background: color-mix(in srgb, var(--fig-a) 16%, var(--sheet)); }
+.box-in.dg1 { background: color-mix(in srgb, var(--fig-b) 16%, var(--sheet)); }
+.box-in.dg2 { background: color-mix(in srgb, var(--pen) 18%, var(--sheet)); }
+.box-in.dg3 { background: color-mix(in srgb, var(--a1) 18%, var(--sheet)); }
+.box-in.dg4 { background: color-mix(in srgb, var(--geo) 18%, var(--sheet)); }
+.box-in.dg5 { background: color-mix(in srgb, var(--alg) 18%, var(--sheet)); }
+.x-wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.x-fig { display: grid; gap: 6px; justify-items: center; }
+.x-svg { width: 200px; height: auto; display: block; }
+.x-svg line { stroke: var(--ink); stroke-width: 2; }
+.x-top, .x-bot { font: 22px var(--f-math); fill: var(--pen); text-anchor: middle; }
+.x-cap { font: 20px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.x-key { display: grid; font-size: 0.85rem; color: var(--muted); text-align: center; }
+.x-side { display: grid; gap: 10px; }
+.x-lbl { font: 0.95rem var(--f-ui); }
+/* Unit 9: quadratics */
+.par-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.par-demo .readout { gap: 10px; }
+.cts-svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+.cts-a { fill: color-mix(in srgb, var(--pen) 16%, var(--sheet)); stroke: var(--ink); stroke-width: 1.4; }
+.cts-b { fill: color-mix(in srgb, var(--fig-b) 14%, var(--sheet)); stroke: var(--ink); stroke-width: 1.4; }
+.cts-c { fill: none; stroke: var(--fig-a); stroke-width: 2; stroke-dasharray: 5 4; }
+.cts-t { font: 17px var(--f-math); fill: var(--ink); text-anchor: middle; }
+.si:disabled { opacity: 0.75; }
+/* Unit 10: statistics */
+.data-list { font-size: 1.15rem !important; word-spacing: 0.15em; line-height: 1.6; }
+.stat-row { gap: 10px 18px; }
+.stat-row label { display: flex; align-items: center; gap: 6px; }
+.stat-row label span { font: 0.9rem var(--f-ui); color: var(--muted); }
+.bx-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.bx-ax { stroke: var(--muted); stroke-width: 1.4; }
+.bx-n { font: 12px var(--f-math); fill: var(--muted); text-anchor: middle; }
+.bx-w { stroke: var(--ink); stroke-width: 2; }
+.bx-box { fill: var(--pen-soft); stroke: var(--ink); stroke-width: 2; }
+.bx-med { stroke: var(--pen); stroke-width: 3; }
+.hs-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.hs-g { stroke: var(--rule); stroke-width: 0.8; }
+.hs-ax { stroke: var(--muted); stroke-width: 1.4; }
+.hs-n { font: 11px var(--f-math); fill: var(--muted); }
+.hs-bar { fill: color-mix(in srgb, var(--pen) 55%, var(--sheet)); stroke: var(--pen); stroke-width: 1.2; }
+.quad3 .hs-svg { max-width: 240px; }
+.hb-grid { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.hb-cell { display: grid; justify-items: center; gap: 4px; font: 0.85rem var(--f-ui); color: var(--muted); }
+table.vt.tw td.tot { font-weight: 600; }
+table.vt.tw th { font: 500 0.88rem var(--f-ui); }
+.tw-in { width: 3.6em; }
+.tw-in.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.tw-in.good { border-color: rgb(47, 122, 74); }
+.sc-dot { fill: var(--fig-b); stroke: var(--sheet); stroke-width: 1; }
+.lf-wrap { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 14px 24px; align-items: start; }
+@media (max-width: 760px) { .lf-wrap { grid-template-columns: 1fr; } }
+.lf-side { display: grid; gap: 10px; }
+mark.lt-t { background: var(--pen-soft); color: inherit; padding: 0 4px; border-radius: 4px; box-shadow: inset 0 -2px 0 var(--pen); }
+.lt-tab { min-width: 520px; }
+.pw { display: inline-grid; grid-template-columns: auto auto; gap: 3px 16px; vertical-align: middle; padding: 4px 0 4px 14px; border-left: 2px solid currentColor; border-radius: 14px 0 0 14px; text-align: left; font-size: 0.95em; }
+.si.bad { border-color: rgb(168, 56, 42); box-shadow: 0 0 0 2px rgba(168, 56, 42, 0.18); }
+.pf-card figcaption { font-size: 0.82rem; line-height: 1.45; }
+.tx-demo { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.tx-demo .readout { display: grid; gap: 10px; }
+.tx-demo .chips-row .choice { padding: 4px 10px; font-size: 0.82rem; }
+#dtp-choices .choice, #pfp-choices .choice { font-size: 0.88rem; }
+.tx-demo .sl-row > span { min-width: 4.4em; }
+.pf-scroll + p { margin-top: 16px; }
+.ptab th .m { text-transform: none; letter-spacing: 0; font-size: 1.05em; }
+.mx { position: relative; display: inline-grid; grid-template-columns: repeat(var(--c), auto); gap: 0 12px; padding: 4px 11px; margin: 0 3px; vertical-align: middle; font-family: var(--f-math); font-variant-numeric: tabular-nums lining-nums; line-height: 1.3; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; border: 1.5px solid currentColor; }
+.mx::before { left: 0; border-right: 0; }
+.mx::after { right: 0; border-left: 0; }
+.mx.det::before, .mx.det::after { width: 0; border-top: 0; border-bottom: 0; }
+.mx > span { text-align: right; min-width: 0.9em; padding: 1px 0; border-radius: 4px; }
+.mx > .ag { border-left: 1.4px solid currentColor; border-radius: 0; padding-left: 10px; margin-left: -4px; }
+.mx + sup { margin-left: 1px; }
+.mx > .hl { background: color-mix(in srgb, var(--pen) 18%, transparent); padding: 1px 4px; margin: 0 -4px; }
+.mx-pick > span { cursor: pointer; }
+.mx-pick > span:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.mx-in { gap: 0 8px; padding: 5px 11px; }
+.mx-in > span { padding: 3px 0; }
+.mx-in .si { width: 3.1em; text-align: center; }
+.mx-in > .ag { padding-left: 8px; }
+.mx-scroll { overflow-x: auto; max-width: 100%; min-width: 0; }
+.card > * { min-width: 0; }
+.mm-line { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; margin: 6px 0; line-height: 2.2; }
+.mm-br { flex-basis: 100%; height: 0; }
+.mm-lbl { white-space: nowrap; }
+.m.mm-read { margin: 4px 0 0; font-size: 1.05rem; white-space: normal; }
+.rr-steps { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 18px; margin: 10px 0 14px; padding: 14px 16px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; }
+.rr-steps > .mx { justify-self: start; }
+.rr-note { font-size: 0.98rem; }
+.rr-note .hint { font: 0.8rem var(--f-ui); }
+.oo-list li::before { color: var(--alg); }
+figure.card { margin: 0; }
+.ptab th.m { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.fr-in { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+.fr-in > span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; }
+.fr-in > span:last-child { border-top: 1.5px solid currentColor; padding-top: 6px; }
+.bs .bs-t { display: block; padding-top: 6px; font: 0.95rem/1.5 var(--f-ui); white-space: normal; }
+.nroot { white-space: nowrap; }
+.nroot .idx { font-size: 0.6em; vertical-align: 0.9em; margin-right: -0.35em; }
+.nroot .ov { border-top: 1.2px solid currentColor; padding: 1px 2px 0; margin-left: 1px; }
+.dr-grid { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; }
+.ri-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ri-row .si { width: 3.4em; }
+.nr-in .ov { display: inline-block; padding: 4px 0 0 3px; }
+.rt-fr { align-items: stretch; }
+.rt-fr > span { justify-content: center; }
+.ans-row > sub { align-self: flex-end; margin-bottom: -12px; }
+.ans-row > sub .si, .ans-row > sup .si { font-size: 0.85rem; }
+.ans-row > sup { align-self: flex-start; margin-top: -10px; }
+.sig { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin-right: 3px; }
+.sig > span:not(.sig-s) { font-size: 0.62em; }
+.sig-s { font-size: 1.55em; line-height: 1; }
+.sq-out { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.sq-pc { fill: var(--alg); stroke: var(--sheet); stroke-width: 1.5; }
+.sq-t { fill: var(--sheet); font-family: var(--f-math); font-weight: 600; }
+.uc-c { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.uc-arc { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.uc-r { stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; }
+.uc-tri { stroke: var(--fig-b); stroke-width: 2; stroke-dasharray: 5 4; }
+.uc-tri.x { stroke: var(--fig-a); }
+.uc-pt { cursor: pointer; outline: none; }
+.uc-hit { fill: transparent; }
+.uc-dot { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.uc-pt.on .uc-dot { fill: var(--pen); stroke: var(--pen); }
+.uc-pt:hover .uc-dot, .uc-pt:focus-visible .uc-dot { stroke: var(--pen); stroke-width: 2.4; }
+.uc-l { font: 10.5px var(--f-math); fill: var(--muted); }
+.uc-pt.on .uc-l { fill: var(--pen); font-weight: 700; }
+#uc-fig svg { max-width: 100%; height: auto; }
+.wv .pn { font-size: 12px; paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+#grp-fig, #sw-fig { grid-template-columns: minmax(0, 1fr); width: 100%; }
+.slots { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+.slots > span { display: grid; justify-items: center; font-family: var(--f-math); }
+.slots > span b { display: block; min-width: 2.6em; text-align: center; font-size: 1.2rem; font-weight: 400; border-bottom: 2px solid var(--ink); padding: 0 4px 2px; }
+.slots > span i { font: 0.75rem var(--f-ui); color: var(--muted); margin-top: 3px; }
+.slots > span.x { font-size: 1.2rem; padding-top: 2px; }
+.ptab.tw { min-width: 0; width: auto; }
+.ptab.tw td { text-align: center; font-family: var(--f-math); font-size: 1.05rem; }
+.ptab.tw thead th { text-align: center; }
+.ptab.tw tr > :last-child, .ptab.tw tbody tr:last-child > * { font-weight: 600; }
+#cpp-tab .ptab.tw { margin: 0 auto 6px; }
+table.dice { border-collapse: collapse; margin: 0 auto; font-family: var(--f-math); }
+table.dice caption { caption-side: top; margin-bottom: 6px; }
+table.dice th, table.dice td { width: 2.3em; height: 2.1em; text-align: center; border: 1px solid var(--rule); }
+table.dice th { color: var(--muted); font: 600 0.8rem var(--f-ui); background: var(--paper); }
+table.dice th.cnr { font-size: 0.62rem; white-space: nowrap; }
+table.dice td.on { background: var(--pen); color: var(--sheet); font-weight: 700; }
+.choice.sm { padding: 3px 9px; min-width: 2.2em; font-size: 0.85rem; }
+#dice-chips { gap: 4px; margin-top: 10px; }
+#cpp-yn[hidden] { display: none; }
+.nd-sh { fill: var(--pen); opacity: 0.22; }
+.nd-p { font-family: var(--f-ui); font-weight: 600; fill: var(--ink); }
+.bl .pn { font-size: 14px; }
+.bl .nd-p { font-size: 13px; }
+svg.fig { display: block; width: 100%; height: auto; max-width: 320px; margin: 0 auto; overflow: visible; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+svg.fig text.vala { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-a); }
+svg.fig text.halo, svg.fig text.val, svg.fig text.vala { paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.ln2 { stroke: var(--ink); stroke-width: 2.4; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.lp { stroke: var(--pen); stroke-width: 2.4; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.dot.a { fill: var(--fig-a); } .dot.b { fill: var(--fig-b); } .dot.p { fill: var(--pen); }
+.dot.open { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tri-p { fill: color-mix(in srgb, var(--pen) 14%, transparent); stroke: none; }
+.plane-f { fill: var(--fig-a-soft); stroke: var(--muted); stroke-width: 1.2; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+.arw { fill: var(--ink); }
+.gg { stroke: var(--rule); stroke-width: 0.8; }
+.gg.ax { stroke: var(--muted); stroke-width: 1.3; }
+svg.fig text.gn { font-family: var(--f-math); font-style: normal; font-size: 10.5px; fill: var(--muted); }
+.fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.fig-row figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.fig-row figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+.nt { position: relative; display: inline-block; font-style: italic; padding-top: 0.42em; line-height: 1.1; }
+.nt.seg { text-decoration: overline; text-decoration-thickness: 1.5px; padding-top: 0; }
+.nt.line::before, .nt.ray::before { position: absolute; left: -0.05em; right: -0.05em; top: -0.2em; text-align: center; font-style: normal; font-size: 0.8em; line-height: 1; }
+.nt.line::before { content: "⟷"; }
+.nt.ray::before { content: "⟶"; }
+.xy-grid { display: grid; grid-template-columns: auto auto; gap: 8px 10px; align-items: center; justify-content: start; }
+.pr-fig { display: grid; justify-items: center; margin: 0 0 4px; }
+.pr-fig svg.fig { max-width: 340px; }
+.demo2 { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 26px; align-items: center; }
+@media (max-width: 680px) { .demo2 { grid-template-columns: minmax(0, 1fr); } }
+.demo2 .readout { display: grid; gap: 10px; }
+.big-read { font: 1.15rem var(--f-math); }
+.big-read b { color: var(--pen); }
+.tf-chips .choice { min-width: 5em; }
+/* answer lists with sentence-length options */
+.opt-list { display: grid; gap: 8px; max-width: 680px; margin: 10px 0 4px; }
+.opt-list .choice { text-align: left; border-radius: 10px; padding: 9px 14px; line-height: 1.45; width: 100%; white-space: normal; font-size: 0.97rem; }
+/* text tables */
+table.lt { width: 100%; border-collapse: collapse; background: var(--sheet); font-size: 0.95rem; min-width: 560px; }
+table.lt th, table.lt td { border: 1px solid var(--rule); padding: 8px 12px; text-align: left; vertical-align: top; }
+table.lt th { background: var(--pen-soft); font: 600 0.84rem var(--f-ui); }
+table.lt td.m { white-space: nowrap; font-family: var(--f-math); }
+.practice .given { margin: 4px 0; }
+.practice .given + .big-q { margin-top: 10px; }
+#cvp-f, #cvp-t { display: contents; }
+.given .gv { white-space: nowrap; }
+.lp.mirror { stroke-dasharray: 7 5; stroke-width: 1.8; }
+.img-ins { display: grid; gap: 8px; margin: 6px 0 10px; }
+.img-ins .ans-row { font-size: 1.15rem; }
+.img-ins .si { width: 3.6em; }
+.tx-ex .readout .chips-row { margin: 0; }
+.tx-ex table.vt td { font-family: var(--f-math); }
+.tx-ex { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+.tx-ex svg.fig, #tfp-fig svg.fig, #idp-fig svg.fig { max-width: 400px; }
+@media (max-width: 680px) { .tx-ex { grid-template-columns: minmax(0, 1fr); } }
+#sy-figs { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.lp.thin { stroke-width: 1.6; }
+.drag-fig svg { overflow: hidden; touch-action: none; max-width: 340px; }
+.hdl .hit { fill: transparent; cursor: grab; }
+.hdl:active .hit { cursor: grabbing; }
+.cg { display: contents; }
+.ctr-demo .readout .chips-row { margin: 0; }
+circle.tree { fill: var(--fig-a-soft); stroke: var(--fig-a); stroke-width: 1.5; }
+#ppp-q .bs-fr { font-size: 1.05em; }
+#ts-figs { grid-template-columns: minmax(0, 1fr); }
+#ts-figs figure { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); justify-items: start; align-items: center; gap: 8px 22px; }
+#ts-figs figcaption { text-align: left; font-size: 0.95rem; }
+#ts-figs figcaption b { font-size: 1.05rem; color: var(--ink); }
+@media (max-width: 640px) { #ts-figs figure { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<title>Arcs, Sectors and Equations of Circles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Scratchwork graph paper, one textbook column; ruler-drawn figures beside each statement, proofs as ruled two-column charts, the quadrilateral family as a property grid. */
+:root {
+  --paper: #f4ece1;
+  --sheet: #ffffff;
+  --grid: rgba(120, 85, 50, 0.08);
+  --ink: #2b2118;
+  --muted: #6e5d4c;
+  --rule: #e3d5c3;
+  --pen: #8a5528;
+  --pen-soft: rgba(138, 85, 40, 0.1);
+  --mark: #f7e2ad;
+  --mark-edge: #d9b45c;
+  --fig-a: #2e5e7e;
+  --fig-b: #a8382a;
+  --fig-a-soft: rgba(46, 94, 126, 0.12);
+  --fig-b-soft: rgba(168, 56, 42, 0.1);
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+    --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+    --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+    --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+    --fig-a: #86b4ff; --fig-b: #ff8a7e;
+    --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151b; --sheet: #181e26; --grid: rgba(140, 180, 255, 0.05);
+  --ink: #e5e9ef; --muted: #98a3b3; --rule: #2b3440;
+  --pen: #86b4ff; --pen-soft: rgba(134, 180, 255, 0.12);
+  --mark: rgba(250, 215, 80, 0.2); --mark-edge: rgba(250, 215, 80, 0.6);
+  --fig-a: #86b4ff; --fig-b: #ff8a7e;
+  --fig-a-soft: rgba(134, 180, 255, 0.14); --fig-b-soft: rgba(255, 138, 126, 0.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 44px;
+}
+a { color: var(--pen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.back { font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--pen); }
+.brand { font-family: var(--f-math); font-weight: 600; }
+.brand em { font-weight: 400; color: var(--pen); }
+.theme-btn { font: 500 0.82rem var(--f-ui); color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.theme-btn:hover { color: var(--pen); border-color: var(--pen); }
+
+h1 { font-family: var(--f-math); font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--pen); }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 62ch; }
+h2 { font-family: var(--f-math); font-weight: 600; font-size: 1.6rem; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-family: var(--f-math); font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.m { font-family: var(--f-math); font-size: 1.07em; white-space: nowrap; }
+.m i { font-style: italic; }
+.seg { text-decoration: overline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+section { min-width: 0; }
+
+/* figures */
+svg.fig { display: block; width: 100%; height: auto; max-width: 300px; }
+svg.fig text { font-family: var(--f-math); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig text.word { font-family: var(--f-ui); font-style: normal; font-size: 11.5px; fill: var(--muted); }
+svg.fig text.val { font-family: var(--f-math); font-style: normal; font-size: 13px; fill: var(--fig-b); }
+.cc { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ln { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.la { stroke: var(--fig-a); stroke-width: 2.2; fill: none; }
+.lb2 { stroke: var(--fig-b); stroke-width: 2.2; fill: none; }
+.soft { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.arc-hl { stroke: var(--mark-edge); stroke-width: 7; fill: none; stroke-linecap: round; opacity: 0.85; }
+.am { stroke: var(--fig-b); stroke-width: 1.6; fill: none; }
+.am2 { stroke: var(--fig-a); stroke-width: 1.6; fill: none; }
+.rm { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.dot { fill: var(--ink); }
+.tri-a { fill: var(--fig-a-soft); stroke: none; }
+.tri-b { fill: var(--fig-b-soft); stroke: none; }
+.tk { stroke: var(--ink); stroke-width: 1.6; }
+
+/* vocabulary */
+.vocab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px 28px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+@media (max-width: 640px) { .vocab { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.terms { display: grid; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+
+/* theorem list */
+.thms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.thms li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 18px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.thms li:last-child { border-bottom: 0; }
+.thms b { font-weight: 600; }
+.thms .what { grid-column: 1; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+.thms .go { grid-column: 2; grid-row: 1; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .thms li { grid-template-columns: minmax(0, 1fr); } .thms .go { grid-column: 1; grid-row: auto; } }
+
+/* demo */
+.demo { background: var(--sheet); border: 1px solid var(--pen); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px 28px; align-items: center; box-shadow: 0 0 0 3px var(--pen-soft); }
+@media (max-width: 640px) { .demo { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.demo svg { max-width: 320px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke-width: 2.5; }
+.handle.a .knob, .handle.b .knob { stroke: var(--ink); }
+.handle.p .knob { stroke: var(--fig-b); }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; }
+.readout { display: grid; gap: 10px; min-width: 0; }
+.big { font-family: var(--f-math); font-size: 1.35rem; display: grid; gap: 2px; }
+.big .r1 { color: var(--fig-b); }
+.big .r2 { color: var(--fig-a); }
+.big .eq { color: var(--muted); font-size: 1.05rem; }
+
+/* theorem + proof blocks */
+.thm { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (max-width: 680px) { .thm { grid-template-columns: minmax(0, 1fr); } .thm svg.fig { margin: 0 auto; } }
+.thm .body { display: grid; gap: 10px; min-width: 0; }
+.statement { font-size: 1.02rem; background: var(--mark); border-radius: 6px; padding: 8px 12px; margin: 0; max-width: none; }
+.given { font-family: var(--f-math); font-size: 1.05rem; margin: 0; }
+.given b { font-family: var(--f-ui); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.proofs { display: grid; gap: 18px; }
+
+table.pf { width: 100%; border-collapse: collapse; }
+.pf-scroll { overflow-x: auto; }
+.pf th { font-family: var(--f-math); font-weight: 600; font-size: 1rem; text-align: left; padding: 4px 10px 6px; border-bottom: 2px solid var(--ink); }
+.pf th:nth-child(2) { border-right: 2px solid var(--ink); }
+.pf td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 0.95rem; }
+.pf td:first-child { color: var(--muted); font-family: var(--f-math); width: 1.8em; padding-right: 2px; text-align: right; }
+.pf td:nth-child(2) { font-family: var(--f-math); font-size: 1.04rem; border-right: 2px solid var(--ink); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.steps li { max-width: 64ch; padding-left: 2px; }
+.aside { font-size: 0.93rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; margin: 0; }
+
+.cta { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cta p { margin: 0; }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: var(--pen); color: var(--sheet); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 14px; border-radius: 7px; }
+.btn-link:hover { filter: brightness(1.08); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* polygon page additions */
+.mid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 680px) { .mid-grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.15rem; }
+.card .statement { font-size: 0.97rem; }
+.card svg.fig { margin: 0 auto; max-width: 280px; }
+.work { margin: 0; padding-left: 1.2em; display: grid; gap: 3px; font-family: var(--f-math); font-size: 1.03rem; }
+.work li::marker { color: var(--muted); font-family: var(--f-ui); font-size: 0.85rem; }
+#mid-demo { max-width: 340px; touch-action: none; }
+.handle { cursor: grab; }
+.handle .hit { fill: transparent; }
+.handle .knob { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.handle:focus { outline: none; }
+.handle:focus-visible .knob { stroke-width: 4; stroke: var(--pen); }
+.dash { stroke-dasharray: 5 4; }
+table.names { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 auto; }
+table.names th, table.names td { padding: 4px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.names th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.names td:first-child { font-family: var(--f-math); text-align: right; color: var(--muted); }
+.vocab .terms div { grid-template-columns: 7em minmax(0, 1fr); }
+.pair-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.pair-figs figure, .quads figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.pair-figs figcaption, .quads figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (max-width: 520px) { .pair-figs { grid-template-columns: minmax(0, 1fr); } }
+table.formulas { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; min-width: 460px; }
+table.formulas th, table.formulas td { padding: 9px 14px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.formulas th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table.formulas td.m { font-size: 1.08rem; }
+table.formulas td:last-child { font-family: var(--f-math); color: var(--pen); font-variant-numeric: tabular-nums; }
+.stepper { display: inline-flex; align-items: center; gap: 12px; }
+.step-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: 600 1.2rem var(--f-ui); cursor: pointer; }
+.step-btn:hover:not(:disabled) { border-color: var(--pen); color: var(--pen); }
+.step-btn:disabled { opacity: 0.4; cursor: default; }
+.n-show { font-size: 1.05rem; }
+.n-show b { font-family: var(--f-math); font-size: 1.3rem; color: var(--pen); }
+.calc { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.98rem; }
+.calc b { font-family: var(--f-math); font-size: 1.1rem; color: var(--fig-b); }
+.quads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+@media (max-width: 760px) { .quads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+svg.fig.mini { max-width: 120px; }
+table.qtable { border-collapse: collapse; width: 100%; min-width: 720px; background: var(--sheet); border: 1px solid var(--rule); }
+table.qtable th, table.qtable td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: center; font-size: 0.88rem; vertical-align: middle; }
+table.qtable thead th { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+table.qtable tbody th { text-align: left; font-weight: 500; position: sticky; left: 0; background: var(--sheet); min-width: 13em; }
+table.qtable td.yes { color: var(--fig-a); font-size: 1.05rem; font-weight: 600; }
+table.qtable td.no { color: var(--muted); }
+table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--pen-soft); }
+/* "On this page" sidebar */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.sidenav { --subj: var(--pen); }
+.sidenav.subj-algebra { --subj: var(--alg); } .sidenav.subj-geometry { --subj: var(--geo); }
+.sidenav-panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; gap: 6px; max-height: calc(100vh - 120px); overflow-y: auto; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1); }
+.sidenav-title { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 6px 2px; }
+.sidenav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.sidenav a { display: block; font: 500 0.84rem/1.3 var(--f-ui); color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 7px; border-left: 3px solid transparent; }
+.sidenav a:hover { color: var(--ink); background: var(--paper); }
+.sidenav a[aria-current="location"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+.sidenav a:focus-visible, .sidenav-btn:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.sidenav.is-side { position: fixed; top: 84px; width: 210px; z-index: 20; }
+.sidenav.is-side .sidenav-panel { box-shadow: none; }
+.sidenav.is-float { position: fixed; z-index: 45; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-start; }
+.sidenav.is-float .sidenav-panel { width: min(300px, calc(100vw - 32px)); max-height: min(60vh, 460px); }
+.sidenav-btn { font: 600 0.85rem var(--f-ui); color: var(--sheet); background: var(--subj); border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.sidenav-btn:hover { filter: brightness(1.08); }
+.sidenav:not(.is-float) .sidenav-btn { display: none; }
+</style>
+<script>try { var t = localStorage.getItem("scratchwork-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+
+<style id="unitnav-css">
+.unit-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 34px 0 26px; }
+.unit-pager a { display: grid; gap: 3px; padding: 14px 18px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.unit-pager a:hover { border-color: var(--subj); transform: translateY(-1px); }
+.unit-pager a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.unit-pager .up-next { grid-column: 2; text-align: right; }
+.unit-pager .up-lbl { font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+.unit-pager .up-name { font: 600 1.08rem var(--f-ui); color: var(--subj); }
+@media (max-width: 520px) { .unit-pager { grid-template-columns: 1fr; } .unit-pager .up-next { grid-column: 1; } }
+.bs { display: grid; align-items: center; justify-content: start; align-content: start; align-self: start; row-gap: 3px; font-family: var(--f-math); font-size: 1.05rem; overflow-x: auto; max-width: 100%; }
+.bs > span { padding: 1px 4px; text-align: center; white-space: nowrap; }
+.bs .bs-rel { padding: 1px 6px; }
+.bs .bs-op { color: var(--pen); }
+.bs .bs-rule { align-self: start; height: 0; padding: 0; margin: 0 2px 3px; border-top: 1.5px solid var(--muted); }
+.bs .bs-note { font: 0.8rem/1.3 var(--f-ui); color: var(--muted); text-align: left; white-space: normal; padding-left: 14px; min-width: 8.5em; }
+.bs .bs-wide, .bs .bs-l { text-align: left; }
+.bs .bs-wide { white-space: normal; }
+.bs .bs-r { text-align: right; }
+.bs-fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.9em; line-height: 1.15; margin: 0 1px; }
+.bs-fr > span:last-child { border-top: 1.2px solid currentColor; padding: 0 3px; }
+.bs .bs-d { color: var(--pen); }
+.bs-split { display: flex; flex-wrap: wrap; align-items: start; gap: 6px 16px; }
+.bs-split > .bs-or { font: 0.85rem var(--f-ui); color: var(--muted); align-self: center; }
+@media (max-width: 520px) { .bs { --bs-note: 5.5em; font-size: 1rem; } .bs .bs-note { padding-left: 10px; font-size: 0.76rem; } .bs > span { padding: 1px 3px; } .bs .bs-rel { padding: 1px 4px; } .bs-box { padding: 12px; } }
+.bs-box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.sidenav.is-side { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 100px); }
+.sidenav.is-side .sidenav-panel { max-height: none; min-height: 120px; flex: 0 1 auto; }
+.sidenav-units { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; align-content: start; gap: 6px; flex: none; }
+.sidenav-panel .sidenav-units { border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0 0; margin-top: 6px; overflow: visible; background: none; }
+.sidenav a[aria-current="page"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+</style>
+<body>
+<div class="wrap">
+  <nav class="subnav subj-geometry" aria-label="Geometry topics">
+    <div class="crumbs"><a href="index.html">Scratchwork</a><span aria-hidden="true">›</span><a class="subj-name" href="geometry.html">Geometry</a><button class="theme-btn" id="theme-toggle" type="button" style="margin-left:auto">Dark mode</button></div>
+    <div class="subtabs"><a href="geo-foundations.html">Foundations</a><a href="constructions.html">Constructions</a><a href="reasoning.html">Reasoning</a><a href="proof-builder.html">Proof Builder</a><a href="transversals.html">Transversals</a><a href="rigid-motions.html">Transformations</a><a href="transformations.html">Notation</a><a href="triangle-congruence.html">Congruence</a><a href="triangle-relationships.html">Triangles</a><a href="polygon-properties.html">Polygons</a><a href="similarity.html">Similarity</a><a href="right-triangles.html">Right Triangles</a><a href="circle-theorems.html">Circles</a><a href="circle-measures.html" aria-current="page">Arcs and Sectors</a></div>
+  </nav>
+  <header>
+    <p class="eyebrow">Unit 10, part 2</p>
+    <h1>Arcs, sectors and <em>equations</em></h1>
+    <p class="lede">Find circumference and area, the length of an arc and the area of a sector, and write and read the equation of a circle on the coordinate plane.</p>
+  </header>
+  <section aria-labelledby="ca-h">
+    <h2 id="ca-h">Circumference and area</h2>
+    <div class="demo2 card">
+      <div id="ca-fig"></div>
+      <div class="readout">
+        <p style="margin:0">The <b>radius</b> <i>r</i> runs from the center to the circle. The <b>diameter</b> <i>d</i> goes all the way across through the center, so <i>d</i> = 2<i>r</i>.</p>
+        <p class="big-read" style="margin:0">Circumference: <i>C</i> = 2π<i>r</i> = π<i>d</i></p>
+        <p class="big-read" style="margin:0">Area: <i>A</i> = π<i>r</i><sup>2</sup></p>
+        <p style="margin:0">π is the ratio of any circle's circumference to its diameter, about 3.14159.</p>
+      </div>
+    </div>
+    <p style="margin-top:14px">An <b>exact answer</b> keeps π as a symbol, like 81π. A decimal answer uses the π key on the calculator: 81π ≈ 254.5. A circle has a circumference of 18π. Find its area.</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1">2π<i>r</i></span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/4/span 1/span 1">18π</span><span class="bs-note" style="grid-area:1/6/span 1/span 1">circumference formula</span><span class="bs-r" style="grid-area:2/1/span 1/span 2"><span class="bs-fr"><span>2π<i>r</i></span><span class="bs-d">2π</span></span></span><span class="bs-rel" style="grid-area:2/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/4/span 1/span 2"><span class="bs-fr"><span>18π</span><span class="bs-d">2π</span></span></span><span class="bs-note" style="grid-area:2/6/span 1/span 1">divide both sides by 2π</span><span class="bs-r" style="grid-area:3/2/span 1/span 1"><i>r</i></span><span class="bs-rel" style="grid-area:3/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:3/4/span 1/span 1">9</span><span class="bs-wide" style="grid-area:4/1/span 1/-1"><span class="bs-t">Now the area: <i>A</i> = π<i>r</i><sup>2</sup> = π(9)<sup>2</sup> = <b>81π</b> ≈ 254.5</span></span></div></div>
+    <ul class="pitfalls box" style="margin-top:16px">
+      <li><b>Radius or diameter?</b><span>Read the problem twice. If you're given the diameter, halve it before you use π<i>r</i><sup>2</sup>.</span></li>
+      <li><b>Square the radius, not π<i>r</i>.</b><span>π<i>r</i><sup>2</sup> means π · <i>r</i> · <i>r</i>. With <i>r</i> = 9, that's 81π, not (9π)<sup>2</sup>.</span></li>
+      <li><b>Units</b><span>Circumference is a length (cm). Area is square units (cm<sup>2</sup>).</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="al-h">
+    <h2 id="al-h">Arc length</h2>
+    <p>An arc is part of the circle. Its <b>measure</b> in degrees is the central angle that cuts it off. Its <b>length</b> is a distance. An arc whose central angle is <i>m</i>° is <i>m</i>/360 of the whole circle, so its length is that fraction of the circumference.</p>
+    <div class="demo2 card">
+      <div id="al-fig"></div>
+      <div class="readout">
+        <p class="big-read" style="margin:0;text-align:center">arc length = <span class="bs-fr"><span><i>m</i></span><span>360</span></span> · 2π<i>r</i></p>
+        <p style="margin:0">Here <i>r</i> = 6 and the central angle is 120°, so the arc is a third of the circle.</p>
+      </div>
+    </div>
+    <div class="card bs-box" style="max-width:640px;margin-top:14px"><div class="bs" style="grid-template-columns:auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1">arc length</span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/4/span 1/span 1"><span class="bs-fr"><span>120</span><span>360</span></span> · 2π(6)</span><span class="bs-note" style="grid-area:1/6/span 1/span 1">the fraction of the circle times the circumference</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">arc length</span><span class="bs-rel" style="grid-area:2/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/4/span 1/span 1"><span class="bs-fr"><span>1</span><span>3</span></span> · 12π</span><span class="bs-note" style="grid-area:2/6/span 1/span 1">simplify the fraction; 2π(6) = 12π</span><span class="bs-r" style="grid-area:3/2/span 1/span 1">arc length</span><span class="bs-rel" style="grid-area:3/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:3/4/span 1/span 1">4π</span><span class="bs-note" style="grid-area:3/6/span 1/span 1">≈ 12.6</span></div></div>
+    <h3>Working backward to the angle</h3>
+    <p>An arc of a circle with radius 9 has length 5π. Find the measure of its central angle, <i>x</i>.</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1"><span class="bs-fr"><span><i>x</i></span><span>360</span></span> · 2π(9)</span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/4/span 1/span 1">5π</span><span class="bs-note" style="grid-area:1/6/span 1/span 1">arc length formula with <i>r</i> = 9</span><span class="bs-r" style="grid-area:2/2/span 1/span 1"><span class="bs-fr"><span><i>x</i></span><span>360</span></span> · 18π</span><span class="bs-rel" style="grid-area:2/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/4/span 1/span 1">5π</span><span class="bs-op bs-r" style="grid-area:3/2/span 1/span 1">· 360</span><span class="bs-op bs-l" style="grid-area:3/4/span 1/span 1">· 360</span><span class="bs-note" style="grid-area:3/6/span 1/span 1">multiply both sides by 360</span><span class="bs-rule" style="grid-area:4/2/span 1/span 1"></span><span class="bs-rule" style="grid-area:4/4/span 1/span 1"></span><span class="bs-r" style="grid-area:5/2/span 1/span 1">18π<i>x</i></span><span class="bs-rel" style="grid-area:5/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/4/span 1/span 1">1800π</span><span class="bs-r" style="grid-area:6/1/span 1/span 2"><span class="bs-fr"><span>18π<i>x</i></span><span class="bs-d">18π</span></span></span><span class="bs-rel" style="grid-area:6/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:6/4/span 1/span 2"><span class="bs-fr"><span>1800π</span><span class="bs-d">18π</span></span></span><span class="bs-note" style="grid-area:6/6/span 1/span 1">divide both sides by 18π</span><span class="bs-r" style="grid-area:7/2/span 1/span 1"><i>x</i></span><span class="bs-rel" style="grid-area:7/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:7/4/span 1/span 1">100</span><span class="bs-wide" style="grid-area:8/1/span 1/-1"><span class="bs-t">The central angle is <b>100°</b>. Check: 100/360 · 18π = 5π ✓</span></span></div></div>
+    <p class="aside">Arc <i>measure</i> (in degrees) and arc <i>length</i> (in units) are different things. Two arcs of 60° have the same measure, but the one on a bigger circle is longer. To measure angles by arc length instead, see radians on the <a href="trigonometry.html">Trigonometry</a> page.</p>
+  </section>
+
+  <section aria-labelledby="se-h">
+    <h2 id="se-h">Sector area</h2>
+    <p>A <b>sector</b> is the pie-slice region between two radii and their arc. It's the same fraction of the circle's area.</p>
+    <div class="demo2 card">
+      <div id="se-fig"></div>
+      <div class="readout">
+        <p class="big-read" style="margin:0;text-align:center">sector area = <span class="bs-fr"><span><i>m</i></span><span>360</span></span> · π<i>r</i><sup>2</sup></p>
+        <p style="margin:0">Here <i>r</i> = 10 and the central angle is 72°, which is <span class="m">72/360 = 1/5</span> of the circle.</p>
+      </div>
+    </div>
+    <div class="card bs-box" style="max-width:640px;margin-top:14px"><div class="bs" style="grid-template-columns:auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1">sector area</span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/4/span 1/span 1"><span class="bs-fr"><span>72</span><span>360</span></span> · π(10)<sup>2</sup></span><span class="bs-note" style="grid-area:1/6/span 1/span 1">the fraction of the circle times the area</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">sector area</span><span class="bs-rel" style="grid-area:2/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/4/span 1/span 1"><span class="bs-fr"><span>1</span><span>5</span></span> · 100π</span><span class="bs-note" style="grid-area:2/6/span 1/span 1">simplify the fraction; square the radius</span><span class="bs-r" style="grid-area:3/2/span 1/span 1">sector area</span><span class="bs-rel" style="grid-area:3/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:3/4/span 1/span 1">20π</span><span class="bs-note" style="grid-area:3/6/span 1/span 1">≈ 62.8</span></div></div>
+    <h3>Working backward to the radius</h3>
+    <p>A 60° sector has an area of 24π. Find the radius.</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1"><span class="bs-fr"><span>60</span><span>360</span></span> · π<i>r</i><sup>2</sup></span><span class="bs-rel" style="grid-area:1/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/4/span 1/span 1">24π</span><span class="bs-note" style="grid-area:1/6/span 1/span 1">sector area formula</span><span class="bs-r" style="grid-area:2/2/span 1/span 1"><span class="bs-fr"><span>1</span><span>6</span></span> · π<i>r</i><sup>2</sup></span><span class="bs-rel" style="grid-area:2/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/4/span 1/span 1">24π</span><span class="bs-note" style="grid-area:2/6/span 1/span 1">simplify the fraction</span><span class="bs-op bs-r" style="grid-area:3/2/span 1/span 1">· 6</span><span class="bs-op bs-l" style="grid-area:3/4/span 1/span 1">· 6</span><span class="bs-note" style="grid-area:3/6/span 1/span 1">multiply both sides by 6</span><span class="bs-rule" style="grid-area:4/2/span 1/span 1"></span><span class="bs-rule" style="grid-area:4/4/span 1/span 1"></span><span class="bs-r" style="grid-area:5/2/span 1/span 1">π<i>r</i><sup>2</sup></span><span class="bs-rel" style="grid-area:5/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:5/4/span 1/span 1">144π</span><span class="bs-r" style="grid-area:6/1/span 1/span 2"><span class="bs-fr"><span>π<i>r</i><sup>2</sup></span><span class="bs-d">π</span></span></span><span class="bs-rel" style="grid-area:6/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:6/4/span 1/span 2"><span class="bs-fr"><span>144π</span><span class="bs-d">π</span></span></span><span class="bs-note" style="grid-area:6/6/span 1/span 1">divide both sides by π</span><span class="bs-r" style="grid-area:7/2/span 1/span 1"><i>r</i><sup>2</sup></span><span class="bs-rel" style="grid-area:7/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:7/4/span 1/span 1">144</span><span class="bs-r" style="grid-area:8/2/span 1/span 1"><span class="bs-op">√</span><i>r</i><sup>2</sup></span><span class="bs-rel" style="grid-area:8/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:8/4/span 1/span 1"><span class="bs-op">√</span>144</span><span class="bs-note" style="grid-area:8/6/span 1/span 1">take the square root of both sides; a radius is positive</span><span class="bs-r" style="grid-area:9/2/span 1/span 1"><i>r</i></span><span class="bs-rel" style="grid-area:9/3/span 1/span 1">=</span><span class="bs-l" style="grid-area:9/4/span 1/span 1">12</span></div></div>
+  </section>
+
+  <section aria-labelledby="asp-h">
+    <h2 id="asp-h">Practice: arcs and sectors</h2>
+    <div class="practice" id="asp-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-am="circ" aria-pressed="true">Circumference and area</button><button type="button" class="choice" data-am="arc" aria-pressed="false">Arc length</button><button type="button" class="choice" data-am="sec" aria-pressed="false">Sector area</button><button type="button" class="choice" data-am="rev" aria-pressed="false">Work backward</button><button type="button" class="choice" data-am="mx" aria-pressed="false">Mixed</button></div>
+      <p class="big-q words" id="asp-q"></p>
+      <div class="pr-fig" id="asp-fig"></div>
+      <div class="ans-row"><label for="asp-x" id="asp-l"></label><input class="si" id="asp-x" autocomplete="off" style="width:7em"><span id="asp-u"></span></div>
+      <p class="hint" style="margin:4px 0 0" id="asp-h2"></p>
+      <div class="row"><button class="btn primary" id="asp-check" type="button">Check</button><button class="btn" id="asp-new" type="button">New problem</button><span class="hint" id="asp-score" aria-live="polite"></span></div>
+      <p class="msg" id="asp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="eq-h">
+    <h2 id="eq-h">The equation of a circle</h2>
+    <p>A circle is every point at distance <i>r</i> from its center (<i>h</i>, <i>k</i>). Write that with the distance formula and square both sides:</p>
+    <div class="demo2 card">
+      <div id="eq-fig"></div>
+      <div class="readout">
+        <p style="margin:0">The point (<i>x</i>, <i>y</i>) is on the circle when the legs <i>x</i> − <i>h</i> and <i>y</i> − <i>k</i> make a right triangle with hypotenuse <i>r</i>:</p>
+        <p class="big-read" style="margin:0;text-align:center">(<i>x</i> − <i>h</i>)<sup>2</sup> + (<i>y</i> − <i>k</i>)<sup>2</sup> = <i>r</i><sup>2</sup></p>
+        <p style="margin:0">This is <b>standard form</b>. The circle shown has center (2, −1) and radius 3: <span class="m">(<i>x</i> − 2)<sup>2</sup> + (<i>y</i> + 1)<sup>2</sup> = 9</span>.</p>
+      </div>
+    </div>
+    <ul class="pitfalls box" style="margin-top:16px">
+      <li><b>Watch the signs.</b><span>The form has minus signs built in. (<i>y</i> + 1) is (<i>y</i> − (−1)), so <i>k</i> = −1.</span></li>
+      <li><b>The right side is <i>r</i><sup>2</sup>.</b><span>An equation ending in = 9 has radius 3. One ending in = 7 has radius √7.</span></li>
+    </ul>
+    <h3>From a center and a point</h3>
+    <p>A circle has center (1, 2) and passes through (4, 6). The radius is the distance between them. Put the center into standard form, then use the point to find <i>r</i><sup>2</sup>.</p>
+    <div class="card bs-box" style="max-width:640px"><div class="bs" style="grid-template-columns:auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1">(<i>x</i> − 1)<sup>2</sup></span><span class="bs-l" style="grid-area:1/3/span 1/span 1">+ (<i>y</i> − 2)<sup>2</sup></span><span class="bs-rel" style="grid-area:1/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/5/span 1/span 1"><i>r</i><sup>2</sup></span><span class="bs-note" style="grid-area:1/7/span 1/span 1">standard form with center (1, 2)</span><span class="bs-r" style="grid-area:2/2/span 1/span 1">(4 − 1)<sup>2</sup></span><span class="bs-l" style="grid-area:2/3/span 1/span 1">+ (6 − 2)<sup>2</sup></span><span class="bs-rel" style="grid-area:2/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:2/5/span 1/span 1"><i>r</i><sup>2</sup></span><span class="bs-note" style="grid-area:2/7/span 1/span 1">the point (4, 6) is on the circle, so substitute it</span><span class="bs-r" style="grid-area:3/2/span 1/span 1">9</span><span class="bs-l" style="grid-area:3/3/span 1/span 1">+ 16</span><span class="bs-rel" style="grid-area:3/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:3/5/span 1/span 1"><i>r</i><sup>2</sup></span><span class="bs-r" style="grid-area:4/2/span 1/span 1">25</span><span class="bs-rel" style="grid-area:4/4/span 1/span 1">=</span><span class="bs-l" style="grid-area:4/5/span 1/span 1"><i>r</i><sup>2</sup></span><span class="bs-wide" style="grid-area:5/1/span 1/-1"><span class="bs-t">The equation is <b>(<i>x</i> − 1)<sup>2</sup> + (<i>y</i> − 2)<sup>2</sup> = 25</b>, a radius of 5.</span></span></div></div>
+    <h3>From general form: complete the square</h3>
+    <p>When the equation is multiplied out, like <span class="m"><i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> − 6<i>x</i> + 4<i>y</i> − 3 = 0</span>, complete the square for <i>x</i> and for <i>y</i> to get back to standard form.</p>
+    <div class="card bs-box" style="max-width:720px"><div class="bs" style="grid-template-columns:auto auto auto auto auto auto auto minmax(var(--bs-note, 8.5em), 1fr)"><span class="bs-r" style="grid-area:1/2/span 1/span 1"><i>x</i><sup>2</sup> − 6<i>x</i></span><span style="grid-area:1/3/span 1/span 1">+ <i>y</i><sup>2</sup> + 4<i>y</i></span><span class="bs-l" style="grid-area:1/4/span 1/span 1">− 3</span><span class="bs-rel" style="grid-area:1/5/span 1/span 1">=</span><span class="bs-l" style="grid-area:1/6/span 1/span 1">0</span><span class="bs-note" style="grid-area:1/8/span 1/span 1">group the <i>x</i> terms and the <i>y</i> terms</span><span class="bs-op bs-l" style="grid-area:2/4/span 1/span 1">+ 3</span><span class="bs-op bs-l" style="grid-area:2/6/span 1/span 1">+ 3</span><span class="bs-note" style="grid-area:2/8/span 1/span 1">add 3 to both sides</span><span class="bs-rule" style="grid-area:3/2/span 1/span 3"></span><span class="bs-rule" style="grid-area:3/6/span 1/span 1"></span><span class="bs-r" style="grid-area:4/2/span 1/span 1"><i>x</i><sup>2</sup> − 6<i>x</i></span><span style="grid-area:4/3/span 1/span 1">+ <i>y</i><sup>2</sup> + 4<i>y</i></span><span class="bs-rel" style="grid-area:4/5/span 1/span 1">=</span><span class="bs-l" style="grid-area:4/6/span 1/span 1">3</span><span class="bs-op bs-r" style="grid-area:5/2/span 1/span 1">+ 9</span><span class="bs-op" style="grid-area:5/3/span 1/span 1">+ 4</span><span class="bs-op bs-l" style="grid-area:5/6/span 1/span 1">+ 9 + 4</span><span class="bs-note" style="grid-area:5/8/span 1/span 1">(−6 ÷ 2)<sup>2</sup> = 9 and (4 ÷ 2)<sup>2</sup> = 4; add both to both sides</span><span class="bs-rule" style="grid-area:6/2/span 1/span 3"></span><span class="bs-rule" style="grid-area:6/6/span 1/span 1"></span><span class="bs-r" style="grid-area:7/2/span 1/span 1"><i>x</i><sup>2</sup> − 6<i>x</i> + 9</span><span style="grid-area:7/3/span 1/span 1">+ <i>y</i><sup>2</sup> + 4<i>y</i> + 4</span><span class="bs-rel" style="grid-area:7/5/span 1/span 1">=</span><span class="bs-l" style="grid-area:7/6/span 1/span 1">16</span><span class="bs-r" style="grid-area:8/2/span 1/span 1">(<i>x</i> − 3)<sup>2</sup></span><span style="grid-area:8/3/span 1/span 1">+ (<i>y</i> + 2)<sup>2</sup></span><span class="bs-rel" style="grid-area:8/5/span 1/span 1">=</span><span class="bs-l" style="grid-area:8/6/span 1/span 1">16</span><span class="bs-note" style="grid-area:8/8/span 1/span 1">factor each perfect square</span><span class="bs-wide" style="grid-area:9/1/span 1/-1"><span class="bs-t">Center <b>(3, −2)</b>, radius √16 = <b>4</b>.</span></span></div></div>
+    <p class="aside">The number you add to complete a square is (half the coefficient of the linear term)<sup>2</sup>. Whatever you add to the left side, add to the right side too.</p>
+  </section>
+
+  <section aria-labelledby="eqp-h">
+    <h2 id="eqp-h">Practice: equations of circles</h2>
+    <div class="practice" id="eqp-prac">
+      <div class="chips-row" role="group" aria-label="Kind of problem"><span class="lbl-s">Problem type</span><button type="button" class="choice" data-em="std" aria-pressed="true">Read standard form</button><button type="button" class="choice" data-em="gr" aria-pressed="false">Read a graph</button><button type="button" class="choice" data-em="wr" aria-pressed="false">Write the equation</button><button type="button" class="choice" data-em="gen" aria-pressed="false">Complete the square</button></div>
+      <p class="big-q words" id="eqp-q"></p>
+      <div class="pr-fig" id="eqp-fig"></div>
+      <div id="eqp-a"></div>
+      <div class="row"><button class="btn primary" id="eqp-check" type="button">Check</button><button class="btn" id="eqp-new" type="button">New circle</button><span class="hint" id="eqp-score" aria-live="polite"></span></div>
+      <p class="msg" id="eqp-r" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!--unitnav--><nav class="unit-pager subj-geometry" aria-label="More units"><a class="up-prev" href="circle-theorems.html" rel="prev"><span class="up-lbl">← Previous</span><span class="up-name">Circles</span></a><a class="up-next" href="geometry.html" rel="next"><span class="up-lbl">Back to →</span><span class="up-name">Geometry overview</span></a></nav><!--/unitnav-->
+
+  <footer>
+    <span>Scratchwork · Math tools for tutoring sessions and homework.</span>
+    <span class="foot-links"><a href="index.html">All tools</a> · <a href="index.html#contact">Contact</a></span>
+  </footer>
+</div>
+
+<script>
+window.G = (() => {
+  const f = n => +(+n).toFixed(1);
+  const at = (o, r, deg) => { const t = deg * Math.PI / 180; return [o[0] + r * Math.cos(t), o[1] - r * Math.sin(t)]; };
+  const mathAngle = (from, to) => Math.atan2(-(to[1] - from[1]), to[0] - from[0]) * 180 / Math.PI;
+  const norm = d => ((d % 360) + 360) % 360;
+  const L = (a, b, c = "ln") => `<line class="${c}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`;
+  const D = (a, c = "", r = 3.2) => `<circle class="dot${c ? " " + c : ""}" cx="${f(a[0])}" cy="${f(a[1])}" r="${r}"/>`;
+  const sv = s => String(s).replace(/<i>(.*?)<\/i>/g, '<tspan font-style="italic">$1</tspan>').replace(/<sup>(.*?)<\/sup>/g, '<tspan baseline-shift="super" font-size="70%">$1</tspan>').replace(/<sub>(.*?)<\/sub>/g, '<tspan baseline-shift="sub" font-size="70%">$1</tspan>');
+  const T = (a, s, c = "") => `<text${c ? ` class="${c}"` : ""} x="${f(a[0])}" y="${f(a[1])}" text-anchor="middle" dominant-baseline="central">${sv(s)}</text>`;
+  const Arc = (o, r, d1, d2, c) => { const m = norm(d2 - d1), a = at(o, r, d1), b = at(o, r, d2);
+    return `<path class="${c}" d="M${f(a[0])} ${f(a[1])} A${r} ${r} 0 ${m > 180 ? 1 : 0} 0 ${f(b[0])} ${f(b[1])}"/>`; };
+  const angleSpan = (v, p, q) => { let a1 = mathAngle(v, p), a2 = mathAngle(v, q); if (norm(a2 - a1) > 180) [a1, a2] = [a2, a1]; return [a1, a1 + norm(a2 - a1)]; };
+  const AM = (v, p, q, r = 16, c = "am") => { const [a1, a2] = angleSpan(v, p, q); return Arc(v, r, a1, a2, c); };
+  const mid = (v, p, q, r) => { const [a1, a2] = angleSpan(v, p, q); return at(v, r, (a1 + a2) / 2); };   // point inside the angle, for labels
+  const RM = (v, p, q, s = 9) => { const u = [p[0] - v[0], p[1] - v[1]], w = [q[0] - v[0], q[1] - v[1]], lu = Math.hypot(...u), lw = Math.hypot(...w);
+    const a = [v[0] + u[0] / lu * s, v[1] + u[1] / lu * s], b = [v[0] + w[0] / lw * s, v[1] + w[1] / lw * s];
+    return `<path class="rm" d="M${f(a[0])} ${f(a[1])} L${f(a[0] + b[0] - v[0])} ${f(a[1] + b[1] - v[1])} L${f(b[0])} ${f(b[1])}"/>`; };
+  const TK = (a, b, k = 1) => { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1] * 7, u[0] * 7];
+    let s = ""; for (let i = 0; i < k; i++) { const off = (i - (k - 1) / 2) * 5, c = [m[0] + u[0] * off, m[1] + u[1] * off]; s += L([c[0] - n[0], c[1] - n[1]], [c[0] + n[0], c[1] + n[1]], "tk"); } return s; };
+  const ARW = (from, to, s = 9) => { const d = [to[0] - from[0], to[1] - from[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1], u[0]];
+    const b = [to[0] - u[0] * s, to[1] - u[1] * s]; return `<path class="arw" d="M${f(to[0])} ${f(to[1])} L${f(b[0] + n[0] * s * 0.45)} ${f(b[1] + n[1] * s * 0.45)} L${f(b[0] - n[0] * s * 0.45)} ${f(b[1] - n[1] * s * 0.45)} Z"/>`; };
+  const poly = (pts, c) => `<polygon class="${c}" points="${pts.map(p => f(p[0]) + "," + f(p[1])).join(" ")}"/>`;
+  const svg = (vb, inner, label, cls = "fig") => `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${label}">${inner}</svg>`;
+  const off = (a, b, d) => { const v = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...v); return [(a[0] + b[0]) / 2 - v[1] / l * d, (a[1] + b[1]) / 2 + v[0] / l * d]; };   // label beside a segment
+  // coordinate grid: returns {s, X, Y, P}
+  const grid = (x0, x1, y0, y1, u = 22, opt = {}) => {
+    const pad = 14, W = (x1 - x0) * u + 2 * pad, H = (y1 - y0) * u + 2 * pad, X = x => pad + (x - x0) * u, Y = y => pad + (y1 - y) * u;
+    let s = "";
+    for (let x = x0; x <= x1; x++) s += `<line class="gg${x === 0 ? " ax" : ""}" x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}"/>`;
+    for (let y = y0; y <= y1; y++) s += `<line class="gg${y === 0 ? " ax" : ""}" x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}"/>`;
+    const st = opt.step || 2;
+    if (opt.nums !== false) {
+      for (let x = Math.ceil(x0 / st) * st; x <= x1; x += st) if (x) s += `<text class="gn" x="${X(x)}" y="${Math.min(Math.max(Y(0) + 11, Y(y1) + 8), Y(y0) - 4)}" text-anchor="middle" dominant-baseline="central">${x < 0 ? "−" + -x : x}</text>`;
+      for (let y = Math.ceil(y0 / st) * st; y <= y1; y += st) if (y) s += `<text class="gn" x="${Math.max(Math.min(X(0) - 5, X(x1) - 4), X(x0) + 10)}" y="${Y(y)}" text-anchor="end" dominant-baseline="central">${y < 0 ? "−" + -y : y}</text>`;
+    }
+    return { s, X, Y, P: p => [X(p[0]), Y(p[1])], W, H, vb: `0 0 ${W} ${H}` };
+  };
+  return { sv, f, at, norm, mathAngle, L, D, T, Arc, AM, mid, RM, TK, ARW, poly, svg, off, grid };
+})();
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const say = (el, cls, html) => { el.className = "msg " + cls; el.innerHTML = html; el.hidden = false; };
+  const score = (id, r, t) => { $(id).textContent = `${r} of ${t} right`; };
+  const modeChips = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(sel).forEach(x => x.setAttribute("aria-pressed", String(x === b))); fn(b);
+  }));
+  const val = id => $(id).value.trim();
+  const num = s => { s = String(s).replace(/\s+/g, "").replace(/[−–]/g, "-"); if (/^-?\d*\.?\d+\/\d*\.?\d+$/.test(s)) { const [a, b] = s.split("/"); return +b ? a / b : null; } return /^-?\d*\.?\d+$/.test(s) ? +s : null; };
+  const near = (a, b, t = 1e-6) => Math.abs(a - b) < t;
+  const enterTo = (box, btn) => $(box).addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") $(btn).click(); });
+  const { L, D, T, at, Arc, svg, grid } = G;
+  const X = "<i>x</i>", SQ = "<sup>2</sup>", PI = Math.PI;
+  const sg = n => n < 0 ? "−" + -n : String(n);
+  const f1 = n => n.toFixed(1);
+  // c as a number of π: 4π, π, 3π/2
+  const fracOf = c => { for (let d = 1; d <= 12; d++) if (near(c * d, Math.round(c * d), 1e-9)) return [Math.round(c * d), d]; return null; };
+  const piStr = c => { const [n, d] = fracOf(c); const top = n === 1 ? "π" : `${n}π`; return d === 1 ? top : `${top}/${d}`; };
+  const parsePi = s => {
+    s = String(s).replace(/\s+/g, "").replace(/[−–]/g, "-").replace(/pi/gi, "π").replace(/[*·×]/g, "");
+    if (!s.includes("π")) { const n = num(s); return n === null ? null : { v: n, pi: false }; }
+    if ((s.match(/π/g) || []).length > 1) return null;
+    let t = s.replace("π", "").replace(/^\((.*)\)$/, "$1");
+    if (t === "" || t === "-") t += "1"; if (t.startsWith("/")) t = "1" + t; if (t.startsWith("-/")) t = "-1" + t.slice(1);
+    const c = num(t); return c === null ? null : { v: c * PI, c, pi: true };
+  };
+  const sqf = r => { for (let k = 2; k * k <= r; k++) if (r % (k * k) === 0) return false; return true; };
+  const simpR = n => { let c = 1, r = n; for (let k = 2; k * k <= r; k++) while (r % (k * k) === 0) { r /= k * k; c *= k; } return [c, r]; };
+  const fmtR = ([c, r]) => r === 1 ? String(c) : `${c === 1 ? "" : c}√${r}`;
+  const parseR = s => {
+    s = String(s).replace(/\s+/g, "").replace(/[−–]/g, "-").replace(/sqrt/gi, "√").replace(/[*·×]/g, "").replace(/√\((\d+)\)/g, "√$1");
+    const m = /^(\d*\.?\d*)√(\d+)$/.exec(s);
+    if (m) { if (m[1] !== "" && isNaN(+m[1])) return null; const c = m[1] === "" ? 1 : +m[1], r = +m[2]; if (!r) return null; return { v: c * Math.sqrt(r), rad: true, simple: Number.isInteger(c) && r > 1 && sqf(r) }; }
+    const n = num(s); return n === null ? null : { v: n, rad: false, simple: true };
+  };
+  // shaded sector from math angle a1 to a2 (counterclockwise)
+  const sector = (c, r, a1, a2, cls = "tri-a") => { const p = at(c, r, a1), q = at(c, r, a2), big = ((a2 - a1) % 360 + 360) % 360 > 180 ? 1 : 0; return `<path class="${cls}" d="M${c[0]} ${c[1]} L${p[0].toFixed(1)} ${p[1].toFixed(1)} A${r} ${r} 0 ${big} 0 ${q[0].toFixed(1)} ${q[1].toFixed(1)} Z"/>`; };
+  const circ = (c, r, cls = "ln") => `<circle class="${cls}" cx="${c[0]}" cy="${c[1]}" r="${r}"/>`;
+  // a sector figure: θ label at the center, r on the first radius, optional arc label
+  const secFig = (o) => {
+    const c = [170, 120], R = 92, a1 = o.a1, a2 = o.a1 + o.th, m = (a1 + a2) / 2;
+    let s = circ(c, R) + sector(c, R, a1, a2) + L(c, at(c, R, a1), "la") + L(c, at(c, R, a2), "la") + D(c);
+    if (o.arc) s += Arc(c, R, a1, a2, "lp");
+    s += G.AM(c, at(c, R, a1), at(c, R, a2), 16, "am");
+    if (o.th > 180) s = s.replace(/<path class="am"[^>]*>/, Arc(c, 16, a1, a2, "am"));
+    s += T(at(c, o.th < 50 ? 44 : 32, m), o.thL, "val");
+    if (o.rL) { const p = at(c, R * 0.55, a1), n = at([0, 0], 13, a1 - 90); s += T([p[0] + n[0], p[1] + n[1]], o.rL, "val"); }
+    if (o.arcL) s += T(at(c, R + 18, m), o.arcL, "vala");
+    if (o.inL) s += T(at(c, R * 0.66, m), o.inL, "vala");
+    return svg("0 0 340 240", s, o.aria);
+  };
+
+  /* ---------- explainer figures ---------- */
+  {
+    const c = [160, 115], R = 90;
+    let s = circ(c, R, "la") + L(at(c, R, 200), at(c, R, 20), "soft") + L(c, at(c, R, 110), "lb") + D(c);
+    s += T(at(c, R * 0.5, 110).map((v, i) => v + [-12, -4][i]), "<i>r</i>", "val") + T(at(at(c, 46, 20), 12, 110), "<i>d</i>", "vala") + T([c[0] + 4, c[1] + 15], "<i>O</i>");
+    $("ca-fig").innerHTML = svg("0 0 320 230", s, "A circle with center O, a radius r and a dashed diameter d through the center.");
+    $("al-fig").innerHTML = secFig({ a1: 20, th: 120, arc: true, thL: "120°", rL: "6", arcL: "arc", aria: "A circle of radius 6 with a 120 degree central angle. The arc it cuts off is highlighted." });
+    $("se-fig").innerHTML = secFig({ a1: 30, th: 72, thL: "72°", rL: "10", aria: "A circle of radius 10 with a shaded 72 degree sector." });
+    const g = grid(-3, 7, -6, 4, 24, { step: 2 }), C = [2, -1], r = 3, P = [2 + 3 * Math.cos(-0.75), -1 + 3 * Math.sin(-0.75)], Q = [P[0], C[1]];
+    let e = g.s + `<circle class="la" cx="${g.X(C[0])}" cy="${g.Y(C[1])}" r="${r * 24}"/>` + L(g.P(C), g.P(P), "lb") + L(g.P(C), g.P(Q), "soft") + L(g.P(Q), g.P(P), "soft") + D(g.P(C)) + D(g.P(P), "b");
+    e += T([g.X(C[0]) - 34, g.Y(C[1]) - 2], "(<i>h</i>, <i>k</i>)", "halo") + T([g.X(P[0]) + 24, g.Y(P[1]) + 14], "(<i>x</i>, <i>y</i>)", "halo") + T([g.X((C[0] + P[0]) / 2) - 10, g.Y((C[1] + P[1]) / 2) + 10], "<i>r</i>", "val");
+    e += T([g.X((C[0] + Q[0]) / 2), g.Y(C[1]) - 10], "<i>x</i> − <i>h</i>", "word halo") + T([g.X(P[0]) + 24, g.Y((C[1] + P[1]) / 2)], "<i>y</i> − <i>k</i>", "word halo");
+    $("eq-fig").innerHTML = svg(g.vb, e, "A circle with center (2, −1) and radius 3 on a coordinate grid. A point (x, y) on the circle is joined to the center, with horizontal leg x − h and vertical leg y − k.");
+  }
+
+  /* ---------- practice: arcs and sectors ---------- */
+  const ANG = [30, 36, 40, 45, 60, 72, 80, 90, 100, 120, 135, 150, 160, 180, 210, 225, 240, 270, 300];
+  let asMode = "circ", as, asR = 0, asT = 0;
+  function asNew() {
+    const mode = asMode === "mx" ? pick(["circ", "arc", "sec", "rev"]) : asMode;
+    let q, fig, ans, slips = [], lab = "answer =", unit = "", hint = "Give an exact answer in terms of π (type pi or π), or round to the nearest tenth.", isPi = true, kind = mode;
+    const a1 = rnd(0, 359);
+    if (mode === "circ") {
+      const r = rnd(2, 15), giveD = Math.random() < 0.45, askA = Math.random() < 0.5, d = 2 * r;
+      q = `A circle has a ${giveD ? "diameter" : "radius"} of ${giveD ? d : r}. Find its ${askA ? "area" : "circumference"}.`;
+      ans = askA ? r * r : 2 * r; lab = askA ? "<i>A</i> =" : "<i>C</i> =";
+      if (giveD) slips.push({ c: askA ? d * d : 2 * d, m: `That uses the diameter as if it were the radius. The radius is half the diameter.` });
+      slips.push({ c: askA ? 2 * r : r * r, m: askA ? "That's the circumference. Area is π<i>r</i><sup>2</sup>." : "That's the area. Circumference is 2π<i>r</i>." });
+      if (askA) slips.push({ v: (PI * r) ** 2, m: "Only the radius is squared: π<i>r</i><sup>2</sup> = π · <i>r</i> · <i>r</i>." });
+      const c = [170, 120], R = 92, ang = rnd(0, 359);
+      let s = circ(c, R, "la") + D(c);
+      if (giveD) { s += L(at(c, R, ang), at(c, R, ang + 180), "lb"); s += T(at(at(c, R * 0.5, ang), 13, ang + 90), String(d), "val"); }
+      else { s += L(c, at(c, R, ang), "lb"); s += T(at(at(c, R * 0.5, ang), 13, ang + 90), String(r), "val"); }
+      fig = svg("0 0 340 240", s, `A circle with its ${giveD ? "diameter" : "radius"} marked as ${giveD ? d : r}.`);
+    } else if (mode === "arc" || mode === "sec") {
+      let th, r, c0; do { th = pick(ANG); r = rnd(2, 12); c0 = mode === "arc" ? th * r / 180 : th * r * r / 360; } while (!fracOf(c0) || fracOf(c0)[1] > 4);
+      ans = c0;
+      q = mode === "arc" ? `Find the length of the highlighted arc.` : `Find the area of the shaded sector.`;
+      lab = mode === "arc" ? "arc length =" : "sector area =";
+      slips.push({ c: mode === "arc" ? th * r * r / 360 : th * r / 180, m: mode === "arc" ? "That's the sector's area. Arc length uses the circumference, 2π<i>r</i>." : "That's the arc length. Sector area uses the circle's area, π<i>r</i><sup>2</sup>." });
+      slips.push({ c: mode === "arc" ? 2 * r : r * r, m: `That's the whole ${mode === "arc" ? "circumference" : "circle's area"}. The ${mode === "arc" ? "arc" : "sector"} is only ${th}/360 of it.` });
+      slips.push({ c: mode === "arc" ? th * 2 * r / 180 : th * 4 * r * r / 360, m: "Check the radius: it's the distance from the center to the circle." });
+      fig = secFig({ a1, th, arc: mode === "arc", thL: th + "°", rL: String(r), aria: `A circle of radius ${r} with a ${th} degree central angle. The ${mode === "arc" ? "arc it cuts off is highlighted" : "sector is shaded"}.` });
+    } else {
+      const sub = pick(["arcT", "secT", "secR", "arcR"]); kind = sub; isPi = false;
+      let th, r, c0;
+      do { th = pick(ANG); r = rnd(2, 12); c0 = sub.startsWith("arc") ? th * r / 180 : th * r * r / 360; } while (!fracOf(c0) || fracOf(c0)[1] > 2);
+      hint = "";
+      if (sub === "arcT") { q = `The highlighted arc has length ${piStr(c0)}. Find ${X}, the measure of the central angle.`; ans = th; lab = `${X} =`; unit = "°";
+        fig = secFig({ a1, th, arc: true, thL: X + "°", rL: String(r), arcL: piStr(c0), aria: `A circle of radius ${r}. The highlighted arc has length ${piStr(c0)} and its central angle is x degrees.` });
+        slips.push({ v: 360 * c0 / (r * r), m: "That uses π<i>r</i><sup>2</sup>, the area formula. Arc length = (<i>m</i>/360) · 2π<i>r</i>." }); }
+      else if (sub === "secT") { q = `The shaded sector has area ${piStr(c0)}. Find ${X}, the measure of the central angle.`; ans = th; lab = `${X} =`; unit = "°";
+        fig = secFig({ a1, th, thL: X + "°", rL: String(r), inL: piStr(c0), aria: `A circle of radius ${r}. The shaded sector has area ${piStr(c0)} and its central angle is x degrees.` });
+        slips.push({ v: 360 * c0 / r, m: "Square the radius: sector area uses π<i>r</i><sup>2</sup>." }); }
+      else if (sub === "secR") { q = `The shaded ${th}° sector has area ${piStr(c0)}. Find the radius, <i>r</i>.`; ans = r; lab = "<i>r</i> =";
+        fig = secFig({ a1, th, thL: th + "°", rL: "<i>r</i>", inL: piStr(c0), aria: `A circle with a shaded ${th} degree sector of area ${piStr(c0)}. The radius is r.` });
+        slips.push({ v: r * r, m: `That's <i>r</i>${SQ}. Take the square root of both sides.` }); }
+      else { q = `A ${th}° arc has length ${piStr(c0)}. Find the radius, <i>r</i>.`; ans = r; lab = "<i>r</i> =";
+        fig = secFig({ a1, th, arc: true, thL: th + "°", rL: "<i>r</i>", arcL: piStr(c0), aria: `A circle with a ${th} degree arc of length ${piStr(c0)}. The radius is r.` });
+        slips.push({ v: 2 * r, m: "That's the diameter. Arc length = (<i>m</i>/360) · 2π<i>r</i>, so solve for <i>r</i>." }); }
+      slips.push({ v: kind.endsWith("T") ? th * PI : r * PI, m: "Divide both sides by π too; π cancels out of this answer." });
+    }
+    as = { mode: kind, ans, isPi, slips };
+    $("asp-q").innerHTML = q; $("asp-fig").innerHTML = fig; $("asp-l").innerHTML = lab; $("asp-u").textContent = unit; $("asp-h2").textContent = hint;
+    $("asp-x").value = ""; $("asp-x").classList.remove("bad"); $("asp-r").hidden = true;
+  }
+  enterTo("asp-prac", "asp-check");
+  $("asp-check").addEventListener("click", () => {
+    const r = $("asp-r"), g = parsePi(val("asp-x").replace(/°$/, ""));
+    if (!g) { say(r, "info", as.isPi ? "Enter something like 12π (or 12pi), 3π/2, or a decimal." : "Enter a number."); return; }
+    asT++;
+    const v = as.isPi ? as.ans * PI : as.ans;
+    const ok = as.isPi ? (g.pi ? near(g.c, as.ans, 1e-6) : (Math.abs(g.v - v) <= 0.051 || Math.abs(g.v - v) <= v * 6e-4)) : !g.pi && near(g.v, v, 1e-6);
+    $("asp-x").classList.toggle("bad", !ok);
+    if (ok) { asR++; say(r, "ok", as.isPi ? `Right: ${piStr(as.ans)} ≈ ${f1(v)}.` : `Right: ${as.ans}${as.mode.endsWith("T") ? "°" : ""}.`); }
+    else {
+      const sl = as.slips.find(s => s.c !== undefined ? (g.pi ? near(g.c, s.c, 1e-6) : Math.abs(g.v - s.c * PI) <= Math.max(0.051, s.c * PI * 6e-4)) : near(g.v, s.v, 0.051));
+      if (sl) say(r, "no", sl.m);
+      else if (!as.isPi && g.pi) say(r, "no", "This answer is a plain number: π cancels when you divide both sides by π.");
+      else say(r, "no", as.mode === "circ" ? "Find the radius first. Then <i>C</i> = 2π<i>r</i> and <i>A</i> = π<i>r</i><sup>2</sup>." : as.isPi ? "Find the fraction of the circle (central angle ÷ 360), then multiply by the circumference (for an arc) or the area (for a sector)." : "Write the formula, substitute what you know, and solve, doing the same thing to both sides.");
+    }
+    score("asp-score", asR, asT);
+  });
+  modeChips("[data-am]", b => { asMode = b.dataset.am; asNew(); });
+  $("asp-new").addEventListener("click", asNew);
+  asNew();
+
+  /* ---------- practice: equations of circles ---------- */
+  const sq = (v, h) => h === 0 ? `<i>${v}</i>${SQ}` : `(<i>${v}</i> ${h > 0 ? "−" : "+"} ${Math.abs(h)})${SQ}`;
+  const stdEq = (h, k, r2) => `${sq("x", h)} + ${sq("y", k)} = ${r2}`;
+  const genEq = (h, k, r2) => {
+    const Dc = -2 * h, Ec = -2 * k, F = h * h + k * k - r2, t = [`<i>x</i>${SQ}`, `+ <i>y</i>${SQ}`];
+    const term = (c, v) => c === 0 ? null : `${c < 0 ? "−" : "+"} ${Math.abs(c) === 1 && v ? "" : Math.abs(c)}${v}`;
+    [term(Dc, "<i>x</i>"), term(Ec, "<i>y</i>"), term(F, "")].forEach(x => x && t.push(x));
+    return t.join(" ") + " = 0";
+  };
+  let eqMode = "std", eq, eqR = 0, eqT = 0;
+  const readUI = () => `<div class="dr-grid"><span>center</span><span class="m">( <input class="si" id="eqp-ih" aria-label="h" autocomplete="off" style="width:3.6em"> , <input class="si" id="eqp-ik" aria-label="k" autocomplete="off" style="width:3.6em"> )</span><label for="eqp-ir">radius</label><span><input class="si" id="eqp-ir" autocomplete="off" style="width:5em"></span></div>`;
+  const writeUI = () => `<p class="m big-read" style="line-height:2.4"><span style="white-space:nowrap">(<i>x</i> − <input class="si" id="eqp-ia" aria-label="number after x minus" autocomplete="off" style="width:3.4em">)${SQ}</span> + <span style="white-space:nowrap">(<i>y</i> − <input class="si" id="eqp-ib" aria-label="number after y minus" autocomplete="off" style="width:3.4em">)${SQ}</span> <span style="white-space:nowrap">= <input class="si" id="eqp-ic" aria-label="right side" autocomplete="off" style="width:3.6em"></span></p>`;
+  function eqNew() {
+    const mode = eqMode;
+    let h, k, r2, q, fig = "", ui;
+    if (mode === "gr") { h = rnd(-4, 4); k = rnd(-4, 4); const r = rnd(1, 5); r2 = r * r;
+      const g = grid(-9, 9, -9, 9, 17, { step: 2 });
+      fig = svg(g.vb, g.s + `<circle class="la" cx="${g.X(h)}" cy="${g.Y(k)}" r="${r * 17}"/>` + D(g.P([h, k]), "a"), "A circle drawn on a coordinate grid with its center marked.");
+      q = "Find the center and radius of the circle."; ui = readUI();
+    } else {
+      h = rnd(-7, 7); k = rnd(-7, 7); if (h === 0 && k === 0) h = rnd(1, 5);
+      r2 = Math.random() < 0.3 && mode !== "gen" ? pick([2, 3, 5, 6, 7, 8, 10, 12, 13, 18, 20, 27, 32, 45, 50]) : rnd(1, 10) ** 2;
+      if (mode === "std") { q = `Find the center and radius of the circle <span class="m" style="white-space:nowrap">${stdEq(h, k, r2)}</span>.`; ui = readUI(); }
+      else if (mode === "gen") { r2 = rnd(1, 8) ** 2; q = `Complete the square to find the center and radius of the circle <span class="m" style="white-space:nowrap">${genEq(h, k, r2)}</span>.`; ui = readUI(); }
+      else {
+        const byPoint = Math.random() < 0.5;
+        if (byPoint) { let dx, dy; do { dx = rnd(-6, 6); dy = rnd(-6, 6); } while (dx === 0 && dy === 0); r2 = dx * dx + dy * dy; q = `Write the equation of the circle with center (${sg(h)}, ${sg(k)}) that passes through (${sg(h + dx)}, ${sg(k + dy)}).`; }
+        else { const rr = simpR(r2); q = `Write the equation of the circle with center (${sg(h)}, ${sg(k)}) and radius ${fmtR(rr)}.`; }
+        ui = writeUI();
+      }
+    }
+    eq = { mode, h, k, r2, r: Math.sqrt(r2) };
+    $("eqp-q").innerHTML = q; $("eqp-fig").innerHTML = fig; $("eqp-a").innerHTML = ui; $("eqp-r").hidden = true;
+  }
+  enterTo("eqp-prac", "eqp-check");
+  $("eqp-check").addEventListener("click", () => {
+    const r = $("eqp-r");
+    if (eq.mode === "wr") {
+      const a = num(val("eqp-ia")), b = num(val("eqp-ib")), c = num(val("eqp-ic"));
+      if (a === null || b === null || c === null) { say(r, "info", "Fill in all three boxes with numbers. A box can hold a negative number."); return; }
+      eqT++;
+      const oa = near(a, eq.h), ob = near(b, eq.k), oc = near(c, eq.r2);
+      $("eqp-ia").classList.toggle("bad", !oa); $("eqp-ib").classList.toggle("bad", !ob); $("eqp-ic").classList.toggle("bad", !oc);
+      if (oa && ob && oc) { eqR++; say(r, "ok", `Right: <span class="m">${stdEq(eq.h, eq.k, eq.r2)}</span>.`); }
+      else if ((!oa && near(a, -eq.h)) || (!ob && near(b, -eq.k))) say(r, "no", "Check the signs. The form already has a minus sign: for a center at −3, the box holds −3, and (<i>x</i> − (−3)) becomes (<i>x</i> + 3).");
+      else if (!oc && near(c, eq.r)) say(r, "no", "The right side is <i>r</i><sup>2</sup>, the radius squared.");
+      else if (!oc) say(r, "no", "The right side is <i>r</i><sup>2</sup>. If you're given a point, substitute it and the center into the equation: (<i>x</i> − <i>h</i>)<sup>2</sup> + (<i>y</i> − <i>k</i>)<sup>2</sup> gives <i>r</i><sup>2</sup>.");
+      else say(r, "no", "The numbers in the parentheses come from the center (<i>h</i>, <i>k</i>).");
+    } else {
+      const h = num(val("eqp-ih")), k = num(val("eqp-ik")), g = parseR(val("eqp-ir"));
+      if (h === null || k === null || !g) { say(r, "info", "Fill in the center and the radius. A radius like √7 can be typed as sqrt7."); return; }
+      eqT++;
+      const oh = near(h, eq.h), ok_ = near(k, eq.k), or = near(g.v, eq.r, 1e-6) || (!g.rad && near(g.v, eq.r, 0.051));
+      $("eqp-ih").classList.toggle("bad", !oh); $("eqp-ik").classList.toggle("bad", !ok_); $("eqp-ir").classList.toggle("bad", !or);
+      if (oh && ok_ && or) { eqR++; say(r, "ok", `Right: center (${sg(eq.h)}, ${sg(eq.k)}), radius ${fmtR(simpR(eq.r2))}.${eq.mode === "gen" ? ` Standard form: <span class="m">${stdEq(eq.h, eq.k, eq.r2)}</span>.` : ""}`); }
+      else if ((!oh && near(h, -eq.h)) || (!ok_ && near(k, -eq.k))) say(r, "no", eq.mode === "gr" ? "Read <i>x</i> first, then <i>y</i>, and check the signs." : "Check the signs. (<i>x</i> − 3) means <i>h</i> = 3, and (<i>x</i> + 3) means <i>h</i> = −3.");
+      else if (!or && near(g.v, eq.r2, 1e-6)) say(r, "no", "That's <i>r</i><sup>2</sup>. The radius is its square root.");
+      else if (!or && eq.mode === "gr" && near(g.v, 2 * eq.r, 1e-6)) say(r, "no", "That's the diameter, all the way across. The radius goes from the center to the circle.");
+      else if (!or && eq.mode === "gen" && near(g.v ** 2, eq.r2 - eq.h * eq.h - eq.k * eq.k, 1e-6)) say(r, "no", "When you complete each square, add the same numbers to the right side too.");
+      else if (eq.mode === "gr") say(r, "no", "Find the center dot's coordinates, then count grid squares from the center to the circle.");
+      else if (eq.mode === "gen") say(r, "no", "Group the <i>x</i> terms and the <i>y</i> terms, move the constant to the right, and add (half the coefficient)<sup>2</sup> for each variable to both sides.");
+      else say(r, "no", "Match the equation to (<i>x</i> − <i>h</i>)<sup>2</sup> + (<i>y</i> − <i>k</i>)<sup>2</sup> = <i>r</i><sup>2</sup>.");
+    }
+    score("eqp-score", eqR, eqT);
+  });
+  modeChips("[data-em]", b => { eqMode = b.dataset.em; eqNew(); });
+  $("eqp-new").addEventListener("click", eqNew);
+  eqNew();
+
+  window.__g10 = { as: () => as, eq: () => eq, piStr };
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const current = () => root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  const label = () => {
+    const dark = current() === "dark";
+    btn.innerHTML = dark ? '<span aria-hidden="true">☀</span> Light mode' : '<span aria-hidden="true">☾</span> Dark mode';
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("scratchwork-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  label();
+})();
+</script>
+
+<script>
+/* pop the practice out into a floating window that stays on screen while scrolling */
+document.querySelectorAll(".practice").forEach(prac => {
+  const sec = prac.closest("section"), h2 = sec && sec.querySelector("h2"); if (!h2) return;
+  const head = document.createElement("div"); head.className = "pop-head"; h2.before(head); head.append(h2);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "pop-btn";
+  btn.innerHTML = '<span aria-hidden="true">⧉</span> Pop out'; btn.title = "Keep the practice on screen while you scroll through the notes";
+  head.append(btn);
+  const ph = document.createElement("div"); ph.className = "pop-placeholder"; ph.hidden = true;
+  ph.innerHTML = '<p>The practice is in a floating window, so you can scroll up to the notes while you work. Your answers are kept.</p><button type="button" class="pop-btn">Put it back here</button>';
+  prac.after(ph);
+  const t0 = h2.textContent.replace(/^Practice:\s*/, "").trim() || "Practice", title = t0.charAt(0).toUpperCase() + t0.slice(1);
+  const panel = document.createElement("div"); panel.className = "float-panel"; panel.hidden = true;
+  panel.setAttribute("role", "region"); panel.setAttribute("aria-label", title + " (floating)");
+  panel.innerHTML = '<div class="fp-bar"><span class="fp-title"></span><button type="button" class="fp-min" aria-expanded="true">Minimize</button><button type="button" class="fp-dock">Put back</button></div><div class="fp-body"></div>';
+  panel.querySelector(".fp-title").textContent = title;
+  document.body.append(panel);
+  const body = panel.querySelector(".fp-body"), minBtn = panel.querySelector(".fp-min"), dockBtn = panel.querySelector(".fp-dock");
+  function popOut() {
+    body.append(prac); ph.hidden = false; panel.hidden = false; btn.hidden = true;
+    panel.classList.remove("min"); minBtn.textContent = "Minimize"; minBtn.setAttribute("aria-expanded", "true");
+    dockBtn.focus({ preventScroll: true });
+  }
+  function dock() {
+    ph.before(prac); ph.hidden = true; panel.hidden = true; btn.hidden = false;
+    panel.style.left = panel.style.top = ""; panel.style.right = panel.style.bottom = "";
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", popOut);
+  ph.querySelector("button").addEventListener("click", dock);
+  dockBtn.addEventListener("click", dock);
+  minBtn.addEventListener("click", () => {
+    const min = panel.classList.toggle("min");
+    minBtn.textContent = min ? "Expand" : "Minimize"; minBtn.setAttribute("aria-expanded", String(!min));
+  });
+  // drag by the title bar (not on phones, where it sits along the bottom)
+  const bar = panel.querySelector(".fp-bar"), narrow = window.matchMedia("(max-width: 640px)");
+  let drag = null;
+  bar.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || narrow.matches) return;
+    const r = panel.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    panel.style.left = r.left + "px"; panel.style.top = r.top + "px"; panel.style.right = "auto"; panel.style.bottom = "auto";
+    bar.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  bar.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const w = panel.offsetWidth, x = Math.min(Math.max(8 - w + 120, e.clientX - drag.dx), window.innerWidth - 120);
+    const y = Math.min(Math.max(8, e.clientY - drag.dy), window.innerHeight - 48);
+    panel.style.left = x + "px"; panel.style.top = y + "px";
+  });
+  const end = () => { drag = null; };
+  bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+});
+</script>
+
+<script>
+/* build an "On this page" list from the section headings */
+(() => {
+  const heads = [...document.querySelectorAll(".wrap section > h2[id], .wrap section > .pop-head > h2[id]")];
+  if (heads.length < 3) return;
+  const wrap = document.querySelector(".wrap"), nav = document.createElement("nav");
+  const subj = (document.querySelector(".subnav") || {}).className || "";
+  nav.className = "sidenav" + (/subj-algebra1/.test(subj) ? " subj-algebra1" : /subj-algebra/.test(subj) ? " subj-algebra" : /subj-geometry/.test(subj) ? " subj-geometry" : "");
+  nav.setAttribute("aria-label", "On this page");
+  nav.innerHTML = '<button type="button" class="sidenav-btn" aria-expanded="false" aria-controls="sidenav-panel">Contents</button><div class="sidenav-panel" id="sidenav-panel"><p class="sidenav-title">On this page</p><ol></ol></div>';
+  const ol = nav.querySelector("ol"), links = new Map();
+  heads.forEach(h => {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent.trim(); li.append(a); ol.append(li); links.set(h, a);
+  });
+  document.body.append(nav);
+  /*unitnav*/{ const tabs = [...document.querySelectorAll(".subtabs a")], hub = document.querySelector(".crumbs .subj-name"); if (tabs.length > 1) { const u = document.createElement("div"); u.className = "sidenav-units"; u.innerHTML = '<p class="sidenav-title"></p><ol></ol>'; u.firstChild.textContent = (hub ? hub.textContent.trim() : "Course") + " units"; const uol = u.querySelector("ol"); tabs.forEach(t => { const li = document.createElement("li"), a = document.createElement("a"); a.href = t.getAttribute("href"); a.textContent = t.textContent; if (t.getAttribute("aria-current") === "page") a.setAttribute("aria-current", "page"); li.append(a); uol.append(li); }); const pnl = nav.querySelector(".sidenav-panel"), place = () => { const host = nav.classList.contains("is-float") ? pnl : nav; if (u.parentNode !== host) host.append(u); }; new MutationObserver(place).observe(nav, { attributes: true, attributeFilter: ["class"] }); place(); } }
+  const btn = nav.querySelector(".sidenav-btn"), panel = nav.querySelector(".sidenav-panel");
+  let mode = "";
+  function layout() {
+    const r = wrap.getBoundingClientRect(), room = r.left, side = room >= 236;
+    const next = side ? "side" : "float";
+    if (next !== mode) {
+      mode = next; nav.classList.toggle("is-side", side); nav.classList.toggle("is-float", !side);
+      panel.hidden = !side; btn.setAttribute("aria-expanded", String(side));
+    }
+    if (side) nav.style.left = Math.max(12, r.left - 226) + "px"; else nav.style.left = "";
+  }
+  function setOpen(o) { if (mode !== "float") return; panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); }
+  btn.addEventListener("click", () => setOpen(panel.hidden));
+  ol.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && mode === "float" && !panel.hidden) { setOpen(false); btn.focus(); } });
+  document.addEventListener("click", e => { if (mode === "float" && !panel.hidden && !nav.contains(e.target)) setOpen(false); });
+  // highlight the section being read
+  let ticking = false;
+  function spy() {
+    ticking = false;
+    let cur = null;
+    for (const h of heads) { if (h.getBoundingClientRect().top <= 140) cur = h; }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6) cur = heads[heads.length - 1];   // at the very bottom
+    links.forEach((a, h) => { if (h === cur) { a.setAttribute("aria-current", "location"); } else a.removeAttribute("aria-current"); });
+    const on = cur && links.get(cur);
+    if (on && mode === "side") { const pr = panel.getBoundingClientRect(), ar = on.getBoundingClientRect(); if (ar.top < pr.top || ar.bottom > pr.bottom) on.scrollIntoView({ block: "nearest" }); }
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener("resize", () => { layout(); spy(); });
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+  layout(); spy();
+})();
+</script>
+
+</body>
+</html>
