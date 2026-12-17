@@ -435,6 +435,20 @@ table.qtable td.note { color: var(--ink); font-size: 0.8rem; background: var(--p
 .sidenav-units { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 8px 12px 12px; display: grid; align-content: start; gap: 6px; flex: none; }
 .sidenav-panel .sidenav-units { border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0 0; margin-top: 6px; overflow: visible; background: none; }
 .sidenav a[aria-current="page"] { color: var(--subj); background: var(--paper); border-left-color: var(--subj); font-weight: 600; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin: 0 0 14px; }
+.sec-head h2 { margin: 0; }
+.to-prac { font: 600 0.8rem var(--f-ui); color: var(--subj, var(--pen)); text-decoration: none; padding: 4px 11px; border: 1px solid currentColor; border-radius: 999px; white-space: nowrap; }
+.to-prac:hover { background: var(--subj-soft, var(--pen-soft)); }
+.to-prac:focus-visible { outline: 2px solid var(--subj, var(--pen)); outline-offset: 2px; }
+.sidenav a.is-prac::before { content: "✎ "; color: var(--subj); }
+.sidenav ol.only-prac li:not(.li-prac) { display: none; }
+.sidenav:not(.is-float) .sidenav-btns { display: none; }
+.sidenav-filter { display: flex; gap: 4px; margin: 0 6px 4px; }
+.sidenav-filter button { font: 600 0.74rem var(--f-ui); color: var(--muted); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.sidenav-filter button[aria-pressed="true"] { color: var(--sheet); background: var(--subj); border-color: var(--subj); }
+.sidenav-filter button:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
+.sidenav-btns { display: flex; gap: 8px; }
+.sidenav .sidenav-pbtn { background: var(--sheet); color: var(--subj); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), inset 0 0 0 1.5px var(--subj); }
 </style>
 <body>
 <div class="wrap graph-wrap">
