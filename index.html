@@ -25,21 +25,30 @@
 .subtabs a[aria-current="page"] { background: var(--subj); border-color: var(--subj); color: var(--sheet); }
 .subtabs a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
 
-.subjects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-@media (max-width: 1000px) { .subjects { grid-template-columns: minmax(0, 1fr); } }
-.subject { background: var(--sheet); border: 1px solid var(--rule); border-top: 6px solid var(--subj); border-radius: 12px; padding: 20px 22px; display: grid; gap: 10px; align-content: start; min-width: 0; }
-.subject-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+/* courses: one full-width band each, units as numbered chips that wrap */
+.subjects { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.subject { background: var(--sheet); border: 1px solid var(--rule); border-top: 5px solid var(--subj); border-radius: 12px; padding: 20px 22px; display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 8px 26px; align-items: start; min-width: 0; }
+.subject-head { display: grid; gap: 4px; justify-items: start; grid-column: 1; grid-row: 1; }
 .subject h2 { margin: 0; color: var(--subj); font-size: 2rem; }
 .subject-open { font-size: 0.88rem; color: var(--subj); font-weight: 600; text-decoration: none; }
 .subject-open:hover { text-decoration: underline; }
-.subject-blurb { margin: 0; color: var(--muted); }
-.subject-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
-.subject-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 14px; border-radius: 9px; border: 1px solid var(--rule); text-decoration: none; color: inherit; background: var(--paper); }
+.subject-blurb { margin: 0; color: var(--muted); font-size: 0.9rem; grid-column: 1; grid-row: 2; }
+.subject-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; grid-column: 2; grid-row: 1 / span 2; counter-reset: unit; }
+.subject-list li { counter-increment: unit; }
+.subject-list a { display: inline-flex; align-items: baseline; gap: 7px; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--rule); text-decoration: none; color: inherit; background: var(--paper); }
 .subject-list a:hover { border-color: var(--subj); background: var(--subj-soft); }
 .subject-list a:focus-visible { outline: 2px solid var(--subj); outline-offset: 2px; }
-.it-title { font: 600 1.08rem var(--f-math); color: var(--ink); }
-.it-kind { font-size: 0.72rem; font-weight: 600; color: var(--subj); background: var(--subj-soft); border-radius: 999px; padding: 2px 9px; align-self: center; white-space: nowrap; }
-.it-desc { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); }
+.it-title { font: 500 0.98rem var(--f-ui); color: var(--ink); }
+.it-title::before { content: counter(unit); font-weight: 700; color: var(--subj); margin-right: 7px; }
+/* kind and description stay for screen readers but don't take up room in the chips */
+.it-kind, .it-desc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 760px) {
+  .subject { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 18px 16px; }
+  .subject-head, .subject-blurb, .subject-list { grid-column: 1; grid-row: auto; }
+  .subject-list { margin-top: 6px; gap: 6px; }
+  .subject-list a { padding: 5px 11px; }
+  .it-title { font-size: 0.92rem; }
+}
 </style>
 <title>Scratchwork Math Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -243,7 +252,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
     <section class="subject subj-geometry" id="geometry" aria-labelledby="geometry-h">
       <div class="subject-head">
         <h2 id="geometry-h">Geometry</h2>
-        <a class="subject-open" href="geometry.html">All geometry topics →</a>
+        <a class="subject-open" href="geometry.html">All Geometry units →</a>
       </div>
       <p class="subject-blurb">Tools of geometry, reasoning and proof, transformations, congruence and similarity, right triangles and trigonometry, circles, and area and volume.</p>
       <ul class="subject-list">
@@ -267,7 +276,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85re
     <section class="subject subj-algebra" id="algebra" aria-labelledby="algebra-h">
       <div class="subject-head">
         <h2 id="algebra-h">Algebra 2</h2>
-        <a class="subject-open" href="algebra-2.html">All Algebra 2 topics →</a>
+        <a class="subject-open" href="algebra-2.html">All Algebra 2 units →</a>
       </div>
       <p class="subject-blurb">Functions, complex numbers, polynomials, rational and radical functions, logarithms, sequences, trigonometry and probability.</p>
       <ul class="subject-list">
