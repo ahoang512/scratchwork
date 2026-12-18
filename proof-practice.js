@@ -66,6 +66,7 @@
 .pfx-confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.85rem; color: var(--pfx-bad); margin-top: 10px; }
 .pfx-msg { border-radius: 7px; padding: 10px 12px; margin: 12px 0 0; font-size: 0.95rem; color: var(--ink); }
 .pfx-msg.ok { background: rgba(47, 122, 74, 0.12); } .pfx-msg.no { background: rgba(168, 56, 42, 0.1); } .pfx-msg.info { background: var(--pen-soft); }
+.pfx-n.hinted::after { content: "hint"; display: block; font: 600 0.62rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.06em; color: var(--pen); }
 .pfx-score { font-size: 0.82rem; color: var(--muted); margin: 10px 0 0; }
 .pfx-suggest { position: absolute; z-index: 6; background: var(--sheet); border: 1px solid var(--pen); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.12); max-height: 220px; overflow-y: auto; padding: 4px; display: grid; }
 .pfx .pfx-suggest button { border: 0; background: none; text-align: left; font: 0.95rem var(--f-math); color: var(--ink); padding: 6px 10px; border-radius: 5px; }
@@ -282,24 +283,24 @@
   const TRANS_TIP = "Numbered angles: 1–4 where t crosses ℓ, 5–8 where t crosses m, reading left to right, top row first.";
   const SETS = {
     trans: [
-      { id: "t1", title: "Alternate interior angles", given: ["ℓ ∥ m"], prove: "∠3 ≅ ∠6", engine: engine8, fig: transFig,
+      { id: "t1", sol: [["∠2 ≅ ∠6", "Corresponding Angles Postulate"], ["∠2 ≅ ∠3", "Vertical Angles Theorem"], ["∠3 ≅ ∠6", "Transitive Property"]], title: "Alternate interior angles", given: ["ℓ ∥ m"], prove: "∠3 ≅ ∠6", engine: engine8, fig: transFig,
         ban: { aia: "You're proving the Alternate Interior Angles Theorem here, so it can't be a reason yet. Build it from the Corresponding Angles Postulate." } },
-      { id: "t2", title: "Alternate exterior angles", given: ["ℓ ∥ m"], prove: "∠1 ≅ ∠8", engine: engine8, fig: transFig,
+      { id: "t2", sol: [["∠1 ≅ ∠5", "Corresponding Angles Postulate"], ["∠5 ≅ ∠8", "Vertical Angles Theorem"], ["∠1 ≅ ∠8", "Transitive Property"]], title: "Alternate exterior angles", given: ["ℓ ∥ m"], prove: "∠1 ≅ ∠8", engine: engine8, fig: transFig,
         ban: { aea: "You're proving the Alternate Exterior Angles Theorem here, so it can't be a reason yet." } },
-      { id: "t3", title: "Same-side interior angles", given: ["ℓ ∥ m"], prove: "∠3 and ∠5 are supplementary", engine: engine8, fig: transFig,
+      { id: "t3", sol: [["∠1 ≅ ∠5", "Corresponding Angles Postulate"], ["m∠1 + m∠3 = 180°", "Linear Pair Postulate"], ["m∠5 + m∠3 = 180°", "Substitution Property"], ["∠3 and ∠5 are supplementary", "Definition of supplementary angles"]], title: "Same-side interior angles", given: ["ℓ ∥ m"], prove: "∠3 and ∠5 are supplementary", engine: engine8, fig: transFig,
         ban: { ssi: "You're proving the Same-Side Interior Angles Theorem here, so it can't be a reason yet." } },
-      { id: "t4", title: "Same-side exterior angles", given: ["ℓ ∥ m"], prove: "∠2 and ∠8 are supplementary", engine: engine8, fig: transFig,
+      { id: "t4", sol: [["∠2 ≅ ∠6", "Corresponding Angles Postulate"], ["m∠6 + m∠8 = 180°", "Linear Pair Postulate"], ["m∠2 + m∠8 = 180°", "Substitution Property"], ["∠2 and ∠8 are supplementary", "Definition of supplementary angles"]], title: "Same-side exterior angles", given: ["ℓ ∥ m"], prove: "∠2 and ∠8 are supplementary", engine: engine8, fig: transFig,
         ban: { sse: "You're proving the same-side exterior angles fact here, so it can't be a reason yet." } },
-      { id: "t5", title: "Two angles that add to 180°", given: ["ℓ ∥ m"], prove: "m∠1 + m∠6 = 180°", engine: engine8, fig: transFig },
-      { id: "t6", title: "Converse: alternate interior", given: ["∠4 ≅ ∠5"], prove: "ℓ ∥ m", engine: engine8, fig: transFig,
+      { id: "t5", sol: [["m∠1 + m∠2 = 180°", "Linear Pair Postulate"], ["∠2 ≅ ∠6", "Corresponding Angles Postulate"], ["m∠1 + m∠6 = 180°", "Substitution Property"]], title: "Two angles that add to 180°", given: ["ℓ ∥ m"], prove: "m∠1 + m∠6 = 180°", engine: engine8, fig: transFig },
+      { id: "t6", sol: [["∠1 ≅ ∠4", "Vertical Angles Theorem"], ["∠1 ≅ ∠5", "Transitive Property"], ["ℓ ∥ m", "Converse of the Corresponding Angles Postulate"]], title: "Converse: alternate interior", given: ["∠4 ≅ ∠5"], prove: "ℓ ∥ m", engine: engine8, fig: transFig,
         ban: { aiaC: "You're proving the Converse of the Alternate Interior Angles Theorem, so it can't be a reason yet. Use the converse of the Corresponding Angles Postulate." } },
-      { id: "t7", title: "Converse: alternate exterior", given: ["∠2 ≅ ∠7"], prove: "ℓ ∥ m", engine: engine8, fig: transFig,
+      { id: "t7", sol: [["∠2 ≅ ∠3", "Vertical Angles Theorem"], ["∠3 ≅ ∠7", "Transitive Property"], ["ℓ ∥ m", "Converse of the Corresponding Angles Postulate"]], title: "Converse: alternate exterior", given: ["∠2 ≅ ∠7"], prove: "ℓ ∥ m", engine: engine8, fig: transFig,
         ban: { aeaC: "You're proving the Converse of the Alternate Exterior Angles Theorem, so it can't be a reason yet." } },
-      { id: "t8", title: "Converse: same-side interior", given: ["∠4 and ∠6 are supplementary"], prove: "ℓ ∥ m", engine: engine8, fig: transFig,
+      { id: "t8", sol: [["m∠4 + m∠6 = 180°", "Definition of supplementary angles"], ["m∠2 + m∠4 = 180°", "Linear Pair Postulate"], ["∠2 ≅ ∠6", "Congruent Supplements Theorem"], ["ℓ ∥ m", "Converse of the Corresponding Angles Postulate"]], title: "Converse: same-side interior", given: ["∠4 and ∠6 are supplementary"], prove: "ℓ ∥ m", engine: engine8, fig: transFig,
         ban: { ssiC: "You're proving the Converse of the Same-Side Interior Angles Theorem, so it can't be a reason yet." } },
     ],
     cong: [
-      { id: "c1", title: "SAS with a bisector", given: ["A̅B̅ ≅ C̅B̅", "B̅D̅ bisects ∠ABC"], prove: "△ABD ≅ △CBD",
+      { id: "c1", sol: [["∠ABD ≅ ∠CBD", "Definition of angle bisector"], ["B̅D̅ ≅ B̅D̅", "Reflexive Property"], ["△ABD ≅ △CBD", "SAS"]], title: "SAS with a bisector", given: ["A̅B̅ ≅ C̅B̅", "B̅D̅ bisects ∠ABC"], prove: "△ABD ≅ △CBD",
         alias: { "∠A": "∠BAD", "∠C": "∠BCD", "∠BAC": "∠BAD", "∠BCA": "∠BCD" },
         facts: [
           { s: "∠ABD ≅ ∠CBD", w: [[["bis"], ["B̅D̅ bisects ∠ABC"]]] },
@@ -307,10 +308,10 @@
           { s: "△ABD ≅ △CBD", w: [[["sas"], ["A̅B̅ ≅ C̅B̅", "∠ABD ≅ ∠CBD", "B̅D̅ ≅ B̅D̅"]], [["asa"], ["∠A ≅ ∠C", "A̅B̅ ≅ C̅B̅", "∠ABD ≅ ∠CBD"]]] },
         ],
         fig: () => fig(600, 430, { A: [110, 370, -22, 20], B: [300, 70, 0, -26], C: [490, 370, 22, 20], D: [300, 370, 0, 30] }, [["A", "B"], ["B", "C"], ["C", "A"], ["B", "D"]]) },
-      { id: "c2", title: "SSS with a shared side", given: ["A̅B̅ ≅ C̅D̅", "B̅C̅ ≅ D̅A̅"], prove: "△ABC ≅ △CDA",
+      { id: "c2", sol: [["A̅C̅ ≅ A̅C̅", "Reflexive Property"], ["△ABC ≅ △CDA", "SSS"]], title: "SSS with a shared side", given: ["A̅B̅ ≅ C̅D̅", "B̅C̅ ≅ D̅A̅"], prove: "△ABC ≅ △CDA",
         facts: [{ s: "△ABC ≅ △CDA", w: [[["sss"], ["A̅B̅ ≅ C̅D̅", "B̅C̅ ≅ D̅A̅", "A̅C̅ ≅ A̅C̅"]]] }],
         fig: () => fig(600, 430, { A: [110, 340, -24, 14], B: [200, 90, -14, -26], C: [490, 90, 24, -14], D: [400, 340, 14, 26] }, [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"], ["A", "C"]]) },
-      { id: "c3", title: "Midpoints, then CPCTC", given: ["E is the midpoint of A̅C̅ and of B̅D̅"], prove: "A̅B̅ ≅ C̅D̅",
+      { id: "c3", sol: [["A̅E̅ ≅ C̅E̅", "Definition of midpoint"], ["B̅E̅ ≅ D̅E̅", "Definition of midpoint"], ["∠AEB ≅ ∠CED", "Vertical Angles Theorem"], ["△AEB ≅ △CED", "SAS"], ["A̅B̅ ≅ C̅D̅", "CPCTC"]], title: "Midpoints, then CPCTC", given: ["E is the midpoint of A̅C̅ and of B̅D̅"], prove: "A̅B̅ ≅ C̅D̅",
         facts: [
           { s: "A̅E̅ ≅ C̅E̅", w: [[["midpt"], ["E is the midpoint of A̅C̅"]]] },
           { s: "B̅E̅ ≅ D̅E̅", w: [[["midpt"], ["E is the midpoint of B̅D̅"]]] },
@@ -320,13 +321,13 @@
           { s: "A̅B̅ ≅ C̅D̅", w: [[["cpctc"], ["△AEB ≅ △CED"]]] },
         ],
         fig: () => fig(600, 430, { A: [120, 100, -22, -14], B: [130, 330, -22, 14], C: [480, 320, 22, 14], D: [470, 100, 22, -14], E: [300, 210, 0, -30] }, [["A", "C"], ["B", "D"], ["A", "B"], ["C", "D"]]) },
-      { id: "c4", title: "Parallel sides and SAS", given: ["A̅B̅ ∥ D̅C̅", "A̅B̅ ≅ D̅C̅"], prove: "△ABD ≅ △CDB",
+      { id: "c4", sol: [["∠ABD ≅ ∠CDB", "Alternate Interior Angles Theorem"], ["B̅D̅ ≅ B̅D̅", "Reflexive Property"], ["△ABD ≅ △CDB", "SAS"]], title: "Parallel sides and SAS", given: ["A̅B̅ ∥ D̅C̅", "A̅B̅ ≅ D̅C̅"], prove: "△ABD ≅ △CDB",
         facts: [
           { s: "∠ABD ≅ ∠CDB", w: [[["aia"], ["A̅B̅ ∥ D̅C̅"]]] },
           { s: "△ABD ≅ △CDB", w: [[["sas"], ["A̅B̅ ≅ D̅C̅", "∠ABD ≅ ∠CDB", "B̅D̅ ≅ B̅D̅"]]] },
         ],
         fig: () => fig(600, 430, { A: [110, 330, -24, 14], B: [230, 90, -16, -26], C: [500, 90, 24, -14], D: [380, 330, 16, 26] }, [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"], ["B", "D"]]) },
-      { id: "c5", title: "AAS with a bisector, then CPCTC", given: ["∠B ≅ ∠D", "A̅C̅ bisects ∠BAD"], prove: "B̅C̅ ≅ D̅C̅",
+      { id: "c5", sol: [["∠BAC ≅ ∠DAC", "Definition of angle bisector"], ["A̅C̅ ≅ A̅C̅", "Reflexive Property"], ["△ABC ≅ △ADC", "AAS"], ["B̅C̅ ≅ D̅C̅", "CPCTC"]], title: "AAS with a bisector, then CPCTC", given: ["∠B ≅ ∠D", "A̅C̅ bisects ∠BAD"], prove: "B̅C̅ ≅ D̅C̅",
         alias: { "∠B": "∠ABC", "∠D": "∠ADC" },
         facts: [
           { s: "∠BAC ≅ ∠DAC", w: [[["bis"], ["A̅C̅ bisects ∠BAD"]]] },
@@ -334,7 +335,7 @@
           { s: "B̅C̅ ≅ D̅C̅", w: [[["cpctc"], ["△ABC ≅ △ADC"]]] },
         ],
         fig: () => fig(600, 430, { A: [90, 215, -26, 0], B: [300, 80, 0, -26], C: [520, 215, 26, 0], D: [300, 350, 0, 28] }, [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"], ["A", "C"]]) },
-      { id: "c6", title: "HL in an isosceles triangle", given: ["A̅D̅ ⊥ B̅C̅", "A̅B̅ ≅ A̅C̅"], prove: "B̅D̅ ≅ C̅D̅",
+      { id: "c6", sol: [["∠ADB and ∠ADC are right angles", "Definition of perpendicular lines"], ["△ADB and △ADC are right triangles", "Definition of right triangle"], ["A̅D̅ ≅ A̅D̅", "Reflexive Property"], ["△ADB ≅ △ADC", "HL"], ["B̅D̅ ≅ C̅D̅", "CPCTC"]], title: "HL in an isosceles triangle", given: ["A̅D̅ ⊥ B̅C̅", "A̅B̅ ≅ A̅C̅"], prove: "B̅D̅ ≅ C̅D̅",
         alias: { "∠B": "∠ABD", "∠ABC": "∠ABD", "∠C": "∠ACD", "∠ACB": "∠ACD" },
         facts: [
           { s: "∠ADB is a right angle", w: [[["perp", "rtdef"], ["A̅D̅ ⊥ B̅C̅"]]] },
@@ -349,7 +350,7 @@
           { s: "B̅D̅ ≅ C̅D̅", w: [[["cpctc"], ["△ADB ≅ △ADC"]]] },
         ],
         fig: () => fig(600, 430, { A: [300, 60, 0, -26], B: [110, 360, -22, 18], C: [490, 360, 22, 18], D: [300, 360, 0, 30] }, [["A", "B"], ["A", "C"], ["B", "C"], ["A", "D"]]) },
-      { id: "c7", title: "Parallel lines and a midpoint", given: ["A̅B̅ ∥ D̅E̅", "C is the midpoint of B̅D̅"], prove: "△ABC ≅ △EDC",
+      { id: "c7", sol: [["B̅C̅ ≅ D̅C̅", "Definition of midpoint"], ["∠ABC ≅ ∠EDC", "Alternate Interior Angles Theorem"], ["∠ACB ≅ ∠ECD", "Vertical Angles Theorem"], ["△ABC ≅ △EDC", "ASA"]], title: "Parallel lines and a midpoint", given: ["A̅B̅ ∥ D̅E̅", "C is the midpoint of B̅D̅"], prove: "△ABC ≅ △EDC",
         facts: [
           { s: "B̅C̅ ≅ D̅C̅", w: [[["midpt"], ["C is the midpoint of B̅D̅"]]] },
           { s: "∠ABC ≅ ∠EDC", w: [[["aia"], ["A̅B̅ ∥ D̅E̅"]]] },
@@ -359,7 +360,7 @@
             [["aas"], ["∠BAC ≅ ∠DEC", "∠ABC ≅ ∠EDC", "B̅C̅ ≅ D̅C̅"]]] },
         ],
         fig: () => fig(600, 430, { A: [120, 330, -24, 12], B: [110, 110, -24, -12], C: [300, 210, 0, -30], D: [490, 310, 24, 12], E: [480, 90, 24, -12] }, [["A", "B"], ["B", "D"], ["A", "E"], ["D", "E"]]) },
-      { id: "c8", title: "Overlapping triangles", given: ["A̅B̅ ≅ D̅C̅", "∠ABC ≅ ∠DCB"], prove: "A̅C̅ ≅ D̅B̅",
+      { id: "c8", sol: [["B̅C̅ ≅ B̅C̅", "Reflexive Property"], ["△ABC ≅ △DCB", "SAS"], ["A̅C̅ ≅ D̅B̅", "CPCTC"]], title: "Overlapping triangles", given: ["A̅B̅ ≅ D̅C̅", "∠ABC ≅ ∠DCB"], prove: "A̅C̅ ≅ D̅B̅",
         facts: [
           { s: "△ABC ≅ △DCB", w: [[["sas"], ["A̅B̅ ≅ D̅C̅", "∠ABC ≅ ∠DCB", "B̅C̅ ≅ B̅C̅"]]] },
           { s: "A̅C̅ ≅ D̅B̅", w: [[["cpctc"], ["△ABC ≅ △DCB"]]] },
@@ -367,7 +368,7 @@
         fig: () => fig(600, 430, { A: [170, 90, -16, -24], B: [110, 340, -22, 18], C: [490, 340, 22, 18], D: [430, 90, 16, -24] }, [["A", "B"], ["A", "C"], ["D", "C"], ["D", "B"], ["B", "C"]]) },
     ],
     tri: [
-      { id: "r1", title: "The Triangle Sum Theorem", given: ["ℓ ∥ A̅C̅"], prove: "m∠A + m∠2 + m∠C = 180°",
+      { id: "r1", sol: [["∠1 ≅ ∠A", "Alternate Interior Angles Theorem"], ["∠3 ≅ ∠C", "Alternate Interior Angles Theorem"], ["m∠1 + m∠2 + m∠3 = 180°", "Angle Addition Postulate"], ["m∠A + m∠2 + m∠C = 180°", "Substitution Property"]], title: "The Triangle Sum Theorem", given: ["ℓ ∥ A̅C̅"], prove: "m∠A + m∠2 + m∠C = 180°",
         alias: { "∠ABC": "∠2", "∠B": "∠2", "∠BAC": "∠A", "∠ACB": "∠C" },
         ban: { tsum: "You're proving the Triangle Sum Theorem here, so it can't be a reason yet. Use the parallel line through B." },
         facts: [
@@ -378,7 +379,7 @@
         fig: () => { const A = [100, 350], B = [260, 120], C = [500, 350];
           return fig(600, 430, { A: [...A, -22, 16], B: [...B, 0, -28], C: [...C, 22, 16] }, [["A", "B"], ["B", "C"], ["C", "A"], [[50, 120], [550, 120]]],
             { labels: [numAt(B, [50, 120], A, 58, "1"), numAt(B, A, C, 62, "2"), numAt(B, C, [550, 120], 58, "3"), ["ℓ", 568, 120]] }); } },
-      { id: "r2", title: "The Exterior Angle Theorem", given: ["∠4 is an exterior angle of △ABC"], prove: "m∠4 = m∠1 + m∠2",
+      { id: "r2", sol: [["m∠1 + m∠2 + m∠3 = 180°", "Triangle Sum Theorem"], ["m∠3 + m∠4 = 180°", "Linear Pair Postulate"], ["m∠1 + m∠2 + m∠3 = m∠3 + m∠4", "Substitution Property"], ["m∠4 = m∠1 + m∠2", "Subtraction Property of Equality"]], title: "The Exterior Angle Theorem", given: ["∠4 is an exterior angle of △ABC"], prove: "m∠4 = m∠1 + m∠2",
         alias: { "∠BAC": "∠1", "∠A": "∠1", "∠ABC": "∠2", "∠B": "∠2", "∠ACB": "∠3", "∠BCD": "∠4" },
         ban: { ext: "You're proving the Exterior Angle Theorem here, so it can't be a reason yet." },
         facts: [
@@ -391,7 +392,7 @@
         fig: () => { const A = [100, 340], B = [250, 110], C = [400, 340], D = [560, 340];
           return fig(600, 430, { A: [...A, -22, 16], B: [...B, 0, -28], C: [...C, 0, 30], D: [...D, 0, 30] }, [["A", "B"], ["B", "C"], ["A", "D"]],
             { labels: [numAt(A, B, C, 44, "1"), numAt(B, A, C, 48, "2"), numAt(C, A, B, 40, "3"), numAt(C, B, D, 44, "4")] }); } },
-      { id: "r3", title: "The Isosceles Triangle Theorem", given: ["A̅B̅ ≅ A̅C̅", "A̅D̅ bisects ∠BAC"], prove: "∠B ≅ ∠C",
+      { id: "r3", sol: [["∠BAD ≅ ∠CAD", "Definition of angle bisector"], ["A̅D̅ ≅ A̅D̅", "Reflexive Property"], ["△ABD ≅ △ACD", "SAS"], ["∠B ≅ ∠C", "CPCTC"]], title: "The Isosceles Triangle Theorem", given: ["A̅B̅ ≅ A̅C̅", "A̅D̅ bisects ∠BAC"], prove: "∠B ≅ ∠C",
         alias: { "∠B": "∠ABD", "∠ABC": "∠ABD", "∠C": "∠ACD", "∠ACB": "∠ACD" },
         ban: { iso: "You're proving the Isosceles Triangle Theorem here, so it can't be a reason yet." },
         facts: [
@@ -400,7 +401,7 @@
           { s: "∠B ≅ ∠C", w: [[["cpctc"], ["△ABD ≅ △ACD"]]] },
         ],
         fig: () => fig(600, 430, { A: [300, 60, 0, -26], B: [110, 360, -22, 18], C: [490, 360, 22, 18], D: [300, 360, 0, 30] }, [["A", "B"], ["A", "C"], ["B", "C"], ["A", "D"]]) },
-      { id: "r4", title: "Using the Isosceles Triangle Theorem", given: ["A̅B̅ ≅ A̅C̅", "B̅D̅ ≅ C̅E̅"], prove: "A̅D̅ ≅ A̅E̅",
+      { id: "r4", sol: [["∠B ≅ ∠C", "Isosceles Triangle Theorem"], ["△ABD ≅ △ACE", "SAS"], ["A̅D̅ ≅ A̅E̅", "CPCTC"]], title: "Using the Isosceles Triangle Theorem", given: ["A̅B̅ ≅ A̅C̅", "B̅D̅ ≅ C̅E̅"], prove: "A̅D̅ ≅ A̅E̅",
         alias: { "∠B": "∠ABD", "∠ABC": "∠ABD", "∠ABE": "∠ABD", "∠C": "∠ACE", "∠ACB": "∠ACE", "∠ACD": "∠ACE" },
         facts: [
           { s: "∠B ≅ ∠C", w: [[["iso"], ["A̅B̅ ≅ A̅C̅"]]] },
@@ -408,7 +409,7 @@
           { s: "A̅D̅ ≅ A̅E̅", w: [[["cpctc"], ["△ABD ≅ △ACE"]]] },
         ],
         fig: () => fig(600, 430, { A: [300, 60, 0, -26], B: [70, 360, -20, 18], C: [530, 360, 20, 18], D: [210, 360, 0, 30], E: [390, 360, 0, 30] }, [["A", "B"], ["A", "C"], ["B", "C"], ["A", "D"], ["A", "E"]]) },
-      { id: "r5", title: "The Converse of the Isosceles Triangle Theorem", given: ["∠1 ≅ ∠2"], prove: "A̅B̅ ≅ A̅C̅",
+      { id: "r5", sol: [["∠1 and ∠ABC are supplementary", "Linear Pair Postulate"], ["∠2 and ∠ACB are supplementary", "Linear Pair Postulate"], ["∠ABC ≅ ∠ACB", "Congruent Supplements Theorem"], ["A̅B̅ ≅ A̅C̅", "Converse of the Isosceles Triangle Theorem"]], title: "The Converse of the Isosceles Triangle Theorem", given: ["∠1 ≅ ∠2"], prove: "A̅B̅ ≅ A̅C̅",
         alias: { "∠B": "∠ABC", "∠C": "∠ACB", "∠ABP": "∠1", "∠ACQ": "∠2" },
         facts: [
           { s: "∠1 and ∠ABC form a linear pair", w: [[["lpdef"], []]] },
@@ -551,7 +552,7 @@
       out.push({ ok: true });
     });
     const proved = pb._prove.length && pb._prove.every(k => E.has(k));
-    return { rows: out, errors, proved };
+    return { rows: out, errors, proved, E };
   }
 
   /* ================= the page: problem picker, figure, chart ================= */
@@ -592,7 +593,7 @@
           <div class="pfx-t" id="pfx-table"></div>
           <div class="pfx-suggest" id="pfx-suggest" role="listbox" aria-label="Common reasons" hidden></div>
           <div class="pfx-foot">
-            <div class="pfx-row"><button type="button" class="pfx-primary" id="pfx-check">Check my proof</button><button type="button" id="pfx-add">Add a step</button><button type="button" class="pfx-link" id="pfx-reset">Start over</button></div>
+            <div class="pfx-row"><button type="button" class="pfx-primary" id="pfx-check">Check my proof</button><button type="button" id="pfx-hint" title="Fills in the next statement. You write the reason." aria-label="Hint: fill in the next statement">Hint</button><button type="button" id="pfx-add">Add a step</button><button type="button" class="pfx-link" id="pfx-reset">Start over</button></div>
             <span class="pfx-legend"><i></i>From the problem</span>
           </div>
           <div class="pfx-confirm" id="pfx-confirm" hidden><span>This clears your steps for this proof.</span><button type="button" class="pfx-danger" id="pfx-reset-yes">Clear steps</button><button type="button" id="pfx-reset-no">Keep them</button></div>
@@ -604,16 +605,18 @@
 
   const $ = id => document.getElementById(id);
   let cur = 0, pb, rows = [], uid = 0;
-  const mkRow = (s = "", r = "", given = false, gi = -1) => ({ id: ++uid, s, r, given, gi });
-  const saveRows = () => sset(STORE + pb.id, rows.filter(r => !r.given).map(({ s, r }) => ({ s, r })));
+  const mkRow = (s = "", r = "", given = false, gi = -1, hint = false) => ({ id: ++uid, s, r, given, gi, hint });
+  let hints = 0;
+  const saveRows = () => sset(STORE + pb.id, { rows: rows.filter(r => !r.given).map(({ s, r, hint }) => ({ s, r, h: hint ? 1 : 0 })), hints });
   function scoreLine() { $("pfx-score").textContent = `${solved.size} of ${LIST.length} proofs complete`; host.querySelectorAll(".pfx-chip").forEach((b, i) => b.classList.toggle("done", solved.has(LIST[i].id))); }
 
   function load(i) {
     cur = i; pb = prepare(LIST[i]);
     host.querySelectorAll(".pfx-chip").forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
     $("pfx-title").textContent = `Proof ${i + 1}: ${pb.title}`;
-    const saved = sget(STORE + pb.id) || [];
-    rows = [...pb.given.map((g, gi) => mkRow(g, "Given", true, gi)), ...saved.map(x => mkRow(x.s || "", x.r || ""))];
+    const sv = sget(STORE + pb.id), saved = Array.isArray(sv) ? sv : (sv && sv.rows) || [];
+    hints = (sv && !Array.isArray(sv) && sv.hints) || 0;
+    rows = [...pb.given.map((g, gi) => mkRow(g, "Given", true, gi)), ...saved.map(x => mkRow(x.s || "", x.r || "", false, -1, !!x.h))];
     while (rows.filter(r => !r.given).length < 3) rows.push(mkRow());
     $("pfx-msg").hidden = true; $("pfx-confirm").hidden = true;
     render(); loadFig();
@@ -623,7 +626,7 @@
     let h = `<div class="pfx-th n"></div><div class="pfx-th s">Statements</div><div class="pfx-th">Reasons</div><div class="pfx-th x"></div>`;
     rows.forEach((row, i) => {
       const g = row.given ? " given" : "", ro = row.given ? " readonly" : "";
-      h += `<div class="pfx-n${g}" data-row="${row.id}">${i + 1}.</div>
+      h += `<div class="pfx-n${g}${row.hint ? " hinted" : ""}" data-row="${row.id}">${i + 1}.</div>
         <div class="pfx-c s${g}"><textarea rows="1" data-id="${row.id}" data-f="s" aria-label="Statement ${i + 1}"${ro}>${esc(row.s)}</textarea></div>
         <div class="pfx-c${g}"><textarea rows="1" data-id="${row.id}" data-f="r" aria-label="Reason ${i + 1}" aria-autocomplete="list"${ro}>${esc(row.r)}</textarea></div>
         <div class="pfx-acts${g}">${row.given ? "" : `<button type="button" data-move="-1" data-id="${row.id}" aria-label="Move step ${i + 1} up" ${i === 0 || rows[i - 1].given ? "disabled" : ""}>↑</button><button type="button" data-move="1" data-id="${row.id}" aria-label="Move step ${i + 1} down" ${i === rows.length - 1 ? "disabled" : ""}>↓</button><button type="button" class="del" data-del="${row.id}" aria-label="Delete step ${i + 1}">×</button>`}</div>`;
@@ -647,6 +650,7 @@
     const t = e.target; if (!t.dataset.id) return;
     const row = rows.find(r => r.id === +t.dataset.id); if (!row || row.given) return;
     row[t.dataset.f] = t.value; autosize(t); clearMarks();
+    if (t.dataset.f === "s" && row.hint) { row.hint = false; const n = table.querySelector(`.pfx-n[data-row="${row.id}"]`); n && n.classList.remove("hinted"); }
     if (t.dataset.f === "r") showSuggest(t);
     saveRows();
   });
@@ -659,7 +663,7 @@
   $("pfx-add").addEventListener("click", () => { const nr = mkRow(); rows.push(nr); render(nr.id, "s"); });
   $("pfx-reset").addEventListener("click", () => { $("pfx-confirm").hidden = false; });
   $("pfx-reset-no").addEventListener("click", () => { $("pfx-confirm").hidden = true; });
-  $("pfx-reset-yes").addEventListener("click", () => { $("pfx-confirm").hidden = true; rows = rows.filter(r => r.given).concat([mkRow(), mkRow(), mkRow()]); $("pfx-msg").hidden = true; render(); });
+  $("pfx-reset-yes").addEventListener("click", () => { $("pfx-confirm").hidden = true; rows = rows.filter(r => r.given).concat([mkRow(), mkRow(), mkRow()]); hints = 0; $("pfx-msg").hidden = true; render(); });
 
   /* reason suggestions */
   const sug = $("pfx-suggest");
@@ -715,7 +719,8 @@
   });
 
   /* check */
-  $("pfx-check").addEventListener("click", () => {
+  $("pfx-check").addEventListener("click", () => showCheck());
+  function showCheck() {
     hideSuggest(); clearMarks();
     const res = checkRows(pb, rows);
     let firstBad = null;
@@ -736,9 +741,30 @@
     const anyRows = res.rows.some((r, i) => r && !rows[i].given);
     if (!anyRows) { msg.className = "pfx-msg info"; msg.textContent = "Write your first step below the givens, then check."; }
     else if (res.errors) { msg.className = "pfx-msg no"; msg.textContent = res.errors === 1 ? "One step needs another look. It's marked above." : `${res.errors} steps need another look. They're marked above.`; }
-    else if (res.proved) { msg.className = "pfx-msg ok"; msg.textContent = "Proof complete. Every step follows from the ones above it."; solved.add(pb.id); sset(SOLVED, [...solved]); scoreLine(); }
+    else if (res.proved) { msg.className = "pfx-msg ok"; msg.textContent = "Proof complete. Every step follows from the ones above it." + (hints ? ` You used ${hints === 1 ? "1 hint" : hints + " hints"}. Try it again without any once it feels familiar.` : ""); solved.add(pb.id); sset(SOLVED, [...solved]); scoreLine(); }
     else { msg.className = "pfx-msg info"; msg.textContent = "Every step checks out so far. Keep going until your last statement is the Prove statement."; }
     msg.hidden = false;
+    return res;
+  }
+
+  /* hint: fill in the next statement from the reference proof; the reason is left for the student */
+  $("pfx-hint").addEventListener("click", () => {
+    hideSuggest(); clearMarks();
+    const res = checkRows(pb, rows), msg = $("pfx-msg");
+    const say = (cls, t) => { msg.className = "pfx-msg " + cls; msg.textContent = t; msg.hidden = false; };
+    if (res.proved && !res.errors) return say("info", "Your proof already reaches the Prove statement. Click Check my proof.");
+    const step = pb.sol.find(([st]) => !(parse(st, pb._al) || []).every(k => res.E.has(k)));
+    if (!step) return say("info", "Your steps already cover everything the proof needs. Click Check my proof to see what's left.");
+    const keys = parse(step[0], pb._al);
+    // the statement is already written but its step isn't right yet: point at it instead of repeating it
+    const same = rows.findIndex((r, i) => !r.given && res.rows[i] && !res.rows[i].ok && (parse(r.s, pb._al) || []).join() === keys.join());
+    if (same >= 0) { showCheck(); return say("no", `Step ${same + 1} already has the next statement. Check its reason, or the steps it needs above it.`); }
+    let last = -1; rows.forEach((r, i) => { if (r.s.trim() || r.r.trim()) last = i; });
+    let row = rows.slice(last + 1).find(r => !r.given && !r.s.trim() && !r.r.trim());
+    if (!row) { row = mkRow(); rows.push(row); }
+    row.s = step[0]; row.hint = true; hints++;
+    render(row.id, "r");
+    say("info", `Hint: step ${rows.indexOf(row) + 1}'s statement is filled in. Now write the reason that justifies it.` + (res.errors ? " Steps marked wrong were skipped when finding this hint." : ""));
   });
   host.querySelectorAll(".pfx-chip").forEach(b => b.addEventListener("click", () => load(+b.dataset.i)));
 
@@ -852,5 +878,5 @@
   });
 
   load(0);
-  window.__pfx = { parse: (s, i = cur) => parse(s, prepare(LIST[i])._al), rkeys: r => [...rkeys(r)], check: (i, rs) => checkRows(prepare(LIST[i]), rs), list: LIST, load, rows: () => rows };
+  window.__pfx = { hint: () => $("pfx-hint").click(), parse: (s, i = cur) => parse(s, prepare(LIST[i])._al), rkeys: r => [...rkeys(r)], check: (i, rs) => checkRows(prepare(LIST[i]), rs), list: LIST, load, rows: () => rows };
 })();
