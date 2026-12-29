@@ -80,6 +80,144 @@
   }
   const fmt = s => String(s).split(/(\$[^$]*\$)/).map(p => p.startsWith("$") && p.endsWith("$") && p.length > 1 ? `<span class="ut-m">${mathHTML(p.slice(1, -1))}</span>` : p).join("");
 
+  /* ================= showing typed answers as math ================= */
+  // Turns what a student types (x^2, 3/4, sqrt(x+1), √2x) into the TeX-like source above, read the
+  // same way the checker reads it. Half-typed input is fine: missing pieces show as a small box.
+  const FUNCS = ["sqrt", "cbrt", "ln", "log", "sin", "cos", "tan", "abs"];
+  function inputTex(raw) {
+    return raw.replace(/[−–]/g, "-").replace(/[{}\\$]/g, "").replace(/[·×]/g, "*").split(/([=,])/)
+      .map(p => p === "=" ? " = " : p === "," ? ", " : p.trim() ? inputTexOne(p) : "").join("");
+  }
+  function inputTexOne(s) {
+    const tk = [];
+    for (let k = 0; k < s.length;) {
+      const c = s[k];
+      if (/\s/.test(c)) { k++; continue; }
+      const num = s.slice(k).match(/^(\d+\.?\d*|\.\d+)/);
+      if (num) { tk.push({ t: "n", v: num[0] }); k += num[0].length; continue; }
+      if (/[A-Za-z]/.test(c)) {
+        const w = s.slice(k).match(/^[A-Za-z]+/)[0];
+        let j = 0;
+        while (j < w.length) {
+          const f = [...FUNCS, "pi"].find(f => w.startsWith(f, j));
+          if (f) { tk.push(f === "pi" ? { t: "v", v: "\\pi" } : { t: "f", v: f }); j += f.length; }
+          else tk.push({ t: "v", v: w[j++] });
+        }
+        k += w.length; continue;
+      }
+      if (c === "π") tk.push({ t: "v", v: "\\pi" });
+      else if (c === "√") tk.push({ t: "f", v: "sqrt", sym: true });
+      else if (c === "∛") tk.push({ t: "f", v: "cbrt", sym: true });
+      else if (c === "²" || c === "³") { tk.push({ t: "^" }); tk.push({ t: "n", v: c === "²" ? "2" : "3" }); }
+      else tk.push({ t: c });
+      k++;
+    }
+    let i = 0;
+    const peek = () => tk[i] || {}, BOX = { k: "box" };
+    const startsAtom = t => t.t === "n" || t.t === "v" || t.t === "f" || t.t === "(";
+    function expr() {
+      let a = term();
+      while (peek().t === "+" || peek().t === "-") { const op = tk[i++].t; a = { k: op, a, b: term() }; }
+      return a;
+    }
+    function term(implicitOnly) {
+      let a = unary();
+      for (;;) {
+        const t = peek();
+        if (!implicitOnly && (t.t === "*" || t.t === "/")) { i++; a = { k: t.t, a, b: unary() }; }
+        else if (startsAtom(t)) a = { k: "imp", a, b: power() };
+        else return a;
+      }
+    }
+    function unary() {
+      if (peek().t === "-" || peek().t === "+") { const op = tk[i++].t; return { k: "neg", op, a: unary() }; }
+      return power();
+    }
+    function power() {
+      const base = atom();
+      if (peek().t === "^") { i++; return { k: "^", a: base, b: unary() }; }
+      return base;
+    }
+    function atom() {
+      const t = peek();
+      if (!t.t) return BOX;
+      if (t.t === "n" || t.t === "v") { i++; return { k: "lit", v: t.v }; }
+      if (t.t === "(") {
+        i++; const e = startsAtom(peek()) || peek().t === "-" || peek().t === "(" ? expr() : BOX;
+        const closed = peek().t === ")"; if (closed) i++;
+        return { k: "par", a: e, closed };
+      }
+      if (t.t === "f") {
+        i++;
+        if (peek().t === "(") { const p = atom(); return { k: "fn", f: t.v, a: p.a, closed: p.closed }; }
+        // without parentheses: √2x is √(2x), but ln2x is ln(2)·x, the same way the checker reads them
+        return { k: "fn", f: t.v, a: t.v === "sqrt" || t.v === "cbrt" ? term(true) : power(), closed: true, bare: true };
+      }
+      i++; return { k: "lit", v: t.t === ")" ? "" : t.t };
+    }
+    const bare = n => n.k === "par" && n.closed ? n.a : n;
+    function tex(n) {
+      switch (n.k) {
+        case "box": return "\\square";
+        case "lit": return n.v;
+        case "+": case "-": return `${tex(n.a)} ${n.k} ${tex(n.b)}`;
+        case "neg": return n.op + tex(n.a);
+        case "*": { const l = tex(n.a), r = tex(n.b); return `${l} \\cdot ${r}`; }
+        case "imp": { const l = tex(n.a), r = tex(n.b); return /^[\d.]/.test(r) && /[\d.}]$/.test(l) ? `${l} \\cdot ${r}` : `${l}{}${r}`; }
+        case "/": return `\\frac{${tex(bare(n.a))}}{${tex(bare(n.b))}}`;
+        case "^": return `{${tex(n.a)}}^{${tex(bare(n.b))}}`;
+        case "par": return `(${tex(n.a)}${n.closed ? ")" : ""}`;
+        case "fn": {
+          const a = tex(n.a);
+          if (n.f === "sqrt") return `\\sqrt{${a}}`;
+          if (n.f === "cbrt") return `\\sqrt[3]{${a}}`;
+          if (n.f === "abs") return `|${a}${n.closed ? "|" : ""}`;
+          return `\\${n.f}${n.bare ? " " + a : `(${a}${n.closed ? ")" : ""}`}`;
+        }
+      }
+      return "";
+    }
+    let out = tex(expr());
+    while (i < tk.length) { const rest = tk[i++]; out += " " + (rest.v || rest.t); }   // stray tokens, like an extra )
+    return out;
+  }
+
+  // Shows a typed answer as math: a preview bubble while the box has focus, and the formatted
+  // answer in place of the box once you leave it. Typing sqrt or cbrt turns into √( or ∛( right away.
+  const RICH = /[A-Za-z^\/√∛*π²³]/;
+  function livePreview(x) {
+    const w = x.parentElement, show = w.querySelector(".ut-show"), pv = w.querySelector(".ut-pv");
+    let auto = -1;
+    function render() {
+      const v = x.value.trim(); let h = "";
+      if (v && RICH.test(v)) try { h = fmt("$" + inputTex(v) + "$"); } catch (e) { h = ""; }
+      const focused = document.activeElement === x;
+      pv.innerHTML = h; show.innerHTML = h;
+      w.classList.toggle("fancy", !!h && !focused);
+      w.classList.toggle("pv-on", !!h && focused);
+      pv.style.left = "0px";
+      if (h && focused) {
+        const r = pv.getBoundingClientRect(), room = document.documentElement.clientWidth - 8;
+        if (r.right > room) pv.style.left = Math.max(-r.left + 8, room - r.right) + "px";
+      }
+    }
+    x.addEventListener("input", e => {
+      let v = x.value, c = x.selectionStart;
+      if (e.data === "(" && auto === c - 1 && v.slice(c - 2, c) === "((") { v = v.slice(0, c - 1) + v.slice(c); c--; }
+      auto = -1;
+      const m = v.slice(0, c).match(/(sqrt|cbrt|pi)$/);
+      if (m) {
+        const put = m[1] === "sqrt" ? "√(" : m[1] === "cbrt" ? "∛(" : "π";
+        v = v.slice(0, c - m[1].length) + put + v.slice(c); c += put.length - m[1].length;
+        if (put.endsWith("(")) auto = c;
+      }
+      if (v !== x.value) { x.value = v; x.setSelectionRange(c, c); }
+      render();
+    });
+    x.addEventListener("focus", render); x.addEventListener("blur", render); x.addEventListener("ut-render", render);
+    render();
+  }
+
   /* ================= evaluating typed answers (complex numbers) ================= */
   const C = (re, im = 0) => [re, im];
   const add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
@@ -191,6 +329,7 @@
     const s = input.replace(/[−–]/g, "-").replace(/\s+/g, "");
     if (form === "expanded" && /\(/.test(s.replace(/(sqrt|√)\(/g, ""))) return "Right value, but multiply it out and combine like terms.";
     if (form === "factored" && !/\(/.test(s)) return "Right value, but write it in factored form.";
+    if (form === "poly" && /\//.test(s)) return "Right value, but simplify until there's no fraction left.";
     if (form === "cplx") {
       const t = s.replace(/√|sqrt/g, "r").replace(/[*·×]/g, "");
       if (/r\(?-/.test(t)) return "Right value, but take the i out of the square root.";
@@ -240,7 +379,15 @@
 .ut-detm { border-radius: 0; }
 .ut-sys { text-align: left; gap: 2px 12px; border-left: 1.5px solid currentColor; border-radius: 10px 0 0 10px; padding-left: 10px; }
 .ut-ans { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--f-math); font-size: 1.05rem; }
-.ut-ans .si { width: auto; min-width: 4.5em; }
+.ut-ans .si { width: var(--w, 6em); min-width: 4.5em; }
+.ut-iw { position: relative; display: inline-flex; vertical-align: middle; }
+.ut-show { display: none; }
+.ut-iw.fancy .ut-show { display: inline-flex; align-items: center; justify-content: center; min-width: max(4.5em, var(--w, 6em)); min-height: 2.1em; box-sizing: border-box; padding: 3px 8px; font: 1.05rem var(--f-math); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; cursor: text; }
+.ut-iw.fancy .si { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.ut-iw.fancy:has(.si[readonly]) .ut-show { opacity: 0.85; }
+.ut-pv { display: none; position: absolute; left: 0; top: calc(100% + 6px); z-index: 6; padding: 6px 12px; background: var(--sheet); border: 1px solid var(--pen); border-radius: 8px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); font: 1.15rem var(--f-math); color: var(--ink); white-space: nowrap; pointer-events: none; }
+.ut-iw.pv-on .ut-pv { display: block; }
+.ut-show .ut-m, .ut-pv .ut-m { font-size: 1em; }
 .ut-ans .si:disabled, .ut-ans .si[readonly] { opacity: 0.85; }
 .ut-mc { display: grid; gap: 6px; }
 .ut-mc label { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; cursor: pointer; background: var(--paper); line-height: 1.5; }
@@ -296,13 +443,14 @@
       } else {
         const t = q.t || "[]";
         let bi = 0;
-        ans = `<div class="ut-ans">${fmt(t).replace(/\[(\d*)\]/g, (m, w) => `<input class="si" data-b="${bi++}" aria-label="Question ${qi + 1} answer${q.a.length > 1 ? " " + bi : ""}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${(+w || 5) + 1}em">`)}</div>`;
+        ans = `<div class="ut-ans">${fmt(t).replace(/\[(\d*)\]/g, (m, w) => `<span class="ut-iw" style="--w:${(+w || 5) + 1}em"><input class="si" data-b="${bi++}" aria-label="Question ${qi + 1} answer${q.a.length > 1 ? " " + bi : ""}" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="ut-show" aria-hidden="true"></span><span class="ut-pv" aria-hidden="true"></span></span>`)}</div>`;
       }
       li.innerHTML = `<p class="ut-p">${fmt(q.q)}</p>${ans}<p class="ut-fb" hidden></p>`;
       list.append(li);
       const ins = [...li.querySelectorAll("input")];
       const d = draft[qi];
       if (d !== undefined) { if (q.c) { const r = ins[+d]; if (r) r.checked = true; } else ins.forEach((x, k) => { x.value = d[k] || ""; }); }
+      if (!q.c) ins.forEach(livePreview);
       ins.forEach(x => x.addEventListener(q.c ? "change" : "input", () => { save(); progress(); }));
       return { q, li, ins, fb: li.querySelector(".ut-fb") };
     });
@@ -327,6 +475,18 @@
       const vals = value(it).map(v => v.replace(/^\s*[a-zA-Z]\s*=\s*/, ""));
       const answers = q.a.map(String);
       let ok;
+      if (q.frac) {
+        // two boxes, top and bottom: compare the quotient, then check it's in lowest terms
+        const [tn, td] = vals, [an, ad] = answers, Q = (n, d) => `(${n})/(${d})`;
+        if (!same(Q(tn, td), Q(an, ad), q)) return [false, null];
+        const deg = e => { const v = q.v || "x", a = evaluate(e, { [v]: 1e4 }), b = evaluate(e, { [v]: 2e4 }); return Math.round(Math.log2(Math.hypot(...b) / Math.hypot(...a))); };
+        let dIn, dAns; try { dIn = deg(tn) + deg(td); dAns = deg(an) + deg(ad); } catch (e) { dIn = dAns = 0; }
+        if (dIn > dAns) return [false, "Right value, but cancel the common factors."];
+        const terms = e => { let d = 0, n = 1; const t = e.replace(/[−–]/g, "-").replace(/\s+/g, ""); for (let k = 0; k < t.length; k++) { const c = t[k]; if (c === "(") d++; else if (c === ")") d--; else if (!d && k && "+-".includes(c) && !"^*/(".includes(t[k - 1])) n++; } return n; };
+        if (!/\(/.test(an) && (/\(/.test(tn.replace(/(sqrt|√)\(/g, "")) || terms(tn) > terms(an))) return [false, "Right value, but multiply out the top and combine like terms."];
+        if (/\//.test(tn + td)) return [false, "Right value, but clear the small fractions."];
+        return [true, null];
+      }
       if (q.set) {
         const left = [...answers]; ok = vals.every(v => { const k = left.findIndex(a => same(v, a, q)); if (k < 0) return false; left.splice(k, 1); return true; });
       } else ok = vals.every((v, k) => same(v, answers[k], q));
@@ -372,7 +532,7 @@
     }
     function reset() {
       state = "open"; marks.length = 0;
-      items.forEach(it => { it.ins.forEach(x => { if (it.q.c) x.checked = false; else x.value = ""; }); });
+      items.forEach(it => { it.ins.forEach(x => { if (it.q.c) x.checked = false; else { x.value = ""; x.dispatchEvent(new Event("ut-render")); } }); });
       save(); render(); host.scrollIntoView({ block: "start" });
     }
     sub.addEventListener("click", () => {
@@ -391,5 +551,5 @@
     render();
   });
 
-  window.__ut = { evaluate, same: (a, b, q = {}) => same(a, String(b), q), formProblem, fmt };
+  window.__ut = { inputTex, same: (a, b, q = {}) => same(a, String(b), q), formProblem, fmt };
 })();

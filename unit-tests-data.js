@@ -80,5 +80,23 @@
       { q: "Solve $x^3 + 2x^2 - 9x - 18 = 0$.", t: "$x =$ [3] , [3] , [3]", a: [-2, 3, -3], set: true, r: "sp-h", h: "Factor by grouping." },
       { q: "Write the polynomial of lowest degree with real coefficients, leading coefficient 1, and zeros $1$ and $2i$. Multiply it out.", t: "$p(x) =$ [16]", a: ["x^3-x^2+4x-4"], form: "expanded", r: "ft-h", h: "Complex zeros come in conjugate pairs." },
     ] },
+  "a2-5": {
+    title: "Rational Expressions",
+    tip: "For a fraction answer, type the top in the upper box and the bottom in the lower box. Use ^ for exponents, and either factored or multiplied-out form is fine.",
+    qs: [
+      { q: "Simplify $\\frac{x^2 - 16}{x^2 + x - 12}$.", t: "$\\frac{[8]}{[8]}$", frac: true, a: ["x-4", "x-3"], r: "sm-h", h: "Factor the top and the bottom, then cancel a common factor." },
+      { q: "What values of $x$ are excluded from $\\frac{x^2 - 16}{x^2 + x - 12}$?", t: "$x \\ne$ [3] and $x \\ne$ [3]", a: [-4, 3], set: true, r: "sm-h", h: "Use the original bottom, before anything cancels." },
+      { q: "Multiply and simplify.", t: "$\\frac{x^2 - x - 6}{x^2 - 4} \\cdot \\frac{x + 2}{x - 3} =$ $\\frac{[8]}{[8]}$", frac: true, a: ["x+2", "x-2"], r: "md-h" },
+      { q: "Divide and simplify.", t: "$\\frac{x^2 - 25}{2x} \\div \\frac{x + 5}{4x^2} =$ [12]", a: ["2x(x-5)"], form: "poly", r: "md-h", h: "Multiply by the reciprocal of the second fraction." },
+      { q: "What is the least common denominator of $\\frac{1}{x^2 - 4}$ and $\\frac{3}{x^2 + 4x + 4}$?", c: ["$(x - 2)(x + 2)^2$", "$(x - 2)(x + 2)$", "$(x^2 - 4)(x^2 + 4x + 4)(x + 2)$", "$(x + 2)^2$"], a: 0, r: "as-h" },
+      { q: "Add and simplify.", t: "$\\frac{2}{x + 3} + \\frac{5}{x - 2} =$ $\\frac{[8]}{[8]}$", frac: true, a: ["7x+11", "(x+3)(x-2)"], r: "as-h" },
+      { q: "Subtract and simplify.", t: "$\\frac{x + 1}{x^2 - 9} - \\frac{1}{x - 3} =$ $\\frac{[8]}{[8]}$", frac: true, a: ["-2", "(x-3)(x+3)"], r: "as-h", h: "The minus sign applies to the whole second top." },
+      { q: "Simplify the complex fraction.", t: "$\\frac{\\frac{1}{x} - \\frac{1}{3}}{x - 3} =$ $\\frac{[8]}{[8]}$", frac: true, a: ["-1", "3x"], r: "cf-h", h: "Multiply the top and the bottom by $3x$." },
+      { q: "Solve $\\frac{3}{x} + \\frac{1}{2} = 2$.", t: "$x =$ []", a: [2], r: "re-h" },
+      { q: "Solve $x + \\frac{6}{x} = 5$.", t: "$x =$ [3] or $x =$ [3]", a: [2, 3], set: true, r: "re-h" },
+      { q: "Solve $\\frac{x}{x - 3} = \\frac{3}{x - 3} + 2$.", c: ["$x = 3$", "$x = -3$", "There is no solution, because 3 is extraneous.", "$x = 0$"], a: 2, r: "re-h", h: "Check your answer in the original equation." },
+      { q: "$y$ varies inversely with $x$, and $y = 8$ when $x = 3$. Find $y$ when $x = 6$.", t: "$y =$ []", a: [4], r: "va-h" },
+      { q: "$z$ varies jointly with $x$ and $y$, and $z = 36$ when $x = 2$ and $y = 3$. Find $z$ when $x = 4$ and $y = 5$.", t: "$z =$ []", a: [120], r: "va-h" },
+    ] },
 };
 if (typeof module !== "undefined") module.exports = globalThis.UNIT_TESTS;
