@@ -59,5 +59,26 @@
       { q: "Solve $x^2 - 2x - 8 > 0$.", t: "$x <$ [] or $x >$ []", a: [-2, 4], r: "qi-h" },
       { q: "Which is the solution of $x^2 + 3x - 10 <= 0$?", c: ["$-5 <= x <= 2$", "$x <= -5$ or $x >= 2$", "$-5 < x < 2$", "$-2 <= x <= 5$"], a: 0, r: "qi-h" },
     ] },
+  "a2-4": {
+    title: "Polynomial Functions",
+    tip: "Type exponents with ^, like x^2 - 3x + 1. Fractions like 3/2 are fine.",
+    pages: { "polynomials.html#anat-h": "Parts of a polynomial", "polynomials.html#eo-h": "Even and odd", "polynomials.html#long-h": "Long division", "polynomials.html#syn-h": "Synthetic division", "polynomials.html#rt-h": "Remainder and Factor Theorems", "polynomials.html#mult-h": "Zeros and multiplicity", "polynomials.html#asy-h": "Asymptotes and holes", "rule-of-signs.html#ex-h": "Descartes' Rule of Signs", "rule-of-signs.html#rrt-h": "The Rational Root Theorem" },
+    qs: [
+      { q: "Find the degree and the leading coefficient of $p(x) = 5x^2 - 3x^4 + x - 7$.", t: "degree [3] &nbsp; leading coefficient [3]", a: [4, -3], r: "polynomials.html#anat-h", h: "Write it in standard form first." },
+      { q: "Which describes the end behavior of $f(x) = -2x^5 + 4x^2 - 1$?", c: ["As $x \\to \\infty$, $f(x) \\to -\\infty$. As $x \\to -\\infty$, $f(x) \\to \\infty$.", "As $x \\to \\infty$, $f(x) \\to \\infty$. As $x \\to -\\infty$, $f(x) \\to -\\infty$.", "Both ends go to $\\infty$.", "Both ends go to $-\\infty$."], a: 0, r: "polynomials.html#eo-h" },
+      { q: "Which is an odd function?", c: ["$f(x) = x^4 + x$", "$f(x) = x^3 - 4x$", "$f(x) = x^3 + 1$", "$f(x) = x^2 - x$"], a: 1, r: "polynomials.html#eo-h", h: "Odd means every power of $x$ is odd and there's no constant term." },
+      { q: "Divide $(x^3 - 2x^2 - 5x + 6) \\div (x - 3)$.", t: "quotient [10] &nbsp; remainder [3]", a: ["x^2+x-2", 0], form: "expanded", r: "polynomials.html#syn-h" },
+      { q: "Divide $(2x^3 + 3x^2 - x + 5) \\div (x^2 + 1)$.", t: "quotient [8] &nbsp; remainder [8]", a: ["2x+3", "-3x+2"], form: "expanded", r: "polynomials.html#long-h", h: "The remainder's degree has to be less than the divisor's." },
+      { q: "What is the remainder when $p(x) = x^4 - 3x^3 + 2x - 5$ is divided by $x + 2$?", t: "[]", a: [31], r: "polynomials.html#rt-h", h: "By the Remainder Theorem, it's $p(-2)$." },
+      { q: "Is $x - 2$ a factor of $p(x) = x^3 - 4x^2 + x + 6$?", c: ["Yes, because $p(2) = 0$.", "No, because $p(2) \\ne 0$.", "Yes, because $p(-2) = 0$.", "No, because $p(-2) \\ne 0$."], a: 0, r: "polynomials.html#rt-h" },
+      { q: "For $f(x) = (x + 1)^2 (x - 4)^3$, what does the graph do at $x = 4$?", c: ["It touches the $x$-axis and turns around.", "It crosses the $x$-axis like a line.", "It crosses the $x$-axis, flattening out as it goes through.", "It doesn't meet the $x$-axis there."], a: 2, r: "polynomials.html#mult-h" },
+      { q: "What is the hole and the vertical asymptote of $f(x) = \\frac{x - 2}{(x - 2)(x + 3)}$?", t: "hole at $x =$ [3] &nbsp; vertical asymptote $x =$ [3]", a: [2, -3], r: "polynomials.html#asy-h" },
+      { q: "By Descartes' Rule of Signs, how many positive real roots can $p(x) = 2x^4 - x^3 + 3x^2 + x - 5$ have?", c: ["3 or 1", "Exactly 3", "2 or 0", "Exactly 1"], a: 0, r: "rule-of-signs.html#ex-h", h: "Count the sign changes, then subtract by 2s." },
+      { q: "Which is NOT a possible rational root of $2x^3 + x^2 - 7x - 6$?", c: ["$\\frac{3}{2}$", "$-6$", "$\\frac{1}{2}$", "$\\frac{2}{3}$"], a: 3, r: "rule-of-signs.html#rrt-h", h: "Possible roots are factors of the constant over factors of the leading coefficient." },
+      { q: "Factor completely: $8x^3 + 27$", t: "[16]", a: ["(2x+3)(4x^2-6x+9)"], form: "factored", r: "cb-h", h: "It's a sum of cubes, $a^3 + b^3$." },
+      { q: "Solve $x^4 - 5x^2 + 4 = 0$.", t: "$x =$ [3] , [3] , [3] , [3]", a: [1, -1, 2, -2], set: true, r: "gr-h", h: "Let $u = x^2$." },
+      { q: "Solve $x^3 + 2x^2 - 9x - 18 = 0$.", t: "$x =$ [3] , [3] , [3]", a: [-2, 3, -3], set: true, r: "sp-h", h: "Factor by grouping." },
+      { q: "Write the polynomial of lowest degree with real coefficients, leading coefficient 1, and zeros $1$ and $2i$. Multiply it out.", t: "$p(x) =$ [16]", a: ["x^3-x^2+4x-4"], form: "expanded", r: "ft-h", h: "Complex zeros come in conjugate pairs." },
+    ] },
 };
 if (typeof module !== "undefined") module.exports = globalThis.UNIT_TESTS;
