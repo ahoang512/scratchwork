@@ -23,5 +23,23 @@
       { q: "Find the inverse of $f(x) = x^3 - 2$.", t: "$f^{-1}(x) =$ [12]", a: ["cbrt(x+2)"], r: "inv-h" },
       { q: "Which function has an inverse that is also a function?", c: ["$f(x) = x^2 - 4$", "$f(x) = |x| + 1$", "$f(x) = \\sqrt{x - 3}$", "$f(x) = x^4$"], a: 2, r: "inv-h", h: "Use the horizontal line test." },
     ] },
+  "a2-2": {
+    title: "Systems and Matrices",
+    tip: "Type one number in each box. Fractions like 3/4 and negatives like -2 are fine.",
+    qs: [
+      { q: "What is the size of $B = \\mat{3&0\\\\-2&5\\\\1&8}$?", t: "[3] $\\times$ [3]", a: [3, 2], r: "mx-h", h: "Rows come first." },
+      { q: "For the same matrix $B = \\mat{3&0\\\\-2&5\\\\1&8}$, what is the entry $b_{21}$?", t: "$b_{21} =$ []", a: [-2], r: "mx-h" },
+      { q: "Let $A = \\mat{2&-1\\\\0&3}$ and $B = \\mat{4&5\\\\-6&1}$. Find $2A - B$.", t: "$2A - B =$ $\\mat{[3]&[3]\\\\[3]&[3]}$", a: [0, -7, 6, 5], r: "ma-h" },
+      { q: "Multiply.", t: "$\\mat{1&2\\\\3&-1} \\mat{2&0\\\\1&4} =$ $\\mat{[3]&[3]\\\\[3]&[3]}$", a: [4, 8, 5, -4], r: "ma-h", h: "Each entry is a row of the first matrix times a column of the second." },
+      { q: "$A$ is a $2 \\times 3$ matrix and $B$ is a $3 \\times 4$ matrix. Which statement is true?", c: ["$AB$ is defined, and it is $2 \\times 4$.", "$AB$ is defined, and it is $3 \\times 3$.", "$BA$ is defined, and it is $3 \\times 3$.", "Neither $AB$ nor $BA$ is defined."], a: 0, r: "ma-h" },
+      { q: "Find the determinant.", t: "$\\vmat{5&3\\\\2&4} =$ []", a: [14], r: "di-h" },
+      { q: "Find the inverse of $A = \\mat{3&1\\\\5&2}$.", t: "$A^{-1} =$ $\\mat{[3]&[3]\\\\[3]&[3]}$", a: [2, -1, -5, 3], r: "di-h" },
+      { q: "Which matrix has no inverse?", c: ["$\\mat{2&4\\\\1&2}$", "$\\mat{1&2\\\\3&4}$", "$\\mat{2&0\\\\0&2}$", "$\\mat{0&1\\\\1&0}$"], a: 0, r: "di-h" },
+      { q: "In the system $\\sys{x + y - z = 1 \\\\ 2x - y + 3z = 13 \\\\ x + 2y + z = 12}$ add the first two equations to cancel $y$. What equation is left?", t: "[] $x +$ [] $z =$ []", a: [3, 2, 14], r: "el-h" },
+      { q: "Solve the same system: $\\sys{x + y - z = 1 \\\\ 2x - y + 3z = 13 \\\\ x + 2y + z = 12}$", t: "$(x, y, z) =$ ( [] , [] , [] )", a: [2, 3, 4], r: "el-h", h: "Check your answer in all three equations." },
+      { q: "Write the augmented matrix for the system $2x - y = 5$, $x + 3y = -1$. Put the constants in the last column.", t: "$\\mat{[3]&[3]&[3]\\\\[3]&[3]&[3]}$", a: [2, -1, 5, 1, 3, -1], r: "au-h" },
+      { q: "Which row operation turns $\\mat{1&3&4\\\\2&5&1}$ into $\\mat{1&3&4\\\\0&-1&-7}$?", c: ["$R_2 \\to R_2 - 2R_1$", "$R_2 \\to R_2 + 2R_1$", "$R_2 \\to 2R_1 - R_2$", "$R_1 \\leftrightarrow R_2$"], a: 0, r: "au-h" },
+      { q: "An augmented matrix row reduces to $\\mat{1&0&0&-2\\\\0&1&0&5\\\\0&0&1&0}$, with the constants in the last column. What is the solution?", t: "$(x, y, z) =$ ( [] , [] , [] )", a: [-2, 5, 0], r: "au-h" },
+    ] },
 };
 if (typeof module !== "undefined") module.exports = globalThis.UNIT_TESTS;

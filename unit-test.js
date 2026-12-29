@@ -5,7 +5,7 @@
   "use strict";
 
   /* ================= math formatting ================= */
-  const WORDS = { pi: "π", infty: "∞", le: "≤", ge: "≥", ne: "≠", cdot: "·", times: "×", pm: "±", theta: "θ", circ: "∘", to: "→", cap: "∩", cup: "∪", approx: "≈", div: "÷", sum: "Σ", mu: "μ", sigma: "σ", alpha: "α", beta: "β", deg: "°", ldots: "…", quad: "\u2003", "|": "|" };
+  const WORDS = { pi: "π", infty: "∞", le: "≤", ge: "≥", ne: "≠", cdot: "·", times: "×", pm: "±", theta: "θ", circ: "∘", to: "→", cap: "∩", cup: "∪", approx: "≈", div: "÷", sum: "Σ", mu: "μ", sigma: "σ", alpha: "α", beta: "β", deg: "°", ldots: "…", leftrightarrow: "↔", neq: "≠", square: "□", quad: "\u2003", "|": "|" };
   const FNS = new Set(["sin", "cos", "tan", "log", "ln", "det", "nPr", "nCr", "lim"]);
   const escH = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   function mathHTML(src) {
@@ -28,7 +28,7 @@
         if (c === "\\") {
           i++;
           if (src[i] === ",") { i++; out += "\u2009"; continue; }
-          if (src[i] === "\\") { i++; out += "<br>"; continue; }
+          if (src[i] === "\\") { i++; out += "<br>"; prevOperand = false; continue; }
           const m = src.slice(i).match(/^[A-Za-z]+/); const w = m ? m[0] : src[i]; i += w.length;
           if (w === "frac") { const a = group(), b = group(); out += `<span class="ut-fr"><span>${a}</span><span>${b}</span></span>`; prevOperand = true; continue; }
           if (w === "sqrt") { const n = opt(), a = group(); out += `<span class="ut-rad">${n ? `<sup class="ut-idx">${n}</sup>` : ""}√<span class="ut-rin">${a}</span></span>`; prevOperand = true; continue; }
@@ -43,7 +43,8 @@
           if (w === "vmat") { out += matrix(group(), "ut-mat ut-detm"); prevOperand = true; continue; }
           if (w === "sys") { out += matrix(group(), "ut-sys"); prevOperand = true; continue; }
           if (FNS.has(w)) { out += `<span class="ut-fn">${w}</span>`; prevOperand = false; continue; }
-          out += WORDS[w] !== undefined ? WORDS[w] : escH(w); prevOperand = !"≤≥≠·×±∘→∩∪≈÷".includes(WORDS[w] || "x"); continue;
+          const sy = WORDS[w] !== undefined ? WORDS[w] : escH(w), bin = "≤≥≠·×∘→↔∩∪≈÷".includes(sy) && sy.length === 1;
+          out += bin ? `\u2009${sy}\u2009` : sy; prevOperand = !bin && sy !== "±"; continue;
         }
         i++;
         if (c === "^") { out += `<sup>${group()}</sup>`; prevOperand = true; continue; }
@@ -58,6 +59,7 @@
           prevOperand = false; continue;
         }
         if (c === ",") { out += ", "; prevOperand = false; continue; }
+        if (c === "&") { out += "&amp;"; prevOperand = false; continue; }
         if (c === "(" || c === "[") { out += c; prevOperand = false; continue; }
         if (/[A-Za-z]/.test(c)) {
           const m = src.slice(i - 1).match(/^[A-Za-z]+/)[0];
