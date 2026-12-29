@@ -233,6 +233,8 @@ button.danger { color: var(--warn); border-color: var(--warn); }
 /* practice: a card in the lesson, the practice itself on its own screen */
 .prac-card { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; background: var(--sheet); border: 1px solid var(--rule); border-left: 6px solid var(--subj, var(--pen)); border-radius: 12px; padding: 16px 20px; }
 .prac-card .pc-ic { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; color: var(--subj, var(--pen)); background: var(--subj-soft, var(--pen-soft)); flex: none; }
+.prac-card.is-test { border: 1.5px solid var(--subj, var(--pen)); border-left-width: 6px; box-shadow: 0 0 0 3px var(--subj-soft, var(--pen-soft)); }
+.prac-card.is-test .pc-ic { background: var(--subj, var(--pen)); color: var(--sheet); font-weight: 700; }
 .prac-card .pc-txt { flex: 1 1 220px; min-width: 0; }
 .prac-card .pc-k { margin: 0; font: 600 0.72rem var(--f-ui); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
 .prac-card .pc-t { margin: 2px 0 0; font-size: 1.3rem; }
