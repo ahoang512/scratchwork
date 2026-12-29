@@ -191,7 +191,15 @@
     const s = input.replace(/[−–]/g, "-").replace(/\s+/g, "");
     if (form === "expanded" && /\(/.test(s.replace(/(sqrt|√)\(/g, ""))) return "Right value, but multiply it out and combine like terms.";
     if (form === "factored" && !/\(/.test(s)) return "Right value, but write it in factored form.";
-    if (form === "simp" || form === "expanded") {
+    if (form === "cplx") {
+      const t = s.replace(/√|sqrt/g, "r").replace(/[*·×]/g, "");
+      if (/r\(?-/.test(t)) return "Right value, but take the i out of the square root.";
+      const N = "(?:\\d+(?:\\.\\d+)?(?:/\\d+)?|r\\(?\\d+\\)?|\\d+r\\(?\\d+\\)?)";
+      const re = new RegExp(`^(?:[+-]?${N})?(?:[+-]?(?:${N})?i(?:${N})?)?$`);
+      const re2 = new RegExp(`^[+-]?(?:${N})?i(?:${N})?[+-]${N}$`);
+      if (!t || !(re.test(t) || re2.test(t))) return "Right value, but write it in the form a + bi.";
+    }
+    if (form === "simp" || form === "expanded" || form === "cplx") {
       for (const m of s.matchAll(/(?:sqrt|√)\(?(\d+)/g)) { const n = +m[1]; for (let k = 2; k * k <= n; k++) if (n % (k * k) === 0) return "Right value, but simplify the radical."; }
       for (const m of s.matchAll(/(?:^|[^\d.^])(\d+)\/(\d+)(?![\d.])/g)) if (gcd(+m[1], +m[2]) > 1) return "Right value, but reduce the fraction.";
       if (/\/\(?(?:\d*)(?:sqrt|√)/.test(s)) return "Right value, but rationalize the denominator.";
@@ -324,6 +332,8 @@
       } else ok = vals.every((v, k) => same(v, answers[k], q));
       if (!ok) return [false, null];
       if (q.form) for (const v of vals) { const f = formProblem(v, q.form); if (f) return [false, f]; }
+      const PLAIN = /^[+-]?(\d+\.?\d*|\.\d+)(\/[+-]?\d+)?$/;
+      if (!q.form) for (let k = 0; k < vals.length; k++) if (PLAIN.test(answers[k]) && !PLAIN.test(vals[k].replace(/[−–]/g, "-").replace(/\s+/g, ""))) return [false, "Right value, but finish the arithmetic and give a single number."];
       return [true, null];
     }
     function lock(it, on) { it.ins.forEach(x => { if (it.q.c) x.disabled = on; else x.readOnly = on; }); }
