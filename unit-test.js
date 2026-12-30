@@ -413,11 +413,27 @@
   const DATA = window.UNIT_TESTS || {};
   const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
-  document.querySelectorAll(".ut[data-test]").forEach(host => {
-    const T = DATA[host.dataset.test];
-    if (!T) return;
-    const KEY = "ut:" + host.dataset.test, N = T.qs.length;
+  // A question can come in several versions (vs: [...], each holding the fields that change).
+  // Each attempt uses one version of every question; "Start over" draws a new set, and
+  // "Try the missed questions again" keeps the same one. Version 0 is the one on the printable test.
+  const version = (q, k) => q.vs ? Object.assign({}, q, q.vs[k % q.vs.length], { vs: undefined }) : q;
+  const drawPick = (qs, old = []) => qs.map((q, qi) => {
+    const n = q.vs ? q.vs.length : 1;
+    if (n < 2) return 0;
+    let k; do { k = Math.floor(Math.random() * n); } while (k === old[qi]);
+    return k;
+  });
+
+  function mount(host) {
+    const T0 = DATA[host.dataset.test];
+    if (!T0) return;
+    const KEY = "ut:" + host.dataset.test, N = T0.qs.length;
     const saved = store.get(KEY) || {};
+    // older saves had no versions: keep them on version 0 so their answers still line up
+    let pick = Array.isArray(saved.pick) && saved.pick.length === N ? saved.pick : (saved.ans || saved.marks) ? T0.qs.map(() => 0) : drawPick(T0.qs);
+    const T = Object.assign({}, T0, { qs: T0.qs.map((q, qi) => version(q, pick[qi])) });
+    host._qs = T.qs;
+    if (!Array.isArray(saved.pick) || saved.pick.length !== N) store.set(KEY, Object.assign({}, saved, { pick }));
     let state = saved.state || "open";          // open | marked | retry
     const marks = saved.marks || [];            // per question: true / false / undefined
     let best = saved.best || 0;
@@ -459,7 +475,7 @@
     const answered = it => it.q.c ? value(it) !== undefined : value(it).every(v => v !== "");
     function save() {
       const ans = {}; items.forEach((it, qi) => { const v = value(it); if (v !== undefined) ans[qi] = v; });
-      store.set(KEY, { state, marks, best, ans });
+      store.set(KEY, { state, marks, best, ans, pick });
     }
     function progress() {
       const n = items.filter(answered).length;
@@ -531,9 +547,9 @@
       progress();
     }
     function reset() {
-      state = "open"; marks.length = 0;
-      items.forEach(it => { it.ins.forEach(x => { if (it.q.c) x.checked = false; else { x.value = ""; x.dispatchEvent(new Event("ut-render")); } }); });
-      save(); render(); host.scrollIntoView({ block: "start" });
+      // a new set of versions, then build the test again
+      store.set(KEY, { state: "open", marks: [], best, ans: {}, pick: drawPick(T0.qs, pick) });
+      mount(host); host.scrollIntoView({ block: "start" });
     }
     sub.addEventListener("click", () => {
       const blank = items.filter((it, qi) => !(state === "retry" && marks[qi]) && !answered(it)).length;
@@ -549,7 +565,8 @@
     });
     items.forEach(it => it.ins.forEach(x => x.addEventListener("keydown", e => { if (e.key === "Enter" && !it.q.c) { const all = items.flatMap(t => t.ins.filter(z => !t.q.c && !z.readOnly)), k = all.indexOf(x); if (all[k + 1]) all[k + 1].focus(); } })));
     render();
-  });
+  }
+  document.querySelectorAll(".ut[data-test]").forEach(mount);
 
   window.__ut = { inputTex, same: (a, b, q = {}) => same(a, String(b), q), formProblem, fmt };
 })();
