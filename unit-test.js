@@ -42,13 +42,13 @@
           if (w === "mat") { out += matrix(group(), "ut-mat"); prevOperand = true; continue; }
           if (w === "vmat") { out += matrix(group(), "ut-mat ut-detm"); prevOperand = true; continue; }
           if (w === "sys") { out += matrix(group(), "ut-sys"); prevOperand = true; continue; }
-          if (FNS.has(w)) { out += `<span class="ut-fn">${w}</span>`; prevOperand = false; continue; }
+          if (FNS.has(w)) { out += `<span class="ut-fn">${w}</span>${src[i] === " " && /[\w\\]/.test(src[i + 1] || "") ? "\u2009" : ""}`; prevOperand = false; continue; }
           const sy = WORDS[w] !== undefined ? WORDS[w] : escH(w), bin = "≤≥≠·×∘→↔∩∪≈÷".includes(sy) && sy.length === 1;
           out += bin ? `\u2009${sy}\u2009` : sy; prevOperand = !bin && sy !== "±"; continue;
         }
         i++;
         if (c === "^") { out += `<sup>${group()}</sup>`; prevOperand = true; continue; }
-        if (c === "_") { out += `<sub>${group()}</sub>`; prevOperand = true; continue; }
+        if (c === "_") { out += `<sub>${group()}</sub>`; if (src[i] === " " && /[\w(\\]/.test(src[i + 1] || "")) out += "\u2009"; prevOperand = true; continue; }
         if (c === "{") { out += run("}"); i++; prevOperand = true; continue; }
         if (c === " ") continue;
         if ("+-=<>".includes(c) || c === "*") {
@@ -78,7 +78,8 @@
     }
     return run(undefined);
   }
-  const fmt = s => String(s).split(/(\$[^$]*\$)/).map(p => p.startsWith("$") && p.endsWith("$") && p.length > 1 ? `<span class="ut-m">${mathHTML(p.slice(1, -1))}</span>` : p).join("");
+  // \$ is a plain dollar sign (money), not the start of math
+  const fmt = s => String(s).replace(/\\\$/g, "\u0001").split(/(\$[^$]*\$)/).map(p => p.startsWith("$") && p.endsWith("$") && p.length > 1 ? `<span class="ut-m">${mathHTML(p.slice(1, -1))}</span>` : p).join("").replace(/\u0001/g, "$");
 
   /* ================= showing typed answers as math ================= */
   // Turns what a student types (x^2, 3/4, sqrt(x+1), √2x) into the TeX-like source above, read the
