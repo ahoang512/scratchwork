@@ -5,7 +5,7 @@
   "use strict";
 
   /* ================= math formatting ================= */
-  const WORDS = { pi: "π", infty: "∞", le: "≤", ge: "≥", ne: "≠", cdot: "·", times: "×", pm: "±", theta: "θ", circ: "∘", to: "→", cap: "∩", cup: "∪", approx: "≈", div: "÷", sum: "Σ", mu: "μ", sigma: "σ", alpha: "α", beta: "β", deg: "°", ldots: "…", leftrightarrow: "↔", neq: "≠", square: "□", quad: "\u2003", "|": "|" };
+  const WORDS = { pi: "π", infty: "∞", le: "≤", ge: "≥", ne: "≠", cdot: "·", times: "×", pm: "±", theta: "θ", circ: "∘", to: "→", cap: "∩", cup: "∪", approx: "≈", div: "÷", sum: "Σ", mu: "μ", sigma: "σ", alpha: "α", beta: "β", deg: "°", ldots: "…", leftrightarrow: "↔", mid: "∣", neq: "≠", square: "□", quad: "\u2003", "|": "|" };
   const FNS = new Set(["sin", "cos", "tan", "log", "ln", "det", "nPr", "nCr", "lim"]);
   const escH = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   function mathHTML(src) {
@@ -48,7 +48,7 @@
           if (w === "vmat") { out += matrix(group(), "ut-mat ut-detm"); prevOperand = true; continue; }
           if (w === "sys") { out += matrix(group(), "ut-sys"); prevOperand = true; continue; }
           if (FNS.has(w)) { out += `<span class="ut-fn">${w}</span>${src[i] === " " && /[\w\\]/.test(src[i + 1] || "") ? "\u2009" : ""}`; prevOperand = false; continue; }
-          const sy = WORDS[w] !== undefined ? WORDS[w] : escH(w), bin = "≤≥≠·×∘→↔∩∪≈÷".includes(sy) && sy.length === 1;
+          const sy = WORDS[w] !== undefined ? WORDS[w] : escH(w), bin = "≤≥≠·×∘→↔∩∪≈÷∣".includes(sy) && sy.length === 1;
           out += bin ? `\u2009${sy}\u2009` : sy; prevOperand = !bin && sy !== "±"; continue;
         }
         i++;
@@ -382,6 +382,10 @@
 .ut-rin { border-top: 1px solid currentColor; padding: 0 2px; margin-left: 1px; }
 .ut-idx { font-size: 0.68em; margin-right: -4px; vertical-align: 0.55em; }
 .ut-ol { text-decoration: overline; }
+.ut-tbl { display: grid; grid-template-columns: repeat(var(--cols), auto); width: max-content; max-width: 100%; margin: 8px 0 4px; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; font: 0.95rem var(--f-ui); }
+.ut-tbl > span { padding: 5px 12px; border-top: 1px solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; }
+.ut-tbl > span.h { font-weight: 600; background: var(--paper); text-align: left; }
+.ut-tbl > span.top { border-top: 0; }
 .ut-sum { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 3px 0 1px; }
 .ut-sum > span:not(.ut-sg) { font-size: 0.66em; }
 .ut-sg { font-size: 1.9em; line-height: 0.95; }
