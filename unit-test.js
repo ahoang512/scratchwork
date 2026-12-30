@@ -38,6 +38,11 @@
             if (src[i] === "{") { const j = src.indexOf("}", i); raw = src.slice(i + 1, j); i = j + 1; } else raw = src[i++] || "";
             out += `<span class="ut-tx">${escH(raw).replace(/ /g, "\u00a0")}</span>`; prevOperand = false; continue;
           }
+          if (w === "sum" && (src[i] === "_" || src[i] === "^")) {
+            let lo = "", hi = "";
+            for (let k = 0; k < 2; k++) { if (src[i] === "_") { i++; lo = group(); } else if (src[i] === "^") { i++; hi = group(); } }
+            out += `<span class="ut-sum"><span>${hi}</span><span class="ut-sg">Σ</span><span>${lo}</span></span>`; prevOperand = false; continue;
+          }
           if (w === "bar") { out += `<span class="ut-ol">${group()}</span>`; prevOperand = true; continue; }
           if (w === "mat") { out += matrix(group(), "ut-mat"); prevOperand = true; continue; }
           if (w === "vmat") { out += matrix(group(), "ut-mat ut-detm"); prevOperand = true; continue; }
@@ -377,6 +382,9 @@
 .ut-rin { border-top: 1px solid currentColor; padding: 0 2px; margin-left: 1px; }
 .ut-idx { font-size: 0.68em; margin-right: -4px; vertical-align: 0.55em; }
 .ut-ol { text-decoration: overline; }
+.ut-sum { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 3px 0 1px; }
+.ut-sum > span:not(.ut-sg) { font-size: 0.66em; }
+.ut-sg { font-size: 1.9em; line-height: 0.95; }
 .ut-mat, .ut-sys { display: inline-grid; grid-template-columns: repeat(var(--cols), auto); gap: 2px 14px; vertical-align: middle; padding: 2px 8px; margin: 2px 4px; text-align: center; }
 .ut-mat { border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: 6px; }
 .ut-detm { border-radius: 0; }
