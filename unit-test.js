@@ -340,7 +340,9 @@
     }
     if (form === "simp" || form === "expanded" || form === "cplx") {
       for (const m of s.matchAll(/(?:sqrt|√)\(?(\d+)/g)) { const n = +m[1]; for (let k = 2; k * k <= n; k++) if (n % (k * k) === 0) return "Right value, but simplify the radical."; }
-      for (const m of s.matchAll(/(?:^|[^\d.^])(\d+)\/(\d+)(?![\d.])/g)) if (gcd(+m[1], +m[2]) > 1) return "Right value, but reduce the fraction.";
+      for (const m of s.matchAll(/(?:cbrt|∛)\(?-?(\d+)/g)) { const n = +m[1]; for (let k = 2; k * k * k <= n; k++) if (n % (k * k * k) === 0) return "Right value, but simplify the radical."; }
+      for (const m of s.matchAll(/(?:^|[^\d.^√∛])(\d+)\/(\d+)(?![\d.])/g)) if (gcd(+m[1], +m[2]) > 1) return "Right value, but reduce the fraction.";
+      for (const m of s.matchAll(/(?:^|[^\d.])(\d+)\*?(?:(?:sqrt|cbrt)\(\d+\)|[√∛]\d+)\/(\d+)(?![\d.])/g)) if (gcd(+m[1], +m[2]) > 1) return "Right value, but reduce the fraction.";
       if (/\/\(?(?:\d*)(?:sqrt|√)/.test(s)) return "Right value, but rationalize the denominator.";
       if (/[A-Za-z0-9)]\^\(?-|\^\(?\d+\/\d+/.test(s) && form === "simp") return "Right value, but write it without negative or fractional exponents.";
     }
@@ -372,7 +374,7 @@
 .ut-fr > span:first-child { border-bottom: 1px solid currentColor; }
 .ut-rad { white-space: nowrap; }
 .ut-rin { border-top: 1px solid currentColor; padding: 0 2px; margin-left: 1px; }
-.ut-idx { font-size: 0.6em; margin-right: -3px; }
+.ut-idx { font-size: 0.68em; margin-right: -4px; vertical-align: 0.55em; }
 .ut-ol { text-decoration: overline; }
 .ut-mat, .ut-sys { display: inline-grid; grid-template-columns: repeat(var(--cols), auto); gap: 2px 14px; vertical-align: middle; padding: 2px 8px; margin: 2px 4px; text-align: center; }
 .ut-mat { border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: 6px; }
