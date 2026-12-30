@@ -332,7 +332,7 @@
   const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
   // form rules, checked only once the value is right
   function formProblem(input, form) {
-    const s = input.replace(/[−–]/g, "-").replace(/\s+/g, "");
+    const s = input.replace(/[−–]/g, "-").replace(/\s+/g, "").replace(/sqrt(?=\d)/g, "√").replace(/cbrt(?=\d)/g, "∛");
     if (form === "expanded" && /\(/.test(s.replace(/(sqrt|√)\(/g, ""))) return "Right value, but multiply it out and combine like terms.";
     if (form === "factored" && !/\(/.test(s)) return "Right value, but write it in factored form.";
     if (form === "poly" && /\//.test(s)) return "Right value, but simplify until there's no fraction left.";
@@ -349,7 +349,7 @@
       for (const m of s.matchAll(/(?:cbrt|∛)\(?-?(\d+)/g)) { const n = +m[1]; for (let k = 2; k * k * k <= n; k++) if (n % (k * k * k) === 0) return "Right value, but simplify the radical."; }
       for (const m of s.matchAll(/(?:^|[^\d.^√∛])(\d+)\/(\d+)(?![\d.])/g)) if (gcd(+m[1], +m[2]) > 1) return "Right value, but reduce the fraction.";
       for (const m of s.matchAll(/(?:^|[^\d.])(\d+)\*?(?:(?:sqrt|cbrt)\(\d+\)|[√∛]\d+|π|pi)\/(\d+)(?![\d.])/g)) if (gcd(+m[1], +m[2]) > 1) return "Right value, but reduce the fraction.";
-      if (/\/\(?(?:\d*)(?:sqrt|√)/.test(s)) return "Right value, but rationalize the denominator.";
+      if (/\/(?:\(\d*)?(?:sqrt|√)/.test(s)) return "Right value, but rationalize the denominator.";
       if (/[A-Za-z0-9)]\^\(?-|\^\(?\d+\/\d+/.test(s) && form === "simp") return "Right value, but write it without negative or fractional exponents.";
     }
     return null;
@@ -385,7 +385,7 @@
 .ut-tbl { display: grid; grid-template-columns: repeat(var(--cols), auto); width: max-content; max-width: 100%; margin: 8px 0 4px; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; font: 0.95rem var(--f-ui); }
 .ut-tbl > span { padding: 5px 12px; border-top: 1px solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; }
 .ut-tbl > span.h { font-weight: 600; background: var(--paper); text-align: left; }
-.ut-tbl > span.top { border-top: 0; }
+.ut-tbl > span.t0 { border-top: 0; }
 .ut-sum { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 3px 0 1px; }
 .ut-sum > span:not(.ut-sg) { font-size: 0.66em; }
 .ut-sg { font-size: 1.9em; line-height: 0.95; }
@@ -420,6 +420,9 @@
 .ut-res p { margin: 0; }
 .ut-res .ut-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .ut-score { display: none; }
+.ut-paper { margin: 14px 0 0; font-size: 0.92rem; color: var(--muted); }
+.ut-paper a { color: var(--pen); font-weight: 600; }
+@media print { .ut-paper { display: none; } }
 @media (max-width: 520px) { .ut-q { padding-left: 44px; } .ut-q::before { left: 10px; } }
 `;
   document.head.append(css);
@@ -503,7 +506,7 @@
       const q = it.q;
       if (!answered(it)) return [false, "No answer yet."];
       if (q.c) return [+value(it) === q.a, null];
-      const vals = value(it).map(v => v.replace(/^\s*[a-zA-Z]\s*=\s*/, ""));
+      const vals = value(it).map(v => v.replace(/^\s*[a-zA-Z]\s*=\s*/, "").replace(/(\d),(?=\d{3}(?!\d))/g, "$1"));   // 1,757,600 → 1757600
       const answers = q.a.map(String);
       let ok;
       if (q.frac) {
@@ -583,5 +586,5 @@
   }
   document.querySelectorAll(".ut[data-test]").forEach(mount);
 
-  window.__ut = { inputTex, same: (a, b, q = {}) => same(a, String(b), q), formProblem, fmt };
+  window.__ut = { evaluate, inputTex, same: (a, b, q = {}) => same(a, String(b), q), formProblem, fmt };
 })();
