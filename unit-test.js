@@ -348,7 +348,7 @@
       for (const m of s.matchAll(/(?:sqrt|√)\(?(\d+)/g)) { const n = +m[1]; for (let k = 2; k * k <= n; k++) if (n % (k * k) === 0) return "Right value, but simplify the radical."; }
       for (const m of s.matchAll(/(?:cbrt|∛)\(?-?(\d+)/g)) { const n = +m[1]; for (let k = 2; k * k * k <= n; k++) if (n % (k * k * k) === 0) return "Right value, but simplify the radical."; }
       for (const m of s.matchAll(/(?:^|[^\d.^√∛])(\d+)\/(\d+)(?![\d.])/g)) if (gcd(+m[1], +m[2]) > 1) return "Right value, but reduce the fraction.";
-      for (const m of s.matchAll(/(?:^|[^\d.])(\d+)\*?(?:(?:sqrt|cbrt)\(\d+\)|[√∛]\d+)\/(\d+)(?![\d.])/g)) if (gcd(+m[1], +m[2]) > 1) return "Right value, but reduce the fraction.";
+      for (const m of s.matchAll(/(?:^|[^\d.])(\d+)\*?(?:(?:sqrt|cbrt)\(\d+\)|[√∛]\d+|π|pi)\/(\d+)(?![\d.])/g)) if (gcd(+m[1], +m[2]) > 1) return "Right value, but reduce the fraction.";
       if (/\/\(?(?:\d*)(?:sqrt|√)/.test(s)) return "Right value, but rationalize the denominator.";
       if (/[A-Za-z0-9)]\^\(?-|\^\(?\d+\/\d+/.test(s) && form === "simp") return "Right value, but write it without negative or fractional exponents.";
     }
